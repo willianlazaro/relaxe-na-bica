@@ -1,5 +1,5 @@
 /* Mapa do site Relaxe na Bica: pontos ao vivo do OpenStreetMap (Overpass), busca de cidade (Nominatim)
-   e painel por bairro com os limites do IBGE, Censo 2022. Os textos vêm traduzidos da própria página. */
+   e contagem por bairro com os limites do IBGE, Censo 2022. Os textos vêm traduzidos da própria página. */
 (function () {
   'use strict';
   var T = {};
@@ -7,10 +7,8 @@
   var LANG = document.documentElement.lang || 'pt-BR';
   var $ = function (i) { return document.getElementById(i); };
   var COLOR = { wc: '#7C3AED', dw: '#0284C7', sh: '#0D9488', tp: '#DB2777', an: '#C2570A', ft: '#4D7C0F' };
-  var CLS = ['#EFF3FF', '#BDD7E7', '#6BAED6', '#3182BD', '#08519C'];
   var OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
   var SALVADOR = { id: 'ba-salvador', name: 'Salvador, BA', bbox: [-38.6575, -13.0174, -38.3043, -12.7423] };
-  var WALK_M = 10 * 80 / 1.3; // 10 minutos a pé, na mesma conta do aplicativo: linha reta + 30%, a 80 m por minuto
   var estado = $('estado'), pts = [], bairros = null, sortK = 'n', sortD = 1, seq = 0;
 
   var map = L.map('mapa', { preferCanvas: true, scrollWheelZoom: false }).setView([-13.008, -38.51], 15);
@@ -22,14 +20,12 @@
 
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function num(n, d) { return n.toLocaleString(LANG, { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
-  function dist(a, b, c, d) { var R = 6371000, r = Math.PI / 180; var x = (d - b) * r * Math.cos((a + c) / 2 * r), y = (c - a) * r; return Math.sqrt(x * x + y * y) * R; }
   function typeOf(t) {
     var g = function (k) { return t[k] || t['disused:' + k]; };
     if (g('amenity') === 'toilets') return 'wc'; if (g('amenity') === 'drinking_water') return 'dw'; if (g('amenity') === 'shower') return 'sh';
     if (g('man_made') === 'water_tap' || t.amenity === 'water_point') return 'tp'; if (g('amenity') === 'watering_place') return 'an'; if (t.natural === 'spring') return 'ft'; return null;
   }
   function fora(t) { return !!(t['disused:amenity'] || t['disused:man_made']); }
-  function publico(p) { return !fora(p.tags) && p.tags.access !== 'private' && p.tags.access !== 'no' && p.tags.access !== 'customers'; }
 
   async function overpass(q) { // servidores públicos: quando estão cheios, espera um pouco e tenta de novo
     var err;
@@ -70,15 +66,6 @@
     polys.forEach(function (p) { p.forEach(function (r, ri) { var a = 0; for (var i = 0, j = r.length - 1; i < r.length; j = i++) a += (r[j][0] * kx) * (r[i][1] * ky) - (r[i][0] * kx) * (r[j][1] * ky); area += (ri ? -1 : 1) * Math.abs(a / 2); }); });
     return { n: f.properties.n, polys: polys, bb: [w, s, e, n], kx: kx, ky: ky, a: area / 1e6, wc: 0, dw: 0, ou: 0, cw: 0, cd: 0 };
   }
-  function cover(b, alvo) { // parte da área do bairro a até WALK_M de algum ponto de alvo, por amostragem em grade
-    var step = Math.max(50, Math.sqrt(b.a * 1e6 / 500)), dx = step / b.kx, dy = step / b.ky, tot = 0, ok = 0;
-    var perto = alvo.filter(function (p) { return p.lon > b.bb[0] - WALK_M / b.kx && p.lon < b.bb[2] + WALK_M / b.kx && p.lat > b.bb[1] - WALK_M / b.ky && p.lat < b.bb[3] + WALK_M / b.ky; });
-    for (var y = b.bb[1] + dy / 2; y < b.bb[3]; y += dy) for (var x = b.bb[0] + dx / 2; x < b.bb[2]; x += dx) {
-      if (!inGeom(x, y, b.polys)) continue; tot++;
-      for (var i = 0; i < perto.length; i++) if (dist(y, x, perto[i].lat, perto[i].lon) <= WALK_M) { ok++; break; }
-    }
-    return tot ? ok / tot : 0;
-  }
   async function loadBairros(id) { // um arquivo por estado, com os municípios em sequência; o índice diz onde cada um começa e quanto mede
     try {
       var idx = await (await fetch('/bairros/idx.json')).json(); var e = idx[id]; if (!e) return null;
@@ -88,23 +75,21 @@
     } catch (e) { return null; }
   }
   function indicadores() {
-    var wcs = pts.filter(function (p) { return p.t === 'wc' && publico(p); }), dws = pts.filter(function (p) { return p.t === 'dw' && publico(p); });
     bairros.forEach(function (b) { b.wc = b.dw = b.ou = 0; });
     pts.forEach(function (p) { if (fora(p.tags)) return; for (var i = 0; i < bairros.length; i++) { var b = bairros[i]; if (p.lon < b.bb[0] || p.lon > b.bb[2] || p.lat < b.bb[1] || p.lat > b.bb[3]) continue; if (inGeom(p.lon, p.lat, b.polys)) { b[p.t === 'wc' ? 'wc' : p.t === 'dw' ? 'dw' : 'ou']++; break; } } });
-    bairros.forEach(function (b) { b.cw = cover(b, wcs); b.cd = cover(b, dws); });
   }
   function tabela() {
     var tb = $('tab').tBodies[0]; tb.textContent = '';
     var rows = bairros.slice().sort(function (a, b) { return sortK === 'n' ? sortD * a.n.localeCompare(b.n, LANG) : sortD * (a[sortK] - b[sortK]) || a.n.localeCompare(b.n, LANG); });
     rows.forEach(function (b) {
       var tr = tb.insertRow(); var th = document.createElement('th'); th.scope = 'row'; var bt = document.createElement('button'); bt.textContent = b.n; bt.setAttribute('translate', 'no'); bt.onclick = function () { map.fitBounds([[b.bb[1], b.bb[0]], [b.bb[3], b.bb[2]]]); $('mapa').scrollIntoView({ block: 'center' }); }; th.appendChild(bt); tr.appendChild(th);
-      [num(b.wc), num(b.dw), num(b.ou), num(b.a, 2), num(Math.round(b.cw * 100)) + '%', num(Math.round(b.cd * 100)) + '%'].forEach(function (v) { tr.insertCell().textContent = v; });
+      [num(b.wc), num(b.dw), num(b.ou)].forEach(function (v) { tr.insertCell().textContent = v; });
     });
     document.querySelectorAll('#tab thead th').forEach(function (th) { var k = th.querySelector('button').getAttribute('data-s'); if (k === sortK) th.setAttribute('aria-sort', sortD > 0 ? 'ascending' : 'descending'); else th.removeAttribute('aria-sort'); });
   }
-  function pinta() {
-    lyB.clearLayers(); if (!bairros) return; var k = $('cor').value;
-    bairros.forEach(function (b) { var c = CLS[Math.min(4, Math.floor(b[k] * 5))]; L.polygon(b.polys.map(function (p) { return p.map(function (r) { return r.map(function (c) { return [c[1], c[0]]; }); }); }), { color: '#1E3A8A', weight: 1, fillColor: c, fillOpacity: .55, interactive: false, pane: 'bairros', renderer: rB }).addTo(lyB); });
+  function pinta() { // só o contorno dos bairros
+    lyB.clearLayers(); if (!bairros) return;
+    bairros.forEach(function (b) { L.polygon(b.polys.map(function (p) { return p.map(function (r) { return r.map(function (c) { return [c[1], c[0]]; }); }); }), { color: '#1E3A8A', weight: 1.5, fill: false, interactive: false, pane: 'bairros', renderer: rB }).addTo(lyB); });
   }
 
   async function abrir(city, foco) {
@@ -115,8 +100,8 @@
     if (foco) { var p = pts.filter(function (x) { return x.id === foco; })[0]; if (p) { map.setView([p.lat, p.lon], 18); p.mk.openPopup(); } }
     if (!city.id) return;
     var bs = await loadBairros(city.id); if (my !== seq) return; if (!bs) { $('semp').hidden = !city.br; return; }
-    bairros = bs; $('painel').hidden = false; $('resumo').textContent = T.calc;
-    setTimeout(function () { if (my !== seq) return; indicadores(); var tw = 0, td = 0; bairros.forEach(function (b) { tw += b.wc; td += b.dw; }); $('resumo').textContent = city.name + ' · ' + num(bairros.length) + ' ' + T.bairros + ' · ' + num(tw) + ' ' + T.banheiros + ' · ' + num(td) + ' ' + T.bebedouros; tabela(); pinta(); }, 30);
+    bairros = bs; $('painel').hidden = false;
+    (function () { indicadores(); var tw = 0, td = 0; bairros.forEach(function (b) { tw += b.wc; td += b.dw; }); $('resumo').textContent = city.name + ' · ' + num(bairros.length) + ' ' + T.bairros + ' · ' + num(tw) + ' ' + T.banheiros + ' · ' + num(td) + ' ' + T.bebedouros; tabela(); pinta(); })();
   }
   function nomToCity(j) { var a = j.address || {}; var nm = a.city || a.town || a.municipality || a.village || j.name; var uf = (a['ISO3166-2-lvl4'] || '').split('-')[1] || ''; var bb = j.boundingbox; if (!bb || !nm) return null; var br = a.country_code === 'br'; return { id: br ? (uf + '-' + nm).toLowerCase().normalize('NFD').replace(/[^a-z0-9-]/g, '') : null, name: nm + (br && uf ? ', ' + uf : a.country ? ', ' + a.country : ''), bbox: [+bb[2], +bb[0], +bb[3], +bb[1]], br: br }; }
 
@@ -131,7 +116,6 @@
     } catch (e) { estado.textContent = T.falhou; }
   });
   document.querySelectorAll('#tab thead button').forEach(function (b) { b.addEventListener('click', function () { var k = b.getAttribute('data-s'); if (k === sortK) sortD = -sortD; else { sortK = k; sortD = k === 'n' ? 1 : -1; } if (bairros) tabela(); }); });
-  $('cor').addEventListener('change', pinta);
 
   /* link de um ponto, vindo do aplicativo: mapa.html#p=n123 */
   var m = /^#p=([nwr])(\d+)$/.exec(location.hash);

@@ -163,3 +163,4 @@ footer .ia{margin-top:10px}
 .pop{font:14px/1.5 Inter,system-ui,sans-serif;color:#0B1220;display:grid;gap:2px}.pop a{margin-top:6px;color:#1D4ED8}.pop .fora{color:#B91C1C;font-weight:600}
 #painel{border:0;padding:0;margin:0}#painel>h2:first-child{margin-top:32px}
 #mapa .leaflet-control-attribution{background:#fff;color:#0B1220}#mapa .leaflet-control-attribution a{color:#1D4ED8}
+.mapas td,.mapas th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}.mapas th[scope=row]{font-weight:400}
