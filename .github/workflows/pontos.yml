@@ -19,7 +19,9 @@ jobs:
         with:
           python-version: '3.12'
       - name: Buscar os pontos no Overpass
-        run: python3 _fonte/pontos.py
+        id: busca
+        run: |
+          python3 _fonte/pontos.py && echo "parcial=0" >> "$GITHUB_OUTPUT" || { c=$?; if [ "$c" = "2" ]; then echo "parcial=1" >> "$GITHUB_OUTPUT"; else exit $c; fi; }
       - name: Gravar no repositório
         run: |
           git config user.name "github-actions[bot]"
@@ -28,3 +30,8 @@ jobs:
           git diff --cached --quiet || git commit -m "Espelho diário dos pontos"
           git pull --rebase
           git push
+      - name: Avisar que ficaram estados pendentes
+        if: steps.busca.outputs.parcial == '1'
+        run: |
+          echo "Alguns estados não foram atualizados. Os arquivos anteriores continuam valendo."
+          exit 1
