@@ -177,3 +177,5 @@ footer .ia{margin-top:10px}
 .botao.sec{background:none;color:var(--ink);border:1.5px solid var(--ink);padding:12.5px 26.5px}.botao.sec:hover{background:var(--tint)}
 @media (max-width:820px){.acoes-hero{justify-content:center}}
 @media (max-width:820px){.so-pc{display:none}}
+@media (min-width:821px){#tab thead th,#tab thead button,.mapas thead th{font-size:.8125rem}#tab th,#tab td,.mapas th,.mapas td{padding-left:10px;padding-right:10px}}
+@media (min-width:1000px){#tab thead th,#tab thead button,.mapas thead th{white-space:nowrap}}
