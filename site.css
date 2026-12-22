@@ -122,3 +122,44 @@ footer nav{justify-content:center}
 .menu nav .idiomas{padding:12px 18px 8px;border-left:0;border-top:1px solid var(--line);gap:16px}
 .menu nav .idiomas a{padding:6px 0}
 footer .ia{margin-top:10px}
+
+/* acessibilidade */
+.pular:focus{left:8px;z-index:100;border:2px solid var(--blue);border-radius:8px;color:var(--ink)}
+.acoes{display:flex;align-items:center;gap:8px}
+.aces{display:grid;place-content:center;width:44px;height:44px;border-radius:10px;color:var(--ink)}
+.aces:hover{color:var(--blue)}
+.idiomas a{display:inline-grid;place-content:center;min-width:24px;min-height:24px}
+.rolagem:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.doc ul,.doc ol{padding-left:1.25em;margin:0 0 16px}.doc li{margin:6px 0}
+.doc .intro{margin-bottom:8px}
+.lista-texto{margin-top:20px;border-top:1px solid var(--line)}
+.lista-texto ol{margin:0 0 16px;padding-left:1.75em;color:var(--mut);columns:2;column-gap:40px}
+.lista-texto li{margin:0;padding:4px 0;break-inside:avoid}
+@media (max-width:820px){.lista-texto ol{columns:1}}
+.erro [data-l]{display:none}.erro [data-l].on{display:block}
+.doc a{overflow-wrap:anywhere}
+@media (max-width:360px){.topo .w{gap:8px;flex-wrap:nowrap}.acoes{gap:2px}}
+.doc h1,.doc h2,.doc h3,.doc p,.doc li{overflow-wrap:break-word}
+
+/* mapa */
+.mapa-pg form{margin-top:24px}.mapa-pg form label,.mapa-pg .cor label{font-weight:600}
+.mapa-pg .linha{display:flex;gap:10px;margin-top:6px;max-width:520px}
+.mapa-pg input[type=search],.mapa-pg select{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--mut);border-radius:10px;padding:12px 14px;min-height:48px;flex:1;min-width:0;max-width:100%}
+.mapa-pg .linha .botao{margin-top:0}
+.mapa-pg button{font:inherit;cursor:pointer}
+.res{list-style:none;padding:0;margin:8px 0 0;max-width:520px;border:1px solid var(--line);border-radius:10px}
+.res button{display:block;width:100%;text-align:left;background:none;border:0;padding:12px 14px;color:var(--ink);min-height:44px}
+.res li+li{border-top:1px solid var(--line)}
+.estado{color:var(--mut);min-height:1.6em;margin:14px 0 10px}
+#mapa{height:min(70vh,560px);border:1px solid var(--line);border-radius:12px;z-index:0;background:var(--tint)}
+.legenda{list-style:none;padding:0!important;margin:14px 0 0!important;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.9375rem}
+.legenda li{display:flex;align-items:center;gap:8px;margin:0}.legenda i{width:14px;height:14px;border-radius:50%;flex:none;border:1px solid #64748B}
+.legenda.classes i{border-radius:3px}
+.mapa-pg .cor{margin:16px 0 0}.mapa-pg select{flex:none;margin-top:6px;display:block}
+#tab{margin-top:16px}#tab td{text-align:right;font-variant-numeric:tabular-nums}#tab thead th{vertical-align:bottom}#tab th:not(:first-child){text-align:right}
+#tab button{background:none;border:0;padding:4px 0;color:var(--ink);font-weight:600;text-align:inherit;min-height:24px}
+#tab tbody button{color:var(--blue);text-decoration:underline;font-weight:400}
+#tab th[aria-sort] button::after{content:" \2191"}#tab th[aria-sort=descending] button::after{content:" \2193"}
+.pop{font:14px/1.5 Inter,system-ui,sans-serif;color:#0B1220;display:grid;gap:2px}.pop a{margin-top:6px;color:#1D4ED8}.pop .fora{color:#B91C1C;font-weight:600}
+#painel{border:0;padding:0;margin:0}#painel>h2:first-child{margin-top:32px}
+#mapa .leaflet-control-attribution{background:#fff;color:#0B1220}#mapa .leaflet-control-attribution a{color:#1D4ED8}
