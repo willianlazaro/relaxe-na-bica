@@ -113,14 +113,16 @@
 <section id="perguntas"><div class="w">
   <p class="rot">Perguntas frequentes</p>
   <h2>As dúvidas mais comuns.</h2>
-  <details><summary>Preciso de conta para usar?</summary><p>Não. Para consultar, basta baixar e abrir. Para adicionar e conferir pontos, você precisa entrar com uma conta gratuita do OpenStreetMap.</p></details>
-  <details><summary>As informações são confiáveis?</summary><p>Elas são preenchidas por voluntários e podem estar desatualizadas. Confira sempre no local e, se puder, corrija no aplicativo.</p></details>
-  <details><summary>Funciona na minha cidade?</summary><p>O aplicativo usa os dados do OpenStreetMap, que cobrem o mundo todo. Onde há poucos pontos mapeados, você pode ser a primeira pessoa a contribuir e colocar o seu bairro no mapa.</p></details>
-  <details><summary>O aplicativo usa minha localização?</summary><p>Só com o aplicativo aberto, para mostrar o que está perto. O aplicativo não guarda os seus trajetos. Os detalhes de uso da localização estão na <a href="/privacidade.html">Política de Privacidade</a>.</p></details>
-  <details><summary>Por que não posso pôr foto?</summary><p>Para proteger a privacidade de quem aparece nas fotos. O aplicativo não usa fotos nem grava vídeos, em nenhum momento.</p></details>
-  <details><summary>Quem pode usar?</summary><p>O aplicativo é destinado a maiores de 18 anos.</p></details>
+  <details name="perguntas"><summary>Preciso de conta para usar?</summary><p>Não. Para consultar, basta baixar e abrir. Para adicionar e conferir pontos, você precisa entrar com uma conta gratuita do OpenStreetMap.</p></details>
+  <details name="perguntas"><summary>As informações são confiáveis?</summary><p>Elas são preenchidas por voluntários e podem estar desatualizadas. Confira sempre no local e, se puder, corrija no aplicativo.</p></details>
+  <details name="perguntas"><summary>Funciona na minha cidade?</summary><p>O aplicativo usa os dados do OpenStreetMap, que cobrem o mundo todo. Onde há poucos pontos mapeados, você pode ser a primeira pessoa a contribuir e colocar o seu bairro no mapa.</p></details>
+  <details name="perguntas"><summary>O aplicativo usa minha localização?</summary><p>Só com o aplicativo aberto, para mostrar o que está perto. O aplicativo não guarda os seus trajetos. Os detalhes de uso da localização estão na <a href="/privacidade.html">Política de Privacidade</a>.</p></details>
+  <details name="perguntas"><summary>Por que não posso pôr foto?</summary><p>Para proteger a privacidade de quem aparece nas fotos. O aplicativo não usa fotos nem grava vídeos, em nenhum momento.</p></details>
+  <details name="perguntas"><summary>Quem pode usar?</summary><p>O aplicativo é destinado a maiores de 18 anos.</p></details>
 </div></section>
 </main>
+
+<script>document.querySelectorAll("#perguntas details").forEach(function(d,_,t){d.addEventListener("toggle",function(){if(d.open)t.forEach(function(o){if(o!==d)o.open=false})})})</script>
 <footer><div class="w">
 <nav aria-label="Rodapé"><a href="/privacidade.html">Política de Privacidade</a><a href="/termos.html">Termos de Uso</a><a href="https://github.com/willianlazaro/relaxe-na-bica">Código-fonte</a><a href="mailto:contato@relaxenabica.com.br">contato@relaxenabica.com.br</a></nav>
 <p>Dados do mapa © colaboradores do OpenStreetMap, licença ODbL. Limites de bairros: IBGE, Censo 2022.</p>
