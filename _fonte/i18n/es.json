@@ -263,5 +263,14 @@
  "A coluna Equipamentos soma banheiros, bebedouros, chuveiros, torneiras e fontes públicas mapeados no dia. O detalhe por tipo está em cada mapa.": "La columna Instalaciones suma baños, bebederos, duchas, grifos y fuentes públicas mapeados ese día. El detalle por tipo está en cada mapa.",
  "Um bairro que não aparece aqui pode não ter pontos mapeados ainda.": "Un barrio que no aparece aquí puede no tener puntos mapeados todavía.",
  "Os PDFs não têm marcação para leitores de tela.": "Los PDF no tienen marcado para lectores de pantalla.",
- "dados de": "datos del"
+ "dados de": "datos del",
+ "Veja no navegador o que já está mapeado no OpenStreetMap. No Brasil, os pontos são atualizados uma vez por dia. O botão Atualizar pontos busca os dados do momento.": "Mira en el navegador lo que ya está mapeado en OpenStreetMap. En Brasil, los puntos se actualizan una vez al día. El botón Actualizar puntos busca los datos del momento.",
+ "Não deu para carregar os bairros agora. Use Atualizar pontos para tentar de novo.": "No se pudieron cargar los barrios ahora. Usa Actualizar puntos para intentarlo de nuevo.",
+ "O mapa e a tabela mostram equipamentos de uso público. O que está marcado como privado ou sem acesso não aparece.": "El mapa y la tabla muestran instalaciones de uso público. Lo que está marcado como privado o sin acceso no aparece.",
+ "Pontos fora dos limites de bairros do IBGE aparecem no mapa, mas não entram na tabela.": "Los puntos fuera de los límites de barrios del IBGE aparecen en el mapa, pero no entran en la tabla.",
+ "Quem pode usar": "Quién puede usarlo",
+ "Todos": "Todos",
+ "Só clientes": "Solo clientes",
+ "Água potável": "Agua potable",
+ "Cada arquivo traz o mapa do bairro, a legenda e a lista de pontos, em folha A4. Quase todos têm uma página; o de Ondina tem três. Os arquivos estão em português.": "Cada archivo trae el mapa del barrio, la leyenda y la lista de puntos, en hoja A4. Casi todos tienen una página; el de Ondina tiene tres. Los archivos están en portugués."
 }

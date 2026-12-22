@@ -263,5 +263,14 @@
  "A coluna Equipamentos soma banheiros, bebedouros, chuveiros, torneiras e fontes públicas mapeados no dia. O detalhe por tipo está em cada mapa.": "Die Spalte Einrichtungen zählt die an diesem Tag kartierten Toiletten, Trinkbrunnen, Duschen, Wasserhähne und öffentlichen Quellen zusammen. Die Aufteilung nach Art steht in jeder Karte.",
  "Um bairro que não aparece aqui pode não ter pontos mapeados ainda.": "Ein Stadtteil, der hier fehlt, hat vielleicht noch keine kartierten Punkte.",
  "Os PDFs não têm marcação para leitores de tela.": "Die PDFs sind nicht für Screenreader ausgezeichnet.",
- "dados de": "Daten vom"
+ "dados de": "Daten vom",
+ "Veja no navegador o que já está mapeado no OpenStreetMap. No Brasil, os pontos são atualizados uma vez por dia. O botão Atualizar pontos busca os dados do momento.": "Sieh im Browser, was in OpenStreetMap schon kartiert ist. In Brasilien werden die Punkte einmal am Tag aktualisiert. Die Schaltfläche Punkte aktualisieren lädt die Daten von jetzt.",
+ "Não deu para carregar os bairros agora. Use Atualizar pontos para tentar de novo.": "Die Stadtteile konnten gerade nicht geladen werden. Nutze Punkte aktualisieren, um es noch einmal zu versuchen.",
+ "O mapa e a tabela mostram equipamentos de uso público. O que está marcado como privado ou sem acesso não aparece.": "Die Karte und die Tabelle zeigen Einrichtungen zur öffentlichen Nutzung. Was als privat oder ohne Zugang eingetragen ist, erscheint nicht.",
+ "Pontos fora dos limites de bairros do IBGE aparecem no mapa, mas não entram na tabela.": "Punkte außerhalb der Stadtteilgrenzen des IBGE erscheinen auf der Karte, werden aber in der Tabelle nicht gezählt.",
+ "Quem pode usar": "Wer es nutzen darf",
+ "Todos": "Alle",
+ "Só clientes": "Nur Kundschaft",
+ "Água potável": "Trinkwasser",
+ "Cada arquivo traz o mapa do bairro, a legenda e a lista de pontos, em folha A4. Quase todos têm uma página; o de Ondina tem três. Os arquivos estão em português.": "Jede Datei enthält die Karte des Stadtteils, die Legende und die Punktliste im Format A4. Fast alle haben eine Seite; die von Ondina hat drei. Die Dateien sind auf Portugiesisch."
 }

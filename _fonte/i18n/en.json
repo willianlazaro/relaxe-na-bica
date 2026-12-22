@@ -263,5 +263,14 @@
  "A coluna Equipamentos soma banheiros, bebedouros, chuveiros, torneiras e fontes públicas mapeados no dia. O detalhe por tipo está em cada mapa.": "The Facilities column adds up the toilets, drinking fountains, showers, water taps and water springs mapped on that day. The breakdown by type is in each map.",
  "Um bairro que não aparece aqui pode não ter pontos mapeados ainda.": "A neighborhood that does not appear here may not have any points mapped yet.",
  "Os PDFs não têm marcação para leitores de tela.": "The PDFs are not tagged for screen readers.",
- "dados de": "data from"
+ "dados de": "data from",
+ "Veja no navegador o que já está mapeado no OpenStreetMap. No Brasil, os pontos são atualizados uma vez por dia. O botão Atualizar pontos busca os dados do momento.": "See in your browser what is already mapped on OpenStreetMap. In Brazil, the points are updated once a day. The Refresh points button fetches the data of the moment.",
+ "Não deu para carregar os bairros agora. Use Atualizar pontos para tentar de novo.": "The neighborhoods could not be loaded right now. Use Refresh points to try again.",
+ "O mapa e a tabela mostram equipamentos de uso público. O que está marcado como privado ou sem acesso não aparece.": "The map and the table show facilities for public use. Whatever is tagged as private or with no access does not appear.",
+ "Pontos fora dos limites de bairros do IBGE aparecem no mapa, mas não entram na tabela.": "Points outside the IBGE neighborhood boundaries appear on the map but are not counted in the table.",
+ "Quem pode usar": "Who can use it",
+ "Todos": "Everyone",
+ "Só clientes": "Customers only",
+ "Água potável": "Drinking water",
+ "Cada arquivo traz o mapa do bairro, a legenda e a lista de pontos, em folha A4. Quase todos têm uma página; o de Ondina tem três. Os arquivos estão em português.": "Each file has the neighborhood map, the legend and the list of points, on A4 sheets. Almost all have one page; the Ondina one has three. The files are in Portuguese."
 }

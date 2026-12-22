@@ -263,5 +263,14 @@
  "A coluna Equipamentos soma banheiros, bebedouros, chuveiros, torneiras e fontes públicas mapeados no dia. O detalhe por tipo está em cada mapa.": "La colonne Équipements additionne les toilettes, fontaines à eau, douches, robinets et sources publiques cartographiés ce jour-là. Le détail par type figure sur chaque carte.",
  "Um bairro que não aparece aqui pode não ter pontos mapeados ainda.": "Un quartier absent de cette liste n'a peut-être pas encore de points cartographiés.",
  "Os PDFs não têm marcação para leitores de tela.": "Les PDF ne sont pas balisés pour les lecteurs d'écran.",
- "dados de": "données du"
+ "dados de": "données du",
+ "Veja no navegador o que já está mapeado no OpenStreetMap. No Brasil, os pontos são atualizados uma vez por dia. O botão Atualizar pontos busca os dados do momento.": "Voyez dans votre navigateur ce qui est déjà cartographié dans OpenStreetMap. Au Brésil, les points sont mis à jour une fois par jour. Le bouton Actualiser les points récupère les données du moment.",
+ "Não deu para carregar os bairros agora. Use Atualizar pontos para tentar de novo.": "Impossible de charger les quartiers pour le moment. Utilisez Actualiser les points pour réessayer.",
+ "O mapa e a tabela mostram equipamentos de uso público. O que está marcado como privado ou sem acesso não aparece.": "La carte et le tableau montrent les équipements à usage public. Ce qui est indiqué comme privé ou sans accès n'apparaît pas.",
+ "Pontos fora dos limites de bairros do IBGE aparecem no mapa, mas não entram na tabela.": "Les points situés hors des limites de quartiers de l'IBGE apparaissent sur la carte, mais ne sont pas comptés dans le tableau.",
+ "Quem pode usar": "Qui peut l'utiliser",
+ "Todos": "Tout le monde",
+ "Só clientes": "Clients uniquement",
+ "Água potável": "Eau potable",
+ "Cada arquivo traz o mapa do bairro, a legenda e a lista de pontos, em folha A4. Quase todos têm uma página; o de Ondina tem três. Os arquivos estão em português.": "Chaque fichier contient la carte du quartier, la légende et la liste des points, au format A4. Presque tous font une page ; celui d'Ondina en fait trois. Les fichiers sont en portugais."
 }
