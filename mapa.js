@@ -104,7 +104,7 @@
     polys.forEach(function (p) { p[0].forEach(function (c) { if (c[0] < w) w = c[0]; if (c[0] > e) e = c[0]; if (c[1] < s) s = c[1]; if (c[1] > n) n = c[1]; }); });
     var kx = 111320 * Math.cos((s + n) / 2 * Math.PI / 180), ky = 110540;
     polys.forEach(function (p) { p.forEach(function (r, ri) { var a = 0; for (var i = 0, j = r.length - 1; i < r.length; j = i++) a += (r[j][0] * kx) * (r[i][1] * ky) - (r[i][0] * kx) * (r[j][1] * ky); area += (ri ? -1 : 1) * Math.abs(a / 2); }); });
-    return { n: f.properties.n, polys: polys, bb: [w, s, e, n], kx: kx, ky: ky, a: area / 1e6, wc: 0, dw: 0, ou: 0, cw: 0, cd: 0 };
+    return { n: f.properties.n, polys: polys, bb: [w, s, e, n], kx: kx, ky: ky, a: area / 1e6, wc: 0, dw: 0, sh: 0, tp: 0, an: 0, ft: 0, tot: 0 };
   }
   async function loadBairros(id) { // um arquivo por estado, com os municípios em sequência; o índice diz onde cada um começa e quanto mede. Devolve null se a cidade não tem bairros no IBGE e 'erro' se a leitura falhou
     var e;
@@ -117,15 +117,15 @@
     } catch (x) { return 'erro'; }
   }
   function indicadores() {
-    bairros.forEach(function (b) { b.wc = b.dw = b.ou = 0; });
-    pts.forEach(function (p) { if (fora(p.tags)) return; for (var i = 0; i < bairros.length; i++) { var b = bairros[i]; if (p.lon < b.bb[0] || p.lon > b.bb[2] || p.lat < b.bb[1] || p.lat > b.bb[3]) continue; if (inGeom(p.lon, p.lat, b.polys)) { b[p.t === 'wc' ? 'wc' : p.t === 'dw' ? 'dw' : 'ou']++; break; } } });
+    bairros.forEach(function (b) { b.wc = b.dw = b.sh = b.tp = b.an = b.ft = b.tot = 0; });
+    pts.forEach(function (p) { if (fora(p.tags)) return; for (var i = 0; i < bairros.length; i++) { var b = bairros[i]; if (p.lon < b.bb[0] || p.lon > b.bb[2] || p.lat < b.bb[1] || p.lat > b.bb[3]) continue; if (inGeom(p.lon, p.lat, b.polys)) { b[p.t]++; b.tot++; break; } } });
   }
   function tabela() {
     var tb = $('tab').tBodies[0]; tb.textContent = '';
     var rows = bairros.slice().sort(function (a, b) { return sortK === 'n' ? sortD * a.n.localeCompare(b.n, LANG) : sortD * (a[sortK] - b[sortK]) || a.n.localeCompare(b.n, LANG); });
     rows.forEach(function (b) {
       var tr = tb.insertRow(); var th = document.createElement('th'); th.scope = 'row'; var bt = document.createElement('button'); bt.textContent = b.n; bt.setAttribute('translate', 'no'); bt.onclick = function () { map.fitBounds([[b.bb[1], b.bb[0]], [b.bb[3], b.bb[2]]]); $('mapa').scrollIntoView({ block: 'center' }); }; th.appendChild(bt); tr.appendChild(th);
-      [num(b.wc), num(b.dw), num(b.ou)].forEach(function (v) { tr.insertCell().textContent = v; });
+      tr.insertCell().textContent = num(b.tot); ['wc', 'dw', 'sh', 'tp', 'an', 'ft'].forEach(function (k) { var c = tr.insertCell(); c.textContent = num(b[k]); c.className = 'so-pc'; }); /* no celular aparece só o total; no computador, cada tipo */
     });
     document.querySelectorAll('#tab thead th').forEach(function (th) { var k = th.querySelector('button').getAttribute('data-s'); if (k === sortK) th.setAttribute('aria-sort', sortD > 0 ? 'ascending' : 'descending'); else th.removeAttribute('aria-sort'); });
   }
