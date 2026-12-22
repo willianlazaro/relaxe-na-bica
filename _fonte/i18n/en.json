@@ -273,5 +273,8 @@
  "Só clientes": "Customers only",
  "Água potável": "Drinking water",
  "Cada arquivo traz o mapa do bairro, a legenda e a lista de pontos, em folha A4. Quase todos têm uma página; o de Ondina tem três. Os arquivos estão em português.": "Each file has the neighborhood map, the legend and the list of points, on A4 sheets. Almost all have one page; the Ondina one has three. The files are in Portuguese.",
- "Abrir o mapa no navegador": "Open the map in your browser"
+ "Abrir o mapa no navegador": "Open the map in your browser",
+ "Bebedouros para animais": "Drinking fountains for animals",
+ "No celular, a tabela mostra o total de equipamentos de cada bairro. No computador, mostra também cada tipo.": "On a phone, the table shows the total number of facilities in each neighborhood. On a computer, it also shows each type.",
+ "A coluna Equipamentos soma banheiros, bebedouros, chuveiros, torneiras e fontes públicas mapeados no dia. No celular, a tabela mostra só esse total. No computador, mostra também cada tipo.": "The Facilities column adds up the toilets, drinking fountains, showers, water taps and water springs mapped on that day. On a phone, the table shows only this total. On a computer, it also shows each type."
 }

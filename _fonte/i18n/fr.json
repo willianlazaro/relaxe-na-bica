@@ -273,5 +273,8 @@
  "Só clientes": "Clients uniquement",
  "Água potável": "Eau potable",
  "Cada arquivo traz o mapa do bairro, a legenda e a lista de pontos, em folha A4. Quase todos têm uma página; o de Ondina tem três. Os arquivos estão em português.": "Chaque fichier contient la carte du quartier, la légende et la liste des points, au format A4. Presque tous font une page ; celui d'Ondina en fait trois. Les fichiers sont en portugais.",
- "Abrir o mapa no navegador": "Ouvrir la carte dans le navigateur"
+ "Abrir o mapa no navegador": "Ouvrir la carte dans le navigateur",
+ "Bebedouros para animais": "Abreuvoirs pour animaux",
+ "No celular, a tabela mostra o total de equipamentos de cada bairro. No computador, mostra também cada tipo.": "Sur téléphone, le tableau indique le total des équipements de chaque quartier. Sur ordinateur, il indique aussi chaque type.",
+ "A coluna Equipamentos soma banheiros, bebedouros, chuveiros, torneiras e fontes públicas mapeados no dia. No celular, a tabela mostra só esse total. No computador, mostra também cada tipo.": "La colonne Équipements additionne les toilettes, fontaines à eau, douches, robinets et sources publiques cartographiés ce jour-là. Sur téléphone, le tableau n'indique que ce total. Sur ordinateur, il indique aussi chaque type."
 }
