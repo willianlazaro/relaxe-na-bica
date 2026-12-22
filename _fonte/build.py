@@ -1,0 +1,127 @@
+# Gera o site do Relaxe na Bica: páginas em português a partir de corpo.html, paginas/*.html e dos documentos
+# legais, e as versões em inglês, espanhol, francês e alemão trocando os textos pelos de i18n/xx.json.
+import markdown, re, os, json, html as _html
+E='contato@relaxenabica.com.br'; R='https://github.com/willianlazaro/relaxe-na-bica'; D='22 de dezembro de 2026'
+DOCS=os.environ.get('RNB_DOCS',os.path.join(os.path.dirname(os.path.abspath(__file__)),'docs'))
+LANGS=['pt','en','es','fr','de']
+LOC={'pt':('pt-BR','pt_BR'),'en':('en','en_US'),'es':('es','es_ES'),'fr':('fr','fr_FR'),'de':('de','de_DE')}
+PAG=[('acessibilidade','Acessibilidade','O que o site e o aplicativo Relaxe na Bica oferecem em acessibilidade e como relatar uma barreira.'),
+     ('pesquisa','Pesquisa','Recursos do Relaxe na Bica para quem pesquisa: avaliação de banheiros públicos, campanhas e exportação de dados.'),
+     ('dados','Dados abertos','De onde vêm os dados do Relaxe na Bica, com que licença e como obtê-los.'),
+     ('participe','Participe','Como ajudar o Relaxe na Bica: testar o aplicativo, revisar traduções, mapear e contribuir com o código.'),
+     ('novidades','Novidades','O que mudou no site e no aplicativo Relaxe na Bica.')]
+SLUGS=['privacidade','termos','mapa']+[p[0] for p in PAG]
+ICO_ACES='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.25" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="6.6" r="1.6" fill="currentColor"/><path d="M6.6 9.6c3.6 1 7.2 1 10.8 0M12 10.4v4.2m0 0l-2.6 4.4m2.6-4.4l2.6 4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+NAV='<a href="/#como">Como funciona</a><a href="/#recursos">Recursos</a><a href="/#exemplo">Exemplo</a><a href="/#sobre">Sobre</a><a href="/#perguntas">Perguntas</a>'
+HEAD='''<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{t}</title>
+<meta name="description" content="{d}">
+<meta name="theme-color" content="#2563EB">
+<link rel="canonical" href="https://relaxenabica.com.br/{u}">
+{alt}
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="{t}"><meta property="og:description" content="{d}">
+<meta property="og:url" content="https://relaxenabica.com.br/{u}"><meta property="og:image" content="https://relaxenabica.com.br/img/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo"><div class="w"><a class="marca" href="/"><img src="/icone.svg" width="32" height="32" alt="Ícone do aplicativo Relaxe na Bica">Relaxe na Bica</a>
+<nav class="larga" aria-label="Principal">'''+NAV+'''{idi}</nav>
+<div class="acoes"><a class="aces" href="/acessibilidade.html" aria-label="Acessibilidade">'''+ICO_ACES+'''</a>
+<details class="menu"><summary aria-label="Abrir o menu"><span></span><span></span><span></span></summary><nav aria-label="Principal, no celular">'''+NAV+'''{idi}</nav></details></div></div></header>
+'''
+def _fl(href,txt): return f'<a href="{href}" target="_blank" rel="noopener">{txt}</a>'
+FOOT='''<footer><div class="w">
+<nav aria-label="Rodapé">'''+_fl('/mapa.html','Mapa')+''.join(_fl(f'/{s}.html',t) for s,t,_ in PAG)+_fl('/privacidade.html','Política de Privacidade')+_fl('/termos.html','Termos de Uso')+_fl(R,'Código-fonte')+_fl('mailto:'+E,E)+'''</nav>
+<p>Dados do mapa © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores do OpenStreetMap</a>, licença ODbL. Limites de bairros: IBGE, Censo 2022.</p>
+<p>O Relaxe na Bica não tem vínculo com o OpenStreetMap, com o IBGE nem com órgãos públicos.</p>
+</div></footer>
+<script>document.querySelectorAll("details.menu nav a").forEach(function(a){a.addEventListener("click",function(){a.closest("details").removeAttribute("open")})})</script>
+</body>
+</html>'''
+def url(l,u): return ('' if l=='pt' else l+'/')+u
+def alts(u): return ''.join(f'<link rel="alternate" hreflang="{"pt-BR" if l=="pt" else l}" href="https://relaxenabica.com.br/{url(l,u)}">' for l in LANGS)+f'<link rel="alternate" hreflang="x-default" href="https://relaxenabica.com.br/{u}">'
+def idi(u,cur='pt',rot='Idioma'): return f'<span class="idiomas notranslate" translate="no" role="group" aria-label="{rot}">'+''.join(f'<a href="/{url(l,u)}" lang="{l}" hreflang="{l}"'+(' aria-current="true"' if l==cur else '')+f'>{l.upper()}</a>' for l in LANGS)+'</span>'
+def page(t,d,u,body,multi=True): return HEAD.format(t=t,d=d,u=u,alt=alts(u) if multi else '',idi='@@IDI@@' if multi else '')+body+FOOT
+def tabelas(h):  # tabela larga rola para o lado, também pelo teclado
+    n=[0]
+    def f(m): n[0]+=1; return f'<div class="rolagem" tabindex="0" role="region" aria-label="Tabela {n[0]}"><table>'
+    return re.sub('<table>',f,h).replace('</table>','</table></div>')
+def nb(v,l): return re.sub(r' ([?!:;»])','\u00a0\\1',v).replace('« ','«\u00a0') if l=='fr' else v
+
+# lista em texto do exemplo de Ondina (mesmo conteúdo do PDF de 22/12/2026); os nomes vêm do OpenStreetMap e não são traduzidos
+ONDINA=[('Bebedouro','Ondina',1),('Bebedouro','Ondina',0),('Bebedouro','Ondina',0),('Torneira','Ondina',0),('Bebedouro','Ondina',1),('Bebedouro','Ondina',1),('Torneira','Ondina',0),('Bebedouro','Ondina',0),
+        ('*Salto 15','Rua Professor Sabino Silva, 836',0),('Banheiro público','Ondina',1),('Banheiro público','Ondina',1),('Banheiro público','Ondina',1),('Banheiro público','Ondina',1),('*Banjo e tosa','Ondina',0),
+        ('Banheiro público','Ondina',1),('*Fonte do Chega Nego','Ondina',0),('*Douche de plage','Ondina',1)]
+def lista(T=None):
+    t=(lambda s: T[s]) if T else (lambda s: s)
+    return '<ol>'+''.join('<li>'+(f'<span translate="no">{n[1:]}</span>' if n.startswith('*') else t(n))+f' · <span translate="no">{loc}</span>'+(' · '+t('Gratuito') if g else '')+' · '+t('Horário não informado')+'</li>' for n,loc,g in ONDINA)+'</ol>'
+
+PT={}  # caminho -> (html em português com marcas, depois traduzido)
+def guarda(u,h): PT[u]=h
+for src,dst,t in [('PRIVACIDADE','privacidade','Política de Privacidade'),('TERMOS','termos','Termos de Uso')]:
+    md=open(f'{DOCS}/{src}.md').read().replace('[DATA]',D).replace('**[E-MAIL DE CONTATO]**',f'<{E}>').replace('**[LINK DO REPOSITÓRIO]**',f'<{R}>')
+    guarda(dst+'.html',(page(f'{t} · Relaxe na Bica',f'{t} do aplicativo Relaxe na Bica.',dst+'.html','<main id="conteudo" class="doc"><div class="w estreito">@@MIOLO@@</div></main>'),tabelas(markdown.markdown(md,extensions=['tables'])),src))
+for s,t,d in PAG:
+    b=open(f'paginas/{s}.html',encoding='utf-8').read().replace('{E}',E).replace('{R}',R)
+    guarda(s+'.html',(page(f'{t} · Relaxe na Bica',d,s+'.html',f'<main id="conteudo" class="doc"><div class="w estreito">{b}</div></main>'),None,None))
+guarda('mapa.html',(page('Mapa · Relaxe na Bica','Mapa de banheiros, bebedouros e outros equipamentos públicos de água e saneamento, com indicadores por bairro.','mapa.html','<main id="conteudo" class="doc mapa-pg"><div class="w">'+open('paginas/mapa.html',encoding='utf-8').read()+'</div></main>'),None,None))
+guarda('',(page('Relaxe na Bica · banheiros e bebedouros públicos no mapa','Aplicativo gratuito para encontrar e mapear banheiros, bebedouros e outros equipamentos públicos de água e saneamento.','',open('corpo.html').read()),None,None))
+
+NAOTRAD={'Relaxe na Bica','OpenStreetMap','Google Play','App Store',E,'GitHub','#RelaxeNaBica','404'}
+def traduz(h,l,u,T):
+    falt=[]
+    def tx(m):
+        raw=m.group(2); k=re.sub(r'\s+',' ',_html.unescape(raw)).strip()
+        if k in T: return m.group(1)+(' ' if raw[:1].isspace() else '')+_html.escape(T[k],quote=False)+(' ' if raw[-1:].isspace() else '')+m.group(3)
+        if re.search(r'[A-Za-zÀ-ú]{3}',k) and k not in NAOTRAD and '@@' not in k and not k.startswith(('document.','/*')): falt.append(k)
+        return m.group(0)
+    h=re.sub(r'(>)([^<>]+)(<)',tx,h)
+    def at(m):
+        k=_html.unescape(m.group(2))
+        if k not in T and re.search(r'[a-zà-ú]{3}',k): falt.append(k)
+        return m.group(1)+_html.escape(T.get(k,k),quote=True)+m.group(3)
+    h=re.sub(r'((?:alt|aria-label|content)=")([^"]+)(")',lambda m: at(m) if (m.group(1).startswith(('alt','aria')) or _html.unescape(m.group(2)) in T) else m.group(0),h)
+    h=re.sub(r'(<title>)([^<]+)(</title>)',lambda m: m.group(1)+_html.escape(T.get(_html.unescape(m.group(2)),m.group(2)),quote=False)+m.group(3),h)
+    h=h.replace('<html lang="pt-BR">',f'<html lang="{LOC[l][0]}">').replace('content="pt_BR"',f'content="{LOC[l][1]}"')
+    h=re.sub(r'href="/(#[a-z]+|(?:'+'|'.join(SLUGS)+r')\.html)?"',lambda m: f'href="/{l}/{m.group(1) or ""}"',h)
+    h=h.replace(f'<link rel="canonical" href="https://relaxenabica.com.br/{u}">',f'<link rel="canonical" href="https://relaxenabica.com.br/{l}/{u}">').replace(f'property="og:url" content="https://relaxenabica.com.br/{u}"',f'property="og:url" content="https://relaxenabica.com.br/{l}/{u}"')
+    aviso=T['Tradução feita com inteligência artificial. Se você é falante nativo e quer revisar, escreva para']
+    h=h.replace('</div></footer>',f'<p class="ia">{aviso} <a href="mailto:{E}">{E}</a>.</p>\n</div></footer>')
+    return nb(h,l) if l=='fr' else h, falt
+
+faltas={}
+for l in LANGS:
+    T=json.load(open(f'i18n/{l}.json',encoding='utf-8')) if l!='pt' else None
+    if l!='pt': os.makedirs(l,exist_ok=True)
+    for u,(h,miolo,src) in PT.items():
+        if l!='pt':
+            h,falt=traduz(h,l,u,T)
+            if falt: faltas.setdefault(l,[]).extend(x for x in falt if x not in faltas.get(l,[]))
+            if src:
+                miolo=tabelas(markdown.markdown(open(f'{DOCS}/i18n/{src}.{l}.md',encoding='utf-8').read(),extensions=['tables']))
+                miolo=miolo.replace('aria-label="Tabela ',f'aria-label="{T["Tabela"]} ') if 'Tabela' in T else miolo
+                if l=='fr': miolo=nb(miolo,l)
+        h=h.replace('@@IDI@@',idi(u,l,T['Idioma'] if T else 'Idioma')).replace('@@MIOLO@@',miolo or '')
+        if '@@LISTA@@' in h: h=h.replace('@@LISTA@@',lista(T) if (not T or all(k in T for k in ['Bebedouro','Torneira','Banheiro público','Gratuito','Horário não informado'])) else lista())
+        open(url(l,u or 'index.html'),'w',encoding='utf-8').write(h)
+if faltas:
+    json.dump(faltas.get('en',[]),open('/tmp/site_faltas.json','w'),ensure_ascii=False,indent=0)
+    print('FALTA TRADUZIR:',{l:len(v) for l,v in faltas.items()})
+
+# 404: o GitHub Pages serve um arquivo só, então ele traz os cinco idiomas e mostra o do endereço visitado
+M404={'pt':('Este ponto não está no mapa.','A página que você procura não existe ou mudou de endereço.','Voltar para o início')}
+for l in LANGS[1:]:
+    T=json.load(open(f'i18n/{l}.json',encoding='utf-8')); M404[l]=tuple(nb(T[x],l) for x in M404['pt'])
+blocos=''.join(f'<div data-l="{l}" lang="{LOC[l][0]}"{" class=on" if l=="pt" else ""}><h1>{a}</h1><p class="lema">{b}</p><p><a class="botao" href="/{"" if l=="pt" else l+"/"}">{c}</a></p></div>' for l,(a,b,c) in M404.items())
+open('404.html','w').write(page('Página não encontrada · Relaxe na Bica','Página não encontrada.','404.html',multi=False,body='<main id="conteudo" class="erro"><div class="w"><p class="cod" aria-hidden="true">404</p>'+blocos+'</div></main>\n<script>(function(){var m=location.pathname.match(/^\\/(en|es|fr|de)\\//);if(!m)return;document.documentElement.lang=m[1];document.querySelectorAll("[data-l]").forEach(function(d){d.classList.toggle("on",d.getAttribute("data-l")===m[1])})})()</script>'))
+urls=['']+[s+'.html' for s in SLUGS]
+open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>https://relaxenabica.com.br/{url(l,u)}</loc></url>' for l in LANGS for u in urls)+'</urlset>\n')
+print('site ok:',len(PT),'páginas x',len(LANGS),'idiomas')
