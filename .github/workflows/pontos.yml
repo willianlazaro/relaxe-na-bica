@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  pages: write
 concurrency:
   group: espelho-pontos
   cancel-in-progress: false
@@ -30,6 +31,12 @@ jobs:
           git diff --cached --quiet || git commit -m "Espelho diário dos pontos"
           git pull --rebase
           git push
+      - name: Pedir a publicação do site
+        # commit feito pela própria tarefa não publica o site sozinho; este pedido publica
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"
       - name: Avisar que ficaram estados pendentes
         if: steps.busca.outputs.parcial == '1'
         run: |
