@@ -10,7 +10,7 @@ PAG=[('acessibilidade','Acessibilidade','O que o site e o aplicativo Relaxe na B
      ('dados','Dados abertos','De onde vêm os dados do Relaxe na Bica, com que licença e como obtê-los.'),
      ('participe','Participe','Como ajudar o Relaxe na Bica: testar o aplicativo, revisar traduções, mapear e contribuir com o código.'),
      ('novidades','Novidades','O que mudou no site e no aplicativo Relaxe na Bica.')]
-SLUGS=['privacidade','termos','mapa']+[p[0] for p in PAG]
+SLUGS=['privacidade','termos','mapa','mapas']+[p[0] for p in PAG]
 ICO_ACES='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.25" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="6.6" r="1.6" fill="currentColor"/><path d="M6.6 9.6c3.6 1 7.2 1 10.8 0M12 10.4v4.2m0 0l-2.6 4.4m2.6-4.4l2.6 4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 NAV='<a href="/#como">Como funciona</a><a href="/#recursos">Recursos</a><a href="/#exemplo">Exemplo</a><a href="/#sobre">Sobre</a><a href="/#perguntas">Perguntas</a>'
 HEAD='''<!DOCTYPE html>
@@ -39,7 +39,7 @@ HEAD='''<!DOCTYPE html>
 '''
 def _fl(href,txt): return f'<a href="{href}" target="_blank" rel="noopener">{txt}</a>'
 FOOT='''<footer><div class="w">
-<nav aria-label="Rodapé">'''+_fl('/mapa.html','Mapa')+''.join(_fl(f'/{s}.html',t) for s,t,_ in PAG)+_fl('/privacidade.html','Política de Privacidade')+_fl('/termos.html','Termos de Uso')+_fl(R,'Código-fonte')+_fl('mailto:'+E,E)+'''</nav>
+<nav aria-label="Rodapé">'''+_fl('/mapa.html','Mapa')+_fl('/mapas.html','Mapas para imprimir')+''.join(_fl(f'/{s}.html',t) for s,t,_ in PAG)+_fl('/privacidade.html','Política de Privacidade')+_fl('/termos.html','Termos de Uso')+_fl(R,'Código-fonte')+_fl('mailto:'+E,E)+'''</nav>
 <p>Dados do mapa © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores do OpenStreetMap</a>, licença ODbL. Limites de bairros: IBGE, Censo 2022.</p>
 <p>O Relaxe na Bica não tem vínculo com o OpenStreetMap, com o IBGE nem com órgãos públicos.</p>
 </div></footer>
@@ -72,10 +72,21 @@ for src,dst,t in [('PRIVACIDADE','privacidade','Política de Privacidade'),('TER
 for s,t,d in PAG:
     b=open(f'paginas/{s}.html',encoding='utf-8').read().replace('{E}',E).replace('{R}',R)
     guarda(s+'.html',(page(f'{t} · Relaxe na Bica',d,s+'.html',f'<main id="conteudo" class="doc"><div class="w estreito">{b}</div></main>'),None,None))
-guarda('mapa.html',(page('Mapa · Relaxe na Bica','Mapa de banheiros, bebedouros e outros equipamentos públicos de água e saneamento, com indicadores por bairro.','mapa.html','<main id="conteudo" class="doc mapa-pg"><div class="w">'+open('paginas/mapa.html',encoding='utf-8').read()+'</div></main>'),None,None))
+guarda('mapa.html',(page('Mapa · Relaxe na Bica','Mapa de banheiros, bebedouros e outros equipamentos públicos de água e saneamento, com a contagem por bairro.','mapa.html','<main id="conteudo" class="doc mapa-pg"><div class="w">'+open('paginas/mapa.html',encoding='utf-8').read()+'</div></main>'),None,None))
+# biblioteca de mapas para imprimir: PDFs gerados pelo aplicativo, um por bairro (mapas/lista.json)
+MAPAS=json.load(open('mapas/lista.json',encoding='utf-8'))
+def _lin(m):
+    q=dict(m['leg']); url='/exemplo-ondina.pdf' if m['slug']=='ondina' else f"/mapas/{m['slug']}.pdf"
+    return f'<tr><th scope="row" translate="no">{m["bairro"]}</th>'+f'<td><a href="{url}" download aria-label="{m["bairro"]} · PDF" translate="no">PDF</a></td>'+''.join(f'<td>{q.get(k,0)}</td>' for k in ['Banheiro','Bebedouro','Chuveiro','Torneira','Fonte pública'])+'</tr>'
+_mp=('<h1>Mapas para imprimir</h1>\n<p class="intro">Mapas de 26 bairros de Salvador, Bahia, gerados pelo aplicativo em 22 de dezembro de 2026, com os dados que estavam no OpenStreetMap naquele dia.</p>\n'
+ '<p>Cada arquivo é uma folha A4 com o mapa do bairro, a legenda e a lista de pontos. Os arquivos estão em português.</p>\n'
+ '<div class="rolagem" tabindex="0" role="region" aria-label="Tabela de mapas por bairro"><table class="mapas"><thead><tr><th scope="col">Bairro</th><th scope="col">Arquivo</th><th scope="col">Banheiros</th><th scope="col">Bebedouros</th><th scope="col">Chuveiros</th><th scope="col">Torneiras</th><th scope="col">Fontes públicas</th></tr></thead><tbody>'+''.join(_lin(m) for m in MAPAS)+'</tbody></table></div>\n'
+ '<h2>Como ler</h2>\n<ul>\n<li>Os números mostram o que estava mapeado no dia. Um bairro que não aparece aqui pode não ter pontos mapeados ainda.</li>\n<li>Os dados podem ter mudado desde então. Antes de sair, confira no local.</li>\n<li>Os PDFs não têm marcação para leitores de tela. A tabela acima traz os mesmos números em texto.</li>\n<li>Dados © colaboradores do OpenStreetMap, licença ODbL. Limites de bairros: IBGE, Censo 2022.</li>\n</ul>')
+guarda('mapas.html',(page('Mapas para imprimir · Relaxe na Bica','Mapas de bairros de Salvador em PDF, com banheiros, bebedouros e outros equipamentos públicos de água e saneamento, prontos para imprimir.','mapas.html','<main id="conteudo" class="doc"><div class="w">'+_mp+'</div></main>'),None,None))
 guarda('',(page('Relaxe na Bica · banheiros e bebedouros públicos no mapa','Aplicativo gratuito para encontrar e mapear banheiros, bebedouros e outros equipamentos públicos de água e saneamento.','',open('corpo.html').read()),None,None))
 
 NAOTRAD={'Relaxe na Bica','OpenStreetMap','Google Play','App Store',E,'GitHub','#RelaxeNaBica','404'}
+NAOTRAD|={m['bairro'] for m in MAPAS}|{m['bairro']+' · PDF' for m in MAPAS}|{'PDF'}
 def traduz(h,l,u,T):
     falt=[]
     def tx(m):
@@ -86,7 +97,7 @@ def traduz(h,l,u,T):
     h=re.sub(r'(>)([^<>]+)(<)',tx,h)
     def at(m):
         k=_html.unescape(m.group(2))
-        if k not in T and re.search(r'[a-zà-ú]{3}',k): falt.append(k)
+        if k not in T and k not in NAOTRAD and re.search(r'[a-zà-ú]{3}',k): falt.append(k)
         return m.group(1)+_html.escape(T.get(k,k),quote=True)+m.group(3)
     h=re.sub(r'((?:alt|aria-label|content)=")([^"]+)(")',lambda m: at(m) if (m.group(1).startswith(('alt','aria')) or _html.unescape(m.group(2)) in T) else m.group(0),h)
     h=re.sub(r'(<title>)([^<]+)(</title>)',lambda m: m.group(1)+_html.escape(T.get(_html.unescape(m.group(2)),m.group(2)),quote=False)+m.group(3),h)
