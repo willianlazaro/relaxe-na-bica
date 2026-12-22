@@ -6,14 +6,14 @@ import json, os, re, sys, time, unicodedata, urllib.parse, urllib.request, datet
 
 UFS = 'ac al am ap ba ce df es go ma mg ms mt pa pb pe pi pr rj rn ro rr rs sc se sp to'.split()
 SERVIDORES = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass.kumi.systems/api/interpreter']
-CHAVES = ['name', 'amenity', 'man_made', 'natural', 'disused:amenity', 'disused:man_made', 'disused:natural', 'fee', 'opening_hours', 'wheelchair', 'access', 'drinking_water']
+CHAVES = ['name', 'amenity', 'man_made', 'natural', 'disused:amenity', 'disused:man_made', 'disused:natural', 'fee', 'opening_hours', 'wheelchair', 'access']
 AGENTE = {'User-Agent': 'RelaxeNaBica-espelho/1.0 (https://relaxenabica.com.br; contato@relaxenabica.com.br)'}
 
 def consulta(uf):
     return ('[out:json][timeout:300];area["ISO3166-2"="BR-%s"]->.a;('
             'nwr["amenity"~"^(toilets|drinking_water|shower|water_point|watering_place)$"](area.a);'
             'nwr["man_made"="water_tap"](area.a);nwr["natural"="spring"](area.a);'
-            'nwr["disused:amenity"~"^(toilets|drinking_water|shower|watering_place)$"](area.a);'
+            'nwr["disused:amenity"~"^(toilets|drinking_water|shower|water_point|watering_place)$"](area.a);'
             'nwr["disused:man_made"="water_tap"](area.a);nwr["disused:natural"="spring"](area.a););out center;') % uf.upper()
 
 def overpass(q):

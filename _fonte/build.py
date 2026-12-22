@@ -108,7 +108,7 @@ def traduz(h,l,u,T):
     h=h.replace('</div></footer>',f'<p class="ia">{aviso} <a href="mailto:{E}">{E}</a>.</p>\n</div></footer>')
     return nb(h,l) if l=='fr' else h, falt
 
-faltas={}
+faltas={}; FALHOU=False
 for l in LANGS:
     T=json.load(open(f'i18n/{l}.json',encoding='utf-8')) if l!='pt' else None
     if l!='pt': os.makedirs(l,exist_ok=True)
@@ -124,8 +124,9 @@ for l in LANGS:
         if '@@LISTA@@' in h: h=h.replace('@@LISTA@@',lista(T) if (not T or all(k in T for k in ['Bebedouro','Torneira','Banheiro público','Gratuito','Horário não informado'])) else lista())
         open(url(l,u or 'index.html'),'w',encoding='utf-8').write(h)
 if faltas:
-    json.dump(faltas.get('en',[]),open(os.path.join(__import__('tempfile').gettempdir(),'site_faltas.json'),'w',encoding='utf-8'),ensure_ascii=False,indent=0)
+    json.dump(faltas,open(os.path.join(__import__('tempfile').gettempdir(),'site_faltas.json'),'w',encoding='utf-8'),ensure_ascii=False,indent=0)
     print('FALTA TRADUZIR:',{l:len(v) for l,v in faltas.items()})
+    FALHOU=True
 
 # 404: o GitHub Pages serve um arquivo só, então ele traz os cinco idiomas e mostra o do endereço visitado
 M404={'pt':('Este ponto não está no mapa.','A página que você procura não existe ou mudou de endereço.','Voltar para o início')}
@@ -139,4 +140,6 @@ _js404='(function(){var m=location.pathname.match(/^\\/(en|es|fr|de)\\//);if(!m)
 open('404.html','w',encoding='utf-8').write(page('Página não encontrada · Relaxe na Bica','Página não encontrada.','404.html',multi=False,body='<main id="conteudo" class="erro"><div class="w"><p class="cod" aria-hidden="true">404</p>'+blocos+'</div></main>\n<script>'+_js404+'</script>'))
 urls=['']+[s+'.html' for s in SLUGS]
 open('sitemap.xml','w',encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>https://relaxenabica.com.br/{url(l,u)}</loc></url>' for l in LANGS for u in urls)+'</urlset>\n')
+if FALHOU:
+    print('SITE COM TEXTO SEM TRADUÇÃO: veja site_faltas.json na pasta temporária'); raise SystemExit(1)
 print('site ok:',len(PT),'páginas x',len(LANGS),'idiomas')
