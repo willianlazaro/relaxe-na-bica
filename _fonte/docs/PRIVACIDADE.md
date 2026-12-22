@@ -135,7 +135,7 @@ O site do projeto tem páginas simples, hospedadas no GitHub Pages. Ele não usa
 
 Como em qualquer acesso à internet, o GitHub recebe o endereço IP de quem visita o site e pode registrá-lo por segurança, conforme a [declaração de privacidade do GitHub](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement). O Relaxe na Bica não recebe nem guarda esses registros.
 
-A página Mapa do site é a exceção: para funcionar, ela busca o mapa de fundo, os pontos e a cidade pesquisada direto nos servidores do OpenStreetMap (mapa de fundo e Nominatim) e do Overpass. Esses serviços recebem o endereço IP de quem abre a página, a área vista no mapa e o nome da cidade pesquisada.
+A página Mapa do site é a exceção: para funcionar, ela busca o mapa de fundo no armazenamento do projeto (Cloudflare R2, o mesmo do aplicativo), os pontos nos servidores do Overpass e a cidade pesquisada no Nominatim, do OpenStreetMap. Esses serviços recebem o endereço IP de quem abre a página, a área vista no mapa e o nome da cidade pesquisada.
 
 ## 4. Com quem os dados são compartilhados
 
