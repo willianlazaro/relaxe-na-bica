@@ -137,7 +137,7 @@ Le site du projet est composé de pages simples, hébergées sur GitHub Pages. I
 
 Comme pour tout accès à internet, GitHub reçoit l'adresse IP des personnes qui visitent le site et peut l'enregistrer pour des raisons de sécurité, conformément à la [déclaration de confidentialité de GitHub](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement). Relaxe na Bica ne reçoit pas et ne conserve pas ces journaux.
 
-La page Carte du site est l'exception : pour fonctionner, elle récupère le fond de carte, les points et la ville recherchée directement auprès des serveurs d'OpenStreetMap (fond de carte et Nominatim) et d'Overpass. Ces services reçoivent l'adresse IP de la personne qui ouvre la page, la zone affichée sur la carte et le nom de la ville recherchée.
+La page Carte du site est l'exception : pour fonctionner, elle récupère le fond de carte dans le stockage du projet (Cloudflare R2, le même que celui de l'application), les points auprès des serveurs d'Overpass et la ville recherchée auprès de Nominatim, d'OpenStreetMap. Ces services reçoivent l'adresse IP de la personne qui ouvre la page, la zone affichée sur la carte et le nom de la ville recherchée.
 
 ## 4. Avec qui les données sont partagées
 

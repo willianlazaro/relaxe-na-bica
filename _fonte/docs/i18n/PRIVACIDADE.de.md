@@ -137,7 +137,7 @@ Die Website des Projekts besteht aus einfachen Seiten, die bei GitHub Pages geho
 
 Wie bei jedem Internetzugriff erhält GitHub die IP-Adresse der Personen, die die Website besuchen, und kann sie aus Sicherheitsgründen protokollieren, gemäß der [Datenschutzerklärung von GitHub](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement). Relaxe na Bica erhält und speichert diese Protokolle nicht.
 
-Die Seite Karte der Website ist die Ausnahme: Damit sie funktioniert, lädt sie die Hintergrundkarte, die Punkte und die gesuchte Stadt direkt von den Servern von OpenStreetMap (Hintergrundkarte und Nominatim) und von Overpass. Diese Dienste erhalten die IP-Adresse der Person, die die Seite öffnet, den auf der Karte angezeigten Bereich und den Namen der gesuchten Stadt.
+Die Seite Karte der Website ist die Ausnahme: Damit sie funktioniert, lädt sie die Hintergrundkarte aus dem Speicher des Projekts (Cloudflare R2, derselbe wie bei der App), die Punkte von den Overpass-Servern und die gesuchte Stadt von Nominatim (OpenStreetMap). Diese Dienste erhalten die IP-Adresse der Person, die die Seite öffnet, den auf der Karte angezeigten Bereich und den Namen der gesuchten Stadt.
 
 ## 4. Mit wem die Daten geteilt werden
 

@@ -137,7 +137,7 @@ The project website has simple pages, hosted on GitHub Pages. It does not use co
 
 As with any internet access, GitHub receives the IP address of whoever visits the website and may log it for security, in accordance with the [GitHub privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement). Relaxe na Bica does not receive or keep these logs.
 
-The Map page of the website is the exception: to work, it fetches the background map, the points and the searched city straight from the OpenStreetMap servers (background map and Nominatim) and from Overpass. These services receive the IP address of whoever opens the page, the area viewed on the map and the name of the searched city.
+The Map page of the website is the exception: to work, it fetches the background map from the project storage (Cloudflare R2, the same one the app uses), the points from the Overpass servers and the searched city from Nominatim, by OpenStreetMap. These services receive the IP address of whoever opens the page, the area viewed on the map and the name of the searched city.
 
 ## 4. With whom data is shared
 
