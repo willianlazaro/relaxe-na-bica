@@ -1,0 +1,78 @@
+# Espelho diário dos pontos do Brasil, um arquivo por estado, para o mapa do site abrir sem esperar os
+# servidores do Overpass. Também grava a lista de nomes dos municípios que têm bairros no IBGE, usada
+# nas sugestões da busca. Roda na tarefa automática do GitHub (.github/workflows/pontos.yml).
+# Uso: python3 _fonte/pontos.py   (na raiz do repositório)
+import json, os, re, sys, time, unicodedata, urllib.parse, urllib.request, datetime
+
+UFS = 'ac al am ap ba ce df es go ma mg ms mt pa pb pe pi pr rj rn ro rr rs sc se sp to'.split()
+SERVIDORES = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass.kumi.systems/api/interpreter']
+CHAVES = ['name', 'amenity', 'man_made', 'natural', 'disused:amenity', 'disused:man_made', 'fee', 'opening_hours', 'wheelchair', 'access']
+AGENTE = {'User-Agent': 'RelaxeNaBica-espelho/1.0 (https://relaxenabica.com.br; contato@relaxenabica.com.br)'}
+
+def consulta(uf):
+    return ('[out:json][timeout:300];area["ISO3166-2"="BR-%s"]->.a;('
+            'nwr["amenity"~"^(toilets|drinking_water|shower|water_point|watering_place)$"](area.a);'
+            'nwr["man_made"="water_tap"](area.a);nwr["natural"="spring"](area.a);'
+            'nwr["disused:amenity"~"^(toilets|drinking_water|shower|watering_place)$"](area.a);'
+            'nwr["disused:man_made"="water_tap"](area.a););out center;') % uf.upper()
+
+def overpass(q):
+    erro = None
+    for rodada in range(4):
+        if rodada: time.sleep(30 * rodada)
+        for s in SERVIDORES:
+            try:
+                req = urllib.request.Request(s, data=('data=' + urllib.parse.quote(q)).encode(), headers=AGENTE)
+                with urllib.request.urlopen(req, timeout=360) as r:
+                    j = json.loads(r.read().decode('utf-8'))
+                if isinstance(j.get('elements'), list): return j
+            except Exception as e:
+                erro = e
+    raise RuntimeError('Overpass não respondeu: %s' % erro)
+
+def enxuga(j):
+    out = []
+    for e in j['elements']:
+        lat = e.get('lat', (e.get('center') or {}).get('lat')); lon = e.get('lon', (e.get('center') or {}).get('lon'))
+        if lat is None or lon is None: continue
+        t = e.get('tags') or {}
+        out.append([e['type'][0] + str(e['id']), round(lat, 6), round(lon, 6), {k: t[k] for k in CHAVES if k in t}])
+    out.sort(key=lambda p: p[0])
+    return out
+
+def pontos():
+    os.makedirs('pontos', exist_ok=True); feitos = {}; falhas = []
+    for uf in UFS:
+        try:
+            p = enxuga(overpass(consulta(uf)))
+            json.dump(p, open('pontos/%s.json' % uf, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+            feitos[uf] = len(p); print(uf, len(p), flush=True)
+        except Exception as e:
+            falhas.append(uf); print(uf, 'FALHOU', e, flush=True)  # o arquivo anterior do estado continua valendo
+        time.sleep(5)
+    idx = {}
+    try: idx = json.load(open('pontos/idx.json', encoding='utf-8'))
+    except Exception: pass
+    hoje = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d')
+    for uf in feitos: idx[uf] = hoje
+    json.dump(idx, open('pontos/idx.json', 'w', encoding='utf-8'), separators=(',', ':'), sort_keys=True)
+    return feitos, falhas
+
+def nomes():
+    # nomes oficiais dos municípios (IBGE), só para os que têm limites de bairros no site
+    idx = json.load(open('bairros/idx.json', encoding='utf-8'))
+    req = urllib.request.Request('https://servicodados.ibge.gov.br/api/v1/localidades/municipios?view=nivelado', headers=AGENTE)
+    with urllib.request.urlopen(req, timeout=120) as r: m = json.loads(r.read().decode('utf-8'))
+    norm = lambda s: re.sub(r'[^a-z0-9-]', '', unicodedata.normalize('NFD', s.lower()))
+    por = {norm(x['UF-sigla'] + '-' + x['municipio-nome']): x['municipio-nome'] + ', ' + x['UF-sigla'] for x in m}
+    lista = sorted((por[k] for k in idx if k in por), key=lambda s: unicodedata.normalize('NFD', s).encode('ascii', 'ignore').decode().lower())
+    if len(lista) < len(idx) * 0.9: raise RuntimeError('poucos nomes: %d de %d' % (len(lista), len(idx)))
+    json.dump(lista, open('bairros/nomes.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    return len(lista)
+
+if __name__ == '__main__':
+    try: print('nomes', nomes())
+    except Exception as e: print('nomes FALHOU', e)
+    feitos, falhas = pontos()
+    print('estados', len(feitos), 'pontos', sum(feitos.values()), 'falhas', falhas)
+    sys.exit(0 if feitos else 1)
