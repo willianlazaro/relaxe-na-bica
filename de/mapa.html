@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karte · Relaxe na Bica</title>
+<meta name="description" content="Karte der Toiletten, Trinkbrunnen und anderen öffentlichen Wasser- und Sanitäreinrichtungen, mit Kennzahlen je Stadtteil.">
+<meta name="theme-color" content="#2563EB">
+<link rel="canonical" href="https://relaxenabica.com.br/de/mapa.html">
+<link rel="alternate" hreflang="pt-BR" href="https://relaxenabica.com.br/mapa.html"><link rel="alternate" hreflang="en" href="https://relaxenabica.com.br/en/mapa.html"><link rel="alternate" hreflang="es" href="https://relaxenabica.com.br/es/mapa.html"><link rel="alternate" hreflang="fr" href="https://relaxenabica.com.br/fr/mapa.html"><link rel="alternate" hreflang="de" href="https://relaxenabica.com.br/de/mapa.html"><link rel="alternate" hreflang="x-default" href="https://relaxenabica.com.br/mapa.html">
+<meta property="og:type" content="website"><meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Karte · Relaxe na Bica"><meta property="og:description" content="Karte der Toiletten, Trinkbrunnen und anderen öffentlichen Wasser- und Sanitäreinrichtungen, mit Kennzahlen je Stadtteil.">
+<meta property="og:url" content="https://relaxenabica.com.br/de/mapa.html"><meta property="og:image" content="https://relaxenabica.com.br/img/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Zum Inhalt springen</a>
+<header class="topo"><div class="w"><a class="marca" href="/de/"><img src="/icone.svg" width="32" height="32" alt="Symbol der App Relaxe na Bica">Relaxe na Bica</a>
+<nav class="larga" aria-label="Hauptnavigation"><a href="/de/#como">So funktioniert es</a><a href="/de/#recursos">Funktionen</a><a href="/de/#exemplo">Beispiel</a><a href="/de/#sobre">Über</a><a href="/de/#perguntas">Fragen</a><span class="idiomas notranslate" translate="no" role="group" aria-label="Sprache"><a href="/mapa.html" lang="pt" hreflang="pt">PT</a><a href="/en/mapa.html" lang="en" hreflang="en">EN</a><a href="/es/mapa.html" lang="es" hreflang="es">ES</a><a href="/fr/mapa.html" lang="fr" hreflang="fr">FR</a><a href="/de/mapa.html" lang="de" hreflang="de" aria-current="true">DE</a></span></nav>
+<div class="acoes"><a class="aces" href="/de/acessibilidade.html" aria-label="Barrierefreiheit"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.25" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="6.6" r="1.6" fill="currentColor"/><path d="M6.6 9.6c3.6 1 7.2 1 10.8 0M12 10.4v4.2m0 0l-2.6 4.4m2.6-4.4l2.6 4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<details class="menu"><summary aria-label="Menü öffnen"><span></span><span></span><span></span></summary><nav aria-label="Hauptnavigation, mobil"><a href="/de/#como">So funktioniert es</a><a href="/de/#recursos">Funktionen</a><a href="/de/#exemplo">Beispiel</a><a href="/de/#sobre">Über</a><a href="/de/#perguntas">Fragen</a><span class="idiomas notranslate" translate="no" role="group" aria-label="Sprache"><a href="/mapa.html" lang="pt" hreflang="pt">PT</a><a href="/en/mapa.html" lang="en" hreflang="en">EN</a><a href="/es/mapa.html" lang="es" hreflang="es">ES</a><a href="/fr/mapa.html" lang="fr" hreflang="fr">FR</a><a href="/de/mapa.html" lang="de" hreflang="de" aria-current="true">DE</a></span></nav></details></div></div></header>
+<main id="conteudo" class="doc mapa-pg"><div class="w"><h1>Karte</h1>
+<p class="intro">Sieh im Browser, was schon kartiert ist. Die Punkte kommen im Moment der Abfrage von OpenStreetMap.</p>
+<form id="busca" role="search"><label for="q">Stadt</label><div class="linha"><input id="q" type="search" autocomplete="off" required><button class="botao" type="submit">Suchen</button></div></form>
+<ul id="res" class="res" hidden></ul>
+<p id="estado" class="estado" role="status" aria-live="polite">Karte wird geladen…</p>
+<div id="mapa" role="region" aria-label="Karte der Punkte"></div>
+<ul class="legenda" aria-label="Legende"><li><i style="background:#7C3AED"></i><span>Toilette</span></li><li><i style="background:#0284C7"></i><span>Trinkbrunnen</span></li><li><i style="background:#0D9488"></i><span>Dusche</span></li><li><i style="background:#DB2777"></i><span>Wasserhahn</span></li><li><i style="background:#C2570A"></i><span>Tiertränke</span></li><li><i style="background:#4D7C0F"></i><span>Öffentliche Quelle</span></li></ul>
+<section id="painel" hidden>
+<h2>Kennzahlen je Stadtteil</h2>
+<p id="resumo"></p>
+<p class="cor"><label for="cor">Stadtteile auf der Karte einfärben nach</label> <select id="cor"><option value="cw">Fläche höchstens 10 Gehminuten von einer Toilette</option><option value="cd">Fläche höchstens 10 Gehminuten von einem Trinkbrunnen</option></select></p>
+<ul class="legenda classes" aria-label="Farblegende"><li><i style="background:#EFF3FF"></i><span>0 bis 20 %</span></li><li><i style="background:#BDD7E7"></i><span>20 bis 40 %</span></li><li><i style="background:#6BAED6"></i><span>40 bis 60 %</span></li><li><i style="background:#3182BD"></i><span>60 bis 80 %</span></li><li><i style="background:#08519C"></i><span>80 bis 100 %</span></li></ul>
+<div class="rolagem" tabindex="0" role="region" aria-label="Tabelle der Kennzahlen je Stadtteil"><table id="tab"><thead><tr><th scope="col"><button data-s="n">Stadtteil</button></th><th scope="col"><button data-s="wc">Toiletten</button></th><th scope="col"><button data-s="dw">Trinkbrunnen</button></th><th scope="col"><button data-s="ou">Andere Punkte</button></th><th scope="col"><button data-s="a">Fläche (km²)</button></th><th scope="col"><button data-s="cw">Höchstens 10 Gehminuten von einer Toilette</button></th><th scope="col"><button data-s="cd">Höchstens 10 Gehminuten von einem Trinkbrunnen</button></th></tr></thead><tbody></tbody></table></div>
+<h2>So liest du das</h2>
+<ul>
+<li>Die Übersicht zeigt, was in OpenStreetMap kartiert ist. Ein Stadtteil ohne Punkte kann ein Stadtteil ohne Einrichtungen sein oder einer, den noch niemand kartiert hat.</li>
+<li>Die letzten beiden Spalten sagen, welcher Teil der Fläche des Stadtteils höchstens 10 Gehminuten von einer Toilette oder einem Trinkbrunnen entfernt ist, die in Betrieb und öffentlich zugänglich sind.</li>
+<li>Die Gehzeit ist eine Schätzung: Luftlinie plus 30 %, bei 4,8 km/h. Das sind etwa 615 Meter Luftlinie. Sackgassen, Steigungen und Mauern werden nicht berücksichtigt.</li>
+<li>Die Übersicht nutzt keine Bevölkerungsdaten. Sie misst Fläche, nicht Menschen.</li>
+<li>Grenzen der Stadtteile: IBGE, Zensus 2022. Die Übersicht gibt es für die brasilianischen Gemeinden, die beim IBGE Stadtteile haben.</li>
+</ul>
+</section>
+<p id="semp" hidden>Diese Stadt hat beim IBGE, Zensus 2022, keine Stadtteile. Die Karte zeigt die Punkte, ohne die Übersicht je Stadtteil.</p>
+<template id="tx"><span data-k="carregando">Punkte werden von OpenStreetMap geladen…</span><span data-k="falhou">Die Punkte konnten gerade nicht geladen werden. Die Server von OpenStreetMap sind vielleicht ausgelastet. Versuche es in ein paar Minuten noch einmal.</span><span data-k="pontos">Punkte</span><span data-k="nada">Keine Stadt mit diesem Namen gefunden.</span><span data-k="buscando">Stadt wird gesucht…</span><span data-k="custo">Kosten</span><span data-k="gratis">Kostenlos</span><span data-k="pago">Kostenpflichtig</span><span data-k="horario">Öffnungszeiten</span><span data-k="rodas">Rollstuhl</span><span data-k="sim">Ja</span><span data-k="nao">Nein</span><span data-k="parcial">Teilweise</span><span data-k="ni">nicht angegeben</span><span data-k="fora">Außer Betrieb</span><span data-k="verosm">Auf OpenStreetMap ansehen</span><span data-k="bairros">Stadtteile</span><span data-k="banheiros">kartierte Toiletten</span><span data-k="bebedouros">kartierte Trinkbrunnen</span><span data-k="calc">Kennzahlen werden berechnet…</span><span data-k="pnao">Dieser Punkt wurde in OpenStreetMap nicht gefunden. Vielleicht wurde er entfernt.</span><span data-k="wc">Toilette</span><span data-k="dw">Trinkbrunnen</span><span data-k="sh">Dusche</span><span data-k="tp">Wasserhahn</span><span data-k="an">Tiertränke</span><span data-k="ft">Öffentliche Quelle</span><span data-k="credito">OpenStreetMap-Mitwirkende</span></template>
+<link rel="stylesheet" href="/vendor/leaflet.css">
+<script src="/vendor/leaflet.js"></script>
+<script src="/mapa.js"></script>
+</div></main><footer><div class="w">
+<nav aria-label="Fußzeile"><a href="/de/mapa.html" target="_blank" rel="noopener">Karte</a><a href="/de/acessibilidade.html" target="_blank" rel="noopener">Barrierefreiheit</a><a href="/de/pesquisa.html" target="_blank" rel="noopener">Forschung</a><a href="/de/dados.html" target="_blank" rel="noopener">Offene Daten</a><a href="/de/participe.html" target="_blank" rel="noopener">Mitmachen</a><a href="/de/novidades.html" target="_blank" rel="noopener">Neuigkeiten</a><a href="/de/privacidade.html" target="_blank" rel="noopener">Datenschutzerklärung</a><a href="/de/termos.html" target="_blank" rel="noopener">Nutzungsbedingungen</a><a href="https://github.com/willianlazaro/relaxe-na-bica" target="_blank" rel="noopener">Quellcode</a><a href="mailto:contato@relaxenabica.com.br" target="_blank" rel="noopener">contato@relaxenabica.com.br</a></nav>
+<p>Kartendaten © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a>, Lizenz ODbL. Grenzen der Stadtteile: IBGE, Zensus 2022.</p>
+<p>Relaxe na Bica steht in keiner Verbindung zu OpenStreetMap, zum IBGE oder zu öffentlichen Stellen.</p>
+<p class="ia">Übersetzung mit künstlicher Intelligenz erstellt. Wenn du Muttersprachler(in) bist und sie prüfen möchtest, schreibe an <a href="mailto:contato@relaxenabica.com.br">contato@relaxenabica.com.br</a>.</p>
+</div></footer>
+<script>document.querySelectorAll("details.menu nav a").forEach(function(a){a.addEventListener("click",function(){a.closest("details").removeAttribute("open")})})</script>
+</body>
+</html>
