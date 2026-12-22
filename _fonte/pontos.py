@@ -6,7 +6,7 @@ import json, os, re, sys, time, unicodedata, urllib.parse, urllib.request, datet
 
 UFS = 'ac al am ap ba ce df es go ma mg ms mt pa pb pe pi pr rj rn ro rr rs sc se sp to'.split()
 SERVIDORES = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass.kumi.systems/api/interpreter']
-CHAVES = ['name', 'amenity', 'man_made', 'natural', 'disused:amenity', 'disused:man_made', 'fee', 'opening_hours', 'wheelchair', 'access']
+CHAVES = ['name', 'amenity', 'man_made', 'natural', 'disused:amenity', 'disused:man_made', 'disused:natural', 'fee', 'opening_hours', 'wheelchair', 'access', 'drinking_water']
 AGENTE = {'User-Agent': 'RelaxeNaBica-espelho/1.0 (https://relaxenabica.com.br; contato@relaxenabica.com.br)'}
 
 def consulta(uf):
@@ -14,7 +14,7 @@ def consulta(uf):
             'nwr["amenity"~"^(toilets|drinking_water|shower|water_point|watering_place)$"](area.a);'
             'nwr["man_made"="water_tap"](area.a);nwr["natural"="spring"](area.a);'
             'nwr["disused:amenity"~"^(toilets|drinking_water|shower|watering_place)$"](area.a);'
-            'nwr["disused:man_made"="water_tap"](area.a););out center;') % uf.upper()
+            'nwr["disused:man_made"="water_tap"](area.a);nwr["disused:natural"="spring"](area.a););out center;') % uf.upper()
 
 def overpass(q):
     erro = None
@@ -25,7 +25,9 @@ def overpass(q):
                 req = urllib.request.Request(s, data=('data=' + urllib.parse.quote(q)).encode(), headers=AGENTE)
                 with urllib.request.urlopen(req, timeout=360) as r:
                     j = json.loads(r.read().decode('utf-8'))
-                if isinstance(j.get('elements'), list): return j
+                if isinstance(j.get('elements'), list):
+                    if j.get('remark'): raise RuntimeError('resposta interrompida: ' + str(j['remark'])[:80])  # tempo esgotado ou erro: a lista pode estar pela metade
+                    return j
             except Exception as e:
                 erro = e
     raise RuntimeError('Overpass não respondeu: %s' % erro)
@@ -44,7 +46,13 @@ def pontos():
     os.makedirs('pontos', exist_ok=True); feitos = {}; falhas = []
     def um(uf):
         p = enxuga(overpass(consulta(uf)))
-        json.dump(p, open('pontos/%s.json' % uf, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+        arq = 'pontos/%s.json' % uf; antes = 0
+        try: antes = len(json.load(open(arq, encoding='utf-8')))
+        except Exception: pass
+        # lista vazia, ou menos da metade do que havia, é mais provável ser falha do servidor do que mudança real: fica o arquivo anterior
+        if antes and len(p) < antes * 0.5: raise RuntimeError('resultado suspeito: %d pontos, antes %d' % (len(p), antes))
+        json.dump(p, open(arq + '.novo', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+        os.replace(arq + '.novo', arq)
         feitos[uf] = len(p); print(uf, len(p), flush=True)
     for uf in UFS:
         try: um(uf)
@@ -79,4 +87,4 @@ if __name__ == '__main__':
     except Exception as e: print('nomes FALHOU', e)
     feitos, falhas = pontos()
     print('estados', len(feitos), 'pontos', sum(feitos.values()), 'falhas', falhas)
-    sys.exit(0 if feitos else 1)
+    sys.exit(0 if not falhas else (2 if feitos else 1))  # 2: gravou parte dos estados; 1: nenhum

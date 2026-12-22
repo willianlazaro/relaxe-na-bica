@@ -67,7 +67,7 @@ def lista(T=None):
 PT={}  # caminho -> (html em português com marcas, depois traduzido)
 def guarda(u,h): PT[u]=h
 for src,dst,t in [('PRIVACIDADE','privacidade','Política de Privacidade'),('TERMOS','termos','Termos de Uso')]:
-    md=open(f'{DOCS}/{src}.md').read().replace('[DATA]',D).replace('**[E-MAIL DE CONTATO]**',f'<{E}>').replace('**[LINK DO REPOSITÓRIO]**',f'<{R}>')
+    md=open(f'{DOCS}/{src}.md',encoding='utf-8').read().replace('[DATA]',D).replace('**[E-MAIL DE CONTATO]**',f'<{E}>').replace('**[LINK DO REPOSITÓRIO]**',f'<{R}>')
     guarda(dst+'.html',(page(f'{t} · Relaxe na Bica',f'{t} do aplicativo Relaxe na Bica.',dst+'.html','<main id="conteudo" class="doc"><div class="w estreito">@@MIOLO@@</div></main>'),tabelas(markdown.markdown(md,extensions=['tables'])),src))
 for s,t,d in PAG:
     b=open(f'paginas/{s}.html',encoding='utf-8').read().replace('{E}',E).replace('{R}',R)
@@ -79,11 +79,11 @@ def _lin(m):
     url='/exemplo-ondina.pdf' if m['slug']=='ondina' else f"/mapas/{m['slug']}.pdf"
     return f'<tr><th scope="row" translate="no">{m["bairro"]}</th><td><a href="{url}" download aria-label="{m["bairro"]} · PDF" translate="no">PDF</a></td><td>{m["tot"]}</td></tr>'
 _mp=('<h1>Mapas para imprimir</h1>\n<p class="intro">Mapas de 26 bairros de Salvador, Bahia, gerados pelo aplicativo em 22 de dezembro de 2026, com os dados que estavam no OpenStreetMap naquele dia.</p>\n'
- '<p>Cada arquivo é uma folha A4 com o mapa do bairro, a legenda e a lista de pontos. Os arquivos estão em português.</p>\n'
+ '<p>Cada arquivo traz o mapa do bairro, a legenda e a lista de pontos, em folha A4. Quase todos têm uma página; o de Ondina tem três. Os arquivos estão em português.</p>\n'
  '<div class="rolagem" tabindex="0" role="region" aria-label="Tabela de mapas por bairro"><table class="mapas"><thead><tr><th scope="col">Bairro</th><th scope="col">Arquivo</th><th scope="col">Equipamentos</th></tr></thead><tbody>'+''.join(_lin(m) for m in MAPAS)+'</tbody></table></div>\n'
  '<h2>Como ler</h2>\n<ul>\n<li>A coluna Equipamentos soma banheiros, bebedouros, chuveiros, torneiras e fontes públicas mapeados no dia. O detalhe por tipo está em cada mapa.</li>\n<li>Um bairro que não aparece aqui pode não ter pontos mapeados ainda.</li>\n<li>Os dados podem ter mudado desde então. Antes de sair, confira no local.</li>\n<li>Os PDFs não têm marcação para leitores de tela.</li>\n<li>Dados © colaboradores do OpenStreetMap, licença ODbL. Limites de bairros: IBGE, Censo 2022.</li>\n</ul>')
 guarda('mapas.html',(page('Mapas para imprimir · Relaxe na Bica','Mapas de bairros de Salvador em PDF, com banheiros, bebedouros e outros equipamentos públicos de água e saneamento, prontos para imprimir.','mapas.html','<main id="conteudo" class="doc"><div class="w estreito">'+_mp+'</div></main>'),None,None))
-guarda('',(page('Relaxe na Bica · banheiros e bebedouros públicos no mapa','Aplicativo gratuito para encontrar e mapear banheiros, bebedouros e outros equipamentos públicos de água e saneamento.','',open('corpo.html').read()),None,None))
+guarda('',(page('Relaxe na Bica · banheiros e bebedouros públicos no mapa','Aplicativo gratuito para encontrar e mapear banheiros, bebedouros e outros equipamentos públicos de água e saneamento.','',open('corpo.html',encoding='utf-8').read()),None,None))
 
 NAOTRAD={'SANTANA, Willian Lázaro Alves Muniz de.',': mapeamento comunitário de banheiros, bebedouros e outros equipamentos públicos de água e saneamento. Versão 1.0. Salvador, 2026. Aplicativo para Android. Disponível em: https://github.com/willianlazaro/relaxe-na-bica. Acesso em: 22 dez. 2026.','Dados © colaboradores do OpenStreetMap, sob licença ODbL. Extraídos em 22/12/2026.','CARVALHO, Daniela da Silva.','Banheiros públicos em Salvador',': acessibilidade e direitos à água e ao saneamento. 2026. Trabalho de Conclusão de Curso (Bacharelado em Engenharia Sanitária e Ambiental), Escola Politécnica, Universidade Federal da Bahia, Salvador, 2026. Disponível em:','drive.google.com/file/d/1Gwn81-8K4nWpYJaAbJA_zg-XZs-PHlFA','Relaxe na Bica','OpenStreetMap','Google Play','App Store',E,'GitHub','#RelaxeNaBica','404'}
 NAOTRAD|={m['bairro'] for m in MAPAS}|{m['bairro']+' · PDF' for m in MAPAS}|{'PDF'}
@@ -124,7 +124,7 @@ for l in LANGS:
         if '@@LISTA@@' in h: h=h.replace('@@LISTA@@',lista(T) if (not T or all(k in T for k in ['Bebedouro','Torneira','Banheiro público','Gratuito','Horário não informado'])) else lista())
         open(url(l,u or 'index.html'),'w',encoding='utf-8').write(h)
 if faltas:
-    json.dump(faltas.get('en',[]),open('/tmp/site_faltas.json','w'),ensure_ascii=False,indent=0)
+    json.dump(faltas.get('en',[]),open(os.path.join(__import__('tempfile').gettempdir(),'site_faltas.json'),'w',encoding='utf-8'),ensure_ascii=False,indent=0)
     print('FALTA TRADUZIR:',{l:len(v) for l,v in faltas.items()})
 
 # 404: o GitHub Pages serve um arquivo só, então ele traz os cinco idiomas e mostra o do endereço visitado
@@ -132,7 +132,11 @@ M404={'pt':('Este ponto não está no mapa.','A página que você procura não e
 for l in LANGS[1:]:
     T=json.load(open(f'i18n/{l}.json',encoding='utf-8')); M404[l]=tuple(nb(T[x],l) for x in M404['pt'])
 blocos=''.join(f'<div data-l="{l}" lang="{LOC[l][0]}"{" class=on" if l=="pt" else ""}><h1>{a}</h1><p class="lema">{b}</p><p><a class="botao" href="/{"" if l=="pt" else l+"/"}">{c}</a></p></div>' for l,(a,b,c) in M404.items())
-open('404.html','w').write(page('Página não encontrada · Relaxe na Bica','Página não encontrada.','404.html',multi=False,body='<main id="conteudo" class="erro"><div class="w"><p class="cod" aria-hidden="true">404</p>'+blocos+'</div></main>\n<script>(function(){var m=location.pathname.match(/^\\/(en|es|fr|de)\\//);if(!m)return;document.documentElement.lang=m[1];document.querySelectorAll("[data-l]").forEach(function(d){d.classList.toggle("on",d.getAttribute("data-l")===m[1])})})()</script>'))
+_nav=['Como funciona','Recursos','Exemplo','Sobre','Perguntas','Pular para o conteúdo','Página não encontrada · Relaxe na Bica']
+_d404={l:{k:nb(json.load(open(f'i18n/{l}.json',encoding='utf-8')).get(k,k),l) for k in _nav} for l in LANGS[1:]}
+_d404['en']['Página não encontrada · Relaxe na Bica']='Page not found · Relaxe na Bica'; _d404['es']['Página não encontrada · Relaxe na Bica']='Página no encontrada · Relaxe na Bica'; _d404['fr']['Página não encontrada · Relaxe na Bica']='Page introuvable · Relaxe na Bica'; _d404['de']['Página não encontrada · Relaxe na Bica']='Seite nicht gefunden · Relaxe na Bica'
+_js404='(function(){var m=location.pathname.match(/^\\/(en|es|fr|de)\\//);if(!m)return;var l=m[1],D='+json.dumps(_d404,ensure_ascii=False)+'[l];document.documentElement.lang=l;document.title=D["Página não encontrada · Relaxe na Bica"];document.querySelectorAll("[data-l]").forEach(function(d){d.classList.toggle("on",d.getAttribute("data-l")===l)});document.querySelectorAll(".topo a, .pular, footer nav a").forEach(function(a){var t=a.textContent.trim();if(D[t])a.textContent=D[t];var h=a.getAttribute("href");if(h&&h.charAt(0)==="/"&&!/^\\/(en|es|fr|de)\\//.test(h)&&!/\\.(css|svg|pdf)$/.test(h))a.setAttribute("href","/"+l+h)})})()'
+open('404.html','w',encoding='utf-8').write(page('Página não encontrada · Relaxe na Bica','Página não encontrada.','404.html',multi=False,body='<main id="conteudo" class="erro"><div class="w"><p class="cod" aria-hidden="true">404</p>'+blocos+'</div></main>\n<script>'+_js404+'</script>'))
 urls=['']+[s+'.html' for s in SLUGS]
-open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>https://relaxenabica.com.br/{url(l,u)}</loc></url>' for l in LANGS for u in urls)+'</urlset>\n')
+open('sitemap.xml','w',encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>https://relaxenabica.com.br/{url(l,u)}</loc></url>' for l in LANGS for u in urls)+'</urlset>\n')
 print('site ok:',len(PT),'páginas x',len(LANGS),'idiomas')
