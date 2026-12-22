@@ -4,7 +4,7 @@
 :root{--bg:#fff;--ink:#0B1220;--mut:#475569;--blue:#2563EB;--line:#D5DCE6;--tint:#F4F7FB}
 @media (prefers-color-scheme:dark){:root{--bg:#0B1220;--ink:#F1F5F9;--mut:#B6C2D4;--blue:#8AB0FF;--line:#2A3650;--tint:#101A2D}}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.6;font-size:1.0625rem}
 a{color:var(--blue);text-underline-offset:3px}
@@ -14,7 +14,7 @@ img{max-width:100%;height:auto}
 .pular:focus{left:8px;z-index:9}
 .w{width:100%;max-width:1080px;margin:0 auto;padding:0 24px}
 .estreito{max-width:760px}
-.topo{border-bottom:1px solid var(--line)}
+.topo{border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;background:var(--bg)}
 .topo .w{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
 .marca{display:flex;align-items:center;gap:10px;font-family:Outfit,sans-serif;font-weight:800;font-size:1.125rem;color:var(--ink);text-decoration:none}
 .marca img{border-radius:8px}
