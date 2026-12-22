@@ -248,5 +248,20 @@
  "Os dados podem ter mudado desde então. Antes de sair, confira no local.": "Die Daten können sich seitdem geändert haben. Prüfe vor Ort, bevor du losgehst.",
  "Os PDFs não têm marcação para leitores de tela. A tabela acima traz os mesmos números em texto.": "Die PDFs sind nicht für Screenreader ausgezeichnet. Die Tabelle oben enthält dieselben Zahlen als Text.",
  "Dados © colaboradores do OpenStreetMap, licença ODbL. Limites de bairros: IBGE, Censo 2022.": "Daten © OpenStreetMap-Mitwirkende, Lizenz ODbL. Grenzen der Stadtteile: IBGE, Zensus 2022.",
- "Páginas novas: Mapa, Mapas para imprimir, Acessibilidade, Pesquisa, Dados abertos e Participe.": "Neue Seiten: Karte, Karten zum Ausdrucken, Barrierefreiheit, Forschung, Offene Daten und Mitmachen."
+ "Páginas novas: Mapa, Mapas para imprimir, Acessibilidade, Pesquisa, Dados abertos e Participe.": "Neue Seiten: Karte, Karten zum Ausdrucken, Barrierefreiheit, Forschung, Offene Daten und Mitmachen.",
+ "O roteiro de avaliação vem do Trabalho de Conclusão de Curso de Daniela da Silva Carvalho, que estudou os banheiros públicos de Salvador à luz dos direitos humanos à água e ao saneamento e da norma brasileira de acessibilidade ABNT NBR 9050.": "Der Bewertungsleitfaden stammt aus der Abschlussarbeit von Daniela da Silva Carvalho, die die öffentlichen Toiletten von Salvador im Licht der Menschenrechte auf Wasser und Sanitärversorgung und der brasilianischen Norm für Barrierefreiheit ABNT NBR 9050 untersucht hat.",
+ "Ler o trabalho de Daniela da Silva Carvalho": "Die Arbeit von Daniela da Silva Carvalho lesen (auf Portugiesisch)",
+ "A descrição completa da metodologia está em revisão e será publicada nesta página.": "Die vollständige Beschreibung der Methodik wird derzeit überarbeitet und auf dieser Seite veröffentlicht.",
+ "São duas referências, e as duas são necessárias: a do aplicativo e a dos dados, que são do OpenStreetMap. Quem usa o protocolo DHAS cita também o trabalho que deu origem a ele. Troque as datas pelas do seu acesso e da extração dos dados.": "Es sind zwei Quellenangaben, und beide sind erforderlich: die der App und die der Daten, die von OpenStreetMap stammen. Wer das HRWS-Protokoll nutzt, zitiert außerdem die Arbeit, aus der es hervorgegangen ist. Ersetze die Daten durch die deines Zugriffs und der Datenabfrage.",
+ "1 · O aplicativo (ABNT)": "1 · Die App (ABNT)",
+ "2 · Os dados dos pontos": "2 · Die Daten der Punkte",
+ "3 · O protocolo DHAS": "3 · Das HRWS-Protokoll",
+ "No aplicativo, as três estão prontas em Configurações > Sobre e créditos > Como citar.": "In der App stehen alle drei unter Einstellungen > Über und Danksagungen > So zitierst du bereit.",
+ "Atualizar pontos": "Punkte aktualisieren",
+ "pontos neste local": "Punkte an dieser Stelle",
+ "Equipamentos": "Einrichtungen",
+ "A coluna Equipamentos soma banheiros, bebedouros, chuveiros, torneiras e fontes públicas mapeados no dia. O detalhe por tipo está em cada mapa.": "Die Spalte Einrichtungen zählt die an diesem Tag kartierten Toiletten, Trinkbrunnen, Duschen, Wasserhähne und öffentlichen Quellen zusammen. Die Aufteilung nach Art steht in jeder Karte.",
+ "Um bairro que não aparece aqui pode não ter pontos mapeados ainda.": "Ein Stadtteil, der hier fehlt, hat vielleicht noch keine kartierten Punkte.",
+ "Os PDFs não têm marcação para leitores de tela.": "Die PDFs sind nicht für Screenreader ausgezeichnet.",
+ "dados de": "Daten vom"
 }

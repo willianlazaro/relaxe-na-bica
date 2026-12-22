@@ -248,5 +248,20 @@
  "Os dados podem ter mudado desde então. Antes de sair, confira no local.": "Los datos pueden haber cambiado desde entonces. Antes de salir, verifica en el lugar.",
  "Os PDFs não têm marcação para leitores de tela. A tabela acima traz os mesmos números em texto.": "Los PDF no tienen marcado para lectores de pantalla. La tabla de arriba trae los mismos números en texto.",
  "Dados © colaboradores do OpenStreetMap, licença ODbL. Limites de bairros: IBGE, Censo 2022.": "Datos © colaboradores de OpenStreetMap, licencia ODbL. Límites de barrios: IBGE, Censo 2022.",
- "Páginas novas: Mapa, Mapas para imprimir, Acessibilidade, Pesquisa, Dados abertos e Participe.": "Páginas nuevas: Mapa, Mapas para imprimir, Accesibilidad, Investigación, Datos abiertos y Participa."
+ "Páginas novas: Mapa, Mapas para imprimir, Acessibilidade, Pesquisa, Dados abertos e Participe.": "Páginas nuevas: Mapa, Mapas para imprimir, Accesibilidad, Investigación, Datos abiertos y Participa.",
+ "O roteiro de avaliação vem do Trabalho de Conclusão de Curso de Daniela da Silva Carvalho, que estudou os banheiros públicos de Salvador à luz dos direitos humanos à água e ao saneamento e da norma brasileira de acessibilidade ABNT NBR 9050.": "El guion de evaluación viene del trabajo de fin de grado de Daniela da Silva Carvalho, que estudió los baños públicos de Salvador a la luz de los derechos humanos al agua y al saneamiento y de la norma brasileña de accesibilidad ABNT NBR 9050.",
+ "Ler o trabalho de Daniela da Silva Carvalho": "Leer el trabajo de Daniela da Silva Carvalho (en portugués)",
+ "A descrição completa da metodologia está em revisão e será publicada nesta página.": "La descripción completa de la metodología está en revisión y se publicará en esta página.",
+ "São duas referências, e as duas são necessárias: a do aplicativo e a dos dados, que são do OpenStreetMap. Quem usa o protocolo DHAS cita também o trabalho que deu origem a ele. Troque as datas pelas do seu acesso e da extração dos dados.": "Son dos referencias, y las dos son necesarias: la de la aplicación y la de los datos, que son de OpenStreetMap. Quien usa el protocolo DHAS cita también el trabajo que le dio origen. Cambia las fechas por las de tu acceso y de la extracción de los datos.",
+ "1 · O aplicativo (ABNT)": "1 · La aplicación (ABNT)",
+ "2 · Os dados dos pontos": "2 · Los datos de los puntos",
+ "3 · O protocolo DHAS": "3 · El protocolo DHAS",
+ "No aplicativo, as três estão prontas em Configurações > Sobre e créditos > Como citar.": "En la aplicación, las tres están listas en Configuración > Acerca de y créditos > Cómo citar.",
+ "Atualizar pontos": "Actualizar puntos",
+ "pontos neste local": "puntos en este lugar",
+ "Equipamentos": "Instalaciones",
+ "A coluna Equipamentos soma banheiros, bebedouros, chuveiros, torneiras e fontes públicas mapeados no dia. O detalhe por tipo está em cada mapa.": "La columna Instalaciones suma baños, bebederos, duchas, grifos y fuentes públicas mapeados ese día. El detalle por tipo está en cada mapa.",
+ "Um bairro que não aparece aqui pode não ter pontos mapeados ainda.": "Un barrio que no aparece aquí puede no tener puntos mapeados todavía.",
+ "Os PDFs não têm marcação para leitores de tela.": "Los PDF no tienen marcado para lectores de pantalla.",
+ "dados de": "datos del"
 }

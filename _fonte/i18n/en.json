@@ -248,5 +248,20 @@
  "Os dados podem ter mudado desde então. Antes de sair, confira no local.": "The data may have changed since then. Before you go, check on site.",
  "Os PDFs não têm marcação para leitores de tela. A tabela acima traz os mesmos números em texto.": "The PDFs are not tagged for screen readers. The table above gives the same numbers as text.",
  "Dados © colaboradores do OpenStreetMap, licença ODbL. Limites de bairros: IBGE, Censo 2022.": "Data © OpenStreetMap contributors, ODbL license. Neighborhood boundaries: IBGE, 2022 Census.",
- "Páginas novas: Mapa, Mapas para imprimir, Acessibilidade, Pesquisa, Dados abertos e Participe.": "New pages: Map, Maps to print, Accessibility, Research, Open data and Get involved."
+ "Páginas novas: Mapa, Mapas para imprimir, Acessibilidade, Pesquisa, Dados abertos e Participe.": "New pages: Map, Maps to print, Accessibility, Research, Open data and Get involved.",
+ "O roteiro de avaliação vem do Trabalho de Conclusão de Curso de Daniela da Silva Carvalho, que estudou os banheiros públicos de Salvador à luz dos direitos humanos à água e ao saneamento e da norma brasileira de acessibilidade ABNT NBR 9050.": "The assessment guide comes from the undergraduate thesis of Daniela da Silva Carvalho, who studied the public toilets of Salvador in light of the human rights to water and sanitation and of the Brazilian accessibility standard ABNT NBR 9050.",
+ "Ler o trabalho de Daniela da Silva Carvalho": "Read the work by Daniela da Silva Carvalho (in Portuguese)",
+ "A descrição completa da metodologia está em revisão e será publicada nesta página.": "The full description of the methodology is under review and will be published on this page.",
+ "São duas referências, e as duas são necessárias: a do aplicativo e a dos dados, que são do OpenStreetMap. Quem usa o protocolo DHAS cita também o trabalho que deu origem a ele. Troque as datas pelas do seu acesso e da extração dos dados.": "There are two references, and both are required: the one for the app and the one for the data, which belongs to OpenStreetMap. Anyone who uses the HRWS protocol also cites the work it originated from. Replace the dates with those of your access and of the data extraction.",
+ "1 · O aplicativo (ABNT)": "1 · The app (ABNT)",
+ "2 · Os dados dos pontos": "2 · The point data",
+ "3 · O protocolo DHAS": "3 · The HRWS protocol",
+ "No aplicativo, as três estão prontas em Configurações > Sobre e créditos > Como citar.": "In the app, all three are ready under Settings > About and credits > How to cite.",
+ "Atualizar pontos": "Refresh points",
+ "pontos neste local": "points at this spot",
+ "Equipamentos": "Facilities",
+ "A coluna Equipamentos soma banheiros, bebedouros, chuveiros, torneiras e fontes públicas mapeados no dia. O detalhe por tipo está em cada mapa.": "The Facilities column adds up the toilets, drinking fountains, showers, water taps and water springs mapped on that day. The breakdown by type is in each map.",
+ "Um bairro que não aparece aqui pode não ter pontos mapeados ainda.": "A neighborhood that does not appear here may not have any points mapped yet.",
+ "Os PDFs não têm marcação para leitores de tela.": "The PDFs are not tagged for screen readers.",
+ "dados de": "data from"
 }
