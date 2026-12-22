@@ -31,10 +31,13 @@
   function fora(t) { return !!(t['disused:amenity'] || t['disused:man_made']); }
   function publico(p) { return !fora(p.tags) && p.tags.access !== 'private' && p.tags.access !== 'no' && p.tags.access !== 'customers'; }
 
-  async function overpass(q) {
+  async function overpass(q) { // servidores públicos: quando estão cheios, espera um pouco e tenta de novo
     var err;
-    for (var i = 0; i < OVERPASS.length; i++) {
-      try { var r = await fetch(OVERPASS[i], { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' } }); if (r.ok) return await r.json(); err = r.status; } catch (e) { err = e; }
+    for (var round = 0; round < 3; round++) {
+      if (round) await new Promise(function (ok) { setTimeout(ok, 5000 * round); });
+      for (var i = 0; i < OVERPASS.length; i++) {
+        try { var r = await fetch(OVERPASS[i], { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' } }); if (r.ok) { var j = await r.json(); if (j && j.elements) return j; } err = r.status; } catch (e) { err = e; }
+      }
     }
     throw new Error('overpass ' + err);
   }
