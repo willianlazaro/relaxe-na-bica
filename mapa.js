@@ -1,4 +1,4 @@
-/* Mapa do site Relaxe na Bica: pontos ao vivo do OpenStreetMap (Overpass), busca de cidade (Nominatim)
+/* Mapa do site Relaxe na Bica: fundo e pinos iguais aos do aplicativo, pontos ao vivo do OpenStreetMap (Overpass), busca de cidade (Nominatim)
    e contagem por bairro com os limites do IBGE, Censo 2022. Os textos vêm traduzidos da própria página. */
 (function () {
   'use strict';
@@ -13,8 +13,19 @@
 
   var map = L.map('mapa', { preferCanvas: true, scrollWheelZoom: false }).setView([-13.008, -38.51], 15);
   map.on('focus', function () { map.scrollWheelZoom.enable(); }); map.on('blur', function () { map.scrollWheelZoom.disable(); });
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">' + esc(T.credito) + '</a>' }).addTo(map);
-  map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
+  /* mapa de fundo igual ao do aplicativo: Protomaps, nos mesmos arquivos (armazenamento do projeto no Cloudflare R2) */
+  var MAP_BASE = 'https://pub-e1287d32ce73489b85d453bbfa124e50.r2.dev', FILES = { brasil: 'brasil-20261208.pmtiles', mundo: 'mundo-z8-20261208.pmtiles' };
+  var BR = { south: -33.8, west: -74.0, north: 5.3, east: -34.7 }, WORLD_MAX_Z = 8;
+  function tileInBrazil(c) { var n = Math.pow(2, c.z), w = c.x / n * 360 - 180, e = (c.x + 1) / n * 360 - 180; var lat = function (y) { return Math.atan(Math.sinh(Math.PI * (1 - 2 * y / n))) * 180 / Math.PI; }; return w >= BR.west && e <= BR.east && lat(c.y) <= BR.north && lat(c.y + 1) >= BR.south; }
+  function fundo() {
+    var flavor = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light', cred = '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">' + esc(T.credito) + '</a>';
+    var world = protomapsL.leafletLayer({ url: MAP_BASE + '/' + FILES.mundo, flavor: flavor, lang: 'pt', maxDataZoom: WORLD_MAX_Z, maxZoom: 21, attribution: cred });
+    var vw = world._isValidTile; world._isValidTile = function (c) { if (c.z > WORLD_MAX_Z && tileInBrazil(c)) return false; return vw.call(this, c); };
+    var brazil = protomapsL.leafletLayer({ url: MAP_BASE + '/' + FILES.brasil, flavor: flavor, lang: 'pt', maxDataZoom: 15, maxZoom: 21, minZoom: WORLD_MAX_Z + 1, bounds: L.latLngBounds([BR.south, BR.west], [BR.north, BR.east]), attribution: cred });
+    world.addTo(map); brazil.addTo(map); brazil.setZIndex && brazil.setZIndex(2);
+  }
+  fetch(MAP_BASE + '/mapas.json').then(function (r) { return r.json(); }).then(function (f) { if (f && f.brasil && f.mundo) FILES = f; }).catch(function () {}).then(fundo);
+  map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a> | <a href="https://protomaps.com" target="_blank" rel="noopener">Protomaps</a>');
   map.createPane('bairros').style.zIndex = 350; var rB = L.canvas({ pane: 'bairros' });
   var lyB = L.layerGroup().addTo(map), lyP = L.layerGroup().addTo(map);
 
@@ -50,10 +61,24 @@
     var a = add('a', T.verosm); a.href = 'https://www.openstreetmap.org/' + p.type + '/' + p.n; a.target = '_blank'; a.rel = 'noopener';
     return d;
   }
+  /* pinos iguais aos do aplicativo; pontos muito próximos viram um pino só, com a quantidade */
+  function pin(p, n) { return '<div class="pinw"><div class="b" style="background:' + (fora(p.tags) ? '#9CA3AF' : COLOR[p.t]) + '"></div><svg class="ic"><use href="#' + p.t + '"/></svg>' + (n > 1 ? '<div class="badge cnt">' + n + '</div>' : '') + '</div>'; }
   function draw() {
-    lyP.clearLayers();
-    pts.forEach(function (p) { p.mk = L.circleMarker([p.lat, p.lon], { radius: 7, color: '#fff', weight: 2, fillColor: fora(p.tags) ? '#9CA3AF' : COLOR[p.t], fillOpacity: 1 }).bindPopup(function () { return popup(p); }).addTo(lyP); });
+    lyP.clearLayers(); var z = map.getZoom(), cell = 38, groups = {};
+    pts.forEach(function (p) { var q = map.project([p.lat, p.lon], z), k = Math.floor(q.x / cell) + ':' + Math.floor(q.y / cell); (groups[k] = groups[k] || []).push(p); });
+    Object.keys(groups).forEach(function (k) {
+      var g = groups[k], p = g[0], one = g.length === 1 || z >= 19;
+      (one ? g : [p]).forEach(function (x) {
+        var mk = L.marker([x.lat, x.lon], { icon: L.divIcon({ className: '', html: pin(x, one ? 1 : g.length), iconSize: [34, 42], iconAnchor: [17, 40], popupAnchor: [0, -36] }), title: one ? T[x.t] : g.length + ' ' + T.npts, alt: one ? T[x.t] : g.length + ' ' + T.npts, keyboard: true }).addTo(lyP);
+        if (one) { mk.bindPopup(function () { return popup(x); }); x.mk = mk; }
+        else mk.on('click', function () { map.fitBounds(L.latLngBounds(g.map(function (y) { return [y.lat, y.lon]; })).pad(0.3), { maxZoom: 19 }); });
+      });
+    });
+    if (focoId) { var f = pts.filter(function (x) { return x.id === focoId; })[0]; if (f && f.mk) f.mk.openPopup(); }
   }
+  var focoId = null; // ponto aberto por link: o balão fica aberto até a pessoa mexer no mapa
+  map.on('zoomend', function () { if (pts.length) draw(); });
+  $('mapa').addEventListener('pointerdown', function () { focoId = null; });
 
   /* ----- geometria dos bairros ----- */
   function rings(g) { return g.type === 'Polygon' ? [g.coordinates] : g.coordinates; }
@@ -92,12 +117,14 @@
     bairros.forEach(function (b) { L.polygon(b.polys.map(function (p) { return p.map(function (r) { return r.map(function (c) { return [c[1], c[0]]; }); }); }), { color: '#1E3A8A', weight: 1.5, fill: false, interactive: false, pane: 'bairros', renderer: rB }).addTo(lyB); });
   }
 
-  async function abrir(city, foco) {
+  var atual = null;
+  async function abrir(city, foco, manter) {
+    atual = city; $('atualizar').hidden = true;
     var my = ++seq; estado.textContent = T.carregando; $('painel').hidden = true; $('semp').hidden = true; bairros = null; lyB.clearLayers();
-    if (!foco) map.fitBounds([[city.bbox[1], city.bbox[0]], [city.bbox[3], city.bbox[2]]]);
-    try { pts = parse(await overpass(queryBBox(city.bbox))); } catch (e) { if (my === seq) estado.textContent = T.falhou; return; }
-    if (my !== seq) return; draw(); estado.textContent = city.name + ' · ' + num(pts.length) + ' ' + T.pontos;
-    if (foco) { var p = pts.filter(function (x) { return x.id === foco; })[0]; if (p) { map.setView([p.lat, p.lon], 18); p.mk.openPopup(); } }
+    if (!foco && !manter) map.fitBounds([[city.bbox[1], city.bbox[0]], [city.bbox[3], city.bbox[2]]]);
+    try { pts = parse(await overpass(queryBBox(city.bbox))); } catch (e) { if (my === seq) { estado.textContent = T.falhou; $('atualizar').hidden = false; } return; }
+    if (my !== seq) return; draw(); $('atualizar').hidden = false; estado.textContent = city.name + ' · ' + num(pts.length) + ' ' + T.pontos;
+    if (foco) { var p = pts.filter(function (x) { return x.id === foco; })[0]; if (p) { focoId = p.id; map.setView([p.lat, p.lon], 19, { animate: false }); draw(); } }
     if (!city.id) return;
     var bs = await loadBairros(city.id); if (my !== seq) return; if (!bs) { $('semp').hidden = !city.br; return; }
     bairros = bs; $('painel').hidden = false;
@@ -116,6 +143,8 @@
     } catch (e) { estado.textContent = T.falhou; }
   });
   document.querySelectorAll('#tab thead button').forEach(function (b) { b.addEventListener('click', function () { var k = b.getAttribute('data-s'); if (k === sortK) sortD = -sortD; else { sortK = k; sortD = k === 'n' ? 1 : -1; } if (bairros) tabela(); }); });
+
+  $('atualizar').addEventListener('click', function () { if (atual) abrir(atual, null, true); });
 
   /* link de um ponto, vindo do aplicativo: mapa.html#p=n123 */
   var m = /^#p=([nwr])(\d+)$/.exec(location.hash);

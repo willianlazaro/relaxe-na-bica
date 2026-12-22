@@ -164,3 +164,10 @@ footer .ia{margin-top:10px}
 #painel{border:0;padding:0;margin:0}#painel>h2:first-child{margin-top:32px}
 #mapa .leaflet-control-attribution{background:#fff;color:#0B1220}#mapa .leaflet-control-attribution a{color:#1D4ED8}
 .mapas td,.mapas th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}.mapas th[scope=row]{font-weight:400}
+.pinw{width:34px;height:42px;position:relative}
+.pinw .b{position:absolute;left:1px;top:0;width:32px;height:32px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 2px 5px rgba(0,0,0,.28)}
+.pinw svg{position:absolute;left:8px;top:6px;width:18px;height:18px;color:#fff;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pinw .badge{position:absolute;right:-5px;top:-6px;min-width:17px;height:17px;padding:0 3px;border-radius:9px;background:#0B1220;border:1.5px solid #fff;display:flex;align-items:center;justify-content:center;font:800 9px Inter,system-ui,sans-serif;color:#fff}
+.barra{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0 10px}.barra .estado{margin:0;flex:1;min-width:200px}
+.mapa-pg button.sec{border:1.5px solid var(--mut);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 16px;min-height:44px;font-weight:600}
+.doc .ref{border-left:3px solid var(--line);padding-left:14px;color:var(--mut)}
