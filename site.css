@@ -81,7 +81,7 @@ th{font-weight:600}
  .hero .w,.duas,.rec,.quem{grid-template-columns:1fr;gap:32px}
  .hero{text-align:center}.lema{margin-left:auto;margin-right:auto}.lojas{justify-content:center}
  .rec.inv .txt{order:0}
- .passos{grid-template-columns:1fr;gap:0}.passos li{border-bottom:1px solid var(--line);padding:20px 0}.passos li+li::before{display:none}
+ .passos{grid-template-columns:1fr;gap:0}.passos li{border-bottom:1px solid var(--line);padding:20px 0}.passos li+li::before{display:none}.passos .n,.passos h3{text-align:center}
  .topo nav.larga{display:none}.menu{display:block}
  section{padding:56px 0}
 }
@@ -114,3 +114,11 @@ footer nav{justify-content:center}
 #perguntas summary::-webkit-details-marker{display:none}
 #perguntas summary::after{content:"+";font-weight:400;font-size:1.375rem;line-height:1;color:var(--mut);flex:none}
 #perguntas details[open] summary::after{content:"\2212"}
+
+/* idiomas */
+.idiomas{display:inline-flex;gap:10px;align-items:center;padding-left:14px;border-left:1px solid var(--line)}
+.topo nav .idiomas a{font-size:.8125rem;font-weight:600;letter-spacing:.02em}
+.idiomas a[aria-current]{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.menu nav .idiomas{padding:12px 18px 8px;border-left:0;border-top:1px solid var(--line);gap:16px}
+.menu nav .idiomas a{padding:6px 0}
+footer .ia{margin-top:10px}
