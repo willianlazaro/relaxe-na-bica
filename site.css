@@ -171,3 +171,5 @@ footer .ia{margin-top:10px}
 .barra{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0 10px}.barra .estado{margin:0;flex:1;min-width:200px}
 .mapa-pg button.sec{border:1.5px solid var(--mut);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 16px;min-height:44px;font-weight:600}
 .doc .ref{border-left:3px solid var(--line);padding-left:14px;color:var(--mut)}
+.pinw.grupo .b{background:#0B1220}.pinw .qt{position:absolute;left:1px;top:7px;width:32px;text-align:center;color:#fff;font:800 12px Inter,system-ui,sans-serif}
+.menu nav{max-height:calc(100vh - 72px);overflow-y:auto}
