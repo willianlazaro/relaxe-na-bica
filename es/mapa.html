@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa · Relaxe na Bica</title>
+<meta name="description" content="Mapa de baños, bebederos y otras instalaciones públicas de agua y saneamiento, con indicadores por barrio.">
+<meta name="theme-color" content="#2563EB">
+<link rel="canonical" href="https://relaxenabica.com.br/es/mapa.html">
+<link rel="alternate" hreflang="pt-BR" href="https://relaxenabica.com.br/mapa.html"><link rel="alternate" hreflang="en" href="https://relaxenabica.com.br/en/mapa.html"><link rel="alternate" hreflang="es" href="https://relaxenabica.com.br/es/mapa.html"><link rel="alternate" hreflang="fr" href="https://relaxenabica.com.br/fr/mapa.html"><link rel="alternate" hreflang="de" href="https://relaxenabica.com.br/de/mapa.html"><link rel="alternate" hreflang="x-default" href="https://relaxenabica.com.br/mapa.html">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Mapa · Relaxe na Bica"><meta property="og:description" content="Mapa de baños, bebederos y otras instalaciones públicas de agua y saneamiento, con indicadores por barrio.">
+<meta property="og:url" content="https://relaxenabica.com.br/es/mapa.html"><meta property="og:image" content="https://relaxenabica.com.br/img/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Saltar al contenido</a>
+<header class="topo"><div class="w"><a class="marca" href="/es/"><img src="/icone.svg" width="32" height="32" alt="Icono de la aplicación Relaxe na Bica">Relaxe na Bica</a>
+<nav class="larga" aria-label="Principal"><a href="/es/#como">Cómo funciona</a><a href="/es/#recursos">Funciones</a><a href="/es/#exemplo">Ejemplo</a><a href="/es/#sobre">Acerca de</a><a href="/es/#perguntas">Preguntas</a><span class="idiomas notranslate" translate="no" role="group" aria-label="Idioma"><a href="/mapa.html" lang="pt" hreflang="pt">PT</a><a href="/en/mapa.html" lang="en" hreflang="en">EN</a><a href="/es/mapa.html" lang="es" hreflang="es" aria-current="true">ES</a><a href="/fr/mapa.html" lang="fr" hreflang="fr">FR</a><a href="/de/mapa.html" lang="de" hreflang="de">DE</a></span></nav>
+<div class="acoes"><a class="aces" href="/es/acessibilidade.html" aria-label="Accesibilidad"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.25" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="6.6" r="1.6" fill="currentColor"/><path d="M6.6 9.6c3.6 1 7.2 1 10.8 0M12 10.4v4.2m0 0l-2.6 4.4m2.6-4.4l2.6 4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<details class="menu"><summary aria-label="Abrir el menú"><span></span><span></span><span></span></summary><nav aria-label="Principal, en el móvil"><a href="/es/#como">Cómo funciona</a><a href="/es/#recursos">Funciones</a><a href="/es/#exemplo">Ejemplo</a><a href="/es/#sobre">Acerca de</a><a href="/es/#perguntas">Preguntas</a><span class="idiomas notranslate" translate="no" role="group" aria-label="Idioma"><a href="/mapa.html" lang="pt" hreflang="pt">PT</a><a href="/en/mapa.html" lang="en" hreflang="en">EN</a><a href="/es/mapa.html" lang="es" hreflang="es" aria-current="true">ES</a><a href="/fr/mapa.html" lang="fr" hreflang="fr">FR</a><a href="/de/mapa.html" lang="de" hreflang="de">DE</a></span></nav></details></div></div></header>
+<main id="conteudo" class="doc mapa-pg"><div class="w"><h1>Mapa</h1>
+<p class="intro">Mira en el navegador lo que ya está mapeado. Los puntos vienen de OpenStreetMap en el momento de la consulta.</p>
+<form id="busca" role="search"><label for="q">Ciudad</label><div class="linha"><input id="q" type="search" autocomplete="off" required><button class="botao" type="submit">Buscar</button></div></form>
+<ul id="res" class="res" hidden></ul>
+<p id="estado" class="estado" role="status" aria-live="polite">Cargando el mapa…</p>
+<div id="mapa" role="region" aria-label="Mapa de los puntos"></div>
+<ul class="legenda" aria-label="Leyenda"><li><i style="background:#7C3AED"></i><span>Baño</span></li><li><i style="background:#0284C7"></i><span>Bebedero</span></li><li><i style="background:#0D9488"></i><span>Ducha</span></li><li><i style="background:#DB2777"></i><span>Grifo</span></li><li><i style="background:#C2570A"></i><span>Bebedero para animales</span></li><li><i style="background:#4D7C0F"></i><span>Fuente pública</span></li></ul>
+<section id="painel" hidden>
+<h2>Indicadores por barrio</h2>
+<p id="resumo"></p>
+<p class="cor"><label for="cor">Colorear los barrios en el mapa por</label> <select id="cor"><option value="cw">Área a hasta 10 minutos a pie de un baño</option><option value="cd">Área a hasta 10 minutos a pie de un bebedero</option></select></p>
+<ul class="legenda classes" aria-label="Leyenda de colores"><li><i style="background:#EFF3FF"></i><span>0 a 20%</span></li><li><i style="background:#BDD7E7"></i><span>20 a 40%</span></li><li><i style="background:#6BAED6"></i><span>40 a 60%</span></li><li><i style="background:#3182BD"></i><span>60 a 80%</span></li><li><i style="background:#08519C"></i><span>80 a 100%</span></li></ul>
+<div class="rolagem" tabindex="0" role="region" aria-label="Tabla de indicadores por barrio"><table id="tab"><thead><tr><th scope="col"><button data-s="n">Barrio</button></th><th scope="col"><button data-s="wc">Baños</button></th><th scope="col"><button data-s="dw">Bebederos</button></th><th scope="col"><button data-s="ou">Otros puntos</button></th><th scope="col"><button data-s="a">Área (km²)</button></th><th scope="col"><button data-s="cw">A hasta 10 minutos a pie de un baño</button></th><th scope="col"><button data-s="cd">A hasta 10 minutos a pie de un bebedero</button></th></tr></thead><tbody></tbody></table></div>
+<h2>Cómo leerlo</h2>
+<ul>
+<li>El panel muestra lo que está mapeado en OpenStreetMap. Un barrio sin puntos puede ser un barrio sin instalaciones o un barrio que nadie ha mapeado todavía.</li>
+<li>Las dos últimas columnas dicen qué parte del área del barrio queda a hasta 10 minutos a pie de un baño o de un bebedero en uso y abierto al público.</li>
+<li>El tiempo a pie es una estimación: distancia en línea recta con un 30% más, a 4,8 km/h. Son unos 615 metros en línea recta. Las calles sin salida, las cuestas y los muros no entran en la cuenta.</li>
+<li>El panel no usa datos de población. Mide área, no personas.</li>
+<li>Límites de barrios: IBGE, Censo 2022. El panel existe para los municipios brasileños que tienen barrios en el IBGE.</li>
+</ul>
+</section>
+<p id="semp" hidden>Esta ciudad no tiene barrios en el IBGE, Censo 2022. El mapa muestra los puntos, sin el panel por barrio.</p>
+<template id="tx"><span data-k="carregando">Buscando los puntos en OpenStreetMap…</span><span data-k="falhou">No se pudieron buscar los puntos ahora. Los servidores de OpenStreetMap pueden estar ocupados. Inténtalo de nuevo en unos minutos.</span><span data-k="pontos">puntos</span><span data-k="nada">No se encontró ninguna ciudad con ese nombre.</span><span data-k="buscando">Buscando la ciudad…</span><span data-k="custo">Coste</span><span data-k="gratis">Gratuito</span><span data-k="pago">De pago</span><span data-k="horario">Horario</span><span data-k="rodas">Silla de ruedas</span><span data-k="sim">Sí</span><span data-k="nao">No</span><span data-k="parcial">Parcial</span><span data-k="ni">no informado</span><span data-k="fora">Fuera de uso</span><span data-k="verosm">Ver en OpenStreetMap</span><span data-k="bairros">barrios</span><span data-k="banheiros">baños mapeados</span><span data-k="bebedouros">bebederos mapeados</span><span data-k="calc">Calculando los indicadores…</span><span data-k="pnao">Este punto no se encontró en OpenStreetMap. Puede que lo hayan eliminado.</span><span data-k="wc">Baño</span><span data-k="dw">Bebedero</span><span data-k="sh">Ducha</span><span data-k="tp">Grifo</span><span data-k="an">Bebedero para animales</span><span data-k="ft">Fuente pública</span><span data-k="credito">colaboradores de OpenStreetMap</span></template>
+<link rel="stylesheet" href="/vendor/leaflet.css">
+<script src="/vendor/leaflet.js"></script>
+<script src="/mapa.js"></script>
+</div></main><footer><div class="w">
+<nav aria-label="Pie de página"><a href="/es/mapa.html" target="_blank" rel="noopener">Mapa</a><a href="/es/acessibilidade.html" target="_blank" rel="noopener">Accesibilidad</a><a href="/es/pesquisa.html" target="_blank" rel="noopener">Investigación</a><a href="/es/dados.html" target="_blank" rel="noopener">Datos abiertos</a><a href="/es/participe.html" target="_blank" rel="noopener">Participa</a><a href="/es/novidades.html" target="_blank" rel="noopener">Novedades</a><a href="/es/privacidade.html" target="_blank" rel="noopener">Política de Privacidad</a><a href="/es/termos.html" target="_blank" rel="noopener">Términos de Uso</a><a href="https://github.com/willianlazaro/relaxe-na-bica" target="_blank" rel="noopener">Código fuente</a><a href="mailto:contato@relaxenabica.com.br" target="_blank" rel="noopener">contato@relaxenabica.com.br</a></nav>
+<p>Datos del mapa © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores de OpenStreetMap</a>, licencia ODbL. Límites de barrios: IBGE, Censo 2022.</p>
+<p>Relaxe na Bica no tiene vínculo con OpenStreetMap, con el IBGE ni con organismos públicos.</p>
+<p class="ia">Traducción hecha con inteligencia artificial. Si eres hablante nativo y quieres revisarla, escribe a <a href="mailto:contato@relaxenabica.com.br">contato@relaxenabica.com.br</a>.</p>
+</div></footer>
+<script>document.querySelectorAll("details.menu nav a").forEach(function(a){a.addEventListener("click",function(){a.closest("details").removeAttribute("open")})})</script>
+</body>
+</html>
