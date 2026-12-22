@@ -42,13 +42,17 @@ def enxuga(j):
 
 def pontos():
     os.makedirs('pontos', exist_ok=True); feitos = {}; falhas = []
+    def um(uf):
+        p = enxuga(overpass(consulta(uf)))
+        json.dump(p, open('pontos/%s.json' % uf, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+        feitos[uf] = len(p); print(uf, len(p), flush=True)
     for uf in UFS:
-        try:
-            p = enxuga(overpass(consulta(uf)))
-            json.dump(p, open('pontos/%s.json' % uf, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-            feitos[uf] = len(p); print(uf, len(p), flush=True)
-        except Exception as e:
-            falhas.append(uf); print(uf, 'FALHOU', e, flush=True)  # o arquivo anterior do estado continua valendo
+        try: um(uf)
+        except Exception as e: falhas.append(uf); print(uf, 'FALHOU', e, flush=True)
+        time.sleep(5)
+    for uf in falhas[:]:  # segunda chance para os estados que falharam; se falhar de novo, o arquivo anterior continua valendo
+        try: um(uf); falhas.remove(uf)
+        except Exception as e: print(uf, 'FALHOU DE NOVO', e, flush=True)
         time.sleep(5)
     idx = {}
     try: idx = json.load(open('pontos/idx.json', encoding='utf-8'))
