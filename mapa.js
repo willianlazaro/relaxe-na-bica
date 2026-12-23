@@ -27,7 +27,7 @@
   fetch(MAP_BASE + '/mapas.json').then(function (r) { return r.json(); }).then(function (f) { if (f && f.brasil && f.mundo) FILES = f; }).catch(function () {}).then(fundo);
   map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a> | <a href="https://protomaps.com" target="_blank" rel="noopener">Protomaps</a>');
   map.createPane('bairros').style.zIndex = 350; var rB = L.canvas({ pane: 'bairros' });
-  var lyB = L.layerGroup().addTo(map), lyP = L.layerGroup().addTo(map);
+  var lyB = L.layerGroup().addTo(map), lyL = L.layerGroup().addTo(map), lyP = L.layerGroup().addTo(map);
 
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function num(n, d) { return n.toLocaleString(LANG, { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
@@ -98,12 +98,19 @@
   function rings(g) { return g.type === 'Polygon' ? [g.coordinates] : g.coordinates; }
   function inRing(x, y, r) { var c = false; for (var i = 0, j = r.length - 1; i < r.length; j = i++) { var a = r[i], b = r[j]; if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; }
   function inGeom(x, y, polys) { for (var i = 0; i < polys.length; i++) { var p = polys[i]; if (inRing(x, y, p[0])) { var h = false; for (var k = 1; k < p.length; k++) if (inRing(x, y, p[k])) { h = true; break; } if (!h) return true; } } return false; }
+  /* ponto do rótulo, como no aplicativo: média dos vértices do maior anel, puxada para dentro se cair fora */
+  function pontoRotulo(polys) {
+    var ring = polys[0][0], best = 0; polys.forEach(function (p) { var r = p[0], a = 0; for (var i = 0, j = r.length - 1; i < r.length; j = i++) a += (r[j][0] + r[i][0]) * (r[j][1] - r[i][1]); if (Math.abs(a) > best) { best = Math.abs(a); ring = r; } });
+    var x = 0, y = 0; ring.forEach(function (c) { x += c[0]; y += c[1]; }); x /= ring.length; y /= ring.length;
+    if (!inRing(x, y, ring)) { var xs = []; for (var i = 0, j = ring.length - 1; i < ring.length; j = i++) { var a = ring[i], b = ring[j]; if ((a[1] > y) !== (b[1] > y)) xs.push((b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]); } xs.sort(function (p, q) { return p - q; }); var bw = -1; for (var k = 0; k + 1 < xs.length; k += 2) if (xs[k + 1] - xs[k] > bw) { bw = xs[k + 1] - xs[k]; x = (xs[k] + xs[k + 1]) / 2; } }
+    return [y, x];
+  }
   function prep(f) {
     var polys = rings(f.geometry), w = 180, s = 90, e = -180, n = -90, area = 0;
     polys.forEach(function (p) { p[0].forEach(function (c) { if (c[0] < w) w = c[0]; if (c[0] > e) e = c[0]; if (c[1] < s) s = c[1]; if (c[1] > n) n = c[1]; }); });
     var kx = 111320 * Math.cos((s + n) / 2 * Math.PI / 180), ky = 110540;
     polys.forEach(function (p) { p.forEach(function (r, ri) { var a = 0; for (var i = 0, j = r.length - 1; i < r.length; j = i++) a += (r[j][0] * kx) * (r[i][1] * ky) - (r[i][0] * kx) * (r[j][1] * ky); area += (ri ? -1 : 1) * Math.abs(a / 2); }); });
-    return { n: f.properties.n, polys: polys, bb: [w, s, e, n], kx: kx, ky: ky, a: area / 1e6, wc: 0, dw: 0, sh: 0, tp: 0, an: 0, ft: 0, tot: 0 };
+    return { n: f.properties.n, polys: polys, lp: pontoRotulo(polys), bb: [w, s, e, n], kx: kx, ky: ky, a: area / 1e6, wc: 0, dw: 0, sh: 0, tp: 0, an: 0, ft: 0, tot: 0 };
   }
   async function loadBairros(id) { // um arquivo por estado, com os municípios em sequência; o índice diz onde cada um começa e quanto mede. Devolve null se a cidade não tem bairros no IBGE e 'erro' se a leitura falhou
     var e;
@@ -128,36 +135,50 @@
     });
     document.querySelectorAll('#tab thead th').forEach(function (th) { var k = th.querySelector('button').getAttribute('data-s'); if (k === sortK) th.setAttribute('aria-sort', sortD > 0 ? 'ascending' : 'descending'); else th.removeAttribute('aria-sort'); });
   }
-  function pinta() { // só o contorno dos bairros
-    lyB.clearLayers(); if (!bairros) return;
-    bairros.forEach(function (b) { L.polygon(b.polys.map(function (p) { return p.map(function (r) { return r.map(function (c) { return [c[1], c[0]]; }); }); }), { color: '#1E3A8A', weight: 1.5, fill: false, interactive: false, pane: 'bairros', renderer: rB }).addTo(lyB); });
+  function pinta() { // bairros como no aplicativo: azul onde há equipamento, laranja onde não há, e o nome com a quantidade
+    lyB.clearLayers(); lyL.clearLayers(); lyL.clearLayers(); if (!bairros) return;
+    bairros.forEach(function (b) { var n = b.tot; L.polygon(b.polys.map(function (p) { return p.map(function (r) { return r.map(function (c) { return [c[1], c[0]]; }); }); }), { color: n ? '#2563EB' : '#C2410C', weight: 1, fillOpacity: n ? 0.06 : 0.16, fillColor: n ? '#2563EB' : '#F97316', interactive: false, pane: 'bairros', renderer: rB }).addTo(lyB); });
+    rotulos();
   }
+  function rotulos() { // aparecem a partir do zoom 13; os bairros maiores ganham o rótulo quando não cabe tudo
+    lyL.clearLayers(); if (!bairros || map.getZoom() < 13) return;
+    var vb = map.getBounds(), sz = map.getSize(), boxes = [];
+    bairros.slice().sort(function (a, b) { return b.a - a.a; }).forEach(function (b) {
+      if (!vb.contains(b.lp)) return; var pt = map.latLngToContainerPoint(b.lp), w = Math.min(110, b.n.length * 6.2 + 14), h = 34, bx = [pt.x - w / 2 - 3, pt.y - h / 2 - 3, pt.x + w / 2 + 3, pt.y + h / 2 + 3];
+      if (bx[0] < 4 || bx[2] > sz.x - 4 || bx[1] < 4 || bx[3] > sz.y - 22) return;
+      if (boxes.some(function (o) { return bx[0] < o[2] && bx[2] > o[0] && bx[1] < o[3] && bx[3] > o[1]; })) return; boxes.push(bx);
+      var d = document.createElement('div'); d.className = 'bairrolab' + (b.tot ? '' : ' zero'); d.setAttribute('aria-hidden', 'true'); d.setAttribute('translate', 'no'); var q = document.createElement('b'); q.textContent = num(b.tot); d.appendChild(q); d.appendChild(document.createTextNode(b.n)); /* a tabela abaixo traz os mesmos números para o leitor de tela */
+      L.marker(b.lp, { icon: L.divIcon({ className: 'blabw', html: d, iconSize: [0, 0] }), interactive: false, keyboard: false, pane: 'rotulos' }).addTo(lyL);
+    });
+  }
+  map.createPane('rotulos').style.zIndex = 450; map.getPane('rotulos').style.pointerEvents = 'none';
+  map.on('moveend', rotulos);
 
   var atual = null;
   async function abrir(city, foco, manter, vivo) { var extra = city.extra;
     atual = city; $('atualizar').hidden = true;
-    var my = ++seq; estado.textContent = T.carregando; $('semp').hidden = true; $('falhab').hidden = true;
-    if (!manter) { pts = []; bairros = null; lyP.clearLayers(); lyB.clearLayers(); $('painel').hidden = true; } /* trocou de cidade: a tabela e os pinos da anterior saem na hora */
+    var my = ++seq; estado.textContent = T.carregando; $('semp').hidden = true; $('semp2').hidden = true; $('falhab').hidden = true;
+    if (!manter) { pts = []; bairros = null; lyP.clearLayers(); lyB.clearLayers(); lyL.clearLayers(); $('painel').hidden = true; } /* trocou de cidade: a tabela e os pinos da anterior saem na hora */
     if (!foco && !manter) map.fitBounds([[city.bbox[1], city.bbox[0]], [city.bbox[3], city.bbox[2]]]);
     var esp = (!vivo && !foco && city.uf) ? await espelho(city) : null, dia = '', novos;
     if (my !== seq) return;
     if (esp) { novos = esp.pts; dia = ' · ' + T.dadosde + ' ' + esp.dia; }
     else {
       try { novos = parse(await overpass(queryBBox(city.bbox))); }
-      catch (e) { if (my !== seq) return; estado.textContent = T.falhou; $('atualizar').hidden = false; if (!manter) { pts = []; bairros = null; draw(); lyB.clearLayers(); $('painel').hidden = true; } /* falhou ao trocar de cidade: não deixa na tela os pontos da cidade anterior */ return; }
+      catch (e) { if (my !== seq) return; estado.textContent = T.falhou; $('atualizar').hidden = false; if (!manter) { pts = []; bairros = null; draw(); lyB.clearLayers(); lyL.clearLayers(); $('painel').hidden = true; } /* falhou ao trocar de cidade: não deixa na tela os pontos da cidade anterior */ return; }
     }
     if (my !== seq) return; /* chegou depois de outra busca: não mexe em nada */
-    pts = novos; if (extra && !pts.some(function (x) { return x.id === extra.id; })) pts.push(extra); /* ponto do link que a busca da área não traz */ bairros = null; lyB.clearLayers(); $('painel').hidden = true;
+    pts = novos; if (extra && !pts.some(function (x) { return x.id === extra.id; })) pts.push(extra); /* ponto do link que a busca da área não traz */ bairros = null; lyB.clearLayers(); lyL.clearLayers(); $('painel').hidden = true;
     draw(); $('atualizar').hidden = false; estado.textContent = city.name + ' · ' + num(pts.length) + ' ' + T.pontos + dia;
     if (foco) { var p = pts.filter(function (x) { return x.id === foco; })[0]; if (p) { focoId = p.id; map.setView([p.lat, p.lon], 19, { animate: false }); draw(); } }
     if (!city.id) return;
     var bs = await loadBairros(city.id); if (my !== seq) return;
     if (bs === 'erro') { $('falhab').hidden = false; return; } /* falha de leitura não é falta de cobertura */
-    if (!bs) { $('semp').hidden = !city.br; return; }
+    if (!bs) { var cont = false; if (city.geo && /Polygon/.test(city.geo.type)) { try { L.geoJSON(city.geo, { style: { color: '#1E3A8A', weight: 2, fill: false }, interactive: false, pane: 'bairros' }).addTo(lyB); cont = true; } catch (e) {} } /* sem bairros no IBGE: mostra o contorno do município */ $('semp').hidden = !(city.br && cont); $('semp2').hidden = !(city.br && !cont); return; }
     bairros = bs; $('painel').hidden = false;
     indicadores(); var tw = 0, td = 0; bairros.forEach(function (b) { tw += b.wc; td += b.dw; }); $('resumo').textContent = city.name + ' · ' + num(bairros.length) + ' ' + T.bairros + ' · ' + num(tw) + ' ' + T.banheiros + ' · ' + num(td) + ' ' + T.bebedouros; tabela(); pinta();
   }
-  function nomToCity(j) { var a = j.address || {}; var nm = a.city || a.town || a.municipality || a.village || j.name; var uf = (a['ISO3166-2-lvl4'] || '').split('-')[1] || ''; var bb = j.boundingbox; if (!bb || !nm) return null; var br = a.country_code === 'br'; return { uf: br && uf ? uf.toLowerCase() : null, id: br ? (uf + '-' + nm).toLowerCase().normalize('NFD').replace(/[^a-z0-9-]/g, '') : null, name: nm + (br && uf ? ', ' + uf : (a.state ? ', ' + a.state : '') + (a.country ? ', ' + a.country : '')), bbox: [+bb[2], +bb[0], +bb[3], +bb[1]], br: br }; }
+  function nomToCity(j) { var a = j.address || {}; var nm = a.city || a.town || a.municipality || a.village || j.name; var uf = (a['ISO3166-2-lvl4'] || '').split('-')[1] || ''; var bb = j.boundingbox; if (!bb || !nm) return null; var br = a.country_code === 'br'; return { uf: br && uf ? uf.toLowerCase() : null, id: br ? (uf + '-' + nm).toLowerCase().normalize('NFD').replace(/[^a-z0-9-]/g, '') : null, name: nm + (br && uf ? ', ' + uf : (a.state ? ', ' + a.state : '') + (a.country ? ', ' + a.country : '')), bbox: [+bb[2], +bb[0], +bb[3], +bb[1]], br: br, geo: j.geojson || null }; }
 
   /* sugestões ao digitar: lista guardada no site, com as cidades que têm bairros no IBGE (o Nominatim não permite sugerir ao digitar) */
   var nomes = [], busca = 0;
@@ -165,7 +186,7 @@
   $('busca').addEventListener('submit', async function (ev) {
     ev.preventDefault(); var q = $('q').value.trim(); if (!q) return; var minha = ++busca; ++seq; soltaPonto(); var daLista = nomes.indexOf(q) >= 0, alvo = daLista ? q.replace(/^(.*), ([A-Z]{2})$/, function (m, n, u) { return (u + '-' + n).toLowerCase().normalize('NFD').replace(/[^a-z0-9-]/g, ''); }) : null; if (daLista) q += ', Brasil'; var ul = $('res'); ul.hidden = true; ul.textContent = ''; estado.textContent = T.buscando;
     try {
-      var r = await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=5&featuretype=city&accept-language=' + encodeURIComponent(LANG) + '&q=' + encodeURIComponent(q)); var list = (await r.json()).map(nomToCity).filter(Boolean); if (minha !== busca) return; /* a pessoa já pediu outra cidade */
+      var r = await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&polygon_geojson=1&polygon_threshold=0.0005&limit=5&featuretype=city&accept-language=' + encodeURIComponent(LANG) + '&q=' + encodeURIComponent(q)); var list = (await r.json()).map(nomToCity).filter(Boolean); if (minha !== busca) return; /* a pessoa já pediu outra cidade */
       var seen = {}; list = list.filter(function (c) { if (seen[c.name]) return false; seen[c.name] = 1; return true; });
       if (alvo) { var certo = list.filter(function (c) { return c.id === alvo; })[0]; if (certo) return abrir(certo); }
       if (!list.length) { estado.textContent = T.nada; return; }
