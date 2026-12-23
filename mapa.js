@@ -134,7 +134,7 @@
   }
 
   var atual = null;
-  async function abrir(city, foco, manter, vivo) {
+  async function abrir(city, foco, manter, vivo, extra) {
     atual = city; $('atualizar').hidden = true;
     var my = ++seq; estado.textContent = T.carregando; $('semp').hidden = true; $('falhab').hidden = true;
     if (!manter) { pts = []; bairros = null; lyP.clearLayers(); lyB.clearLayers(); $('painel').hidden = true; } /* trocou de cidade: a tabela e os pinos da anterior saem na hora */
@@ -147,7 +147,7 @@
       catch (e) { if (my !== seq) return; estado.textContent = T.falhou; $('atualizar').hidden = false; if (!manter) { pts = []; bairros = null; draw(); lyB.clearLayers(); $('painel').hidden = true; } /* falhou ao trocar de cidade: não deixa na tela os pontos da cidade anterior */ return; }
     }
     if (my !== seq) return; /* chegou depois de outra busca: não mexe em nada */
-    pts = novos; bairros = null; lyB.clearLayers(); $('painel').hidden = true;
+    pts = novos; if (extra && !pts.some(function (x) { return x.id === extra.id; })) pts.push(extra); /* ponto do link que a busca da área não traz */ bairros = null; lyB.clearLayers(); $('painel').hidden = true;
     draw(); $('atualizar').hidden = false; estado.textContent = city.name + ' · ' + num(pts.length) + ' ' + T.pontos + dia;
     if (foco) { var p = pts.filter(function (x) { return x.id === foco; })[0]; if (p) { focoId = p.id; map.setView([p.lat, p.lon], 19, { animate: false }); draw(); } }
     if (!city.id) return;
@@ -185,11 +185,12 @@
     (async function () {
       estado.textContent = T.carregando;
       try {
-        var tipo = { n: 'node', w: 'way', r: 'relation' }[m[1]]; var one = parse(await overpass('[out:json][timeout:25];' + tipo + '(' + m[2] + ');out center;'))[0];
+        var tipo = { n: 'node', w: 'way', r: 'relation' }[m[1]]; var j = await overpass('[out:json][timeout:25];' + tipo + '(' + m[2] + ');out center;'), one = parse(j)[0], hosp = null;
+        if (!one && j.elements[0] && (j.elements[0].tags || {}).toilets === 'yes') { var e = j.elements[0], la = e.lat != null ? e.lat : e.center && e.center.lat, lo = e.lon != null ? e.lon : e.center && e.center.lon; if (la != null) one = hosp = { id: e.type[0] + e.id, type: e.type, n: e.id, lat: la, lon: lo, tags: e.tags, t: 'wc' }; } /* banheiro dentro de outro local (shopping, bar): o aplicativo compartilha o local, então o link precisa abrir */
         if (my !== seq) return; /* a pessoa já pediu outra coisa */
         if (!one) { await abrir(SALVADOR); if (seq === my + 1) estado.textContent = T.pnao + ' ' + estado.textContent; return; } /* o aviso fica; o mapa abre na cidade padrão */
         map.setView([one.lat, one.lon], 18); var d = 0.012;
-        abrir({ id: null, name: one.tags.name || T[one.t], bbox: [one.lon - d, one.lat - d, one.lon + d, one.lat + d] }, one.id);
+        abrir({ id: null, name: one.tags.name || T[one.t], bbox: [one.lon - d, one.lat - d, one.lon + d, one.lat + d] }, one.id, false, false, hosp);
       } catch (e) { if (my === seq) estado.textContent = T.falhou; }
     })(); return true; }
   window.addEventListener('hashchange', ponto);
