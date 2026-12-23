@@ -184,3 +184,6 @@ footer .ia{margin-top:10px}
 .bairrolab{position:absolute;left:0;top:0;transform:translate(-50%,-50%);width:max-content;background:rgba(255,255,255,.95);border-radius:8px;padding:2px 7px;font:600 10px/1.25 Inter,system-ui,sans-serif;max-width:110px;overflow:hidden;text-overflow:ellipsis;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.2);white-space:nowrap;color:#111}
 .bairrolab b{display:block;font:800 13px/1.2 Outfit,Inter,system-ui,sans-serif}.bairrolab.zero b{color:#C2410C}
 #como-ler,#busca{scroll-margin-top:84px}
+#mapa.cheio{position:fixed!important;inset:0;height:100%!important;width:100%;z-index:3000;border-radius:0;border:0}
+html.mapa-cheio{overflow:hidden}
+#mapa .cheia{display:flex;align-items:center;justify-content:center;color:#0B1220}

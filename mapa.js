@@ -27,6 +27,15 @@
   fetch(MAP_BASE + '/mapas.json').then(function (r) { return r.json(); }).then(function (f) { if (f && f.brasil && f.mundo) FILES = f; }).catch(function () {}).then(fundo);
   map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a> | <a href="https://protomaps.com" target="_blank" rel="noopener">Protomaps</a>');
   map.createPane('bairros').style.zIndex = 350; var rB = L.canvas({ pane: 'bairros' });
+  /* botão de tela cheia, logo abaixo do zoom: o mapa ocupa a janela inteira; Esc ou o mesmo botão voltam */
+  var Cheia = L.Control.extend({ options: { position: 'topleft' }, onAdd: function () {
+    var c = L.DomUtil.create('div', 'leaflet-bar'), b = L.DomUtil.create('a', 'cheia', c); b.href = '#'; b.setAttribute('role', 'button'); b.setAttribute('aria-pressed', 'false'); b.title = T.cheia; b.setAttribute('aria-label', T.cheia);
+    b.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+    var troca = function (on) { var m = $('mapa'); m.classList.toggle('cheio', on); document.documentElement.classList.toggle('mapa-cheio', on); b.setAttribute('aria-pressed', String(on)); b.title = on ? T.sair : T.cheia; b.setAttribute('aria-label', b.title); setTimeout(function () { map.invalidateSize(); }, 60); };
+    L.DomEvent.on(b, 'click', function (e) { L.DomEvent.preventDefault(e); L.DomEvent.stopPropagation(e); troca(!$('mapa').classList.contains('cheio')); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('mapa').classList.contains('cheio')) { troca(false); b.focus(); } });
+    return c; } });
+  map.addControl(new Cheia());
   var lyB = L.layerGroup().addTo(map), lyL = L.layerGroup().addTo(map), lyP = L.layerGroup().addTo(map);
 
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
