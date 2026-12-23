@@ -324,5 +324,6 @@
  "Os contornos de estados e países são simplificados para o mapa abrir rápido e podem não acompanhar exatamente a divisa real. A contagem não depende do desenho: usa os limites da própria fonte dos dados, então nenhum equipamento fica de fora por causa do contorno.": "Les contours des États et des pays sont simplifiés pour que la carte s'ouvre vite et peuvent ne pas suivre exactement la limite réelle. Le décompte ne dépend pas du dessin : il utilise les limites de la source des données elle-même, donc aucun équipement n'est exclu à cause du contour.",
  "Alguns países vizinhos vêm juntos na fonte e aparecem numa linha só. Os territórios em cinza não têm total próprio.": "Certains pays voisins sont regroupés dans la source et apparaissent sur une seule ligne. Les territoires en gris n'ont pas de total propre.",
  "Nas tabelas, toque no título de uma coluna para ordenar por ela.": "Dans les tableaux, touchez le titre d'une colonne pour trier selon celle-ci.",
- "Ordenar por": "Trier par"
+ "Ordenar por": "Trier par",
+ "Veja no navegador o que já está mapeado no OpenStreetMap. No Brasil, os pontos são atualizados uma vez por dia. No mundo, os totais de cada país são atualizados uma vez por mês. O botão Atualizar pontos busca os dados do momento.": "Voyez dans votre navigateur ce qui est déjà cartographié dans OpenStreetMap. Au Brésil, les points sont mis à jour une fois par jour. Dans le monde, les totaux de chaque pays sont mis à jour une fois par mois. Le bouton Actualiser les points récupère les données du moment."
 }

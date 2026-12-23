@@ -324,5 +324,6 @@
  "Os contornos de estados e países são simplificados para o mapa abrir rápido e podem não acompanhar exatamente a divisa real. A contagem não depende do desenho: usa os limites da própria fonte dos dados, então nenhum equipamento fica de fora por causa do contorno.": "The outlines of states and countries are simplified so the map opens quickly, and they may not follow the real border exactly. The count does not depend on the drawing: it uses the boundaries of the data source itself, so no facility is left out because of the outline.",
  "Alguns países vizinhos vêm juntos na fonte e aparecem numa linha só. Os territórios em cinza não têm total próprio.": "Some neighboring countries come together in the source and appear in a single row. Territories in gray have no total of their own.",
  "Nas tabelas, toque no título de uma coluna para ordenar por ela.": "In the tables, tap a column title to sort by it.",
- "Ordenar por": "Sort by"
+ "Ordenar por": "Sort by",
+ "Veja no navegador o que já está mapeado no OpenStreetMap. No Brasil, os pontos são atualizados uma vez por dia. No mundo, os totais de cada país são atualizados uma vez por mês. O botão Atualizar pontos busca os dados do momento.": "See in your browser what is already mapped on OpenStreetMap. In Brazil, the points are updated once a day. Worldwide, each country's totals are updated once a month. The Refresh points button fetches the data of the moment."
 }
