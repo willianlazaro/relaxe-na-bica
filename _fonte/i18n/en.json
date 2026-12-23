@@ -328,12 +328,12 @@
  "Voltar para a escolha da localidade": "Back to choosing the place",
  "Na busca por município, o mapa e a contagem valem para o contorno do município no OpenStreetMap. Pontos dos municípios vizinhos não entram.": "When you search by municipality, the map and the count cover the municipality's outline in OpenStreetMap. Points in neighboring municipalities are not included.",
  "Numa cidade com bairros, de longe o mapa mostra os bairros, com o nome e a quantidade de equipamentos. Ao aproximar, mostra os pontos.": "In a city with neighborhoods, from afar the map shows the neighborhoods, with the name and the number of facilities. When you zoom in, it shows the points.",
- "Este site usa o Google Analytics para contar as visitas e saber quais páginas são mais usadas. Isso só acontece se você aceitar.": "This website uses Google Analytics to count visits and learn which pages are used the most. This only happens if you accept.",
  "Recusar": "Decline",
  "Aceitar": "Accept",
  "Preferências de cookies": "Cookie preferences",
  "Aviso de cookies": "Cookie notice",
  "23 de dezembro de 2026": "December 23, 2026",
  "O site passou a contar as visitas com o Google Analytics, só para quem aceita no aviso de cookies.": "The website now counts visits with Google Analytics, only for those who accept in the cookie notice.",
- "A Política de Privacidade foi atualizada para explicar essa medição.": "The Privacy Policy was updated to explain this measurement."
+ "A Política de Privacidade foi atualizada para explicar essa medição.": "The Privacy Policy was updated to explain this measurement.",
+ "Este site usa cookies do Google Analytics para contar os acessos, só se você aceitar.": "This website uses Google Analytics cookies to count visits, only if you accept."
 }

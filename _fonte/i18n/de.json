@@ -328,12 +328,12 @@
  "Voltar para a escolha da localidade": "Zurück zur Ortsauswahl",
  "Na busca por município, o mapa e a contagem valem para o contorno do município no OpenStreetMap. Pontos dos municípios vizinhos não entram.": "Bei der Suche nach Gemeinde gelten Karte und Zählung für den Umriss der Gemeinde in OpenStreetMap. Punkte der Nachbargemeinden zählen nicht mit.",
  "Numa cidade com bairros, de longe o mapa mostra os bairros, com o nome e a quantidade de equipamentos. Ao aproximar, mostra os pontos.": "In einer Stadt mit Stadtteilen zeigt die Karte von Weitem die Stadtteile mit Namen und Anzahl der Einrichtungen. Beim Heranzoomen zeigt sie die Punkte.",
- "Este site usa o Google Analytics para contar as visitas e saber quais páginas são mais usadas. Isso só acontece se você aceitar.": "Diese Website verwendet Google Analytics, um Besuche zu zählen und zu erfahren, welche Seiten am meisten genutzt werden. Das geschieht nur, wenn du zustimmst.",
  "Recusar": "Ablehnen",
  "Aceitar": "Zustimmen",
  "Preferências de cookies": "Cookie-Einstellungen",
  "Aviso de cookies": "Cookie-Hinweis",
  "23 de dezembro de 2026": "23. Dezember 2026",
  "O site passou a contar as visitas com o Google Analytics, só para quem aceita no aviso de cookies.": "Die Website zählt jetzt Besuche mit Google Analytics, nur bei Personen, die im Cookie-Hinweis zustimmen.",
- "A Política de Privacidade foi atualizada para explicar essa medição.": "Die Datenschutzerklärung wurde aktualisiert, um diese Messung zu erklären."
+ "A Política de Privacidade foi atualizada para explicar essa medição.": "Die Datenschutzerklärung wurde aktualisiert, um diese Messung zu erklären.",
+ "Este site usa cookies do Google Analytics para contar os acessos, só se você aceitar.": "Diese Website verwendet Cookies von Google Analytics, um Besuche zu zählen, nur wenn du zustimmst."
 }
