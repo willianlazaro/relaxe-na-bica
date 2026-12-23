@@ -199,7 +199,7 @@ Os serviços do item 4 usam servidores fora do Brasil, principalmente na Europa 
 - **No celular:** até você apagar os dados do aplicativo ou desinstalar. Sair da conta apaga a chave de acesso e os dados da conta. O backup do Android está desligado para este aplicativo: os dados não vão para a nuvem.
 - **No OpenStreetMap:** edições e avisos ficam no histórico público, de forma permanente, sob as regras daquele projeto.
 - **E-mails de contato:** até 12 meses depois do último contato.
-- **Medição de visitas ao site:** os dados de cada visita ficam no Google Analytics por 2 meses. Depois, restam só os totais, sem identificação. Os cookies de medição duram até 2 anos no seu navegador, ou até você recusar ou apagá-los.
+- **Medição de visitas ao site:** os dados de cada visita ficam no Google Analytics por 14 meses. Depois, restam só os totais, sem identificação. Os cookies de medição duram até 2 anos no seu navegador, ou até você recusar ou apagá-los.
 
 ## 8. Seus direitos (LGPD, art. 18)
 
