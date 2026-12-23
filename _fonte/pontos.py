@@ -6,7 +6,7 @@ import json, os, re, sys, time, unicodedata, urllib.parse, urllib.request, datet
 
 UFS = 'ac al am ap ba ce df es go ma mg ms mt pa pb pe pi pr rj rn ro rr rs sc se sp to'.split()
 SERVIDORES = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass.kumi.systems/api/interpreter']
-CHAVES = ['name', 'amenity', 'man_made', 'natural', 'disused:amenity', 'disused:man_made', 'disused:natural', 'fee', 'opening_hours', 'wheelchair', 'access']
+CHAVES = ['name', 'amenity', 'man_made', 'natural', 'disused:amenity', 'disused:man_made', 'disused:natural', 'fee', 'opening_hours', 'wheelchair', 'access', 'toilets', 'shop', 'public_transport', 'railway', 'aeroway']
 AGENTE = {'User-Agent': 'RelaxeNaBica-espelho/1.0 (https://relaxenabica.com.br; contato@relaxenabica.com.br)'}
 
 def consulta(uf):
@@ -14,7 +14,10 @@ def consulta(uf):
             'nwr["amenity"~"^(toilets|drinking_water|shower|water_point|watering_place)$"](area.a);'
             'nwr["man_made"="water_tap"](area.a);nwr["natural"="spring"](area.a);'
             'nwr["disused:amenity"~"^(toilets|drinking_water|shower|water_point|watering_place)$"](area.a);'
-            'nwr["disused:man_made"="water_tap"](area.a);nwr["disused:natural"="spring"](area.a););out center;') % uf.upper()
+            'nwr["disused:man_made"="water_tap"](area.a);nwr["disused:natural"="spring"](area.a);'
+            # banheiro confirmado dentro de outro lugar (shopping, rodoviária, estação, terminal): o aplicativo mostra, o site também
+            'nwr["toilets"="yes"]["shop"="mall"](area.a);nwr["toilets"="yes"]["amenity"="bus_station"](area.a);nwr["toilets"="yes"]["public_transport"="station"](area.a);'
+            'nwr["toilets"="yes"]["railway"="station"](area.a);nwr["toilets"="yes"]["aeroway"="terminal"](area.a););out center;') % uf.upper()
 
 def overpass(q):
     erro = None
@@ -90,7 +93,11 @@ def tipo(t):
     if g('man_made') == 'water_tap' or g('amenity') == 'water_point': return 'tp'
     if g('amenity') == 'watering_place': return 'an'
     if g('natural') == 'spring': return 'ft'
+    if hospeda(t): return 'wc'
     return None
+def hospeda(t):
+    # lugar que tem banheiro confirmado dentro dele; a marcação de acesso é do lugar, não do banheiro
+    return t.get('toilets') == 'yes' and (t.get('shop') == 'mall' or t.get('amenity') == 'bus_station' or t.get('public_transport') == 'station' or t.get('railway') == 'station' or t.get('aeroway') == 'terminal')
 
 def totais():
     # total de cada estado por tipo, com as mesmas regras do mapa do site: só o que está em uso e não é privado nem sem acesso.
@@ -103,7 +110,7 @@ def totais():
         for e in lista:
             t = e[3] if len(e) > 3 and e[3] else {}
             k = tipo(t)
-            if not k or t.get('access') in ('private', 'no'): continue
+            if not k or (t.get('access') in ('private', 'no') and not (hospeda(t) and t.get('amenity') != 'toilets')): continue
             if t.get('disused:amenity') or t.get('disused:man_made') or t.get('disused:natural'): continue
             c[k] += 1; c['tot'] += 1
         out[uf] = c
