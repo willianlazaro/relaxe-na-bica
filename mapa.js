@@ -7,7 +7,7 @@
   var LANG = document.documentElement.lang || 'pt-BR';
   var $ = function (i) { return document.getElementById(i); };
   var COLOR = { wc: '#7C3AED', dw: '#0284C7', sh: '#0D9488', tp: '#DB2777', an: '#C2570A', ft: '#4D7C0F' };
-  var OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
+  var OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
   var SALVADOR = { id: 'ba-salvador', name: 'Salvador, BA', bbox: [-38.6575, -13.0174, -38.3043, -12.7423], br: true, uf: 'ba' };
   var estado = $('estado'), pts = [], bairros = null, sortK = 'n', sortD = 1, seq = 0;
 
@@ -57,7 +57,7 @@
     for (var round = 0; round < 3; round++) {
       if (round) await new Promise(function (ok) { setTimeout(ok, 5000 * round); });
       for (var i = 0; i < OVERPASS.length; i++) {
-        try { var r = await fetch(OVERPASS[i], { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' } }); if (r.ok) { var j = await r.json(); if (j && j.elements && !(j.remark && /timed out|runtime error|out of memory|error/i.test(j.remark))) return j; } err = r.status; /* resposta com aviso de erro ou de tempo esgotado pode estar pela metade */ } catch (e) { err = e; }
+        try { var r = await fetch(OVERPASS[i], { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' } }); if (r.ok) { var j = await r.json(); var base = Date.parse((j && j.osm3s || {}).timestamp_osm_base || ''); if (j && j.elements && !(j.remark && /timed out|runtime error|out of memory|error/i.test(j.remark)) && !(base && Date.now() - base > 24 * 36e5)) return j; /* servidor com dados de mais de um dia atrás vale como falha, igual ao aplicativo */ } err = r.status; /* resposta com aviso de erro ou de tempo esgotado pode estar pela metade */ } catch (e) { err = e; }
       }
     }
     throw new Error('overpass ' + err);
@@ -90,8 +90,10 @@
   /* pinos iguais aos do aplicativo; pontos muito próximos viram um pino só, com a quantidade */
   function pin(p, n) { if (n > 1) return '<div class="pinw grupo"><div class="b"></div><span class="qt"' + (n > 999 ? ' style="font-size:10px;top:8px"' : '') + '>' + (n > 999 ? num(n / 1000, n > 9999 ? 0 : 1) + 'k' : n) + '</span></div>'; /* grupo: símbolo neutro com a quantidade, porque pode ter tipos diferentes */
     return '<div class="pinw"><div class="b" style="background:' + (fora(p.tags) ? '#9CA3AF' : COLOR[p.t]) + '"></div><svg class="ic"><use href="#' + p.t + '"/></svg></div>'; }
+  /* A mesma regra de zoom do aplicativo: numa cidade com bairros, de longe (zoom abaixo de 15) o mapa mostra os bairros pintados, com nome e quantidade, e nenhum pino; de perto mostra só os pinos. Cidade sem bairros mostra os pinos sempre. */
+  function deLonge() { return !!(bairros && bairros.length && !rotG && map.getZoom() < 15); }
   function draw() {
-    lyP.clearLayers(); var z = map.getZoom(), cell = 38, groups = {};
+    lyP.clearLayers(); if (deLonge()) return; var z = map.getZoom(), cell = 38, groups = {};
     pts.forEach(function (p) { var q = map.project([p.lat, p.lon], z), k = Math.floor(q.x / cell) + ':' + Math.floor(q.y / cell); (groups[k] = groups[k] || []).push(p); });
     Object.keys(groups).forEach(function (k) {
       var g = groups[k], p = g[0], one = g.length === 1 || z >= 19;
@@ -104,7 +106,7 @@
     if (focoId) { var f = pts.filter(function (x) { return x.id === focoId; })[0]; if (f && f.mk) f.mk.openPopup(); }
   }
   var focoId = null; // ponto aberto por link: o balão fica aberto até a pessoa mexer no mapa
-  map.on('zoomend', function () { if (pts.length) draw(); });
+  map.on('zoomend', function () { draw(); if (bairros) pinta(); });
   $('mapa').addEventListener('pointerdown', function () { focoId = null; });
 
   /* ----- geometria dos bairros ----- */
@@ -149,13 +151,13 @@
     document.querySelectorAll('#tab thead th').forEach(function (th) { var k = th.querySelector('button').getAttribute('data-s'); if (k === sortK) th.setAttribute('aria-sort', sortD > 0 ? 'ascending' : 'descending'); else th.removeAttribute('aria-sort'); });
   }
   function pinta() { // bairros como no aplicativo: azul onde há equipamento, laranja onde não há, e o nome com a quantidade
-    lyB.clearLayers(); lyL.clearLayers(); lyL.clearLayers(); if (!bairros) return;
+    lyB.clearLayers(); lyL.clearLayers(); if (!bairros || !deLonge()) return;
     bairros.forEach(function (b) { var n = b.tot; L.polygon(b.polys.map(function (p) { return p.map(function (r) { return r.map(function (c) { return [c[1], c[0]]; }); }); }), { color: n ? '#2563EB' : '#C2410C', weight: 1, fillOpacity: n ? 0.06 : 0.16, fillColor: n ? '#2563EB' : '#F97316', interactive: false, pane: 'bairros', renderer: rB }).addTo(lyB); });
     rotulos();
   }
   function rotulos() { // aparecem a partir do zoom 13; os bairros maiores ganham o rótulo quando não cabe tudo
     if (rotG) return rotulosG();
-    lyL.clearLayers(); if (!bairros || map.getZoom() < 13) return;
+    lyL.clearLayers(); if (!bairros || !deLonge() || map.getZoom() < 13) return;
     var vb = map.getBounds(), sz = map.getSize(), boxes = [];
     bairros.slice().sort(function (a, b) { return b.a - a.a; }).forEach(function (b) {
       if (!vb.contains(b.lp)) return; var pt = map.latLngToContainerPoint(b.lp), w = Math.min(110, b.n.length * 6.2 + 14), h = 34, bx = [pt.x - w / 2 - 3, pt.y - h / 2 - 3, pt.x + w / 2 + 3, pt.y + h / 2 + 3];
@@ -205,7 +207,7 @@
     if (bs === 'erro') { $('falhab').hidden = false; return; } /* falha de leitura não é falta de cobertura */
     if (!bs) { var cont = false; if (city.geo && /Polygon/.test(city.geo.type)) { try { var rg = rings(city.geo), tem = pts.some(function (p) { return !fora(p.tags) && inGeom(p.lon, p.lat, rg); }); L.geoJSON(city.geo, { style: { color: tem ? '#2563EB' : '#C2410C', weight: 1.5, fillOpacity: tem ? 0.06 : 0.16, fillColor: tem ? '#2563EB' : '#F97316' }, interactive: false, pane: 'bairros' }).addTo(lyB); cont = true; } catch (e) {} } /* sem bairros no IBGE: o município inteiro vale como área, com a mesma regra de cor dos bairros */ if (city.br) estado.textContent += ' · ' + (cont ? T.semp : T.semp2); /* a observação vai na linha de estado, junto da data */ return; }
     bairros = bs; $('painel').hidden = false;
-    indicadores(); var tw = 0, td = 0; bairros.forEach(function (b) { tw += b.wc; td += b.dw; }); $('resumo').textContent = city.name + ' · ' + num(bairros.length) + ' ' + T.bairros + ' · ' + num(tw) + ' ' + T.banheiros + ' · ' + num(td) + ' ' + T.bebedouros; tabela(); pinta();
+    indicadores(); var tw = 0, td = 0; bairros.forEach(function (b) { tw += b.wc; td += b.dw; }); $('resumo').textContent = city.name + ' · ' + num(bairros.length) + ' ' + T.bairros + ' · ' + num(tw) + ' ' + T.banheiros + ' · ' + num(td) + ' ' + T.bebedouros; tabela(); pinta(); draw(); /* com os bairros carregados, vale a regra de zoom: de longe, os pinos saem */
   }
   function nomToCity(j) { var a = j.address || {}; var nm = a.city || a.town || a.municipality || a.village || j.name; var uf = (a['ISO3166-2-lvl4'] || '').split('-')[1] || ''; var bb = j.boundingbox; if (!bb || !nm) return null; var br = a.country_code === 'br'; return { uf: br && uf ? uf.toLowerCase() : null, id: br ? (uf + '-' + nm).toLowerCase().normalize('NFD').replace(/[^a-z0-9-]/g, '') : null, name: nm + (br && uf ? ', ' + uf : (a.state ? ', ' + a.state : '') + (a.country ? ', ' + a.country : '')), bbox: [+bb[2], +bb[0], +bb[3], +bb[1]], br: br, geo: j.geojson || null }; }
 
