@@ -146,6 +146,8 @@ Si vous acceptez, Google Analytics enregistre des cookies de mesure dans votre n
 
 Vous pouvez changer d'avis à tout moment dans **Préférences de cookies**, en bas du site. Quand vous refusez, le site efface les cookies de mesure.
 
+Le site est enregistré dans Google Search Console et Bing Webmaster Tools, qui montrent au projet comment le site apparaît dans les recherches. Ces services ne placent rien sur le site et ne reçoivent aucune donnée des personnes qui le visitent.
+
 ## 4. Avec qui les données sont partagées
 
 Comme pour tout accès à internet, chaque service ci-dessous reçoit l'**adresse IP** de votre appareil.

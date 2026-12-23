@@ -146,6 +146,8 @@ If you accept, Google Analytics stores measurement cookies in your browser and r
 
 You can change your mind at any time in **Cookie preferences**, in the website footer. When you decline, the website deletes the measurement cookies.
 
+The website is registered with Google Search Console and Bing Webmaster Tools, which show the project how the website appears in searches. These services place nothing on the website and receive no data from its visitors.
+
 ## 4. With whom data is shared
 
 As with any internet access, each service below receives the **IP address** of your device.

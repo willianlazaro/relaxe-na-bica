@@ -146,6 +146,8 @@ Si aceptas, Google Analytics guarda cookies de medición en tu navegador y recib
 
 Puedes cambiar de opinión en cualquier momento en **Preferencias de cookies**, en el pie del sitio. Al rechazar, el sitio borra las cookies de medición.
 
+El sitio está registrado en Google Search Console y en Bing Webmaster Tools, que muestran al proyecto cómo aparece el sitio en las búsquedas. Estos servicios no colocan nada en el sitio y no reciben datos de quien lo visita.
+
 ## 4. Con quién se comparten los datos
 
 Como en cualquier acceso a internet, cada servicio de abajo recibe la **dirección IP** de tu dispositivo.

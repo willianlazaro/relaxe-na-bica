@@ -146,6 +146,8 @@ Wenn du zustimmst, speichert Google Analytics Mess-Cookies in deinem Browser und
 
 Du kannst deine Entscheidung jederzeit unter **Cookie-Einstellungen** im Fußbereich der Website ändern. Wenn du ablehnst, löscht die Website die Mess-Cookies.
 
+Die Website ist bei der Google Search Console und den Bing Webmaster Tools registriert, die dem Projekt zeigen, wie die Website in der Suche erscheint. Diese Dienste platzieren nichts auf der Website und erhalten keine Daten ihrer Besucherinnen und Besucher.
+
 ## 4. Mit wem die Daten geteilt werden
 
 Wie bei jedem Internetzugriff erhält jeder der folgenden Dienste die **IP-Adresse** deines Geräts.
