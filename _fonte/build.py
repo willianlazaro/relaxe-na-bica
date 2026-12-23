@@ -1,7 +1,7 @@
 # Gera o site do Relaxe na Bica: páginas em português a partir de corpo.html, paginas/*.html e dos documentos
 # legais, e as versões em inglês, espanhol, francês e alemão trocando os textos pelos de i18n/xx.json.
 import markdown, re, os, json, html as _html
-E='contato@relaxenabica.com.br'; R='https://github.com/willianlazaro/relaxe-na-bica'; D='22 de dezembro de 2026'
+E='contato@relaxenabica.com.br'; R='https://github.com/willianlazaro/relaxe-na-bica'; D='23 de dezembro de 2026'
 DOCS=os.environ.get('RNB_DOCS',os.path.join(os.path.dirname(os.path.abspath(__file__)),'docs'))
 LANGS=['pt','en','es','fr','de']
 LOC={'pt':('pt-BR','pt_BR'),'en':('en','en_US'),'es':('es','es_ES'),'fr':('fr','fr_FR'),'de':('de','de_DE')}
@@ -32,24 +32,29 @@ HEAD='''<!DOCTYPE html>
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-<header class="topo"><div class="w"><a class="marca" href="/"><img src="/icone.svg" width="32" height="32" alt="Ícone do aplicativo Relaxe na Bica">Relaxe na Bica</a>
+{ck}<header class="topo"><div class="w"><a class="marca" href="/"><img src="/icone.svg" width="32" height="32" alt="Ícone do aplicativo Relaxe na Bica">Relaxe na Bica</a>
 <nav class="larga" aria-label="Principal">'''+NAV+'''{idi}</nav>
 <div class="acoes"><a class="aces" href="/acessibilidade.html" aria-label="Acessibilidade">'''+ICO_ACES+'''</a>
 <details class="menu"><summary aria-label="Abrir o menu"><span></span><span></span><span></span></summary><nav aria-label="Principal, no celular">'''+NAV+'''{idi}</nav></details></div></div></header>
 '''
+CK='''<div id="ck" class="ck" role="region" aria-label="Aviso de cookies" tabindex="-1" hidden><div class="w"><p>Este site usa o Google Analytics para contar as visitas e saber quais páginas são mais usadas. Isso só acontece se você aceitar. <a href="/privacidade.html">Política de Privacidade</a></p><div class="ck-b"><button type="button" id="ck-nao">Recusar</button><button type="button" id="ck-sim">Aceitar</button></div></div></div>
+'''
 def _fl(href,txt): return f'<a href="{href}" target="_blank" rel="noopener">{txt}</a>'
+PREF='<p><button type="button" id="ck-pref" class="ck-pref">Preferências de cookies</button></p>\n'
 FOOT='''<footer><div class="w">
 <nav aria-label="Rodapé">'''+_fl('/mapa.html','Mapa')+_fl('/mapas.html','Mapas para imprimir')+''.join(_fl(f'/{s}.html',t) for s,t,_ in PAG)+_fl('/privacidade.html','Política de Privacidade')+_fl('/termos.html','Termos de Uso')+_fl(R,'Código-fonte')+_fl('mailto:'+E,E)+'''</nav>
 <p>Dados do mapa © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores do OpenStreetMap</a>, licença ODbL. Limites de bairros: IBGE, Censo 2022.</p>
 <p>O Relaxe na Bica não tem vínculo com o OpenStreetMap, com o IBGE nem com órgãos públicos.</p>
-</div></footer>
+@@PREF@@</div></footer>
+<script src="/medicao.js" defer></script>
 <script>document.querySelectorAll("details.menu nav a").forEach(function(a){a.addEventListener("click",function(){a.closest("details").removeAttribute("open")})})</script>
 </body>
 </html>'''
+FOOT=FOOT.replace('@@PREF@@',PREF)
 def url(l,u): return ('' if l=='pt' else l+'/')+u
 def alts(u): return ''.join(f'<link rel="alternate" hreflang="{"pt-BR" if l=="pt" else l}" href="https://relaxenabica.com.br/{url(l,u)}">' for l in LANGS)+f'<link rel="alternate" hreflang="x-default" href="https://relaxenabica.com.br/{u}">'
 def idi(u,cur='pt',rot='Idioma'): return f'<span class="idiomas notranslate" translate="no" role="group" aria-label="{rot}">'+''.join(f'<a href="/{url(l,u)}" lang="{l}" hreflang="{l}"'+(' aria-current="true"' if l==cur else '')+f'>{l.upper()}</a>' for l in LANGS)+'</span>'
-def page(t,d,u,body,multi=True): return HEAD.format(t=t,d=d,u=u,alt=alts(u) if multi else '',idi='@@IDI@@' if multi else '')+body+FOOT
+def page(t,d,u,body,multi=True): return HEAD.format(t=t,d=d,u=u,alt=alts(u) if multi else '',idi='@@IDI@@' if multi else '',ck=CK if multi else '')+body+(FOOT if multi else FOOT.replace(PREF,''))
 def tabelas(h):  # tabela larga rola para o lado, também pelo teclado
     n=[0]
     def f(m): n[0]+=1; return f'<div class="rolagem" tabindex="0" role="region" aria-label="Tabela {n[0]}"><table>'
@@ -88,7 +93,7 @@ guarda('',(page('Relaxe na Bica · banheiros e bebedouros públicos no mapa','Ap
 # O navegador guarda site.css e mapa.js por alguns minutos. Com a versão no endereço (os 8 primeiros caracteres do resumo do arquivo),
 # toda mudança nesses arquivos muda o endereço, e ninguém recebe página nova com estilo ou script antigo.
 def _v(arq): return __import__('hashlib').sha1(open(arq,'rb').read()).hexdigest()[:8]
-def versao(h): return h.replace('href="/site.css"','href="/site.css?v='+_v('site.css')+'"').replace('src="/mapa.js"','src="/mapa.js?v='+_v('mapa.js')+'"')
+def versao(h): return h.replace('href="/site.css"','href="/site.css?v='+_v('site.css')+'"').replace('src="/mapa.js"','src="/mapa.js?v='+_v('mapa.js')+'"').replace('src="/medicao.js"','src="/medicao.js?v='+_v('medicao.js')+'"')
 NAOTRAD={'SANTANA, Willian Lázaro Alves Muniz de.',': mapeamento comunitário de banheiros, bebedouros e outros equipamentos públicos de água e saneamento. Versão 1.0. Salvador, 2026. Aplicativo para Android. Disponível em: https://github.com/willianlazaro/relaxe-na-bica. Acesso em: 22 dez. 2026.','Dados © colaboradores do OpenStreetMap, sob licença ODbL. Extraídos em 22/12/2026.','CARVALHO, Daniela da Silva.','Banheiros públicos em Salvador',': acessibilidade e direitos à água e ao saneamento. 2026. Trabalho de Conclusão de Curso (Bacharelado em Engenharia Sanitária e Ambiental), Escola Politécnica, Universidade Federal da Bahia, Salvador, 2026. Disponível em:','drive.google.com/file/d/1Gwn81-8K4nWpYJaAbJA_zg-XZs-PHlFA','Relaxe na Bica','OpenStreetMap','Google Play','App Store',E,'GitHub','#RelaxeNaBica','404'}
 NAOTRAD|={'https://drive.google.com/file/d/1Gwn81-8K4nWpYJaAbJA_zg-XZs-PHlFA','. Acesso em: 22 dez. 2026.','OPENSTREETMAP.','Dados geográficos de Salvador, BA','. © colaboradores do OpenStreetMap, sob licença ODbL. [S. l.]: OpenStreetMap Foundation, 2026. Disponível em:','https://www.openstreetmap.org',': mapeamento comunitário de banheiros, bebedouros e outros equipamentos públicos de água e saneamento. Versão 1.0. Salvador, 2026. Aplicativo para Android. Disponível em:','https://github.com/willianlazaro/relaxe-na-bica'} # referências ABNT ficam em português
 NAOTRAD|={'. Acesso em:','22 dez. 2026','OPENSTREETMAP (OSM).','Dados geográficos de [local do estudo]','. © colaboradores do OpenStreetMap, sob licença ODbL. [S. l.]: OpenStreetMap Foundation,','. Disponível em:'}
