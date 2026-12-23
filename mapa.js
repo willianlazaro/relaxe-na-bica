@@ -167,7 +167,21 @@
   map.on('moveend', rotulos);
 
   var atual = null;
-  async function abrir(city, foco, manter, vivo) { var extra = city.extra;
+  /* O município vale pelo contorno dele, não pelo retângulo em volta: ponto do município vizinho não entra no mapa nem na contagem.
+     O contorno vem do OpenStreetMap (Nominatim) e fica guardado no navegador, para não ser pedido de novo a cada visita.
+     Se não der para obter (sem resposta, ou lugar que não tem contorno no mapa), vale o retângulo, como antes. */
+  var GEOS = {};
+  function poligono(g) { return g && /Polygon/.test(g.type) ? g : null; }
+  async function contorno(city) {
+    if (poligono(city.geo)) return city.geo; if (!city.id) return null; if (GEOS[city.id]) return (city.geo = GEOS[city.id]);
+    try { var c = JSON.parse(localStorage.getItem('geo_' + city.id) || 'null'); if (c && Date.now() - c.t < 30 * 864e5 && poligono(c.g)) return (city.geo = GEOS[city.id] = c.g); } catch (e) {}
+    try { var r = await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&polygon_geojson=1&polygon_threshold=0.0001&limit=5&featuretype=city&accept-language=' + encodeURIComponent(LANG) + '&q=' + encodeURIComponent(city.name)); if (!r.ok) return null;
+      var a = (await r.json()).map(nomToCity).filter(function (c) { return c && c.id === city.id && poligono(c.geo); })[0]; if (!a) return null;
+      city.geo = GEOS[city.id] = a.geo; try { localStorage.setItem('geo_' + city.id, JSON.stringify({ t: Date.now(), g: a.geo })); } catch (e) {} return a.geo;
+    } catch (e) { return null; }
+  }
+  function soDentro(lista, g) { if (!poligono(g)) return lista; var rg = rings(g); return lista.filter(function (p) { return inGeom(p.lon, p.lat, rg); }); }
+  async function abrir(city, foco, manter, vivo) { var extra = city.extra, gp = contorno(city);
     atual = city; $('atualizar').hidden = true;
     $('painel2').hidden = true; $('falhag').hidden = true; rotG = null; LEG.hidden = false;
     var my = ++seq; estado.textContent = T.carregando; $('falhab').hidden = true;
@@ -180,8 +194,8 @@
       try { novos = parse(await overpass(queryBBox(city.bbox))); }
       catch (e) { if (my !== seq) return; estado.textContent = T.falhou; $('atualizar').hidden = false; if (!manter) { pts = []; bairros = null; draw(); lyB.clearLayers(); lyL.clearLayers(); $('painel').hidden = true; } /* falhou ao trocar de cidade: não deixa na tela os pontos da cidade anterior */ return; }
     }
-    if (my !== seq) return; /* chegou depois de outra busca: não mexe em nada */
-    pts = novos; if (extra && !pts.some(function (x) { return x.id === extra.id; })) pts.push(extra); /* ponto do link que a busca da área não traz */ bairros = null; lyB.clearLayers(); lyL.clearLayers(); $('painel').hidden = true;
+    var geoC = await gp; if (my !== seq) return; /* chegou depois de outra busca: não mexe em nada */
+    pts = soDentro(novos, geoC); if (extra && !pts.some(function (x) { return x.id === extra.id; })) pts.push(extra); /* ponto do link que a busca da área não traz */ bairros = null; lyB.clearLayers(); lyL.clearLayers(); $('painel').hidden = true;
     draw(); $('atualizar').hidden = false; estado.textContent = city.name + ' · ' + num(pts.length) + ' ' + T.pontos + dia;
     if (foco) { var p = pts.filter(function (x) { return x.id === foco; })[0]; if (p) { focoId = p.id; map.setView([p.lat, p.lon], 19, { animate: false }); draw(); } }
     if (!city.id) return;
@@ -199,7 +213,7 @@
   $('busca').addEventListener('submit', async function (ev) {
     ev.preventDefault(); var q = $('q').value.trim(); if (!q) { soltaPonto(); if ($('se').value) return verEstado($('se').value); if ($('sr').value) return verRegiao($('sr').value); var pa = $('sp').value; return !pa ? verMundo() : pa === 'BR' ? verBrasil() : verPais(pa); } /* sem município: vale o estado, depois a região, depois o país */ $('se').value = ''; $('sr').value = ''; $('sp').value = ''; var minha = ++busca; ++seq; soltaPonto(); var daLista = nomes.indexOf(q) >= 0, alvo = daLista ? q.replace(/^(.*), ([A-Z]{2})$/, function (m, n, u) { return (u + '-' + n).toLowerCase().normalize('NFD').replace(/[^a-z0-9-]/g, ''); }) : null; if (daLista) q += ', Brasil'; var ul = $('res'); ul.hidden = true; ul.textContent = ''; estado.textContent = T.buscando;
     try {
-      var r = await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&polygon_geojson=1&polygon_threshold=0.0005&limit=5&featuretype=city&accept-language=' + encodeURIComponent(LANG) + '&q=' + encodeURIComponent(q)); var list = (await r.json()).map(nomToCity).filter(Boolean); if (minha !== busca) return; /* a pessoa já pediu outra cidade */
+      var r = await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&polygon_geojson=1&polygon_threshold=0.0001&limit=5&featuretype=city&accept-language=' + encodeURIComponent(LANG) + '&q=' + encodeURIComponent(q)); var list = (await r.json()).map(nomToCity).filter(Boolean); if (minha !== busca) return; /* a pessoa já pediu outra cidade */
       var seen = {}; list = list.filter(function (c) { if (seen[c.name]) return false; seen[c.name] = 1; return true; });
       if (alvo) { var certo = list.filter(function (c) { return c.id === alvo; })[0]; if (certo) return abrir(certo); }
       if (!list.length) { estado.textContent = T.nada; return; }
