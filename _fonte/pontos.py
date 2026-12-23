@@ -30,6 +30,11 @@ def overpass(q):
                     j = json.loads(r.read().decode('utf-8'))
                 if isinstance(j.get('elements'), list):
                     if j.get('remark'): raise RuntimeError('resposta interrompida: ' + str(j['remark'])[:80])  # tempo esgotado ou erro: a lista pode estar pela metade
+                    base = (j.get('osm3s') or {}).get('timestamp_osm_base')
+                    if base:  # servidor parado no tempo: dados com mais de um dia de atraso valem como falha
+                        import datetime
+                        t = datetime.datetime.strptime(base[:19], '%Y-%m-%dT%H:%M:%S').replace(tzinfo=datetime.timezone.utc)
+                        if (datetime.datetime.now(datetime.timezone.utc) - t).total_seconds() > 86400: raise RuntimeError('servidor com dados atrasados: ' + base)
                     return j
             except Exception as e:
                 erro = e
