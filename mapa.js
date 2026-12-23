@@ -289,7 +289,7 @@
     } catch (e) { if (my === seq) { estado.textContent = ''; $('falhag').hidden = false; } }
   }
   function cabeGeo(gs) { // ajusta o zoom a um país pelo seu maior pedaço e pelos pedaços próximos: território distante (Guiana Francesa) não encolhe o país na tela; quem cruza a linha de data (Rússia, Fiji) é medido sem dar a volta no mundo
-    var ps = [], x0 = 180, x1 = -180; gs.forEach(function (g) { rings(g).forEach(function (p) { ps.push(p[0]); p[0].forEach(function (c) { if (c[0] < x0) x0 = c[0]; if (c[0] > x1) x1 = c[0]; }); }); }); var vira = x1 - x0 > 180;
+    var ps = [], x0 = 180, x1 = -180; gs.forEach(function (g) { rings(g).forEach(function (p) { ps.push(p[0]); p[0].forEach(function (c) { if (c[0] < x0) x0 = c[0]; if (c[0] > x1) x1 = c[0]; }); }); }); var vira = false; if (x1 - x0 > 180) { var a0 = 540, a1 = -180; ps.forEach(function (r) { r.forEach(function (c) { var x = c[0] < 0 ? c[0] + 360 : c[0]; if (x < a0) a0 = x; if (x > a1) a1 = x; }); }); vira = a1 - a0 < x1 - x0 - 5; /* só vira se assim o país ficar mais estreito; a Antártida dá a volta inteira e fica como está */ }
     var bs = ps.map(function (r) { var b = [180, 90, -180, -90]; r.forEach(function (c) { var x = vira && c[0] < 0 ? c[0] + 360 : c[0]; if (x < b[0]) b[0] = x; if (x > b[2]) b[2] = x; if (c[1] < b[1]) b[1] = c[1]; if (c[1] > b[3]) b[3] = c[1]; }); return b; });
     var m = bs.slice().sort(function (a, b) { return (b[2] - b[0]) * (b[3] - b[1]) - (a[2] - a[0]) * (a[3] - a[1]); })[0], lim = Math.max(8, 1.2 * Math.hypot(m[2] - m[0], m[3] - m[1])), f = m.slice();
     bs.forEach(function (b) { if (Math.hypot((b[0] + b[2]) / 2 - (m[0] + m[2]) / 2, (b[1] + b[3]) / 2 - (m[1] + m[3]) / 2) > lim) return; if (b[0] < f[0]) f[0] = b[0]; if (b[1] < f[1]) f[1] = b[1]; if (b[2] > f[2]) f[2] = b[2]; if (b[3] > f[3]) f[3] = b[3]; });
@@ -307,7 +307,8 @@
   }
   /* a lista de estados vem do arquivo de contornos; escolher num seletor limpa os de cima, para não ficar dúvida sobre o que vale */
   pega('ufs', '/geo/ufs.json').then(function (u) { var se = $('se'); u.ufs.slice().sort(function (a, b) { return a.n.localeCompare(b.n, LANG); }).forEach(function (x) { var o = document.createElement('option'); o.value = x.s; o.textContent = x.n; o.setAttribute('translate', 'no'); se.appendChild(o); }); }).catch(function () {});
-  pega('paises', '/geo/paises.json').then(function (P) { var sp = $('sp'), v = sp.value, ls = []; Object.keys(P.paises).forEach(function (k) { k.split('+').forEach(function (i) { ls.push([i, nomePais(i)]); }); });
+  Promise.all([pega('paises', '/geo/paises.json'), pega('mundo', '/geo/mundo.json').catch(function () { return { paises: [] }; })]).then(function (r) { var P = r[0], sp = $('sp'), v = sp.value, ls = [], tem = {}; Object.keys(P.paises).forEach(function (k) { k.split('+').forEach(function (i) { tem[i] = 1; ls.push([i, nomePais(i)]); }); });
+    r[1].paises.forEach(function (p) { if (p.i && !tem[p.i]) { tem[p.i] = 1; ls.push([p.i, nomePais(p.i)]); } }); // território que está no mapa mas não tem total próprio também entra na lista; a tela dele mostra "sem dados"
     while (sp.options.length > 1) sp.remove(1); ls.sort(function (a, b) { return a[1].localeCompare(b[1], LANG); }).forEach(function (x) { var o = document.createElement('option'); o.value = x[0]; o.textContent = x[1]; sp.appendChild(o); }); sp.value = v; }).catch(function () {});
   /* escolher num seletor já busca, sem precisar do botão; o botão continua valendo */
   function vai() { var f = $('busca'); if (f.requestSubmit) f.requestSubmit(); else f.querySelector('button[type=submit]').click(); }
