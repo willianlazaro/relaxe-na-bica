@@ -134,7 +134,7 @@
   }
 
   var atual = null;
-  async function abrir(city, foco, manter, vivo, extra) {
+  async function abrir(city, foco, manter, vivo) { var extra = city.extra;
     atual = city; $('atualizar').hidden = true;
     var my = ++seq; estado.textContent = T.carregando; $('semp').hidden = true; $('falhab').hidden = true;
     if (!manter) { pts = []; bairros = null; lyP.clearLayers(); lyB.clearLayers(); $('painel').hidden = true; } /* trocou de cidade: a tabela e os pinos da anterior saem na hora */
@@ -190,7 +190,7 @@
         if (my !== seq) return; /* a pessoa já pediu outra coisa */
         if (!one) { await abrir(SALVADOR); if (seq === my + 1) estado.textContent = T.pnao + ' ' + estado.textContent; return; } /* o aviso fica; o mapa abre na cidade padrão */
         map.setView([one.lat, one.lon], 18); var d = 0.012;
-        abrir({ id: null, name: one.tags.name || T[one.t], bbox: [one.lon - d, one.lat - d, one.lon + d, one.lat + d] }, one.id, false, false, hosp);
+        abrir({ id: null, name: one.tags.name || T[one.t], bbox: [one.lon - d, one.lat - d, one.lon + d, one.lat + d], extra: hosp }, one.id); /* o ponto do link fica guardado com a área, para continuar no mapa em "Atualizar pontos" */
       } catch (e) { if (my === seq) estado.textContent = T.falhou; }
     })(); return true; }
   window.addEventListener('hashchange', ponto);
