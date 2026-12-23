@@ -55,9 +55,9 @@
 <ul>
 <li><strong>Qué es:</strong> la posición del móvil, precisa o aproximada, según el permiso que des.</li>
 <li><strong>Cuándo:</strong> solo con la aplicación abierta. No hay uso en segundo plano.</li>
-<li><strong>Para qué:</strong> mostrar lo que hay cerca, calcular distancias y rutas a pie y confirmar que estás en el lugar antes de añadir, verificar o quitar un punto.</li>
+<li><strong>Para qué:</strong> mostrar lo que hay cerca, calcular distancias y el tiempo estimado a pie y confirmar que estás en el lugar antes de añadir, verificar o quitar un punto.</li>
 <li><strong>Dónde queda:</strong> la última posición se guarda solo en el móvil, para que el mapa se abra más rápido. La aplicación no mantiene un historial de trayectos.</li>
-<li><strong>Adónde va:</strong> al pedir una ruta, tu posición se envía al servicio de rutas (apartado 4.2). Al mover el mapa, la región visible se pide al servicio que entrega el mapa de fondo (apartado 4.1).</li>
+<li><strong>Adónde va:</strong> la aplicación no traza rutas y no envía tu posición a ningún servicio de rutas. La distancia y el tiempo a pie se estiman en el propio móvil. Al mover el mapa, la región visible se pide al servicio que entrega el mapa de fondo (apartado 4.1).</li>
 <li><strong>Base legal:</strong> consentimiento (LGPD, art. 7, I).</li>
 </ul>
 <p>Puedes denegar el permiso. La aplicación sigue funcionando, sin las funciones que dependen de tu posición.</p>
@@ -195,11 +195,6 @@
 <td>El área consultada (ciudad o barrio) e IP</td>
 </tr>
 <tr>
-<td>Rutas de OpenStreetMap</td>
-<td>Calcular la ruta a pie</td>
-<td><strong>Tu posición</strong>, la posición del destino e IP</td>
-</tr>
-<tr>
 <td>Nominatim</td>
 <td>Buscar una ciudad por el nombre</td>
 <td>El texto escrito en la búsqueda e IP</td>
@@ -211,7 +206,7 @@
 </tr>
 <tr>
 <td>Tu aplicación de mapas</td>
-<td>"Seguir ruta", si lo eliges</td>
+<td>"Ir al punto", si lo eliges</td>
 <td>La posición del destino</td>
 </tr>
 </tbody>
@@ -219,7 +214,7 @@
 <p><strong>Cada servicio tiene su propia política de privacidad:</strong></p>
 <ul>
 <li>OpenStreetMap y Nominatim (OpenStreetMap Foundation): <a href="https://osmfoundation.org/wiki/Privacy_Policy">https://osmfoundation.org/wiki/Privacy_Policy</a></li>
-<li>Overpass (overpass-api.de) y rutas (routing.openstreetmap.de), mantenidos por FOSSGIS: <a href="https://www.fossgis.de">https://www.fossgis.de</a></li>
+<li>Overpass (overpass-api.de), mantenido por FOSSGIS: <a href="https://www.fossgis.de">https://www.fossgis.de</a></li>
 <li>Overpass, servidores de reserva: <a href="https://private.coffee">https://private.coffee</a> y <a href="https://kumi.systems">https://kumi.systems</a></li>
 <li>Cloudflare: <a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a></li>
 <li>Google (Gmail, Google Analytics en el sitio y Google Maps, si es tu aplicación de mapas): <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></li>
@@ -241,7 +236,7 @@
 <td>Consentimiento (inciso I), revocable en los ajustes del móvil</td>
 </tr>
 <tr>
-<td>Inicio de sesión, ediciones, avisos, ruta, búsqueda de ciudad y exportación</td>
+<td>Inicio de sesión, ediciones, avisos, búsqueda de ciudad y exportación</td>
 <td>Ejecución del servicio que pediste (inciso V)</td>
 </tr>
 <tr>
@@ -316,7 +311,7 @@
 <p><button type="button" id="ck-pref" class="ck-pref">Preferencias de cookies</button></p>
 <p class="ia">Traducción hecha con inteligencia artificial. Si eres hablante nativo y quieres revisarla, escribe a <a href="mailto:contato@relaxenabica.com.br">contato@relaxenabica.com.br</a>.</p>
 </div></footer>
-<script src="/medicao.js?v=b49f02be" defer></script>
+<script src="/medicao.js?v=65d92001" defer></script>
 <script>document.querySelectorAll("details.menu nav a").forEach(function(a){a.addEventListener("click",function(){a.closest("details").removeAttribute("open")})})</script>
 </body>
 </html>
