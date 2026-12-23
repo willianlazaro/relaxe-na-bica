@@ -84,7 +84,7 @@
     return d;
   }
   /* pinos iguais aos do aplicativo; pontos muito próximos viram um pino só, com a quantidade */
-  function pin(p, n) { if (n > 1) return '<div class="pinw grupo"><div class="b"></div><span class="qt">' + n + '</span></div>'; /* grupo: símbolo neutro com a quantidade, porque pode ter tipos diferentes */
+  function pin(p, n) { if (n > 1) return '<div class="pinw grupo"><div class="b"></div><span class="qt"' + (n > 999 ? ' style="font-size:10px;top:8px"' : '') + '>' + (n > 999 ? num(n / 1000, n > 9999 ? 0 : 1) + 'k' : n) + '</span></div>'; /* grupo: símbolo neutro com a quantidade, porque pode ter tipos diferentes */
     return '<div class="pinw"><div class="b" style="background:' + (fora(p.tags) ? '#9CA3AF' : COLOR[p.t]) + '"></div><svg class="ic"><use href="#' + p.t + '"/></svg></div>'; }
   function draw() {
     lyP.clearLayers(); var z = map.getZoom(), cell = 38, groups = {};
@@ -150,6 +150,7 @@
     rotulos();
   }
   function rotulos() { // aparecem a partir do zoom 13; os bairros maiores ganham o rótulo quando não cabe tudo
+    if (rotG) return rotulosG();
     lyL.clearLayers(); if (!bairros || map.getZoom() < 13) return;
     var vb = map.getBounds(), sz = map.getSize(), boxes = [];
     bairros.slice().sort(function (a, b) { return b.a - a.a; }).forEach(function (b) {
@@ -166,6 +167,7 @@
   var atual = null;
   async function abrir(city, foco, manter, vivo) { var extra = city.extra;
     atual = city; $('atualizar').hidden = true;
+    $('painel2').hidden = true; $('falhag').hidden = true; rotG = null; LEG.hidden = false;
     var my = ++seq; estado.textContent = T.carregando; $('semp').hidden = true; $('semp2').hidden = true; $('falhab').hidden = true;
     if (!manter) { pts = []; bairros = null; lyP.clearLayers(); lyB.clearLayers(); lyL.clearLayers(); $('painel').hidden = true; } /* trocou de cidade: a tabela e os pinos da anterior saem na hora */
     if (!foco && !manter) map.fitBounds([[city.bbox[1], city.bbox[0]], [city.bbox[3], city.bbox[2]]]);
@@ -193,7 +195,7 @@
   var nomes = [], busca = 0;
   fetch('/bairros/nomes.json').then(function (r) { return r.ok ? r.json() : []; }).then(function (l) { nomes = l; var d = $('cidades'); l.forEach(function (n) { var o = document.createElement('option'); o.value = n; d.appendChild(o); }); }).catch(function () {});
   $('busca').addEventListener('submit', async function (ev) {
-    ev.preventDefault(); var q = $('q').value.trim(); if (!q) return; var minha = ++busca; ++seq; soltaPonto(); var daLista = nomes.indexOf(q) >= 0, alvo = daLista ? q.replace(/^(.*), ([A-Z]{2})$/, function (m, n, u) { return (u + '-' + n).toLowerCase().normalize('NFD').replace(/[^a-z0-9-]/g, ''); }) : null; if (daLista) q += ', Brasil'; var ul = $('res'); ul.hidden = true; ul.textContent = ''; estado.textContent = T.buscando;
+    ev.preventDefault(); var q = $('q').value.trim(); if (!q) { soltaPonto(); if ($('se').value) return verEstado($('se').value); if ($('sr').value) return verRegiao($('sr').value); return $('sp').value === 'mundo' ? verMundo() : verBrasil(); } /* sem município: vale o estado, depois a região, depois o país */ $('se').value = ''; $('sr').value = ''; $('sp').value = 'br'; var minha = ++busca; ++seq; soltaPonto(); var daLista = nomes.indexOf(q) >= 0, alvo = daLista ? q.replace(/^(.*), ([A-Z]{2})$/, function (m, n, u) { return (u + '-' + n).toLowerCase().normalize('NFD').replace(/[^a-z0-9-]/g, ''); }) : null; if (daLista) q += ', Brasil'; var ul = $('res'); ul.hidden = true; ul.textContent = ''; estado.textContent = T.buscando;
     try {
       var r = await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&polygon_geojson=1&polygon_threshold=0.0005&limit=5&featuretype=city&accept-language=' + encodeURIComponent(LANG) + '&q=' + encodeURIComponent(q)); var list = (await r.json()).map(nomToCity).filter(Boolean); if (minha !== busca) return; /* a pessoa já pediu outra cidade */
       var seen = {}; list = list.filter(function (c) { if (seen[c.name]) return false; seen[c.name] = 1; return true; });
@@ -207,6 +209,85 @@
 
   $('volta').addEventListener('click', function () { setTimeout(function () { $('q').focus(); }, 0); }); /* o link de volta deixa o campo pronto para digitar */
   $('atualizar').addEventListener('click', function () { if (atual) abrir(atual, null, true, true); });
+
+  /* ----- estado, região, Brasil e mundo -----
+     Estado: contorno do IBGE e os pontos do espelho diário. Região e Brasil: os estados pintados, com o total de cada um.
+     Mundo: os países pintados, só com o total. A cor segue a regra dos bairros (azul com equipamento, laranja sem); cinza é sem dados.
+     O zoom se ajusta para a área escolhida caber inteira na tela. */
+  var GEO = { ufs: null, tot: null, mundo: null, paises: null }, rotG = null;
+  var TIPOS = ['wc', 'dw', 'sh', 'tp', 'an', 'ft'], LEG = document.querySelector('.legenda');
+  function cabe(b, pad) { map.options.zoomSnap = 0.25; map.fitBounds(b, { padding: [pad, pad], animate: false }); map.options.zoomSnap = 1; } // zoom fracionado só no ajuste, para a área caber inteira e ocupar a tela
+  async function pega(k, url) { if (GEO[k]) return GEO[k]; var r = await fetch(url); if (!r.ok) throw new Error(url + ' ' + r.status); return (GEO[k] = await r.json()); }
+  function corArea(c) { return c == null ? { color: '#475569', weight: 1, fillColor: '#94A3B8', fillOpacity: 0.28, dashArray: '4 3' } : c > 0 ? { color: '#2563EB', weight: 1, fillColor: '#2563EB', fillOpacity: 0.08 } : { color: '#C2410C', weight: 1, fillColor: '#F97316', fillOpacity: 0.2 }; }
+  function limpa() { ++seq; ++busca; pts = []; bairros = null; atual = null; rotG = null; lyP.clearLayers(); lyB.clearLayers(); lyL.clearLayers(); ['painel', 'painel2', 'semp', 'semp2', 'falhab', 'falhag', 'res', 'atualizar'].forEach(function (i) { $(i).hidden = true; }); estado.textContent = T.carregandog; LEG.hidden = true; /* a legenda é dos pinos; só volta onde há pinos */ return seq; }
+  function rotulosG() { // total e nome de cada área; as maiores ganham o rótulo quando não cabe tudo
+    lyL.clearLayers(); if (!rotG) return; var vb = map.getBounds(), sz = map.getSize(), boxes = [];
+    rotG.forEach(function (a) { if (!a.lp || !vb.contains(a.lp)) return; var pt = map.latLngToContainerPoint(a.lp), w = Math.min(110, a.n.length * 6.2 + 14), h = 34, bx = [pt.x - w / 2 - 3, pt.y - h / 2 - 3, pt.x + w / 2 + 3, pt.y + h / 2 + 3];
+      if (bx[0] < 4 || bx[2] > sz.x - 4 || bx[1] < 4 || bx[3] > sz.y - 22) return; if (boxes.some(function (o) { return bx[0] < o[2] && bx[2] > o[0] && bx[1] < o[3] && bx[3] > o[1]; })) return; boxes.push(bx);
+      var d = document.createElement('div'); d.className = 'bairrolab' + (a.c == null ? ' sd' : a.c ? '' : ' zero'); d.setAttribute('aria-hidden', 'true'); d.setAttribute('translate', 'no'); var q = document.createElement('b'); q.textContent = a.c == null ? T.sd : num(a.c); d.appendChild(q); d.appendChild(document.createTextNode(a.n));
+      L.marker(a.lp, { icon: L.divIcon({ className: 'blabw', html: d, iconSize: [0, 0] }), interactive: false, keyboard: false, pane: 'rotulos' }).addTo(lyL); });
+  }
+  function areas(lista) { // lista: [{ n, c, g }]: desenha, ajusta o zoom e prepara os rótulos
+    var grupo = L.featureGroup(lista.map(function (a) { return L.geoJSON(a.g, { style: corArea(a.c), interactive: false, pane: 'bairros' }); })).addTo(lyB);
+    lista.forEach(function (a) { a.lp = pontoRotulo(rings(a.g)); var r = rings(a.g), ar = 0; r.forEach(function (p) { var x0 = 180, x1 = -180, y0 = 90, y1 = -90; p[0].forEach(function (c) { if (c[0] < x0) x0 = c[0]; if (c[0] > x1) x1 = c[0]; if (c[1] < y0) y0 = c[1]; if (c[1] > y1) y1 = c[1]; }); ar += (x1 - x0) * (y1 - y0); }); a.ar = ar; });
+    rotG = lista.slice().sort(function (a, b) { return b.ar - a.ar; }); return grupo;
+  }
+  function tabela2(titulo, resumo, cab, linhas) {
+    $('p2t').textContent = titulo; $('p2r').textContent = resumo; var t = $('tab2'), h = t.tHead, b = t.tBodies[0]; h.textContent = ''; b.textContent = '';
+    var tr = h.insertRow(); cab.forEach(function (c) { var th = document.createElement('th'); th.scope = 'col'; th.textContent = c; tr.appendChild(th); });
+    linhas.forEach(function (l) { var r = b.insertRow(), th = document.createElement('th'); th.scope = 'row'; th.textContent = l[0]; th.setAttribute('translate', 'no'); r.appendChild(th); l.slice(1).forEach(function (c) { r.insertCell().textContent = c; }); });
+    $('painel2').hidden = false;
+  }
+  function dens(c, a) { return c == null || !a ? T.semd : num(c / a * 1000, 1); }
+  function dataBr(d) { return d ? d.split('-').reverse().join('/') : ''; }
+  function nomesTipo() { var o = {}; document.querySelectorAll('#tab thead button').forEach(function (b) { o[b.getAttribute('data-s')] = b.textContent; }); return o; }
+  async function base() { var u = await pega('ufs', '/geo/ufs.json'), t = {}; try { t = await pega('tot', '/pontos/totais.json'); } catch (e) {} if (!espIdx) { try { espIdx = await (await fetch('/pontos/idx.json')).json(); } catch (e) { espIdx = {}; } } return u.ufs.map(function (x) { var c = t[x.s.toLowerCase()]; return { s: x.s, n: x.n, r: x.r, a: x.a, g: x.g, c: c ? c.tot : null, t: c || null }; }); }
+  function ultima() { var d = ''; Object.keys(espIdx || {}).forEach(function (k) { if (espIdx[k] > d) d = espIdx[k]; }); return d; }
+  async function verEstado(sig) {
+    var my = limpa();
+    try { var ufs = await base(); if (my !== seq) return; var u = ufs.filter(function (x) { return x.s === sig; })[0]; if (!u) throw new Error('uf');
+      var g = areas([{ n: u.n, c: u.c, g: u.g }]); rotG = null; LEG.hidden = false; cabe(g.getBounds(), 12);
+      var dia = espIdx[sig.toLowerCase()];
+      if (dia) { var r = await fetch('/pontos/' + sig.toLowerCase() + '.json'); if (my !== seq) return; if (r.ok) { var TP = { n: 'node', w: 'way', r: 'relation' }; pts = (await r.json()).map(function (e) { return { id: e[0], type: TP[e[0][0]], n: e[0].slice(1), lat: e[1], lon: e[2], tags: e[3] || {} }; }).filter(function (p) { p.t = typeOf(p.tags); return p.t && !semAcesso(p.tags); }); if (my !== seq) return; draw(); } }
+      estado.textContent = u.n + ' · ' + (u.c == null ? T.semd : num(u.c) + ' ' + T.kpontos + ' · ' + num(u.a) + ' km² · ' + dens(u.c, u.a) + ' ' + T.pormil + ' · ' + T.dadosde + ' ' + dataBr(dia));
+      if (u.t) { var nm = nomesTipo(); tabela2(T.ptipo, u.n + ' · ' + num(u.c) + ' ' + T.kpontos, [T.ctipo, T.cequip], TIPOS.map(function (k) { return [nm[k], num(u.t[k])]; })); }
+    } catch (e) { if (my === seq) { estado.textContent = ''; $('falhag').hidden = false; } }
+  }
+  function resumoEst(nome, lista) { var tot = 0, com = 0; lista.forEach(function (u) { if (u.c != null) { tot += u.c; com++; } }); return nome + ' · ' + num(tot) + ' ' + T.kpontos + ' ' + T.em + ' ' + com + ' ' + T.de + ' ' + lista.length + ' ' + T.estcom + ' · ' + T.dadosde + ' ' + dataBr(ultima()); }
+  async function verRegiao(reg) {
+    var my = limpa();
+    try { var ufs = (await base()).filter(function (u) { return u.r === reg; }); if (my !== seq) return; var g = areas(ufs.map(function (u) { return { n: u.n, c: u.c, g: u.g }; })); cabe(g.getBounds(), 12); rotulosG();
+      estado.textContent = resumoEst(T.regiao + ' ' + reg, ufs);
+      tabela2(T.pest, T.regiao + ' ' + reg + ' · ' + ufs.length + ' ' + T.estados, [T.cest, T.cequip, T.carea, T.pormil], ufs.slice().sort(function (a, b) { return a.n.localeCompare(b.n, LANG); }).map(function (u) { return [u.n, u.c == null ? T.semd : num(u.c), num(u.a), dens(u.c, u.a)]; }));
+    } catch (e) { if (my === seq) { estado.textContent = ''; $('falhag').hidden = false; } }
+  }
+  async function verBrasil() {
+    var my = limpa();
+    try { var ufs = await base(); if (my !== seq) return; var g = areas(ufs.map(function (u) { return { n: u.s, c: u.c, g: u.g }; })); cabe(g.getBounds(), 12); rotulosG();
+      estado.textContent = resumoEst(T.brasil, ufs); var R = {};
+      ufs.forEach(function (u) { var r = R[u.r] = R[u.r] || { c: 0, a: 0, n: 0, t: 0 }; r.a += u.a; r.t++; if (u.c != null) { r.c += u.c; r.n++; } });
+      tabela2(T.preg, T.brasil + ' · ' + Object.keys(R).length + ' ' + T.regioes + ' · ' + ufs.length + ' ' + T.estados, [T.creg, T.cequip, T.carea, T.pormil, T.estcom], Object.keys(R).sort(function (a, b) { return a.localeCompare(b, LANG); }).map(function (k) { return [k, R[k].n ? num(R[k].c) : T.semd, num(R[k].a), R[k].n ? num(R[k].c / R[k].a * 1000, 1) : T.semd, R[k].n + ' ' + T.de + ' ' + R[k].t]; }));
+    } catch (e) { if (my === seq) { estado.textContent = ''; $('falhag').hidden = false; } }
+  }
+  async function verMundo() {
+    var my = limpa();
+    try { var m = await pega('mundo', '/geo/mundo.json'), P = { paises: {}, data: '' }; try { P = await pega('paises', '/geo/paises.json'); } catch (e) {} if (my !== seq) return;
+      var lg = LANG.slice(0, 2), porIso = {}; Object.keys(P.paises).forEach(function (k) { k.split('+').forEach(function (i) { porIso[i] = { c: P.paises[k].tot, k: k }; }); });
+      var lista = m.paises.map(function (p) { var d = p.i && porIso[p.i]; return { n: p.n[lg] || p.n.en, c: d ? d.c : null, g: p.g, i: p.i, k: d ? d.k : null }; });
+      areas(lista); cabe([[-56, -168], [78, 178]], 0); rotulosG();
+      var nomeIso = {}; lista.forEach(function (a) { if (a.i) nomeIso[a.i] = a.n; });
+      var linhas = Object.keys(P.paises).map(function (k) { return [k.split('+').map(function (i) { return nomeIso[i] || i; }).join(', '), P.paises[k].tot]; }).sort(function (a, b) { return b[1] - a[1]; });
+      var tot = linhas.reduce(function (s, l) { return s + l[1]; }, 0);
+      estado.textContent = T.mundo + ' · ' + (linhas.length ? num(tot) + ' ' + T.kpontos + ' · ' + T.totpais + ' · ' + T.dadosde + ' ' + dataBr(P.data) : T.semd);
+      if (linhas.length) tabela2(T.ppais, T.mundo + ' · ' + linhas.length + ' ' + T.paises, [T.cpais, T.cequip], linhas.map(function (l) { return [l[0], num(l[1])]; }));
+    } catch (e) { if (my === seq) { estado.textContent = ''; $('falhag').hidden = false; } }
+  }
+  /* a lista de estados vem do arquivo de contornos; escolher num seletor limpa os de cima, para não ficar dúvida sobre o que vale */
+  pega('ufs', '/geo/ufs.json').then(function (u) { var se = $('se'); u.ufs.slice().sort(function (a, b) { return a.n.localeCompare(b.n, LANG); }).forEach(function (x) { var o = document.createElement('option'); o.value = x.s; o.textContent = x.n; o.setAttribute('translate', 'no'); se.appendChild(o); }); }).catch(function () {});
+  $('se').addEventListener('change', function () { if ($('se').value) { $('q').value = ''; $('sr').value = ''; $('sp').value = 'br'; } });
+  $('sr').addEventListener('change', function () { if ($('sr').value) { $('q').value = ''; $('se').value = ''; $('sp').value = 'br'; } });
+  $('sp').addEventListener('change', function () { $('q').value = ''; $('se').value = ''; $('sr').value = ''; });
+  $('q').addEventListener('input', function () { if ($('q').value) { $('se').value = ''; $('sr').value = ''; $('sp').value = 'br'; } });
 
   /* link de um ponto, vindo do aplicativo: mapa.html#p=n123 */
   var idi = [].slice.call(document.querySelectorAll('.idiomas a')); idi.forEach(function (a) { a.setAttribute('data-h', a.getAttribute('href')); });
