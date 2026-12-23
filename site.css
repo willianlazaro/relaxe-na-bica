@@ -204,3 +204,4 @@ html.mapa-cheio{overflow:hidden}
 .ck-b button{min-height:44px;min-width:110px;padding:10px 20px;border-radius:10px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
 .ck-b button:hover{background:var(--tint)}
 .ck-pref{background:none;border:0;padding:8px 4px;min-height:44px;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+@media (max-width:820px){.ck-b{width:100%;justify-content:center}.ck-b button{flex:1 1 0;max-width:200px}}
