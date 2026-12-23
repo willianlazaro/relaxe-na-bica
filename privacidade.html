@@ -54,9 +54,9 @@
 <ul>
 <li><strong>O que é:</strong> a posição do celular, precisa ou aproximada, conforme a permissão que você der.</li>
 <li><strong>Quando:</strong> só com o aplicativo aberto. Não há uso em segundo plano.</li>
-<li><strong>Para quê:</strong> mostrar o que está perto, calcular distâncias e rotas a pé e confirmar que você está no local antes de adicionar, conferir ou remover um ponto.</li>
+<li><strong>Para quê:</strong> mostrar o que está perto, calcular distâncias e o tempo estimado a pé e confirmar que você está no local antes de adicionar, conferir ou remover um ponto.</li>
 <li><strong>Onde fica:</strong> a última posição fica guardada só no celular, para o mapa abrir mais rápido. O aplicativo não mantém histórico de trajetos.</li>
-<li><strong>Para onde vai:</strong> ao pedir uma rota, a sua posição é enviada ao serviço de roteamento (item 4.2). Ao mover o mapa, a região visível é pedida ao serviço que entrega o mapa de fundo (item 4.1).</li>
+<li><strong>Para onde vai:</strong> o aplicativo não traça rotas e não envia a sua posição a nenhum serviço de rotas. A distância e o tempo a pé são estimados no próprio celular. Ao mover o mapa, a região visível é pedida ao serviço que entrega o mapa de fundo (item 4.1).</li>
 <li><strong>Base legal:</strong> consentimento (LGPD, art. 7º, I).</li>
 </ul>
 <p>Você pode negar a permissão. O aplicativo continua funcionando, sem as funções que dependem da sua posição.</p>
@@ -194,11 +194,6 @@
 <td>A área consultada (cidade ou bairro) e IP</td>
 </tr>
 <tr>
-<td>Roteamento do OpenStreetMap</td>
-<td>Calcular a rota a pé</td>
-<td><strong>A sua posição</strong>, a posição do destino e IP</td>
-</tr>
-<tr>
 <td>Nominatim</td>
 <td>Buscar uma cidade pelo nome</td>
 <td>O texto digitado na busca e IP</td>
@@ -210,7 +205,7 @@
 </tr>
 <tr>
 <td>Seu aplicativo de mapas</td>
-<td>"Seguir rota", se você escolher</td>
+<td>"Ir até o ponto", se você escolher</td>
 <td>A posição do destino</td>
 </tr>
 </tbody>
@@ -218,7 +213,7 @@
 <p><strong>Cada serviço tem a sua própria política de privacidade:</strong></p>
 <ul>
 <li>OpenStreetMap e Nominatim (OpenStreetMap Foundation): <a href="https://osmfoundation.org/wiki/Privacy_Policy">https://osmfoundation.org/wiki/Privacy_Policy</a></li>
-<li>Overpass (overpass-api.de) e roteamento (routing.openstreetmap.de), mantidos pela FOSSGIS: <a href="https://www.fossgis.de">https://www.fossgis.de</a></li>
+<li>Overpass (overpass-api.de), mantido pela FOSSGIS: <a href="https://www.fossgis.de">https://www.fossgis.de</a></li>
 <li>Overpass, servidores reserva: <a href="https://private.coffee">https://private.coffee</a> e <a href="https://kumi.systems">https://kumi.systems</a></li>
 <li>Cloudflare: <a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a></li>
 <li>Google (Gmail, Google Analytics no site e Google Maps, se for o seu aplicativo de mapas): <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></li>
@@ -240,7 +235,7 @@
 <td>Consentimento (inciso I), revogável nas configurações do celular</td>
 </tr>
 <tr>
-<td>Login, edições, avisos, rota, busca de cidade e exportação</td>
+<td>Login, edições, avisos, busca de cidade e exportação</td>
 <td>Execução do serviço pedido por você (inciso V)</td>
 </tr>
 <tr>
@@ -314,7 +309,7 @@
 <p>O Relaxe na Bica não tem vínculo com o OpenStreetMap, com o IBGE nem com órgãos públicos.</p>
 <p><button type="button" id="ck-pref" class="ck-pref">Preferências de cookies</button></p>
 </div></footer>
-<script src="/medicao.js?v=b49f02be" defer></script>
+<script src="/medicao.js?v=65d92001" defer></script>
 <script>document.querySelectorAll("details.menu nav a").forEach(function(a){a.addEventListener("click",function(){a.closest("details").removeAttribute("open")})})</script>
 </body>
 </html>
