@@ -325,5 +325,6 @@
  "Nas tabelas, toque no título de uma coluna para ordenar por ela.": "In the tables, tap a column title to sort by it.",
  "Ordenar por": "Sort by",
  "Veja no navegador o que já está mapeado no OpenStreetMap. No Brasil, os pontos são atualizados uma vez por dia. No mundo, os totais de cada país são atualizados uma vez por mês. O botão Atualizar pontos busca os dados do momento.": "See in your browser what is already mapped on OpenStreetMap. In Brazil, the points are updated once a day. Worldwide, each country's totals are updated once a month. The Refresh points button fetches the data of the moment.",
- "Voltar para a escolha da localidade": "Back to choosing the place"
+ "Voltar para a escolha da localidade": "Back to choosing the place",
+ "Na busca por município, o mapa e a contagem valem para o contorno do município no OpenStreetMap. Pontos dos municípios vizinhos não entram.": "When you search by municipality, the map and the count cover the municipality's outline in OpenStreetMap. Points in neighboring municipalities are not included."
 }
