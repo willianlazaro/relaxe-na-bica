@@ -174,7 +174,7 @@
     if (!city.id) return;
     var bs = await loadBairros(city.id); if (my !== seq) return;
     if (bs === 'erro') { $('falhab').hidden = false; return; } /* falha de leitura não é falta de cobertura */
-    if (!bs) { var cont = false; if (city.geo && /Polygon/.test(city.geo.type)) { try { L.geoJSON(city.geo, { style: { color: '#1E3A8A', weight: 2, fill: false }, interactive: false, pane: 'bairros' }).addTo(lyB); cont = true; } catch (e) {} } /* sem bairros no IBGE: mostra o contorno do município */ $('semp').hidden = !(city.br && cont); $('semp2').hidden = !(city.br && !cont); return; }
+    if (!bs) { var cont = false; if (city.geo && /Polygon/.test(city.geo.type)) { try { var rg = rings(city.geo), tem = pts.some(function (p) { return !fora(p.tags) && inGeom(p.lon, p.lat, rg); }); L.geoJSON(city.geo, { style: { color: tem ? '#2563EB' : '#C2410C', weight: 1.5, fillOpacity: tem ? 0.06 : 0.16, fillColor: tem ? '#2563EB' : '#F97316' }, interactive: false, pane: 'bairros' }).addTo(lyB); cont = true; } catch (e) {} } /* sem bairros no IBGE: o município inteiro vale como área, com a mesma regra de cor dos bairros */ $('semp').hidden = !(city.br && cont); $('semp2').hidden = !(city.br && !cont); return; }
     bairros = bs; $('painel').hidden = false;
     indicadores(); var tw = 0, td = 0; bairros.forEach(function (b) { tw += b.wc; td += b.dw; }); $('resumo').textContent = city.name + ' · ' + num(bairros.length) + ' ' + T.bairros + ' · ' + num(tw) + ' ' + T.banheiros + ' · ' + num(td) + ' ' + T.bebedouros; tabela(); pinta();
   }
@@ -196,6 +196,7 @@
   });
   document.querySelectorAll('#tab thead button').forEach(function (b) { b.addEventListener('click', function () { var k = b.getAttribute('data-s'); if (k === sortK) sortD = -sortD; else { sortK = k; sortD = k === 'n' ? 1 : -1; } if (bairros) tabela(); }); });
 
+  $('volta').addEventListener('click', function () { setTimeout(function () { $('q').focus(); }, 0); }); /* o link de volta deixa o campo pronto para digitar */
   $('atualizar').addEventListener('click', function () { if (atual) abrir(atual, null, true, true); });
 
   /* link de um ponto, vindo do aplicativo: mapa.html#p=n123 */
