@@ -159,7 +159,8 @@ footer .ia{margin-top:10px}
 #tab{margin-top:16px}#tab td{text-align:right;font-variant-numeric:tabular-nums}#tab thead th{vertical-align:bottom}#tab th:not(:first-child){text-align:right}
 #tab button{background:none;border:0;padding:4px 0;color:var(--ink);font-weight:600;text-align:inherit;min-height:24px}
 #tab tbody button{color:var(--blue);text-decoration:underline;font-weight:400}
-#tab th[aria-sort] button::after{content:" \2191"}#tab th[aria-sort=descending] button::after{content:" \2193"}
+#tab th[aria-sort] button::after,#tab2 th[aria-sort] button::after{content:" \2191"}#tab th[aria-sort=descending] button::after,#tab2 th[aria-sort=descending] button::after{content:" \2193"}
+#tab2 button{background:none;border:0;padding:4px 0;color:var(--ink);font-weight:600;text-align:inherit;min-height:24px;white-space:nowrap;font-size:inherit}
 .pop{font:14px/1.5 Inter,system-ui,sans-serif;color:#0B1220;display:grid;gap:2px}.pop a{margin-top:6px;color:#1D4ED8}.pop .fora{color:#B91C1C;font-weight:600}
 #painel,#painel2{border:0;padding:0;margin:0}#painel>h2:first-child,#painel2>h2:first-child{margin-top:32px}
 #mapa .leaflet-control-attribution{background:#fff;color:#0B1220}#mapa .leaflet-control-attribution a{color:#1D4ED8}
@@ -194,3 +195,5 @@ html.mapa-cheio{overflow:hidden}
 #tab2{margin-top:16px}#tab2 td,#tab2 th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}#tab2 thead th{vertical-align:bottom}
 .bairrolab.sd b{color:#475569}
 .legenda[hidden]{display:none}
+.mapa-pg form.sel4 label,.sel4 input[type=search],.sel4 select,.sel4 .botao{font-size:.9375rem}
+@media (max-width:820px){.sel4 input[type=search],.sel4 select{font-size:1rem}}
