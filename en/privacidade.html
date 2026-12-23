@@ -55,9 +55,9 @@
 <ul>
 <li><strong>What it is:</strong> the position of the phone, precise or approximate, according to the permission you give.</li>
 <li><strong>When:</strong> only with the app open. There is no background use.</li>
-<li><strong>What for:</strong> to show what is nearby, calculate walking distances and routes, and confirm that you are on site before adding, verifying or removing a point.</li>
+<li><strong>What for:</strong> to show what is nearby, calculate distances and the estimated walking time, and confirm that you are on site before adding, verifying or removing a point.</li>
 <li><strong>Where it stays:</strong> the last position is kept only on the phone, so the map opens faster. The app keeps no history of routes.</li>
-<li><strong>Where it goes:</strong> when you ask for a route, your position is sent to the routing service (section 4.2). When you move the map, the visible region is requested from the service that delivers the background map (section 4.1).</li>
+<li><strong>Where it goes:</strong> the app does not draw routes and does not send your position to any routing service. Distance and walking time are estimated on the phone itself. When you move the map, the visible region is requested from the service that delivers the background map (section 4.1).</li>
 <li><strong>Legal basis:</strong> consent (LGPD, art. 7, I).</li>
 </ul>
 <p>You can deny the permission. The app keeps working, without the features that depend on your position.</p>
@@ -195,11 +195,6 @@
 <td>The area queried (city or neighborhood) and IP</td>
 </tr>
 <tr>
-<td>OpenStreetMap routing</td>
-<td>Calculating the walking route</td>
-<td><strong>Your position</strong>, the destination's position and IP</td>
-</tr>
-<tr>
 <td>Nominatim</td>
 <td>Searching for a city by name</td>
 <td>The text typed in the search and IP</td>
@@ -211,7 +206,7 @@
 </tr>
 <tr>
 <td>Your maps app</td>
-<td>"Follow route", if you choose</td>
+<td>"Go to the point", if you choose</td>
 <td>The destination's position</td>
 </tr>
 </tbody>
@@ -219,7 +214,7 @@
 <p><strong>Each service has its own privacy policy:</strong></p>
 <ul>
 <li>OpenStreetMap and Nominatim (OpenStreetMap Foundation): <a href="https://osmfoundation.org/wiki/Privacy_Policy">https://osmfoundation.org/wiki/Privacy_Policy</a></li>
-<li>Overpass (overpass-api.de) and routing (routing.openstreetmap.de), maintained by FOSSGIS: <a href="https://www.fossgis.de">https://www.fossgis.de</a></li>
+<li>Overpass (overpass-api.de), maintained by FOSSGIS: <a href="https://www.fossgis.de">https://www.fossgis.de</a></li>
 <li>Overpass, backup servers: <a href="https://private.coffee">https://private.coffee</a> and <a href="https://kumi.systems">https://kumi.systems</a></li>
 <li>Cloudflare: <a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a></li>
 <li>Google (Gmail, Google Analytics on the website and Google Maps, if that is your maps app): <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></li>
@@ -241,7 +236,7 @@
 <td>Consent (item I), revocable in the phone's settings</td>
 </tr>
 <tr>
-<td>Sign-in, edits, reports, route, city search and export</td>
+<td>Sign-in, edits, reports, city search and export</td>
 <td>Performance of the service you requested (item V)</td>
 </tr>
 <tr>
@@ -316,7 +311,7 @@
 <p><button type="button" id="ck-pref" class="ck-pref">Cookie preferences</button></p>
 <p class="ia">Translation made with artificial intelligence. If you are a native speaker and would like to review it, write to <a href="mailto:contato@relaxenabica.com.br">contato@relaxenabica.com.br</a>.</p>
 </div></footer>
-<script src="/medicao.js?v=b49f02be" defer></script>
+<script src="/medicao.js?v=65d92001" defer></script>
 <script>document.querySelectorAll("details.menu nav a").forEach(function(a){a.addEventListener("click",function(){a.closest("details").removeAttribute("open")})})</script>
 </body>
 </html>
