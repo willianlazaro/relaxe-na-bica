@@ -55,9 +55,9 @@
 <ul>
 <li><strong>De quoi il s'agit :</strong> la position du téléphone, précise ou approximative, selon l'autorisation que vous donnez.</li>
 <li><strong>Quand :</strong> uniquement avec l'application ouverte. Il n'y a pas d'utilisation en arrière-plan.</li>
-<li><strong>Dans quel but :</strong> montrer ce qui est proche, calculer les distances et les itinéraires à pied et confirmer que vous êtes sur place avant d'ajouter, de vérifier ou de retirer un point.</li>
+<li><strong>Dans quel but :</strong> montrer ce qui est proche, calculer les distances et le temps estimé à pied et confirmer que vous êtes sur place avant d'ajouter, de vérifier ou de retirer un point.</li>
 <li><strong>Où elle reste :</strong> la dernière position est conservée uniquement sur le téléphone, pour que la carte s'ouvre plus vite. L'application ne conserve pas d'historique de trajets.</li>
-<li><strong>Où elle va :</strong> lorsque vous demandez un itinéraire, votre position est envoyée au service d'itinéraires (point 4.2). Lorsque vous déplacez la carte, la région visible est demandée au service qui distribue le fond de carte (point 4.1).</li>
+<li><strong>Où elle va :</strong> l'application ne trace pas d'itinéraires et n'envoie votre position à aucun service d'itinéraires. La distance et le temps à pied sont estimés sur le téléphone lui-même. Lorsque vous déplacez la carte, la région visible est demandée au service qui distribue le fond de carte (point 4.1).</li>
 <li><strong>Base légale :</strong> consentement (LGPD, art. 7, I).</li>
 </ul>
 <p>Vous pouvez refuser l'autorisation. L'application continue de fonctionner, sans les fonctions qui dépendent de votre position.</p>
@@ -195,11 +195,6 @@
 <td>La zone consultée (ville ou quartier) et l'IP</td>
 </tr>
 <tr>
-<td>Itinéraires d'OpenStreetMap</td>
-<td>Calculer l'itinéraire à pied</td>
-<td><strong>Votre position</strong>, la position de la destination et l'IP</td>
-</tr>
-<tr>
 <td>Nominatim</td>
 <td>Chercher une ville par son nom</td>
 <td>Le texte saisi dans la recherche et l'IP</td>
@@ -211,7 +206,7 @@
 </tr>
 <tr>
 <td>Votre application de cartes</td>
-<td>« Suivre l'itinéraire », si vous le choisissez</td>
+<td>« Aller jusqu'au point », si vous le choisissez</td>
 <td>La position de la destination</td>
 </tr>
 </tbody>
@@ -219,7 +214,7 @@
 <p><strong>Chaque service a sa propre politique de confidentialité :</strong></p>
 <ul>
 <li>OpenStreetMap et Nominatim (OpenStreetMap Foundation) : <a href="https://osmfoundation.org/wiki/Privacy_Policy">https://osmfoundation.org/wiki/Privacy_Policy</a></li>
-<li>Overpass (overpass-api.de) et itinéraires (routing.openstreetmap.de), maintenus par FOSSGIS : <a href="https://www.fossgis.de">https://www.fossgis.de</a></li>
+<li>Overpass (overpass-api.de), maintenu par FOSSGIS : <a href="https://www.fossgis.de">https://www.fossgis.de</a></li>
 <li>Overpass, serveurs de secours : <a href="https://private.coffee">https://private.coffee</a> et <a href="https://kumi.systems">https://kumi.systems</a></li>
 <li>Cloudflare : <a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a></li>
 <li>Google (Gmail, Google Analytics sur le site et Google Maps, s'il s'agit de votre application de cartes) : <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></li>
@@ -241,7 +236,7 @@
 <td>Consentement (alinéa I), révocable dans les réglages du téléphone</td>
 </tr>
 <tr>
-<td>Connexion, modifications, signalements, itinéraire, recherche de ville et export</td>
+<td>Connexion, modifications, signalements, recherche de ville et export</td>
 <td>Exécution du service que vous avez demandé (alinéa V)</td>
 </tr>
 <tr>
@@ -316,7 +311,7 @@
 <p><button type="button" id="ck-pref" class="ck-pref">Préférences de cookies</button></p>
 <p class="ia">Traduction réalisée avec l'intelligence artificielle. Si vous êtes locuteur natif et souhaitez la relire, écrivez à <a href="mailto:contato@relaxenabica.com.br">contato@relaxenabica.com.br</a>.</p>
 </div></footer>
-<script src="/medicao.js?v=b49f02be" defer></script>
+<script src="/medicao.js?v=65d92001" defer></script>
 <script>document.querySelectorAll("details.menu nav a").forEach(function(a){a.addEventListener("click",function(){a.closest("details").removeAttribute("open")})})</script>
 </body>
 </html>
