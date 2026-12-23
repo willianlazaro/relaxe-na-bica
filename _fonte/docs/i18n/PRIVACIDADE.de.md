@@ -1,6 +1,6 @@
 # Datenschutzerklärung von Relaxe na Bica
 
-**Letzte Aktualisierung: 22. Dezember 2026**
+**Letzte Aktualisierung: 23. Dezember 2026**
 
 *Dies ist eine Übersetzung. Bei Abweichungen gilt die portugiesische Fassung.*
 
@@ -11,7 +11,8 @@ Diese Erklärung beschreibt, welche Daten die App verwendet, wofür, mit wem sie
 ## 1. Zusammenfassung
 
 - Die App **hat keine eigene Registrierung**, und **wir haben keinen Server, der Daten von dir speichert**.
-- **Es gibt keine Werbung, keine Werkzeuge zur Nutzungsanalyse und keinen Verkauf von Daten.** Wir wissen nicht, wer die App installiert hat, wer sie nutzt oder was einzelne Personen darin tun.
+- **In der App gibt es keine Werbung, keine Werkzeuge zur Nutzungsanalyse und keinen Verkauf von Daten.** Wir wissen nicht, wer die App installiert hat, wer sie nutzt oder was einzelne Personen darin tun.
+- **Die Website zählt Besuche mit Google Analytics, nur wenn du zustimmst** (Cookie-Hinweis). Ohne deine Zustimmung wird nichts gemessen.
 - **Die App verfolgt deine Wege nicht.** Der Standort wird nur im jeweiligen Moment verwendet, bei geöffneter App.
 - Was die App zum Funktionieren braucht, **bleibt auf deinem Handy**.
 - Was du an die Karte sendest, geht an **OpenStreetMap**, ein offenes Projekt, und **ist dauerhaft öffentlich**. Dazu gehören dein Benutzername, der Ort und die Uhrzeit jeder Bearbeitung.
@@ -133,11 +134,17 @@ Die App verlangt keinen Zugriff auf Kontakte, Fotos, Dateien, Mikrofon, Telefon 
 
 ### 3.11 Die Website relaxenabica.com.br
 
-Die Website des Projekts besteht aus einfachen Seiten, die bei GitHub Pages gehostet werden. Sie verwendet keine Cookies, hat weder Formulare noch eine Registrierung und nutzt keine Werkzeuge zur Nutzungsanalyse oder für Werbung.
+Die Website des Projekts besteht aus einfachen Seiten, die bei GitHub Pages gehostet werden. Sie hat weder Formulare noch eine Registrierung und nutzt keine Werkzeuge für Werbung.
 
 Wie bei jedem Internetzugriff erhält GitHub die IP-Adresse der Personen, die die Website besuchen, und kann sie aus Sicherheitsgründen protokollieren, gemäß der [Datenschutzerklärung von GitHub](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement). Relaxe na Bica erhält und speichert diese Protokolle nicht.
 
 Die Seite Karte der Website ist die Ausnahme: Damit sie funktioniert, lädt sie die Hintergrundkarte aus dem Speicher des Projekts (Cloudflare R2, derselbe wie bei der App), die Punkte von den Overpass-Servern und die gesuchte Stadt von Nominatim (OpenStreetMap). Diese Dienste erhalten die IP-Adresse der Person, die die Seite öffnet, den auf der Karte angezeigten Bereich und den Namen der gesuchten Stadt.
+
+**Besuchsmessung, nur mit deiner Zustimmung.** Um zu wissen, wie viele Personen die Website besuchen und welche Seiten am meisten genutzt werden, verwendet die Website Google Analytics. Beim ersten Besuch fragt ein Hinweis, ob du zustimmst. Wenn du ablehnst, wird Google Analytics nicht geladen und kein Cookie gespeichert. Die Website funktioniert genauso.
+
+Wenn du zustimmst, speichert Google Analytics Mess-Cookies in deinem Browser und erhält: die aufgerufenen Seiten, Klicks auf ausgehende Links und auf heruntergeladene Dateien, das Scrollen der Seite, die Herkunft des Besuchs, die Sprache, die Art des Geräts und des Browsers sowie das ungefähre Land und die ungefähre Stadt, geschätzt anhand der IP-Adresse. Google gibt an, die IP-Adresse nicht zu speichern. Wir verknüpfen diese Daten nicht mit deinem Namen oder einem Konto, und sie werden nicht für Werbung verwendet.
+
+Du kannst deine Entscheidung jederzeit unter **Cookie-Einstellungen** im Fußbereich der Website ändern. Wenn du ablehnst, löscht die Website die Mess-Cookies.
 
 ## 4. Mit wem die Daten geteilt werden
 
@@ -160,6 +167,7 @@ Cloudflare handelt im Auftrag des Projekts. Wir verwenden die Zugriffsdaten nich
 | Overpass | Abrufen der Punkte und Straßen der Stadt | Das abgefragte Gebiet (Stadt oder Stadtteil) und IP |
 | Routing von OpenStreetMap | Berechnen des Fußwegs | **Deine Position**, die Position des Ziels und IP |
 | Nominatim | Suche einer Stadt nach Namen | Den in die Suche eingegebenen Text und IP |
+| Google Analytics, nur auf der Website und nur mit deiner Zustimmung | Besuche der Website zählen | Aufgerufene Seiten, Herkunft des Besuchs, Gerät, Browser, Sprache, Mess-Cookies und IP |
 | Deine Karten-App | „Route folgen“, wenn du das auswählst | Die Position des Ziels |
 
 **Jeder Dienst hat seine eigene Datenschutzerklärung:**
@@ -168,7 +176,7 @@ Cloudflare handelt im Auftrag des Projekts. Wir verwenden die Zugriffsdaten nich
 - Overpass (overpass-api.de) und Routing (routing.openstreetmap.de), betrieben vom FOSSGIS: <https://www.fossgis.de>
 - Overpass, Ersatzserver: <https://private.coffee> und <https://kumi.systems>
 - Cloudflare: <https://www.cloudflare.com/privacypolicy/>
-- Google (Gmail und Google Maps, wenn das deine Karten-App ist): <https://policies.google.com/privacy>
+- Google (Gmail, Google Analytics auf der Website und Google Maps, wenn das deine Karten-App ist): <https://policies.google.com/privacy>
 
 Wir teilen keine Daten mit Werbetreibenden, Datenhändlern oder sozialen Netzwerken.
 
@@ -186,12 +194,14 @@ Die Dienste aus Abschnitt 4 nutzen Server außerhalb Brasiliens, vor allem in Eu
 | Auslieferung der Hintergrundkarte | Erbringung des von dir angeforderten Dienstes (Ziffer V) |
 | Rangliste | Berechtigtes Interesse, mit von dir öffentlich gemachten Daten (Ziffer IX und § 4) |
 | Kontakt-E-Mails | Bearbeitung deiner Anfrage (Ziffer V) und berechtigtes Interesse (Ziffer IX) |
+| Messung der Website-Besuche | Einwilligung (Ziffer I), widerrufbar unter Cookie-Einstellungen im Fußbereich der Website |
 
 ## 7. Wie lange die Daten gespeichert bleiben
 
 - **Auf dem Handy:** bis du die Daten der App löschst oder sie deinstallierst. Abmelden löscht den Zugangsschlüssel und die Kontodaten. Die Android-Sicherung ist für diese App ausgeschaltet: Die Daten gehen nicht in die Cloud.
 - **Auf OpenStreetMap:** Bearbeitungen und Meldungen bleiben dauerhaft im öffentlichen Verlauf, nach den Regeln dieses Projekts.
 - **Kontakt-E-Mails:** bis zu 12 Monate nach dem letzten Kontakt.
+- **Messung der Website-Besuche:** Die Daten jedes Besuchs bleiben 2 Monate in Google Analytics. Danach bleiben nur Summen ohne Identifizierung. Mess-Cookies bleiben bis zu 2 Jahre in deinem Browser oder bis du ablehnst oder sie löschst.
 
 ## 8. Deine Rechte (LGPD, Art. 18)
 

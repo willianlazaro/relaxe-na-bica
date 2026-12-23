@@ -1,6 +1,6 @@
 # Relaxe na Bica Privacy Policy
 
-**Last updated: December 22, 2026**
+**Last updated: December 23, 2026**
 
 *This is a translation. In case of any divergence, the Portuguese version prevails.*
 
@@ -11,7 +11,8 @@ This policy explains which data the app uses, what for, with whom it is shared a
 ## 1. Summary
 
 - The app **has no registration of its own** and **we have no server that stores your data**.
-- **There are no ads, usage analytics tools or sale of data.** We do not know who installed the app, who uses it or what each person does in it.
+- **In the app, there are no ads, usage analytics tools or sale of data.** We do not know who installed the app, who uses it or what each person does in it.
+- **The website counts visits with Google Analytics, only if you accept** in the cookie notice. Without your acceptance, nothing is measured.
 - **The app does not track your routes.** Location is used only at that moment, with the app open.
 - What the app needs to work **stays on your phone**.
 - What you send to the map goes to **OpenStreetMap**, an open project, and **is public, permanently**. This includes your username, the place and the time of each edit.
@@ -133,11 +134,17 @@ The app does not ask for access to contacts, photos, files, microphone, phone or
 
 ### 3.11 The relaxenabica.com.br website
 
-The project website has simple pages, hosted on GitHub Pages. It does not use cookies, has no forms or sign-up, and does not use usage analytics or advertising tools.
+The project website has simple pages, hosted on GitHub Pages. It has no forms or sign-up and does not use advertising tools.
 
 As with any internet access, GitHub receives the IP address of whoever visits the website and may log it for security, in accordance with the [GitHub privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement). Relaxe na Bica does not receive or keep these logs.
 
 The Map page of the website is the exception: to work, it fetches the background map from the project storage (Cloudflare R2, the same one the app uses), the points from the Overpass servers and the searched city from Nominatim, by OpenStreetMap. These services receive the IP address of whoever opens the page, the area viewed on the map and the name of the searched city.
+
+**Visit measurement, only with your acceptance.** To know how many people visit the website and which pages are used the most, the website uses Google Analytics. On your first visit, a notice asks whether you accept. If you decline, Google Analytics is not loaded and no cookie is stored. The website works the same way.
+
+If you accept, Google Analytics stores measurement cookies in your browser and receives: the pages viewed, clicks on outbound links and on downloaded files, page scrolling, where the visit came from, the language, the type of device and browser, and the approximate country and city, estimated from the IP address. Google states that it does not keep the IP address. We do not link this data to your name or to an account, and it is not used for ads.
+
+You can change your mind at any time in **Cookie preferences**, in the website footer. When you decline, the website deletes the measurement cookies.
 
 ## 4. With whom data is shared
 
@@ -160,6 +167,7 @@ Cloudflare acts on behalf of the project. We do not use access data to identify 
 | Overpass | Fetching the points and streets of the city | The area queried (city or neighborhood) and IP |
 | OpenStreetMap routing | Calculating the walking route | **Your position**, the destination's position and IP |
 | Nominatim | Searching for a city by name | The text typed in the search and IP |
+| Google Analytics, only on the website and only if you accept | Counting visits to the website | Pages viewed, source of the visit, device, browser, language, measurement cookies and IP |
 | Your maps app | "Follow route", if you choose | The destination's position |
 
 **Each service has its own privacy policy:**
@@ -168,7 +176,7 @@ Cloudflare acts on behalf of the project. We do not use access data to identify 
 - Overpass (overpass-api.de) and routing (routing.openstreetmap.de), maintained by FOSSGIS: <https://www.fossgis.de>
 - Overpass, backup servers: <https://private.coffee> and <https://kumi.systems>
 - Cloudflare: <https://www.cloudflare.com/privacypolicy/>
-- Google (Gmail and Google Maps, if that is your maps app): <https://policies.google.com/privacy>
+- Google (Gmail, Google Analytics on the website and Google Maps, if that is your maps app): <https://policies.google.com/privacy>
 
 We do not share data with advertisers, data brokers or social networks.
 
@@ -186,12 +194,14 @@ The services in section 4 use servers outside Brazil, mainly in Europe and the U
 | Delivery of the background map | Performance of the service you requested (item V) |
 | Ranking | Legitimate interest, with data made public by you (item IX and § 4) |
 | Contact emails | Fulfilling your request (item V) and legitimate interest (item IX) |
+| Measurement of visits to the website | Consent (item I), revocable in Cookie preferences, in the website footer |
 
 ## 7. How long data is kept
 
 - **On the phone:** until you clear the app's data or uninstall it. Signing out deletes the access key and the account data. Android backup is turned off for this app: the data does not go to the cloud.
 - **On OpenStreetMap:** edits and reports stay in the public history, permanently, under that project's rules.
 - **Contact emails:** up to 12 months after the last contact.
+- **Measurement of visits to the website:** the data for each visit stays in Google Analytics for 2 months. After that, only totals remain, with no identification. Measurement cookies last up to 2 years in your browser, or until you decline or delete them.
 
 ## 8. Your rights (LGPD, art. 18)
 

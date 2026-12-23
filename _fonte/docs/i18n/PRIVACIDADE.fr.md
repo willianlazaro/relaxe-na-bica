@@ -1,6 +1,6 @@
 # Politique de confidentialité de Relaxe na Bica
 
-**Dernière mise à jour : 22 décembre 2026**
+**Dernière mise à jour : 23 décembre 2026**
 
 *Ceci est une traduction. En cas de divergence, la version en portugais prévaut.*
 
@@ -11,7 +11,8 @@ Cette politique indique quelles données l'application utilise, dans quel but, a
 ## 1. Résumé
 
 - L'application **n'a pas d'inscription propre** et **nous n'avons aucun serveur qui conserve vos données**.
-- **Il n'y a ni publicité, ni outil d'analyse d'usage, ni vente de données.** Nous ne savons pas qui a installé l'application, qui l'utilise ni ce que chaque personne y fait.
+- **Dans l'application, il n'y a ni publicité, ni outil d'analyse d'usage, ni vente de données.** Nous ne savons pas qui a installé l'application, qui l'utilise ni ce que chaque personne y fait.
+- **Le site compte les visites avec Google Analytics, seulement si vous acceptez** dans l'avis sur les cookies. Sans votre accord, rien n'est mesuré.
 - **L'application ne suit pas vos trajets.** La localisation n'est utilisée que sur le moment, avec l'application ouverte.
 - Ce dont l'application a besoin pour fonctionner **reste sur votre téléphone**.
 - Ce que vous envoyez sur la carte va sur **OpenStreetMap**, un projet ouvert, et **reste public, de façon permanente**. Cela comprend votre nom d'utilisateur, le lieu et l'heure de chaque modification.
@@ -133,11 +134,17 @@ L'application ne demande pas l'accès aux contacts, aux photos, aux fichiers, au
 
 ### 3.11 Le site relaxenabica.com.br
 
-Le site du projet est composé de pages simples, hébergées sur GitHub Pages. Il n'utilise pas de cookies, n'a ni formulaire ni inscription et n'utilise aucun outil d'analyse d'audience ni de publicité.
+Le site du projet est composé de pages simples, hébergées sur GitHub Pages. Il n'a ni formulaire ni inscription et n'utilise aucun outil de publicité.
 
 Comme pour tout accès à internet, GitHub reçoit l'adresse IP des personnes qui visitent le site et peut l'enregistrer pour des raisons de sécurité, conformément à la [déclaration de confidentialité de GitHub](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement). Relaxe na Bica ne reçoit pas et ne conserve pas ces journaux.
 
 La page Carte du site est l'exception : pour fonctionner, elle récupère le fond de carte dans le stockage du projet (Cloudflare R2, le même que celui de l'application), les points auprès des serveurs d'Overpass et la ville recherchée auprès de Nominatim, d'OpenStreetMap. Ces services reçoivent l'adresse IP de la personne qui ouvre la page, la zone affichée sur la carte et le nom de la ville recherchée.
+
+**Mesure des visites, seulement avec votre accord.** Pour savoir combien de personnes visitent le site et quelles pages sont les plus utilisées, le site utilise Google Analytics. Lors de la première visite, un avis vous demande si vous acceptez. Si vous refusez, Google Analytics n'est pas chargé et aucun cookie n'est enregistré. Le site fonctionne de la même façon.
+
+Si vous acceptez, Google Analytics enregistre des cookies de mesure dans votre navigateur et reçoit : les pages vues, les clics sur les liens sortants et sur les fichiers téléchargés, le défilement de la page, la provenance de la visite, la langue, le type d'appareil et de navigateur, ainsi que le pays et la ville approximatifs, estimés à partir de l'adresse IP. Google indique ne pas conserver l'adresse IP. Nous ne relions pas ces données à votre nom ni à un compte, et elles ne servent pas à la publicité.
+
+Vous pouvez changer d'avis à tout moment dans **Préférences de cookies**, en bas du site. Quand vous refusez, le site efface les cookies de mesure.
 
 ## 4. Avec qui les données sont partagées
 
@@ -160,6 +167,7 @@ Cloudflare agit pour le compte du projet. Nous n'utilisons pas les données d'ac
 | Overpass | Récupérer les points et les rues de la ville | La zone consultée (ville ou quartier) et l'IP |
 | Itinéraires d'OpenStreetMap | Calculer l'itinéraire à pied | **Votre position**, la position de la destination et l'IP |
 | Nominatim | Chercher une ville par son nom | Le texte saisi dans la recherche et l'IP |
+| Google Analytics, seulement sur le site et seulement si vous acceptez | Compter les visites du site | Pages vues, provenance de la visite, appareil, navigateur, langue, cookies de mesure et IP |
 | Votre application de cartes | « Suivre l'itinéraire », si vous le choisissez | La position de la destination |
 
 **Chaque service a sa propre politique de confidentialité :**
@@ -168,7 +176,7 @@ Cloudflare agit pour le compte du projet. Nous n'utilisons pas les données d'ac
 - Overpass (overpass-api.de) et itinéraires (routing.openstreetmap.de), maintenus par FOSSGIS : <https://www.fossgis.de>
 - Overpass, serveurs de secours : <https://private.coffee> et <https://kumi.systems>
 - Cloudflare : <https://www.cloudflare.com/privacypolicy/>
-- Google (Gmail et Google Maps, s'il s'agit de votre application de cartes) : <https://policies.google.com/privacy>
+- Google (Gmail, Google Analytics sur le site et Google Maps, s'il s'agit de votre application de cartes) : <https://policies.google.com/privacy>
 
 Nous ne partageons pas de données avec des annonceurs, des courtiers en données ou des réseaux sociaux.
 
@@ -186,12 +194,14 @@ Les services du point 4 utilisent des serveurs situés hors du Brésil, principa
 | Distribution du fond de carte | Exécution du service que vous avez demandé (alinéa V) |
 | Classement | Intérêt légitime, avec des données rendues publiques par vous (alinéa IX et § 4) |
 | E-mails de contact | Réponse à votre demande (alinéa V) et intérêt légitime (alinéa IX) |
+| Mesure des visites du site | Consentement (alinéa I), révocable dans Préférences de cookies, en bas du site |
 
 ## 7. Combien de temps les données sont conservées
 
 - **Sur le téléphone :** jusqu'à ce que vous effaciez les données de l'application ou que vous la désinstalliez. Se déconnecter efface la clé d'accès et les données du compte. La sauvegarde Android est désactivée pour cette application : les données ne vont pas dans le cloud.
 - **Sur OpenStreetMap :** les modifications et les signalements restent dans l'historique public, de façon permanente, selon les règles de ce projet.
 - **E-mails de contact :** jusqu'à 12 mois après le dernier contact.
+- **Mesure des visites du site :** les données de chaque visite restent dans Google Analytics pendant 2 mois. Ensuite, il ne reste que des totaux, sans identification. Les cookies de mesure durent jusqu'à 2 ans dans votre navigateur, ou jusqu'à ce que vous refusiez ou les effaciez.
 
 ## 8. Vos droits (LGPD, art. 18)
 
