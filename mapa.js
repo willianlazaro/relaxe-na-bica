@@ -45,9 +45,11 @@
   function typeOf(t) {
     var g = function (k) { return t[k] || t['disused:' + k]; };
     if (g('amenity') === 'toilets') return 'wc'; if (g('amenity') === 'drinking_water') return 'dw'; if (g('amenity') === 'shower') return 'sh';
-    if (g('man_made') === 'water_tap' || g('amenity') === 'water_point') return 'tp'; if (g('amenity') === 'watering_place') return 'an'; if (g('natural') === 'spring') return 'ft'; return null;
+    if (g('man_made') === 'water_tap' || g('amenity') === 'water_point') return 'tp'; if (g('amenity') === 'watering_place') return 'an'; if (g('natural') === 'spring') return 'ft'; if (hospeda(t)) return 'wc'; return null;
   }
-  function semAcesso(t) { return t.access === 'private' || t.access === 'no'; } /* a mesma regra do aplicativo: privado ou sem acesso não aparece */
+  /* lugar com banheiro confirmado dentro dele (shopping, rodoviária, estação, terminal): entra como banheiro, igual ao aplicativo; a marcação de acesso é do lugar, não do banheiro */
+  function hospeda(t) { return t.toilets === 'yes' && (t.shop === 'mall' || t.amenity === 'bus_station' || t.public_transport === 'station' || t.railway === 'station' || t.aeroway === 'terminal'); }
+  function semAcesso(t) { if (hospeda(t) && t.amenity !== 'toilets' && t['disused:amenity'] !== 'toilets') return false; return t.access === 'private' || t.access === 'no'; } /* a mesma regra do aplicativo: privado ou sem acesso não aparece */
   function fora(t) { return !!(t['disused:amenity'] || t['disused:man_made'] || t['disused:natural']); }
 
   async function overpass(q) { // servidores públicos: quando estão cheios, espera um pouco e tenta de novo
@@ -72,7 +74,7 @@
       return { pts: lista, dia: dia.split('-').reverse().join('/') };
     } catch (e) { return null; }
   }
-  function queryBBox(b) { return '[out:json][timeout:60][bbox:' + b[1] + ',' + b[0] + ',' + b[3] + ',' + b[2] + '];(nwr["amenity"~"^(toilets|drinking_water|shower|water_point|watering_place)$"];nwr["man_made"="water_tap"];nwr["natural"="spring"];nwr["disused:amenity"~"^(toilets|drinking_water|shower|water_point|watering_place)$"];nwr["disused:man_made"="water_tap"];nwr["disused:natural"="spring"];);out center;'; }
+  function queryBBox(b) { return '[out:json][timeout:60][bbox:' + b[1] + ',' + b[0] + ',' + b[3] + ',' + b[2] + '];(nwr["amenity"~"^(toilets|drinking_water|shower|water_point|watering_place)$"];nwr["man_made"="water_tap"];nwr["natural"="spring"];nwr["disused:amenity"~"^(toilets|drinking_water|shower|water_point|watering_place)$"];nwr["disused:man_made"="water_tap"];nwr["disused:natural"="spring"];nwr["toilets"="yes"]["shop"="mall"];nwr["toilets"="yes"]["amenity"="bus_station"];nwr["toilets"="yes"]["public_transport"="station"];nwr["toilets"="yes"]["railway"="station"];nwr["toilets"="yes"]["aeroway"="terminal"];);out center;'; }
 
   function popup(p) {
     var d = document.createElement('div'); d.className = 'pop';
