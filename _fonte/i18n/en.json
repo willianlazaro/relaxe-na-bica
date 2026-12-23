@@ -294,7 +294,6 @@
  "País": "Country",
  "Brasil": "Brazil",
  "Mundo": "World",
- "O campo Município busca qualquer cidade do mundo. As sugestões são dos municípios brasileiros com bairros no IBGE.": "The Municipality field searches any city in the world. The suggestions are Brazilian municipalities with neighborhoods in IBGE.",
  "Não deu para carregar os contornos agora. Tente de novo em alguns minutos.": "The outlines could not be loaded right now. Try again in a few minutes.",
  "Nas telas de estado, região, Brasil e mundo, a área em cinza ainda não tem dados. O zoom se ajusta para a área escolhida caber inteira na tela.": "In the state, region, Brazil and world views, an area in gray has no data yet. The zoom adjusts so the chosen area fits entirely on the screen.",
  "O número de equipamentos por 1.000 km² mede o quanto já foi mapeado, não o quanto existe. Um lugar pode parecer mais bem servido só porque tem mais gente mapeando.": "The number of facilities per 1,000 km² measures how much has been mapped, not how much exists. A place can look better served just because more people are mapping there.",
@@ -320,5 +319,10 @@
  "países": "countries",
  "Carregando…": "Loading…",
  "Todos os estados": "All states",
- "Todas as regiões": "All regions"
+ "Todas as regiões": "All regions",
+ "O campo Município busca qualquer cidade do mundo. As sugestões são dos municípios brasileiros com bairros no IBGE. Ao escolher estado, região ou país, o mapa muda na hora.": "The Municipality field searches any city in the world. The suggestions are Brazilian municipalities with neighborhoods in IBGE. When you choose a state, region or country, the map changes right away.",
+ "Os contornos de estados e países são simplificados para o mapa abrir rápido e podem não acompanhar exatamente a divisa real. A contagem não depende do desenho: usa os limites da própria fonte dos dados, então nenhum equipamento fica de fora por causa do contorno.": "The outlines of states and countries are simplified so the map opens quickly, and they may not follow the real border exactly. The count does not depend on the drawing: it uses the boundaries of the data source itself, so no facility is left out because of the outline.",
+ "Alguns países vizinhos vêm juntos na fonte e aparecem numa linha só. Os territórios em cinza não têm total próprio.": "Some neighboring countries come together in the source and appear in a single row. Territories in gray have no total of their own.",
+ "Nas tabelas, toque no título de uma coluna para ordenar por ela.": "In the tables, tap a column title to sort by it.",
+ "Ordenar por": "Sort by"
 }

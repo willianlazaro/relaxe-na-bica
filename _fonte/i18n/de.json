@@ -294,7 +294,6 @@
  "País": "Land",
  "Brasil": "Brasilien",
  "Mundo": "Welt",
- "O campo Município busca qualquer cidade do mundo. As sugestões são dos municípios brasileiros com bairros no IBGE.": "Das Feld Gemeinde sucht jede Stadt der Welt. Die Vorschläge sind brasilianische Gemeinden mit Stadtteilen im IBGE.",
  "Não deu para carregar os contornos agora. Tente de novo em alguns minutos.": "Die Umrisse konnten gerade nicht geladen werden. Versuche es in einigen Minuten erneut.",
  "Nas telas de estado, região, Brasil e mundo, a área em cinza ainda não tem dados. O zoom se ajusta para a área escolhida caber inteira na tela.": "In den Ansichten Bundesstaat, Region, Brasilien und Welt hat eine graue Fläche noch keine Daten. Der Zoom passt sich an, damit die gewählte Fläche ganz auf den Bildschirm passt.",
  "O número de equipamentos por 1.000 km² mede o quanto já foi mapeado, não o quanto existe. Um lugar pode parecer mais bem servido só porque tem mais gente mapeando.": "Die Zahl der Einrichtungen pro 1.000 km² misst, wie viel schon kartiert wurde, nicht wie viel es gibt. Ein Ort kann besser versorgt wirken, nur weil dort mehr Menschen kartieren.",
@@ -320,5 +319,10 @@
  "países": "Länder",
  "Carregando…": "Wird geladen…",
  "Todos os estados": "Alle Bundesstaaten",
- "Todas as regiões": "Alle Regionen"
+ "Todas as regiões": "Alle Regionen",
+ "O campo Município busca qualquer cidade do mundo. As sugestões são dos municípios brasileiros com bairros no IBGE. Ao escolher estado, região ou país, o mapa muda na hora.": "Das Feld Gemeinde sucht jede Stadt der Welt. Die Vorschläge sind brasilianische Gemeinden mit Stadtteilen im IBGE. Wenn du Bundesstaat, Region oder Land wählst, ändert sich die Karte sofort.",
+ "Os contornos de estados e países são simplificados para o mapa abrir rápido e podem não acompanhar exatamente a divisa real. A contagem não depende do desenho: usa os limites da própria fonte dos dados, então nenhum equipamento fica de fora por causa do contorno.": "Die Umrisse von Bundesstaaten und Ländern sind vereinfacht, damit die Karte schnell öffnet, und folgen der echten Grenze womöglich nicht genau. Die Zählung hängt nicht von der Zeichnung ab: Sie nutzt die Grenzen der Datenquelle selbst, sodass keine Einrichtung wegen des Umrisses fehlt.",
+ "Alguns países vizinhos vêm juntos na fonte e aparecem numa linha só. Os territórios em cinza não têm total próprio.": "Einige Nachbarländer sind in der Quelle zusammengefasst und erscheinen in einer einzigen Zeile. Graue Gebiete haben keine eigene Gesamtzahl.",
+ "Nas tabelas, toque no título de uma coluna para ordenar por ela.": "Tippe in den Tabellen auf einen Spaltentitel, um danach zu sortieren.",
+ "Ordenar por": "Sortieren nach"
 }

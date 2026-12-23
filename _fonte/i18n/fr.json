@@ -294,7 +294,6 @@
  "País": "Pays",
  "Brasil": "Brésil",
  "Mundo": "Monde",
- "O campo Município busca qualquer cidade do mundo. As sugestões são dos municípios brasileiros com bairros no IBGE.": "Le champ Commune recherche n'importe quelle ville du monde. Les suggestions sont les communes brésiliennes ayant des quartiers dans l'IBGE.",
  "Não deu para carregar os contornos agora. Tente de novo em alguns minutos.": "Impossible de charger les contours pour le moment. Réessayez dans quelques minutes.",
  "Nas telas de estado, região, Brasil e mundo, a área em cinza ainda não tem dados. O zoom se ajusta para a área escolhida caber inteira na tela.": "Dans les vues État, région, Brésil et monde, la zone en gris n'a pas encore de données. Le zoom s'ajuste pour que la zone choisie tienne entièrement à l'écran.",
  "O número de equipamentos por 1.000 km² mede o quanto já foi mapeado, não o quanto existe. Um lugar pode parecer mais bem servido só porque tem mais gente mapeando.": "Le nombre d'équipements pour 1 000 km² mesure ce qui a été cartographié, pas ce qui existe. Un lieu peut sembler mieux desservi simplement parce que plus de personnes y cartographient.",
@@ -320,5 +319,10 @@
  "países": "pays",
  "Carregando…": "Chargement…",
  "Todos os estados": "Tous les États",
- "Todas as regiões": "Toutes les régions"
+ "Todas as regiões": "Toutes les régions",
+ "O campo Município busca qualquer cidade do mundo. As sugestões são dos municípios brasileiros com bairros no IBGE. Ao escolher estado, região ou país, o mapa muda na hora.": "Le champ Commune recherche n'importe quelle ville du monde. Les suggestions sont les communes brésiliennes ayant des quartiers dans l'IBGE. Lorsque vous choisissez un État, une région ou un pays, la carte change aussitôt.",
+ "Os contornos de estados e países são simplificados para o mapa abrir rápido e podem não acompanhar exatamente a divisa real. A contagem não depende do desenho: usa os limites da própria fonte dos dados, então nenhum equipamento fica de fora por causa do contorno.": "Les contours des États et des pays sont simplifiés pour que la carte s'ouvre vite et peuvent ne pas suivre exactement la limite réelle. Le décompte ne dépend pas du dessin : il utilise les limites de la source des données elle-même, donc aucun équipement n'est exclu à cause du contour.",
+ "Alguns países vizinhos vêm juntos na fonte e aparecem numa linha só. Os territórios em cinza não têm total próprio.": "Certains pays voisins sont regroupés dans la source et apparaissent sur une seule ligne. Les territoires en gris n'ont pas de total propre.",
+ "Nas tabelas, toque no título de uma coluna para ordenar por ela.": "Dans les tableaux, touchez le titre d'une colonne pour trier selon celle-ci.",
+ "Ordenar por": "Trier par"
 }

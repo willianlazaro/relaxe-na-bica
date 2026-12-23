@@ -294,7 +294,6 @@
  "País": "País",
  "Brasil": "Brasil",
  "Mundo": "Mundo",
- "O campo Município busca qualquer cidade do mundo. As sugestões são dos municípios brasileiros com bairros no IBGE.": "El campo Municipio busca cualquier ciudad del mundo. Las sugerencias son de los municipios brasileños con barrios en el IBGE.",
  "Não deu para carregar os contornos agora. Tente de novo em alguns minutos.": "No se pudieron cargar los contornos ahora. Inténtalo de nuevo en unos minutos.",
  "Nas telas de estado, região, Brasil e mundo, a área em cinza ainda não tem dados. O zoom se ajusta para a área escolhida caber inteira na tela.": "En las vistas de estado, región, Brasil y mundo, el área en gris todavía no tiene datos. El zoom se ajusta para que el área elegida quepa entera en la pantalla.",
  "O número de equipamentos por 1.000 km² mede o quanto já foi mapeado, não o quanto existe. Um lugar pode parecer mais bem servido só porque tem mais gente mapeando.": "El número de instalaciones por 1.000 km² mide cuánto se ha mapeado, no cuánto existe. Un lugar puede parecer mejor atendido solo porque hay más gente mapeando.",
@@ -320,5 +319,10 @@
  "países": "países",
  "Carregando…": "Cargando…",
  "Todos os estados": "Todos los estados",
- "Todas as regiões": "Todas las regiones"
+ "Todas as regiões": "Todas las regiones",
+ "O campo Município busca qualquer cidade do mundo. As sugestões são dos municípios brasileiros com bairros no IBGE. Ao escolher estado, região ou país, o mapa muda na hora.": "El campo Municipio busca cualquier ciudad del mundo. Las sugerencias son de los municipios brasileños con barrios en el IBGE. Al elegir estado, región o país, el mapa cambia al instante.",
+ "Os contornos de estados e países são simplificados para o mapa abrir rápido e podem não acompanhar exatamente a divisa real. A contagem não depende do desenho: usa os limites da própria fonte dos dados, então nenhum equipamento fica de fora por causa do contorno.": "Los contornos de estados y países están simplificados para que el mapa abra rápido y pueden no seguir exactamente el límite real. El conteo no depende del dibujo: usa los límites de la propia fuente de los datos, así que ninguna instalación queda fuera por causa del contorno.",
+ "Alguns países vizinhos vêm juntos na fonte e aparecem numa linha só. Os territórios em cinza não têm total próprio.": "Algunos países vecinos vienen juntos en la fuente y aparecen en una sola fila. Los territorios en gris no tienen total propio.",
+ "Nas tabelas, toque no título de uma coluna para ordenar por ela.": "En las tablas, toca el título de una columna para ordenar por ella.",
+ "Ordenar por": "Ordenar por"
 }
