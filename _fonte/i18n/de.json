@@ -327,5 +327,13 @@
  "Veja no navegador o que já está mapeado no OpenStreetMap. No Brasil, os pontos são atualizados uma vez por dia. No mundo, os totais de cada país são atualizados uma vez por mês. O botão Atualizar pontos busca os dados do momento.": "Sieh im Browser, was in OpenStreetMap schon kartiert ist. In Brasilien werden die Punkte einmal am Tag aktualisiert. Weltweit werden die Gesamtzahlen jedes Landes einmal im Monat aktualisiert. Die Schaltfläche Punkte aktualisieren lädt die Daten von jetzt.",
  "Voltar para a escolha da localidade": "Zurück zur Ortsauswahl",
  "Na busca por município, o mapa e a contagem valem para o contorno do município no OpenStreetMap. Pontos dos municípios vizinhos não entram.": "Bei der Suche nach Gemeinde gelten Karte und Zählung für den Umriss der Gemeinde in OpenStreetMap. Punkte der Nachbargemeinden zählen nicht mit.",
- "Numa cidade com bairros, de longe o mapa mostra os bairros, com o nome e a quantidade de equipamentos. Ao aproximar, mostra os pontos.": "In einer Stadt mit Stadtteilen zeigt die Karte von Weitem die Stadtteile mit Namen und Anzahl der Einrichtungen. Beim Heranzoomen zeigt sie die Punkte."
+ "Numa cidade com bairros, de longe o mapa mostra os bairros, com o nome e a quantidade de equipamentos. Ao aproximar, mostra os pontos.": "In einer Stadt mit Stadtteilen zeigt die Karte von Weitem die Stadtteile mit Namen und Anzahl der Einrichtungen. Beim Heranzoomen zeigt sie die Punkte.",
+ "Este site usa o Google Analytics para contar as visitas e saber quais páginas são mais usadas. Isso só acontece se você aceitar.": "Diese Website verwendet Google Analytics, um Besuche zu zählen und zu erfahren, welche Seiten am meisten genutzt werden. Das geschieht nur, wenn du zustimmst.",
+ "Recusar": "Ablehnen",
+ "Aceitar": "Zustimmen",
+ "Preferências de cookies": "Cookie-Einstellungen",
+ "Aviso de cookies": "Cookie-Hinweis",
+ "23 de dezembro de 2026": "23. Dezember 2026",
+ "O site passou a contar as visitas com o Google Analytics, só para quem aceita no aviso de cookies.": "Die Website zählt jetzt Besuche mit Google Analytics, nur bei Personen, die im Cookie-Hinweis zustimmen.",
+ "A Política de Privacidade foi atualizada para explicar essa medição.": "Die Datenschutzerklärung wurde aktualisiert, um diese Messung zu erklären."
 }

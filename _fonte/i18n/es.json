@@ -327,5 +327,13 @@
  "Veja no navegador o que já está mapeado no OpenStreetMap. No Brasil, os pontos são atualizados uma vez por dia. No mundo, os totais de cada país são atualizados uma vez por mês. O botão Atualizar pontos busca os dados do momento.": "Mira en el navegador lo que ya está mapeado en OpenStreetMap. En Brasil, los puntos se actualizan una vez al día. En el mundo, los totales de cada país se actualizan una vez al mes. El botón Actualizar puntos busca los datos del momento.",
  "Voltar para a escolha da localidade": "Volver a la elección del lugar",
  "Na busca por município, o mapa e a contagem valem para o contorno do município no OpenStreetMap. Pontos dos municípios vizinhos não entram.": "En la búsqueda por municipio, el mapa y el conteo valen para el contorno del municipio en OpenStreetMap. Los puntos de los municipios vecinos no entran.",
- "Numa cidade com bairros, de longe o mapa mostra os bairros, com o nome e a quantidade de equipamentos. Ao aproximar, mostra os pontos.": "En una ciudad con barrios, de lejos el mapa muestra los barrios, con el nombre y la cantidad de instalaciones. Al acercar, muestra los puntos."
+ "Numa cidade com bairros, de longe o mapa mostra os bairros, com o nome e a quantidade de equipamentos. Ao aproximar, mostra os pontos.": "En una ciudad con barrios, de lejos el mapa muestra los barrios, con el nombre y la cantidad de instalaciones. Al acercar, muestra los puntos.",
+ "Este site usa o Google Analytics para contar as visitas e saber quais páginas são mais usadas. Isso só acontece se você aceitar.": "Este sitio usa Google Analytics para contar las visitas y saber qué páginas se usan más. Esto solo ocurre si aceptas.",
+ "Recusar": "Rechazar",
+ "Aceitar": "Aceptar",
+ "Preferências de cookies": "Preferencias de cookies",
+ "Aviso de cookies": "Aviso de cookies",
+ "23 de dezembro de 2026": "23 de diciembre de 2026",
+ "O site passou a contar as visitas com o Google Analytics, só para quem aceita no aviso de cookies.": "El sitio ahora cuenta las visitas con Google Analytics, solo para quien acepta en el aviso de cookies.",
+ "A Política de Privacidade foi atualizada para explicar essa medição.": "La Política de Privacidad se actualizó para explicar esta medición."
 }
