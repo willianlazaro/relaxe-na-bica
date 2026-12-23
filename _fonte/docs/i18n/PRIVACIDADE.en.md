@@ -201,7 +201,7 @@ The services in section 4 use servers outside Brazil, mainly in Europe and the U
 - **On the phone:** until you clear the app's data or uninstall it. Signing out deletes the access key and the account data. Android backup is turned off for this app: the data does not go to the cloud.
 - **On OpenStreetMap:** edits and reports stay in the public history, permanently, under that project's rules.
 - **Contact emails:** up to 12 months after the last contact.
-- **Measurement of visits to the website:** the data for each visit stays in Google Analytics for 2 months. After that, only totals remain, with no identification. Measurement cookies last up to 2 years in your browser, or until you decline or delete them.
+- **Measurement of visits to the website:** the data for each visit stays in Google Analytics for 14 months. After that, only totals remain, with no identification. Measurement cookies last up to 2 years in your browser, or until you decline or delete them.
 
 ## 8. Your rights (LGPD, art. 18)
 

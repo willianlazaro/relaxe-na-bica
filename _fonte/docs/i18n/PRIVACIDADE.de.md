@@ -201,7 +201,7 @@ Die Dienste aus Abschnitt 4 nutzen Server außerhalb Brasiliens, vor allem in Eu
 - **Auf dem Handy:** bis du die Daten der App löschst oder sie deinstallierst. Abmelden löscht den Zugangsschlüssel und die Kontodaten. Die Android-Sicherung ist für diese App ausgeschaltet: Die Daten gehen nicht in die Cloud.
 - **Auf OpenStreetMap:** Bearbeitungen und Meldungen bleiben dauerhaft im öffentlichen Verlauf, nach den Regeln dieses Projekts.
 - **Kontakt-E-Mails:** bis zu 12 Monate nach dem letzten Kontakt.
-- **Messung der Website-Besuche:** Die Daten jedes Besuchs bleiben 2 Monate in Google Analytics. Danach bleiben nur Summen ohne Identifizierung. Mess-Cookies bleiben bis zu 2 Jahre in deinem Browser oder bis du ablehnst oder sie löschst.
+- **Messung der Website-Besuche:** Die Daten jedes Besuchs bleiben 14 Monate in Google Analytics. Danach bleiben nur Summen ohne Identifizierung. Mess-Cookies bleiben bis zu 2 Jahre in deinem Browser oder bis du ablehnst oder sie löschst.
 
 ## 8. Deine Rechte (LGPD, Art. 18)
 

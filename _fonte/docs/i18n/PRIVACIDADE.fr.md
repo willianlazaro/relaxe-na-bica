@@ -201,7 +201,7 @@ Les services du point 4 utilisent des serveurs situés hors du Brésil, principa
 - **Sur le téléphone :** jusqu'à ce que vous effaciez les données de l'application ou que vous la désinstalliez. Se déconnecter efface la clé d'accès et les données du compte. La sauvegarde Android est désactivée pour cette application : les données ne vont pas dans le cloud.
 - **Sur OpenStreetMap :** les modifications et les signalements restent dans l'historique public, de façon permanente, selon les règles de ce projet.
 - **E-mails de contact :** jusqu'à 12 mois après le dernier contact.
-- **Mesure des visites du site :** les données de chaque visite restent dans Google Analytics pendant 2 mois. Ensuite, il ne reste que des totaux, sans identification. Les cookies de mesure durent jusqu'à 2 ans dans votre navigateur, ou jusqu'à ce que vous refusiez ou les effaciez.
+- **Mesure des visites du site :** les données de chaque visite restent dans Google Analytics pendant 14 mois. Ensuite, il ne reste que des totaux, sans identification. Les cookies de mesure durent jusqu'à 2 ans dans votre navigateur, ou jusqu'à ce que vous refusiez ou les effaciez.
 
 ## 8. Vos droits (LGPD, art. 18)
 

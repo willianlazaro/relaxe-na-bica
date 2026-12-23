@@ -201,7 +201,7 @@ Los servicios del apartado 4 usan servidores fuera de Brasil, principalmente en 
 - **En el móvil:** hasta que borres los datos de la aplicación o la desinstales. Cerrar sesión borra el token de acceso y los datos de la cuenta. La copia de seguridad de Android está desactivada para esta aplicación: los datos no van a la nube.
 - **En OpenStreetMap:** las ediciones y los avisos quedan en el historial público, de forma permanente, bajo las reglas de ese proyecto.
 - **Correos de contacto:** hasta 12 meses después del último contacto.
-- **Medición de visitas al sitio:** los datos de cada visita quedan en Google Analytics durante 2 meses. Después, solo quedan los totales, sin identificación. Las cookies de medición duran hasta 2 años en tu navegador, o hasta que rechaces o las borres.
+- **Medición de visitas al sitio:** los datos de cada visita quedan en Google Analytics durante 14 meses. Después, solo quedan los totales, sin identificación. Las cookies de medición duran hasta 2 años en tu navegador, o hasta que rechaces o las borres.
 
 ## 8. Tus derechos (LGPD, art. 18)
 
