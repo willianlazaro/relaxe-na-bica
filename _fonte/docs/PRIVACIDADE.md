@@ -144,6 +144,8 @@ Se você aceitar, o Google Analytics grava cookies de medição no seu navegador
 
 Você pode mudar de ideia a qualquer momento em **Preferências de cookies**, no rodapé do site. Ao recusar, o site apaga os cookies de medição.
 
+O site está cadastrado no Google Search Console e no Bing Webmaster Tools, que mostram ao projeto como o site aparece nas buscas. Esses serviços não colocam nada no site e não recebem dados de quem o visita.
+
 ## 4. Com quem os dados são compartilhados
 
 Como em qualquer acesso à internet, cada serviço abaixo recebe o **endereço IP** do seu aparelho.
