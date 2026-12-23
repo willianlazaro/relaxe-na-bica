@@ -1,0 +1,44 @@
+# Uma vez por mês, grava os contornos dos estados (IBGE) e os totais de cada país (OpenStreetMap, pela Geofabrik) na pasta geo/.
+name: Contornos e totais mensais
+on:
+  schedule:
+    - cron: '23 6 1 * *'   # dia 1 de cada mês, 03:23 no horário de Brasília
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: geo-mensal
+  cancel-in-progress: false
+jobs:
+  geo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Buscar contornos e totais
+        id: busca
+        run: |
+          python3 _fonte/geo.py && echo "parcial=0" >> "$GITHUB_OUTPUT" || { c=$?; if [ "$c" = "2" ]; then echo "parcial=1" >> "$GITHUB_OUTPUT"; else exit $c; fi; }
+      - name: Gravar no repositório
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A geo
+          git diff --cached --quiet || git commit -m "Contornos e totais mensais"
+          git pull --rebase
+          git push
+      - name: Pedir a publicação do site
+        # commit feito pela própria tarefa não publica o site sozinho; este pedido publica
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"
+      - name: Avisar que uma parte ficou pendente
+        if: steps.busca.outputs.parcial == '1'
+        run: |
+          echo "Uma parte não foi atualizada. O arquivo anterior continua valendo."
+          exit 1
