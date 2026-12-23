@@ -55,9 +55,9 @@
 <ul>
 <li><strong>Was das ist:</strong> die Position des Handys, genau oder ungefähr, je nach der Berechtigung, die du erteilst.</li>
 <li><strong>Wann:</strong> nur bei geöffneter App. Es gibt keine Nutzung im Hintergrund.</li>
-<li><strong>Wofür:</strong> um zu zeigen, was in der Nähe ist, Entfernungen und Fußwege zu berechnen und zu bestätigen, dass du vor Ort bist, bevor du einen Punkt hinzufügst, überprüfst oder entfernst.</li>
+<li><strong>Wofür:</strong> um zu zeigen, was in der Nähe ist, Entfernungen und die geschätzte Gehzeit zu berechnen und zu bestätigen, dass du vor Ort bist, bevor du einen Punkt hinzufügst, überprüfst oder entfernst.</li>
 <li><strong>Wo er bleibt:</strong> Die letzte Position wird nur auf dem Handy gespeichert, damit die Karte schneller öffnet. Die App führt keinen Verlauf deiner Wege.</li>
-<li><strong>Wohin er geht:</strong> Wenn du eine Route anforderst, wird deine Position an den Routendienst gesendet (Abschnitt 4.2). Wenn du die Karte bewegst, wird der sichtbare Bereich bei dem Dienst angefragt, der die Hintergrundkarte ausliefert (Abschnitt 4.1).</li>
+<li><strong>Wohin er geht:</strong> Die App zeichnet keine Routen und sendet deine Position an keinen Routendienst. Entfernung und Gehzeit werden auf dem Handy selbst geschätzt. Wenn du die Karte bewegst, wird der sichtbare Bereich bei dem Dienst angefragt, der die Hintergrundkarte ausliefert (Abschnitt 4.1).</li>
 <li><strong>Rechtsgrundlage:</strong> Einwilligung (LGPD, Art. 7, I).</li>
 </ul>
 <p>Du kannst die Berechtigung verweigern. Die App funktioniert weiter, ohne die Funktionen, die von deiner Position abhängen.</p>
@@ -195,11 +195,6 @@
 <td>Das abgefragte Gebiet (Stadt oder Stadtteil) und IP</td>
 </tr>
 <tr>
-<td>Routing von OpenStreetMap</td>
-<td>Berechnen des Fußwegs</td>
-<td><strong>Deine Position</strong>, die Position des Ziels und IP</td>
-</tr>
-<tr>
 <td>Nominatim</td>
 <td>Suche einer Stadt nach Namen</td>
 <td>Den in die Suche eingegebenen Text und IP</td>
@@ -211,7 +206,7 @@
 </tr>
 <tr>
 <td>Deine Karten-App</td>
-<td>„Route folgen“, wenn du das auswählst</td>
+<td>„Zum Punkt gehen“, wenn du das auswählst</td>
 <td>Die Position des Ziels</td>
 </tr>
 </tbody>
@@ -219,7 +214,7 @@
 <p><strong>Jeder Dienst hat seine eigene Datenschutzerklärung:</strong></p>
 <ul>
 <li>OpenStreetMap und Nominatim (OpenStreetMap Foundation): <a href="https://osmfoundation.org/wiki/Privacy_Policy">https://osmfoundation.org/wiki/Privacy_Policy</a></li>
-<li>Overpass (overpass-api.de) und Routing (routing.openstreetmap.de), betrieben vom FOSSGIS: <a href="https://www.fossgis.de">https://www.fossgis.de</a></li>
+<li>Overpass (overpass-api.de), betrieben vom FOSSGIS: <a href="https://www.fossgis.de">https://www.fossgis.de</a></li>
 <li>Overpass, Ersatzserver: <a href="https://private.coffee">https://private.coffee</a> und <a href="https://kumi.systems">https://kumi.systems</a></li>
 <li>Cloudflare: <a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a></li>
 <li>Google (Gmail, Google Analytics auf der Website und Google Maps, wenn das deine Karten-App ist): <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></li>
@@ -241,7 +236,7 @@
 <td>Einwilligung (Ziffer I), widerrufbar in den Einstellungen des Handys</td>
 </tr>
 <tr>
-<td>Login, Bearbeitungen, Meldungen, Route, Stadtsuche und Export</td>
+<td>Login, Bearbeitungen, Meldungen, Stadtsuche und Export</td>
 <td>Erbringung des von dir angeforderten Dienstes (Ziffer V)</td>
 </tr>
 <tr>
@@ -316,7 +311,7 @@
 <p><button type="button" id="ck-pref" class="ck-pref">Cookie-Einstellungen</button></p>
 <p class="ia">Übersetzung mit künstlicher Intelligenz erstellt. Wenn du Muttersprachler(in) bist und sie prüfen möchtest, schreibe an <a href="mailto:contato@relaxenabica.com.br">contato@relaxenabica.com.br</a>.</p>
 </div></footer>
-<script src="/medicao.js?v=b49f02be" defer></script>
+<script src="/medicao.js?v=65d92001" defer></script>
 <script>document.querySelectorAll("details.menu nav a").forEach(function(a){a.addEventListener("click",function(){a.closest("details").removeAttribute("open")})})</script>
 </body>
 </html>
