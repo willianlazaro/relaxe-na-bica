@@ -82,9 +82,39 @@ def nomes():
     json.dump(lista, open('bairros/nomes.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     return len(lista)
 
+def tipo(t):
+    g = lambda k: t.get(k) or t.get('disused:' + k)
+    if g('amenity') == 'toilets': return 'wc'
+    if g('amenity') == 'drinking_water': return 'dw'
+    if g('amenity') == 'shower': return 'sh'
+    if g('man_made') == 'water_tap' or g('amenity') == 'water_point': return 'tp'
+    if g('amenity') == 'watering_place': return 'an'
+    if g('natural') == 'spring': return 'ft'
+    return None
+
+def totais():
+    # total de cada estado por tipo, com as mesmas regras do mapa do site: só o que está em uso e não é privado nem sem acesso.
+    # O site usa este arquivo nas telas de estado, região e Brasil, sem precisar abrir os arquivos de pontos.
+    out = {}
+    for uf in UFS:
+        try: lista = json.load(open('pontos/%s.json' % uf, encoding='utf-8'))
+        except Exception: continue
+        c = {'wc': 0, 'dw': 0, 'sh': 0, 'tp': 0, 'an': 0, 'ft': 0, 'tot': 0}
+        for e in lista:
+            t = e[3] if len(e) > 3 and e[3] else {}
+            k = tipo(t)
+            if not k or t.get('access') in ('private', 'no'): continue
+            if t.get('disused:amenity') or t.get('disused:man_made') or t.get('disused:natural'): continue
+            c[k] += 1; c['tot'] += 1
+        out[uf] = c
+    json.dump(out, open('pontos/totais.json', 'w', encoding='utf-8'), separators=(',', ':'), sort_keys=True)
+    return len(out)
+
 if __name__ == '__main__':
     try: print('nomes', nomes())
     except Exception as e: print('nomes FALHOU', e)
     feitos, falhas = pontos()
     print('estados', len(feitos), 'pontos', sum(feitos.values()), 'falhas', falhas)
+    try: print('totais', totais())
+    except Exception as e: print('totais FALHOU', e)
     sys.exit(0 if not falhas else (2 if feitos else 1))  # 2: gravou parte dos estados; 1: nenhum
