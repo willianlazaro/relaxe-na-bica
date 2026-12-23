@@ -326,5 +326,6 @@
  "Ordenar por": "Sort by",
  "Veja no navegador o que já está mapeado no OpenStreetMap. No Brasil, os pontos são atualizados uma vez por dia. No mundo, os totais de cada país são atualizados uma vez por mês. O botão Atualizar pontos busca os dados do momento.": "See in your browser what is already mapped on OpenStreetMap. In Brazil, the points are updated once a day. Worldwide, each country's totals are updated once a month. The Refresh points button fetches the data of the moment.",
  "Voltar para a escolha da localidade": "Back to choosing the place",
- "Na busca por município, o mapa e a contagem valem para o contorno do município no OpenStreetMap. Pontos dos municípios vizinhos não entram.": "When you search by municipality, the map and the count cover the municipality's outline in OpenStreetMap. Points in neighboring municipalities are not included."
+ "Na busca por município, o mapa e a contagem valem para o contorno do município no OpenStreetMap. Pontos dos municípios vizinhos não entram.": "When you search by municipality, the map and the count cover the municipality's outline in OpenStreetMap. Points in neighboring municipalities are not included.",
+ "Numa cidade com bairros, de longe o mapa mostra os bairros, com o nome e a quantidade de equipamentos. Ao aproximar, mostra os pontos.": "In a city with neighborhoods, from afar the map shows the neighborhoods, with the name and the number of facilities. When you zoom in, it shows the points."
 }
