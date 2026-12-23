@@ -85,6 +85,10 @@ _mp=('<h1>Mapas para imprimir</h1>\n<p class="intro">Mapas de 26 bairros de Salv
 guarda('mapas.html',(page('Mapas para imprimir · Relaxe na Bica','Mapas de bairros de Salvador em PDF, com banheiros, bebedouros e outros equipamentos públicos de água e saneamento, prontos para imprimir.','mapas.html','<main id="conteudo" class="doc"><div class="w">'+_mp+'</div></main>'),None,None))
 guarda('',(page('Relaxe na Bica · banheiros e bebedouros públicos no mapa','Aplicativo gratuito para encontrar e mapear banheiros, bebedouros e outros equipamentos públicos de água e saneamento.','',open('corpo.html',encoding='utf-8').read()),None,None))
 
+# O navegador guarda site.css e mapa.js por alguns minutos. Com a versão no endereço (os 8 primeiros caracteres do resumo do arquivo),
+# toda mudança nesses arquivos muda o endereço, e ninguém recebe página nova com estilo ou script antigo.
+def _v(arq): return __import__('hashlib').sha1(open(arq,'rb').read()).hexdigest()[:8]
+def versao(h): return h.replace('href="/site.css"','href="/site.css?v='+_v('site.css')+'"').replace('src="/mapa.js"','src="/mapa.js?v='+_v('mapa.js')+'"')
 NAOTRAD={'SANTANA, Willian Lázaro Alves Muniz de.',': mapeamento comunitário de banheiros, bebedouros e outros equipamentos públicos de água e saneamento. Versão 1.0. Salvador, 2026. Aplicativo para Android. Disponível em: https://github.com/willianlazaro/relaxe-na-bica. Acesso em: 22 dez. 2026.','Dados © colaboradores do OpenStreetMap, sob licença ODbL. Extraídos em 22/12/2026.','CARVALHO, Daniela da Silva.','Banheiros públicos em Salvador',': acessibilidade e direitos à água e ao saneamento. 2026. Trabalho de Conclusão de Curso (Bacharelado em Engenharia Sanitária e Ambiental), Escola Politécnica, Universidade Federal da Bahia, Salvador, 2026. Disponível em:','drive.google.com/file/d/1Gwn81-8K4nWpYJaAbJA_zg-XZs-PHlFA','Relaxe na Bica','OpenStreetMap','Google Play','App Store',E,'GitHub','#RelaxeNaBica','404'}
 NAOTRAD|={'https://drive.google.com/file/d/1Gwn81-8K4nWpYJaAbJA_zg-XZs-PHlFA','. Acesso em: 22 dez. 2026.','OPENSTREETMAP.','Dados geográficos de Salvador, BA','. © colaboradores do OpenStreetMap, sob licença ODbL. [S. l.]: OpenStreetMap Foundation, 2026. Disponível em:','https://www.openstreetmap.org',': mapeamento comunitário de banheiros, bebedouros e outros equipamentos públicos de água e saneamento. Versão 1.0. Salvador, 2026. Aplicativo para Android. Disponível em:','https://github.com/willianlazaro/relaxe-na-bica'} # referências ABNT ficam em português
 NAOTRAD|={'. Acesso em:','22 dez. 2026','OPENSTREETMAP (OSM).','Dados geográficos de [local do estudo]','. © colaboradores do OpenStreetMap, sob licença ODbL. [S. l.]: OpenStreetMap Foundation,','. Disponível em:'}
@@ -125,7 +129,7 @@ for l in LANGS:
                 if l=='fr': miolo=nb(miolo,l)
         h=h.replace('@@IDI@@',idi(u,l,T['Idioma'] if T else 'Idioma')).replace('@@MIOLO@@',miolo or '')
         if '@@LISTA@@' in h: h=h.replace('@@LISTA@@',lista(T) if (not T or all(k in T for k in ['Bebedouro','Torneira','Banheiro público','Gratuito','Horário não informado'])) else lista())
-        open(url(l,u or 'index.html'),'w',encoding='utf-8').write(h)
+        open(url(l,u or 'index.html'),'w',encoding='utf-8').write(versao(h))
 if faltas:
     json.dump(faltas,open(os.path.join(__import__('tempfile').gettempdir(),'site_faltas.json'),'w',encoding='utf-8'),ensure_ascii=False,indent=0)
     print('FALTA TRADUZIR:',{l:len(v) for l,v in faltas.items()})
@@ -140,7 +144,7 @@ _nav=['Como funciona','Recursos','Exemplo','Sobre','Perguntas','Pular para o con
 _d404={l:{k:nb(json.load(open(f'i18n/{l}.json',encoding='utf-8')).get(k,k),l) for k in _nav} for l in LANGS[1:]}
 _d404['en']['Página não encontrada · Relaxe na Bica']='Page not found · Relaxe na Bica'; _d404['es']['Página não encontrada · Relaxe na Bica']='Página no encontrada · Relaxe na Bica'; _d404['fr']['Página não encontrada · Relaxe na Bica']='Page introuvable · Relaxe na Bica'; _d404['de']['Página não encontrada · Relaxe na Bica']='Seite nicht gefunden · Relaxe na Bica'
 _js404='(function(){var m=location.pathname.match(/^\\/(en|es|fr|de)\\//);if(!m)return;var l=m[1],D='+json.dumps(_d404,ensure_ascii=False)+'[l];document.documentElement.lang=l;document.title=D["Página não encontrada · Relaxe na Bica"];document.querySelectorAll("[data-l]").forEach(function(d){d.classList.toggle("on",d.getAttribute("data-l")===l)});document.querySelectorAll(".topo a, .pular, footer nav a").forEach(function(a){var t=a.textContent.trim();if(D[t])a.textContent=D[t];var h=a.getAttribute("href");if(h&&h.charAt(0)==="/"&&!/^\\/(en|es|fr|de)\\//.test(h)&&!/\\.(css|svg|pdf)$/.test(h))a.setAttribute("href","/"+l+h)})})()'
-open('404.html','w',encoding='utf-8').write(page('Página não encontrada · Relaxe na Bica','Página não encontrada.','404.html',multi=False,body='<main id="conteudo" class="erro"><div class="w"><p class="cod" aria-hidden="true">404</p>'+blocos+'</div></main>\n<script>'+_js404+'</script>'))
+open('404.html','w',encoding='utf-8').write(versao(page('Página não encontrada · Relaxe na Bica','Página não encontrada.','404.html',multi=False,body='<main id="conteudo" class="erro"><div class="w"><p class="cod" aria-hidden="true">404</p>'+blocos+'</div></main>\n<script>'+_js404+'</script>')))
 urls=['']+[s+'.html' for s in SLUGS]
 open('sitemap.xml','w',encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>https://relaxenabica.com.br/{url(l,u)}</loc></url>' for l in LANGS for u in urls)+'</urlset>\n')
 if FALHOU:

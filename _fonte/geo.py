@@ -56,13 +56,22 @@ def paises():
         out['+'.join(sorted(p['iso3166-1:alpha2']))] = c  # alguns arquivos reúnem países vizinhos: a chave leva todos
         print(p['id'], c['tot'], flush=True)
     if len(out) < len(alvo) * 0.8: raise RuntimeError('poucos países: %d de %d' % (len(out), len(alvo)))
-    grava('geo/paises.json', {'fonte': 'OpenStreetMap, contagens por etiqueta publicadas pela Geofabrik (taginfo)', 'data': hoje(), 'paises': out})
-    return len(out), falhas
+    # país que falhou nesta rodada não some do mapa: fica com o último total válido, e a tarefa termina avisando que ficou pendência
+    mantidos = []
+    try: antes = json.load(open('geo/paises.json', encoding='utf-8')).get('paises', {})
+    except Exception: antes = {}
+    for k, v in antes.items():
+        if k not in out and isinstance(v, dict) and isinstance(v.get('tot'), int): out[k] = v; mantidos.append(k)
+    grava('geo/paises.json', {'fonte': 'OpenStreetMap, contagens por etiqueta publicadas pela Geofabrik (taginfo)', 'data': hoje(), 'paises': out, 'mantidos': sorted(mantidos)})
+    if mantidos: print('mantidos da rodada anterior:', ', '.join(sorted(mantidos)), flush=True)
+    return len(out), mantidos
 
 if __name__ == '__main__':
     ok = 0
     try: print('estados', estados()); ok += 1
     except Exception as e: print('estados FALHOU', e)
-    try: print('paises', paises()); ok += 1
+    try:
+        n, mantidos = paises(); print('paises', n, 'mantidos', len(mantidos))
+        if not mantidos: ok += 1  # país que tinha total e falhou agora: a tarefa grava o que conseguiu e termina com aviso (código 2)
     except Exception as e: print('paises FALHOU', e)
     sys.exit(0 if ok == 2 else (2 if ok else 1))  # 2: gravou só uma das partes
