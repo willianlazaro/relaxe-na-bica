@@ -31,7 +31,9 @@
   var Cheia = L.Control.extend({ options: { position: 'topleft' }, onAdd: function () {
     var c = L.DomUtil.create('div', 'leaflet-bar'), b = L.DomUtil.create('a', 'cheia', c); b.href = '#'; b.setAttribute('role', 'button'); b.setAttribute('aria-pressed', 'false'); b.title = T.cheia; b.setAttribute('aria-label', T.cheia);
     b.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
-    var troca = function (on) { var m = $('mapa'); m.classList.toggle('cheio', on); document.documentElement.classList.toggle('mapa-cheio', on); b.setAttribute('aria-pressed', String(on)); b.title = on ? T.sair : T.cheia; b.setAttribute('aria-label', b.title); setTimeout(function () { map.invalidateSize(); }, 60); };
+    var fora = []; /* o que fica atrás do mapa em tela cheia sai do teclado e do leitor de tela, e volta ao sair */
+    var isola = function (on) { fora.forEach(function (e) { e.inert = false; }); fora = []; if (!on) return; for (var n = $('mapa'); n && n !== document.body; n = n.parentElement) { Array.prototype.forEach.call(n.parentElement.children, function (i) { if (i !== n && !i.inert && i.tagName !== 'SCRIPT' && i.tagName !== 'TEMPLATE') { i.inert = true; fora.push(i); } }); } };
+    var troca = function (on) { var m = $('mapa'); isola(on); m.classList.toggle('cheio', on); document.documentElement.classList.toggle('mapa-cheio', on); b.setAttribute('aria-pressed', String(on)); b.title = on ? T.sair : T.cheia; b.setAttribute('aria-label', b.title); setTimeout(function () { map.invalidateSize(); }, 60); };
     L.DomEvent.on(b, 'click', function (e) { L.DomEvent.preventDefault(e); L.DomEvent.stopPropagation(e); troca(!$('mapa').classList.contains('cheio')); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('mapa').classList.contains('cheio')) { troca(false); b.focus(); } });
     return c; } });
@@ -254,7 +256,7 @@
     try { var ufs = await base(); if (my !== seq) return; var u = ufs.filter(function (x) { return x.s === sig; })[0]; if (!u) throw new Error('uf');
       var g = areas([{ n: u.n, c: u.c, g: u.g }]); rotG = null; LEG.hidden = false; cabe(g.getBounds(), 12);
       var dia = espIdx[sig.toLowerCase()];
-      if (dia) { var r = await fetch('/pontos/' + sig.toLowerCase() + '.json'); if (my !== seq) return; if (r.ok) { var TP = { n: 'node', w: 'way', r: 'relation' }; pts = (await r.json()).map(function (e) { return { id: e[0], type: TP[e[0][0]], n: e[0].slice(1), lat: e[1], lon: e[2], tags: e[3] || {} }; }).filter(function (p) { p.t = typeOf(p.tags); return p.t && !semAcesso(p.tags); }); if (my !== seq) return; draw(); } }
+      if (dia) { var r = await fetch('/pontos/' + sig.toLowerCase() + '.json'); if (my !== seq) return; if (r.ok) { var TP = { n: 'node', w: 'way', r: 'relation' }; var lidos = (await r.json()).map(function (e) { return { id: e[0], type: TP[e[0][0]], n: e[0].slice(1), lat: e[1], lon: e[2], tags: e[3] || {} }; }).filter(function (p) { p.t = typeOf(p.tags); return p.t && !semAcesso(p.tags); }); if (my !== seq) return; /* só agora, com a certeza de que a tela ainda é esta, os pontos lidos passam a valer */ pts = lidos; draw(); } }
       estado.textContent = u.n + ' · ' + (u.c == null ? T.semd : num(u.c) + ' ' + T.kpontos + ' · ' + num(u.a) + ' km² · ' + dens(u.c, u.a)[0] + ' ' + T.pormil + ' · ' + T.dadosde + ' ' + dataBr(dia));
       if (u.t) { var nm = nomesTipo(); tabela2(T.ptipo, u.n + ' · ' + num(u.c) + ' ' + T.kpontos, [T.ctipo, T.cequip], TIPOS.map(function (k) { return [nm[k], [num(u.t[k]), u.t[k]]]; })); }
     } catch (e) { if (my === seq) { estado.textContent = ''; $('falhag').hidden = false; } }
