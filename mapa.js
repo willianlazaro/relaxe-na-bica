@@ -76,15 +76,50 @@
   }
   function queryBBox(b) { return '[out:json][timeout:60][bbox:' + b[1] + ',' + b[0] + ',' + b[3] + ',' + b[2] + '];(nwr["amenity"~"^(toilets|drinking_water|shower|water_point|watering_place)$"];nwr["man_made"="water_tap"];nwr["natural"="spring"];nwr["disused:amenity"~"^(toilets|drinking_water|shower|water_point|watering_place)$"];nwr["disused:man_made"="water_tap"];nwr["disused:natural"="spring"];nwr["toilets"="yes"]["shop"="mall"];nwr["toilets"="yes"]["amenity"="bus_station"];nwr["toilets"="yes"]["public_transport"="station"];nwr["toilets"="yes"]["railway"="station"];nwr["toilets"="yes"]["aeroway"="terminal"];);out center;'; }
 
+  /* Horário em frase, no idioma da página (o mapa guarda "Mo-Fr 08:00-17:00"). */
+  var OHL = {
+    pt: { Mo: 'seg', Tu: 'ter', We: 'qua', Th: 'qui', Fr: 'sex', Sa: 'sáb', Su: 'dom', PH: 'feriados', a: ' a ', as: ' às ', e: ' e ', todo: 'todo dia', off: 'fechado', sempre: 'Sempre aberto' },
+    en: { Mo: 'Mon', Tu: 'Tue', We: 'Wed', Th: 'Thu', Fr: 'Fri', Sa: 'Sat', Su: 'Sun', PH: 'holidays', a: ' to ', as: ' to ', e: ' and ', todo: 'every day', off: 'closed', sempre: 'Always open' },
+    es: { Mo: 'lun', Tu: 'mar', We: 'mié', Th: 'jue', Fr: 'vie', Sa: 'sáb', Su: 'dom', PH: 'festivos', a: ' a ', as: ' a ', e: ' y ', todo: 'todos los días', off: 'cerrado', sempre: 'Siempre abierto' },
+    fr: { Mo: 'lun', Tu: 'mar', We: 'mer', Th: 'jeu', Fr: 'ven', Sa: 'sam', Su: 'dim', PH: 'jours fériés', a: ' au ', as: ' à ', e: ' et ', todo: 'tous les jours', off: 'fermé', sempre: 'Toujours ouvert' },
+    de: { Mo: 'Mo', Tu: 'Di', We: 'Mi', Th: 'Do', Fr: 'Fr', Sa: 'Sa', Su: 'So', PH: 'Feiertage', a: ' bis ', as: ' bis ', e: ' und ', todo: 'täglich', off: 'geschlossen', sempre: 'Immer geöffnet' }
+  };
+  function ohTxt(o) {
+    if (!o) return null; var W = OHL[LANG.slice(0, 2)] || OHL.pt; if (o.trim() === '24/7') return W.sempre;
+    var hora = function (h, m) { return (+h) + 'h' + (m === '00' ? '' : m); };
+    try {
+      return o.split(';').map(function (r) { return r.trim(); }).filter(Boolean).map(function (r) {
+        return r.replace(/^Mo-Su\b/, '\u0001').replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su|PH)-(Mo|Tu|We|Th|Fr|Sa|Su)\b/g, function (a, x, y) { return '\u0002' + x + '\u0003' + y + '\u0002'; }).replace(/,(?=\D)/g, ', ').replace(/\boff\b/g, '\u0004')
+          .replace(/(\d\d):(\d\d)-(\d\d):(\d\d)/g, function (a, h1, m1, h2, m2) { return hora(h1, m1) + W.as + hora(h2, m2); }).replace(/,(?=\d)/g, W.e).replace(/^([^\d]+?) (\d)/, '$1, $2').replace(/^(\d)/, '\u0001, $1')
+          .replace(/\u0002(\w\w)\u0003(\w\w)\u0002/g, function (a, x, y) { return W[x] + W.a + W[y]; }).replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su|PH)\b/g, function (d) { return W[d]; }).replace(/\u0001/g, W.todo).replace(/\u0004/g, W.off);
+      }).join(' · ').replace(/^./, function (c) { return c.toUpperCase(); });
+    } catch (e) { return o; }
+  }
+  /* largura da ficha: 400 no computador; no celular, o que couber no mapa */
+  function popOpt() { var m = map.getContainer(); var w = Math.max(220, Math.min(400, ((m && m.clientWidth) || 400) - 64)); var largo = ((m && m.clientWidth) || 400) >= 520; return { maxWidth: w, minWidth: w, autoPanPaddingTopLeft: [largo ? 60 : 10, 10], autoPanPaddingBottomRight: [10, 10] }; }
+  /* no mapa estreito (celular) a ficha ocupa a largura toda: os botões de zoom saem da frente enquanto ela está aberta */
+  map.on('popupopen', function () { var c = map.getContainer(); if (c.clientWidth < 520) c.classList.add('com-ficha'); });
+  map.on('popupclose', function () { map.getContainer().classList.remove('com-ficha'); });
+  /* Ficha do ponto no mapa, em duas colunas: à esquerda o essencial, sempre; à direita o que mais estiver informado no mapa. */
   function popup(p) {
     var d = document.createElement('div'); d.className = 'pop';
-    var add = function (tag, txt, cls) { var e = document.createElement(tag); e.textContent = txt; if (cls) e.className = cls; d.appendChild(e); return e; };
-    add('strong', T[p.t]); if (p.tags.name) add('div', p.tags.name).setAttribute('translate', 'no');
-    if (fora(p.tags)) add('div', T.fora, 'fora');
-    var t = p.tags, fee = t.fee === 'no' ? T.gratis : t.fee === 'yes' ? T.pago : T.ni, wh = t.wheelchair === 'yes' ? T.sim : t.wheelchair === 'no' ? T.nao : t.wheelchair === 'limited' ? T.parcial : T.ni;
-    var quem = (t.access === 'customers') ? T.clientes : (t.access === 'yes' || t.access === 'permissive' || t.access === 'public') ? T.todos : T.ni; add('div', T.quem + ': ' + quem);
-    add('div', T.custo + ': ' + fee); add('div', T.horario + ': ' + (t.opening_hours || T.ni)); add('div', T.rodas + ': ' + wh);
-    var a = add('a', T.verosm); a.href = 'https://www.openstreetmap.org/' + p.type + '/' + p.n; a.target = '_blank'; a.rel = 'noopener';
+    var el = function (tag, txt, cls, pai) { var e = document.createElement(tag); if (txt != null) e.textContent = txt; if (cls) e.className = cls; (pai || d).appendChild(e); return e; };
+    el('strong', T[p.t]); if (p.tags.name) el('div', p.tags.name, 'nm').setAttribute('translate', 'no');
+    var t = p.tags, sn = function (v) { return v === 'yes' ? T.sim : v === 'no' ? T.nao : null; };
+    var fee = t.fee === 'no' ? T.gratis : t.fee === 'yes' ? T.pago : T.ni, wh = t.wheelchair === 'yes' ? T.sim : t.wheelchair === 'no' ? T.nao : t.wheelchair === 'limited' ? T.parcial : T.ni;
+    var quem = (t.access === 'customers') ? T.clientes : (t.access === 'yes' || t.access === 'permissive' || t.access === 'public') ? T.todos : T.ni;
+    var esq = [[T.quem, quem], [T.custo, fee], [T.horario, ohTxt(t.opening_hours) || T.ni], [T.rodas, wh]];
+    var inop = fora(t), dir = [[T.status, inop ? T.inoperante : T.operante, inop ? 'fora' : '']];
+    var lv = t.level != null && String(t.level).trim() !== '' ? (String(t.level).trim() === '0' ? T.terreo : String(t.level).trim()) : null; if (lv) dir.push([T.andar, lv]);
+    if (p.t === 'wc') { var g = t.unisex === 'yes' ? T.unissex : (t.female === 'yes' && t.male === 'yes') ? T.femmasc : t.female === 'yes' ? T.fem : t.male === 'yes' ? T.masc : null; if (g) dir.push([T.paraquem, g]); if (sn(t.changing_table)) dir.push([T.fraldario, sn(t.changing_table)]); }
+    if (p.t === 'dw') { if (sn(t.bottle)) dir.push([T.garrafa, sn(t.bottle)]); if (sn(t.cold_water)) dir.push([T.gelada, sn(t.cold_water)]); }
+    if (p.t === 'sh' && sn(t.hot_water)) dir.push([T.quente, sn(t.hot_water)]);
+    dir = dir.slice(0, 4);
+    var dl = el('dl', null, 'cols'); dl.style.gridTemplateRows = 'repeat(4,auto)';
+    esq.concat(dir).forEach(function (x) { var w = el('div', null, '', dl); el('dt', x[0], '', w); el('dd', x[1], x[2] || '', w); });
+    var pe = el('div', null, 'pe'), cd = /^\d{4}-\d{2}-\d{2}$/.test(t.check_date || '') ? t.check_date.split('-').reverse().join('/') : '';
+    el('span', cd ? T.conferido + ' ' + cd : '', '', pe);
+    var a = el('a', T.verosm, '', pe); a.href = 'https://www.openstreetmap.org/' + p.type + '/' + p.n; a.target = '_blank'; a.rel = 'noopener';
     return d;
   }
   /* pinos iguais aos do aplicativo; pontos muito próximos viram um pino só, com a quantidade */
@@ -99,7 +134,7 @@
       var g = groups[k], p = g[0], one = g.length === 1 || z >= 19;
       (one ? g : [p]).forEach(function (x) {
         var mk = L.marker([x.lat, x.lon], { icon: L.divIcon({ className: '', html: pin(x, one ? 1 : g.length), iconSize: [34, 42], iconAnchor: [17, 40], popupAnchor: [0, -36] }), title: one ? T[x.t] : g.length + ' ' + T.npts, alt: one ? T[x.t] : g.length + ' ' + T.npts, keyboard: true }).addTo(lyP);
-        if (one) { mk.bindPopup(function () { return popup(x); }); x.mk = mk; }
+        if (one) { mk.bindPopup(function () { return popup(x); }, popOpt()); x.mk = mk; }
         else { var abre = function () { map.fitBounds(L.latLngBounds(g.map(function (y) { return [y.lat, y.lon]; })).pad(0.3), { maxZoom: 19 }); }; mk.on('click', abre); var el = mk.getElement(); if (el) { el.setAttribute('role', 'button'); el.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); abre(); } }); } }
       });
     });
