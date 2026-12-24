@@ -208,6 +208,14 @@
   map.createPane('rotulos').style.zIndex = 450; map.getPane('rotulos').style.pointerEvents = 'none';
   map.on('moveend', rotulos);
 
+  /* Página de cidade (/mapa/cidades/...): o resumo do alto usa os mesmos pontos do mapa. Sem dados, não mostra número nenhum. */
+  function cidadePg(dia) {
+    var ul = $('cid-cartoes'); if (!ul) return; var c = {}, n = 0;
+    pts.forEach(function (p) { if (fora(p.tags)) return; c[p.t] = (c[p.t] || 0) + 1; n++; });
+    [].forEach.call(ul.children, function (li) { var q = c[li.getAttribute('data-t')] || 0; li.hidden = !q; li.querySelector('b').textContent = num(q); });
+    ul.hidden = !n; var tx = $('cid-tx'), s = tx && tx.content.querySelector('[data-k=intro]');
+    if (n && s) $('cid-intro').textContent = s.textContent.replace('{n}', num(n)).replace('{d}', dia);
+  }
   var atual = null, daBusca = false, ultFicha = null, poeCidade = false, doEndereco = false;
   /* Endereço próprio da busca por cidade: /mapa?cidade=salvador-ba. Quem recebe o link abre a mesma cidade.
      Sem o parâmetro, a página abre como sempre. O endereço canônico continua sendo o da página do mapa. */
@@ -245,7 +253,7 @@
     }
     var geoC = await gp; if (my !== seq) return; /* chegou depois de outra busca: não mexe em nada */
     pts = soDentro(novos, geoC); if (extra && !pts.some(function (x) { return x.id === extra.id; })) pts.push(extra); /* ponto do link que a busca da área não traz */ bairros = null; lyB.clearLayers(); lyL.clearLayers(); $('painel').hidden = true;
-    draw(); $('atualizar').hidden = false; estado.textContent = city.name + ' · ' + num(pts.length) + ' ' + T.pontos + dia;
+    draw(); $('atualizar').hidden = false; estado.textContent = city.name + ' · ' + num(pts.length) + ' ' + T.pontos + dia; cidadePg(esp ? esp.dia : dataBr(new Date().toISOString().slice(0, 10)));
     if (foco && !manter) { var p = pts.filter(function (x) { return x.id === foco; })[0]; if (p) { focoId = p.id; map.setView([p.lat, p.lon], 19, { animate: false }); draw(); } } /* com o ponto do link já na tela, o mapa não volta para ele se a pessoa já saiu dali */
     if (!city.id) return;
     var bs = await loadBairros(city.id); if (my !== seq) return;

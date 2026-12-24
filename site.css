@@ -222,3 +222,16 @@ html.mapa-cheio{overflow:hidden}
 :lang(ja) h1,:lang(ja) h2{letter-spacing:0;line-height:1.3;font-family:Outfit,"Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif}
 :lang(ja){line-break:strict;word-break:normal;overflow-wrap:anywhere}
 :lang(ja) h1,:lang(ja) h2,:lang(ja) h3{word-break:auto-phrase}
+/* páginas de cidade */
+.migalha{font-size:.875rem;color:var(--mut);margin:0 0 6px}
+.acoes2{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}
+.cartoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:20px 0;padding:0;list-style:none}
+.cartoes li{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0}
+.cartoes b{display:block;font:800 1.875rem/1.1 Outfit,Inter,sans-serif}
+.cartoes span{font-size:.875rem;color:var(--mut)}
+.aviso{border-left:4px solid var(--blue);padding:10px 14px;background:rgba(37,99,235,.08);border-radius:0 10px 10px 0}
+details.bairros{margin:18px 0;border:1px solid var(--line);border-radius:14px;padding:4px 16px}
+details.bairros summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px;box-sizing:border-box}
+@media(max-width:600px){.cartoes{grid-template-columns:repeat(3,1fr);gap:8px}.cartoes li{padding:10px}.cartoes b{font-size:1.375rem}.cartoes span{font-size:.75rem}}
+.mapa-pg #busca[hidden],.mapa-pg .dica[hidden]{display:none}
+.doc ul.cartoes{padding-left:0;margin:20px 0}
