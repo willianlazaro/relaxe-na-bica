@@ -55,7 +55,7 @@ PREF='<p><button type="button" id="ck-pref" class="ck-pref">Preferências de coo
 FOOT='''<footer><div class="w">
 <nav aria-label="Rodapé">'''+_fl('/mapa.html','Mapa')+_fl('/mapas.html','Mapas para imprimir')+''.join(_fl(f'/{s}.html',t) for s,t,_ in PAG)+_fl('/privacidade.html','Política de Privacidade')+_fl('/termos.html','Termos de Uso')+_fl(R,'Código-fonte')+_fl('mailto:'+E,E)+'''</nav>
 <p>Dados do mapa © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores do OpenStreetMap</a>, licença ODbL. Limites de bairros: IBGE, Censo 2022.</p>
-<p>O Relaxe na Bica não tem vínculo com o OpenStreetMap, com o IBGE nem com órgãos públicos.</p>
+<p>O Relaxe na Bica é uma iniciativa independente, mantida de forma voluntária pelo autor. Não tem vínculo com o OpenStreetMap, com o IBGE, com a UFBA nem com outros órgãos públicos.</p>
 @@PREF@@</div></footer>
 <script src="/medicao.js" defer></script>
 <script>document.addEventListener("DOMContentLoaded",function(){var ds=[].slice.call(document.querySelectorAll(".topo details"));document.querySelectorAll("details.menu nav a").forEach(function(a){a.addEventListener("click",function(){a.closest("details").removeAttribute("open")})});ds.forEach(function(d){d.addEventListener("toggle",function(){if(d.open)ds.forEach(function(o){if(o!==d)o.removeAttribute("open")})})});document.addEventListener("click",function(e){ds.forEach(function(d){if(d.open&&!d.contains(e.target))d.removeAttribute("open")})});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;ds.forEach(function(d){if(d.open){d.removeAttribute("open");if(d.contains(document.activeElement))d.querySelector("summary").focus()}})})})</script>
