@@ -1,6 +1,6 @@
 # Conditions d'utilisation de Relaxe na Bica
 
-**Dernière mise à jour : 23 décembre 2026**
+**Dernière mise à jour : 24 décembre 2026**
 
 *Ceci est une traduction. En cas de divergence, la version en portugais prévaut.*
 
@@ -71,7 +71,7 @@ L'application dépend de services que nous ne contrôlons pas : OpenStreetMap, O
 - **Limites de quartiers :** IBGE, Recensement 2022.
 - **Nom et identité visuelle « Relaxe na Bica » :** ils appartiennent au projet. Les versions modifiées de l'application doivent utiliser un autre nom et une autre identité visuelle, pour ne pas induire les personnes en erreur.
 
-**Le nom « Relaxe na Bica » n'a aucun lien, parrainage, partenariat ni caution avec des chansons, artistes, maisons de disques, marques ou œuvres de tiers.** L'application n'a pas non plus de lien avec OpenStreetMap, avec l'OpenStreetMap Foundation, avec l'IBGE ni avec des organismes publics.
+**Relaxe na Bica est une initiative indépendante, sans lien avec des artistes ou des œuvres artistiques.** L'application n'a pas non plus de lien avec OpenStreetMap, avec l'OpenStreetMap Foundation, avec l'IBGE ni avec des organismes publics.
 
 ## 10. Ce que vous ne pouvez pas faire
 
