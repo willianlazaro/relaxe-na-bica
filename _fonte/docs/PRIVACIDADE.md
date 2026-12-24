@@ -22,7 +22,7 @@ Esta política diz quais dados o aplicativo usa, para quê, com quem são compar
 - **Willian Lázaro Alves Muniz de Santana**, pessoa física, Salvador, Bahia, Brasil.
 - Contato, inclusive para assuntos de privacidade: **contato@relaxenabica.com.br**
 
-O projeto é desenvolvido no contexto de pesquisa acadêmica em direitos humanos à água e ao saneamento. O propósito do aplicativo é facilitar a visualização de banheiros, bebedouros e outros equipamentos públicos e apoiar o mapeamento colaborativo desses equipamentos.
+O projeto é uma iniciativa independente, voluntária e sem fins lucrativos. O propósito do aplicativo é facilitar a visualização de banheiros, bebedouros e outros equipamentos públicos e apoiar o mapeamento colaborativo desses equipamentos.
 
 **O que chega até nós:**
 
