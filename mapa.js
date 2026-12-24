@@ -110,9 +110,10 @@
     var quem = (t.access === 'customers') ? T.clientes : (t.access === 'yes' || t.access === 'permissive' || t.access === 'public') ? T.todos : T.ni;
     var esq = [[T.quem, quem], [T.custo, fee], [T.horario, ohTxt(t.opening_hours) || T.ni], [T.rodas, wh]];
     var inop = fora(t), dir = [[T.status, inop ? T.inoperante : T.operante, inop ? 'fora' : '']];
-    var lv = t.level != null && String(t.level).trim() !== '' ? (String(t.level).trim() === '0' ? T.terreo : String(t.level).trim()) : null; dir.push([T.andar, lv || T.ni]); /* a coluna da direita é fixa, como a da esquerda: o que falta aparece como não informado */
+    var lv = t.level != null && String(t.level).trim() !== '' ? (String(t.level).trim() === '0' ? T.terreo : String(t.level).trim()) : null; if (p.t !== 'an' && p.t !== 'ft') dir.push([T.andar, lv || T.ni]); /* a coluna da direita é fixa, como a da esquerda: o que falta aparece como não informado */
     if (p.t === 'wc') { var g = t.unisex === 'yes' ? T.unissex : (t.female === 'yes' && t.male === 'yes') ? T.femmasc : t.female === 'yes' ? T.fem : t.male === 'yes' ? T.masc : null; dir.push([T.paraquem, g || T.ni]); dir.push([T.fraldario, sn(t.changing_table) || T.ni]); }
     if (p.t === 'dw') { dir.push([T.garrafa, sn(t.bottle) || T.ni]); dir.push([T.gelada, sn(t.cold_water) || T.ni]); }
+    if (p.t === 'tp') dir.push([T.garrafa, sn(t.bottle) || T.ni]);
     if (p.t === 'sh') dir.push([T.quente, sn(t.hot_water) || T.ni]);
     dir = dir.slice(0, 4);
     var dl = el('dl', null, 'cols'); dl.style.gridTemplateRows = 'repeat(4,auto)';
