@@ -142,7 +142,7 @@ A página Mapa do site é a exceção: para funcionar, ela busca o mapa de fundo
 
 **Medição de visitas, só com o seu aceite.** Para saber quantas pessoas visitam o site e quais páginas são mais usadas, o site usa o Google Analytics. Na primeira visita, um aviso pergunta se você aceita. Se você recusar, o Google Analytics não é carregado e nenhum cookie é gravado. O site funciona do mesmo jeito.
 
-Se você aceitar, o Google Analytics grava cookies de medição no seu navegador e recebe: as páginas vistas, os cliques em links de saída e em arquivos baixados, a rolagem da página, de onde veio a visita, o idioma, o tipo de aparelho e de navegador, e o país e a cidade aproximados, estimados pelo endereço IP. O Google informa que não guarda o endereço IP. Não ligamos esses dados ao seu nome nem a uma conta, e eles não são usados para anúncios.
+Se você aceitar, o Google Analytics grava cookies de medição no seu navegador e recebe: as páginas vistas, os cliques em links de saída e em arquivos baixados, a rolagem da página, a cidade buscada no mapa, o tipo do ponto cuja ficha foi aberta, de onde veio a visita, o idioma, o tipo de aparelho e de navegador, e o país e a cidade aproximados, estimados pelo endereço IP. O Google informa que não guarda o endereço IP. Não ligamos esses dados ao seu nome nem a uma conta, e eles não são usados para anúncios.
 
 Você pode mudar de ideia a qualquer momento em **Preferências de cookies**, no rodapé do site. Ao recusar, o site apaga os cookies de medição.
 
@@ -168,7 +168,7 @@ A Cloudflare atua em nome do projeto. Não usamos os dados de acesso para identi
 | OpenStreetMap | Login, edições, avisos e consulta de edições | Chave de acesso, edições, avisos e IP |
 | Overpass | Buscar os pontos e as ruas da cidade | A área consultada (cidade ou bairro) e IP |
 | Nominatim | Buscar uma cidade pelo nome | O texto digitado na busca e IP |
-| Google Analytics, só no site e só se você aceitar | Contar as visitas ao site | Páginas vistas, origem da visita, aparelho, navegador, idioma, cookies de medição e IP |
+| Google Analytics, só no site e só se você aceitar | Contar as visitas ao site | Páginas vistas, cidade buscada no mapa, tipo do ponto aberto, origem da visita, aparelho, navegador, idioma, cookies de medição e IP |
 | Seu aplicativo de mapas | "Ir até o ponto", se você escolher | A posição do destino |
 
 **Cada serviço tem a sua própria política de privacidade:**
