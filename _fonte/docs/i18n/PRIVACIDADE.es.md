@@ -1,6 +1,6 @@
 # Política de Privacidad de Relaxe na Bica
 
-**Última actualización: 23 de diciembre de 2026**
+**Última actualización: 24 de diciembre de 2026**
 
 *Esta es una traducción. En caso de divergencia, prevalece la versión en portugués.*
 
@@ -139,6 +139,8 @@ El sitio del proyecto tiene páginas sencillas, alojadas en GitHub Pages. No tie
 Como en cualquier acceso a internet, GitHub recibe la dirección IP de quien visita el sitio y puede registrarla por seguridad, conforme a la [declaración de privacidad de GitHub](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement). Relaxe na Bica no recibe ni guarda esos registros.
 
 La página Mapa del sitio es la excepción: para funcionar, busca el mapa de fondo en el almacenamiento del proyecto (Cloudflare R2, el mismo de la aplicación), los puntos en los servidores de Overpass y la ciudad buscada en Nominatim, de OpenStreetMap. Estos servicios reciben la dirección IP de quien abre la página, el área vista en el mapa y el nombre de la ciudad buscada.
+
+**Enlaces de puntos.** El enlace que la aplicación genera al compartir un punto abre el mapa del sitio en ese punto. En teléfonos Android con la aplicación instalada, el mismo enlace abre la ficha en la aplicación. Para eso, Android comprueba en el sitio un archivo público que confirma que la aplicación es del proyecto. Esta comprobación la hace el sistema del teléfono y no envía datos tuyos a Relaxe na Bica.
 
 **Medición de visitas, solo con tu aceptación.** Para saber cuántas personas visitan el sitio y qué páginas se usan más, el sitio usa Google Analytics. En la primera visita, un aviso pregunta si aceptas. Si rechazas, Google Analytics no se carga y no se guarda ninguna cookie. El sitio funciona igual.
 

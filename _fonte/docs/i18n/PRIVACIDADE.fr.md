@@ -1,6 +1,6 @@
 # Politique de confidentialité de Relaxe na Bica
 
-**Dernière mise à jour : 23 décembre 2026**
+**Dernière mise à jour : 24 décembre 2026**
 
 *Ceci est une traduction. En cas de divergence, la version en portugais prévaut.*
 
@@ -139,6 +139,8 @@ Le site du projet est composé de pages simples, hébergées sur GitHub Pages. I
 Comme pour tout accès à internet, GitHub reçoit l'adresse IP des personnes qui visitent le site et peut l'enregistrer pour des raisons de sécurité, conformément à la [déclaration de confidentialité de GitHub](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement). Relaxe na Bica ne reçoit pas et ne conserve pas ces journaux.
 
 La page Carte du site est l'exception : pour fonctionner, elle récupère le fond de carte dans le stockage du projet (Cloudflare R2, le même que celui de l'application), les points auprès des serveurs d'Overpass et la ville recherchée auprès de Nominatim, d'OpenStreetMap. Ces services reçoivent l'adresse IP de la personne qui ouvre la page, la zone affichée sur la carte et le nom de la ville recherchée.
+
+**Liens de points.** Le lien que l'application crée lorsque vous partagez un point ouvre la carte du site sur ce point. Sur les téléphones Android où l'application est installée, le même lien ouvre la fiche dans l'application. Pour cela, Android vérifie sur le site un fichier public qui confirme que l'application appartient au projet. Cette vérification est faite par le système du téléphone et n'envoie aucune de vos données à Relaxe na Bica.
 
 **Mesure des visites, seulement avec votre accord.** Pour savoir combien de personnes visitent le site et quelles pages sont les plus utilisées, le site utilise Google Analytics. Lors de la première visite, un avis vous demande si vous acceptez. Si vous refusez, Google Analytics n'est pas chargé et aucun cookie n'est enregistré. Le site fonctionne de la même façon.
 

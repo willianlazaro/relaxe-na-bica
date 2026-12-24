@@ -1,6 +1,6 @@
 # Datenschutzerklärung von Relaxe na Bica
 
-**Letzte Aktualisierung: 23. Dezember 2026**
+**Letzte Aktualisierung: 24. Dezember 2026**
 
 *Dies ist eine Übersetzung. Bei Abweichungen gilt die portugiesische Fassung.*
 
@@ -139,6 +139,8 @@ Die Website des Projekts besteht aus einfachen Seiten, die bei GitHub Pages geho
 Wie bei jedem Internetzugriff erhält GitHub die IP-Adresse der Personen, die die Website besuchen, und kann sie aus Sicherheitsgründen protokollieren, gemäß der [Datenschutzerklärung von GitHub](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement). Relaxe na Bica erhält und speichert diese Protokolle nicht.
 
 Die Seite Karte der Website ist die Ausnahme: Damit sie funktioniert, lädt sie die Hintergrundkarte aus dem Speicher des Projekts (Cloudflare R2, derselbe wie bei der App), die Punkte von den Overpass-Servern und die gesuchte Stadt von Nominatim (OpenStreetMap). Diese Dienste erhalten die IP-Adresse der Person, die die Seite öffnet, den auf der Karte angezeigten Bereich und den Namen der gesuchten Stadt.
+
+**Links zu Punkten.** Der Link, den die App beim Teilen eines Punktes erstellt, öffnet die Karte der Website an diesem Punkt. Auf Android-Handys mit installierter App öffnet derselbe Link die Details in der App. Dafür prüft Android auf der Website eine öffentliche Datei, die bestätigt, dass die App zum Projekt gehört. Diese Prüfung übernimmt das System des Handys und sendet keine deiner Daten an Relaxe na Bica.
 
 **Besuchsmessung, nur mit deiner Zustimmung.** Um zu wissen, wie viele Personen die Website besuchen und welche Seiten am meisten genutzt werden, verwendet die Website Google Analytics. Beim ersten Besuch fragt ein Hinweis, ob du zustimmst. Wenn du ablehnst, wird Google Analytics nicht geladen und kein Cookie gespeichert. Die Website funktioniert genauso.
 
