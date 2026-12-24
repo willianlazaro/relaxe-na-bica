@@ -66,7 +66,8 @@ FOOT='''<footer><div class="w">
 </html>'''
 FOOT=FOOT.replace('@@PREF@@',PREF)
 def url(l,u): return ('' if l=='pt' else l+'/')+u
-def alts(u): return ''.join(f'<link rel="alternate" hreflang="{"pt-BR" if l=="pt" else l}" href="https://relaxenabica.com.br/{url(l,u)}">' for l in LANGS)+f'<link rel="alternate" hreflang="x-default" href="https://relaxenabica.com.br/{u}">'
+# hreflang: "pt" vale para quem lê português em qualquer país; quem não tem idioma na lista (x-default) recebe a versão em inglês
+def alts(u): return ''.join(f'<link rel="alternate" hreflang="{l}" href="https://relaxenabica.com.br/{url(l,u)}">' for l in LANGS)+f'<link rel="alternate" hreflang="x-default" href="https://relaxenabica.com.br/{url("en",u)}">'
 def idi(u,cur='pt',rot='Idioma'):  # seletor de idioma: menu suspenso ao lado do botão de acessibilidade
     return f'<details class="lg notranslate" translate="no"><summary>{ICO_GLOBO}<span class="lgr">{rot}: </span><span class="lgn" lang="{cur}">{NOMES[cur]}</span><span class="lgc" aria-hidden="true">{cur.upper()}</span>{ICO_SETA}</summary><div class="idiomas" role="group" aria-label="{rot}">'+''.join(f'<a href="/{url(l,u)}" lang="{l}" hreflang="{l}"'+(' aria-current="true"' if l==cur else '')+f'>{NOMES[l]}</a>' for l in LANGS)+'</div></details>'
 def page(t,d,u,body,multi=True): return HEAD.format(t=t,d=d,u=u,alt=alts(u) if multi else '',idi='@@IDI@@' if multi else '',ck=CK)+body+FOOT  # a página de erro também traz o aviso e as preferências de cookies
@@ -92,7 +93,7 @@ for src,dst,t in [('PRIVACIDADE','privacidade','Política de Privacidade'),('TER
 for s,t,d in PAG:
     b=open(f'paginas/{s}.html',encoding='utf-8').read().replace('{E}',E).replace('{R}',R)
     guarda(s+'.html',(page(f'{t} · Relaxe na Bica',d,s+'.html',f'<main id="conteudo" class="doc"><div class="w estreito">{b}</div></main>'),None,None))
-guarda('mapa.html',(page('Mapa · Relaxe na Bica','Mapa de banheiros, bebedouros e outros equipamentos públicos de água e saneamento, com a contagem por bairro.','mapa.html','<main id="conteudo" class="doc mapa-pg"><div class="w">'+open('paginas/mapa.html',encoding='utf-8').read()+'</div></main>'),None,None))
+guarda('mapa.html',(page('Mapa · Relaxe na Bica','Mapa de banheiros, bebedouros e outros equipamentos públicos de água e saneamento em qualquer cidade do mundo, com a contagem por bairro nas cidades brasileiras.','mapa.html','<main id="conteudo" class="doc mapa-pg"><div class="w">'+open('paginas/mapa.html',encoding='utf-8').read()+'</div></main>'),None,None))
 # biblioteca de mapas para imprimir: PDFs gerados pelo aplicativo, um por bairro (mapas/lista.json)
 MAPAS=json.load(open('mapas/lista.json',encoding='utf-8'))
 def _lin(m):
@@ -100,8 +101,8 @@ def _lin(m):
     return f'<tr><th scope="row" translate="no">{m["bairro"]}</th><td><a href="{url}" download aria-label="{m["bairro"]} · PDF" translate="no">PDF</a></td><td>{m["tot"]}</td>'+''.join(f'<td class="so-pc">{q.get(k,0)}</td>' for k in ['Banheiro','Bebedouro','Chuveiro','Torneira','Fonte pública'])+'</tr>'
 _mp=('<h1>Mapas para imprimir</h1>\n<p class="intro">Mapas de 26 bairros de Salvador, Bahia, gerados pelo aplicativo em 22 de dezembro de 2026, com os dados que estavam no OpenStreetMap naquele dia. Por retratarem aquele momento, os números podem ser diferentes dos que o mapa do site mostra hoje.</p>\n'
  '<p>Cada arquivo traz o mapa do bairro, a legenda e a lista de pontos, em folha A4. Quase todos têm uma página; o de Ondina tem três. Os arquivos estão em português.</p>\n'
- '<div class="rolagem" tabindex="0" role="region" aria-label="Tabela de mapas por bairro"><table class="mapas"><thead><tr><th scope="col">Bairro</th><th scope="col">Arquivo</th><th scope="col">Equipamentos</th><th scope="col" class="so-pc">Banheiros</th><th scope="col" class="so-pc">Bebedouros</th><th scope="col" class="so-pc">Chuveiros</th><th scope="col" class="so-pc">Torneiras</th><th scope="col" class="so-pc">Fontes públicas</th></tr></thead><tbody>'+''.join(_lin(m) for m in MAPAS)+'</tbody></table></div>\n'
- '<h2>Como ler</h2>\n<ul>\n<li>A coluna Equipamentos soma banheiros, bebedouros, chuveiros, torneiras e fontes públicas mapeados no dia. No celular, a tabela mostra só esse total. No computador, mostra também cada tipo.</li>\n<li>Um bairro que não aparece aqui pode não ter pontos mapeados ainda.</li>\n<li>Os dados podem ter mudado desde então. Antes de sair, confira no local.</li>\n<li>Os PDFs não têm marcação para leitores de tela.</li>\n<li>Dados © colaboradores do OpenStreetMap, licença ODbL. Limites de bairros: IBGE, Censo 2022.</li>\n</ul>')
+ '<div class="rolagem" tabindex="0" role="region" aria-label="Tabela de mapas por bairro"><table class="mapas"><thead><tr><th scope="col">Bairro</th><th scope="col">Arquivo</th><th scope="col">Equipamentos</th><th scope="col" class="so-pc">Banheiros</th><th scope="col" class="so-pc">Bebedouros</th><th scope="col" class="so-pc">Chuveiros</th><th scope="col" class="so-pc">Torneiras</th><th scope="col" class="so-pc">Fontes naturais</th></tr></thead><tbody>'+''.join(_lin(m) for m in MAPAS)+'</tbody></table></div>\n'
+ '<h2>Como ler</h2>\n<ul>\n<li>A coluna Equipamentos soma banheiros, bebedouros, chuveiros, torneiras e fontes naturais mapeados no dia. No celular, a tabela mostra só esse total. No computador, mostra também cada tipo.</li>\n<li>Um bairro que não aparece aqui pode não ter pontos mapeados ainda.</li>\n<li>Os dados podem ter mudado desde então. Antes de sair, confira no local.</li>\n<li>Os PDFs não têm marcação para leitores de tela.</li>\n<li>Dados © colaboradores do OpenStreetMap, licença ODbL. Limites de bairros: IBGE, Censo 2022.</li>\n</ul>')
 guarda('mapas.html',(page('Mapas para imprimir · Relaxe na Bica','Mapas de bairros de Salvador em PDF, com banheiros, bebedouros e outros equipamentos públicos de água e saneamento, prontos para imprimir.','mapas.html','<main id="conteudo" class="doc"><div class="w">'+_mp+'</div></main>'),None,None))
 guarda('',(page('Relaxe na Bica · banheiros e bebedouros públicos no mapa','Aplicativo gratuito para encontrar e mapear banheiros, bebedouros e outros equipamentos públicos de água e saneamento.','',open('corpo.html',encoding='utf-8').read()),None,None))
 
@@ -141,6 +142,20 @@ def traduz(h,l,u,T):
     h=h.replace('</div></footer>',f'<p class="ia">{aviso} <a href="mailto:{E}">{E}</a>.</p>\n</div></footer>')
     return nb(h,l) if l=='fr' else h, falt
 
+# Data da última mudança de cada página (lastmod do sitemap e dateModified): só muda quando o conteúdo da página muda.
+_LM_ARQ=os.path.join(os.path.dirname(os.path.abspath(__file__)),'lastmod.json')
+try: _LM=json.load(open(_LM_ARQ,encoding='utf-8'))
+except Exception: _LM={}
+def lastmod(destino,h):
+    s=__import__('hashlib').sha1(h.encode('utf-8')).hexdigest()[:12]
+    if _LM.get(destino,[None])[0]!=s: _LM[destino]=[s,__import__('datetime').date.today().isoformat()]
+    return _LM[destino][1]
+# Dados estruturados básicos (schema.org), para os buscadores: que página é, de que site, em que idioma e quando mudou.
+def dados_est(h,destino,l,inicio):
+    g=lambda r: _html.unescape((re.search(r,h,re.S) or [None,''])[1])
+    d={'@context':'https://schema.org','@type':'WebSite' if inicio else 'WebPage','name':'Relaxe na Bica' if inicio else g(r'<title>(.*?)</title>'),'description':g(r'name="description" content="(.*?)"'),'url':g(r'rel="canonical" href="(.*?)"'),'inLanguage':LOC[l][0] if l!='pt' else 'pt-BR','dateModified':lastmod(destino,h),'author':{'@type':'Person','name':'Willian Lázaro'}}
+    if not inicio: d['isPartOf']={'@type':'WebSite','name':'Relaxe na Bica','url':'https://relaxenabica.com.br/'+('' if l=='pt' else l+'/')}
+    return h.replace('</head>','<script type="application/ld+json">'+json.dumps(d,ensure_ascii=False).replace('</','<\\/')+'</script>\n</head>',1)
 faltas={}; FALHOU=False
 for l in LANGS:
     T=json.load(open(f'i18n/{l}.json',encoding='utf-8')) if l!='pt' else None
@@ -156,7 +171,7 @@ for l in LANGS:
         h=h.replace('@@IDI@@',idi(u,l,T['Idioma'] if T else 'Idioma')).replace('@@MIOLO@@',miolo or '')
         if '@@LISTA@@' in h: h=h.replace('@@LISTA@@',lista(T) if (not T or all(k in T for k in ['Bebedouro','Torneira','Banheiro público','Gratuito','Horário não informado'])) else lista())
         destino=url(l,(nome(l,u[:-5])+'.html') if u else 'index.html')
-        open(destino,'w',encoding='utf-8').write(versao(h))
+        open(destino,'w',encoding='utf-8').write(dados_est(versao(h),destino,l,not u))
         if u and destino!=url(l,u) and l not in ('it','ja'):  # endereço antigo: leva ao novo e mantém o que vem depois de # (o link de um ponto do mapa)
             novo='/'+destino[:-5]
             open(url(l,u),'w',encoding='utf-8').write(f'<!doctype html>\n<html lang="{LOC[l][0]}"><head><meta charset="utf-8"><title>Relaxe na Bica</title><meta name="robots" content="noindex"><link rel="canonical" href="https://relaxenabica.com.br{novo}"><script>location.replace("{novo}"+location.search+location.hash)</script><meta http-equiv="refresh" content="0; url={novo}"></head><body><p><a href="{novo}">Relaxe na Bica</a></p></body></html>\n')
@@ -181,7 +196,8 @@ open('ponto.html','w',encoding='utf-8').write('<!doctype html>\n<html lang="pt-B
 os.makedirs('.well-known',exist_ok=True)
 open('.well-known/assetlinks.json','w').write(json.dumps([{"relation":["delegate_permission/common.handle_all_urls"],"target":{"namespace":"android_app","package_name":"com.willbarril.relaxenabica","sha256_cert_fingerprints":["8E:B7:A9:12:60:9B:ED:E8:18:A1:E8:E5:F1:D1:B7:8D:40:9A:E8:C4:28:7F:B6:4D:6A:D0:C3:98:64:E4:6F:22"]}}],indent=1)+'\n')  # impressão digital da assinatura de teste; trocar pela de lançamento quando ela existir
 urls=['']+[s+'.html' for s in SLUGS]
-open('sitemap.xml','w',encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>https://relaxenabica.com.br/{url(l,nome(l,u[:-5])) if u else url(l,u)}</loc></url>' for l in LANGS for u in urls)+'</urlset>\n')
+open('sitemap.xml','w',encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>https://relaxenabica.com.br/{url(l,nome(l,u[:-5])) if u else url(l,u)}</loc><lastmod>{_LM[url(l,(nome(l,u[:-5])+".html") if u else "index.html")][1]}</lastmod></url>' for l in LANGS for u in urls)+'</urlset>\n')
+json.dump(_LM,open(_LM_ARQ,'w',encoding='utf-8'),ensure_ascii=False,indent=0,sort_keys=True)
 if FALHOU:
     print('SITE COM TEXTO SEM TRADUÇÃO: veja site_faltas.json na pasta temporária'); raise SystemExit(1)
 print('site ok:',len(PT),'páginas x',len(LANGS),'idiomas')
