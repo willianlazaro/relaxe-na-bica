@@ -3,8 +3,9 @@
 import markdown, re, os, json, html as _html
 E='contato@relaxenabica.com.br'; R='https://github.com/willianlazaro/relaxe-na-bica'; D='23 de dezembro de 2026'
 DOCS=os.environ.get('RNB_DOCS',os.path.join(os.path.dirname(os.path.abspath(__file__)),'docs'))
-LANGS=['pt','en','es','fr','de']
-LOC={'pt':('pt-BR','pt_BR'),'en':('en','en_US'),'es':('es','es_ES'),'fr':('fr','fr_FR'),'de':('de','de_DE')}
+LANGS=['pt','en','es','fr','de','it','ja']
+_LG='|'.join(LANGS[1:])  # para as expressões que reconhecem a pasta do idioma no endereço
+LOC={'pt':('pt-BR','pt_BR'),'en':('en','en_US'),'es':('es','es_LA'),'fr':('fr','fr_FR'),'de':('de','de_DE'),'it':('it','it_IT'),'ja':('ja','ja_JP')}
 PAG=[('acessibilidade','Acessibilidade','O que o site e o aplicativo Relaxe na Bica oferecem em acessibilidade e como relatar uma barreira.'),
      ('pesquisa','Pesquisa','Recursos do Relaxe na Bica para quem pesquisa: avaliação de banheiros públicos, campanhas e exportação de dados.'),
      ('dados','Dados abertos','De onde vêm os dados do Relaxe na Bica, com que licença e como obtê-los.'),
@@ -16,14 +17,16 @@ SLUGS=['privacidade','termos','mapa','mapas']+[p[0] for p in PAG]
 TSLUG={'en':{'privacidade':'privacy','termos':'terms','mapa':'map','mapas':'maps','acessibilidade':'accessibility','pesquisa':'research','dados':'data','participe':'participate','novidades':'news'},
  'es':{'privacidade':'privacidad','termos':'terminos','mapa':'mapa','mapas':'mapas','acessibilidade':'accesibilidad','pesquisa':'investigacion','dados':'datos','participe':'participa','novidades':'novedades'},
  'fr':{'privacidade':'confidentialite','termos':'conditions','mapa':'carte','mapas':'cartes','acessibilidade':'accessibilite','pesquisa':'recherche','dados':'donnees','participe':'participer','novidades':'nouveautes'},
- 'de':{'privacidade':'datenschutz','termos':'nutzungsbedingungen','mapa':'karte','mapas':'karten','acessibilidade':'barrierefreiheit','pesquisa':'forschung','dados':'daten','participe':'mitmachen','novidades':'neuigkeiten'}}
+ 'de':{'privacidade':'datenschutz','termos':'nutzungsbedingungen','mapa':'karte','mapas':'karten','acessibilidade':'barrierefreiheit','pesquisa':'forschung','dados':'daten','participe':'mitmachen','novidades':'neuigkeiten'},
+ 'it':{'privacidade':'privacy','termos':'termini','mapa':'mappa','mapas':'mappe','acessibilidade':'accessibilita','pesquisa':'ricerca','dados':'dati','participe':'partecipa','novidades':'novita'},
+ 'ja':{'privacidade':'privacy','termos':'terms','mapa':'map','mapas':'maps','acessibilidade':'accessibility','pesquisa':'research','dados':'data','participe':'participate','novidades':'news'}}
 assert all(set(TSLUG[l])==set(SLUGS) and len(set(TSLUG[l].values()))==len(SLUGS) for l in TSLUG)
 def nome(l,s): return TSLUG.get(l,{}).get(s,s)
 ICO_ACES='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.25" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="6.6" r="1.6" fill="currentColor"/><path d="M6.6 9.6c3.6 1 7.2 1 10.8 0M12 10.4v4.2m0 0l-2.6 4.4m2.6-4.4l2.6 4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 NAV='<a href="/mapa.html">Mapa</a><a href="/#como">Como funciona</a><a href="/#recursos">Recursos</a><a href="/#sobre">Sobre</a><a href="/#perguntas">Perguntas</a>'
 ICO_GLOBO='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2.8 12h18.4M12 2.8c3 3 3 15.4 0 18.4M12 2.8c-3 3-3 15.4 0 18.4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
 ICO_SETA='<svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true" focusable="false"><path d="M2 4.2l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-NOMES={'pt':'Português','en':'English','es':'Español','fr':'Français','de':'Deutsch'}
+NOMES={'pt':'Português','en':'English','es':'Español','fr':'Français','de':'Deutsch','it':'Italiano','ja':'日本語'}
 HEAD='''<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -107,9 +110,9 @@ guarda('',(page('Relaxe na Bica · banheiros e bebedouros públicos no mapa','Ap
 def _v(arq): return __import__('hashlib').sha1(open(arq,'rb').read()).hexdigest()[:8]
 # Endereços sem ".html": o GitHub Pages entrega /mapa a partir do arquivo mapa.html. Os arquivos continuam com o nome completo;
 # só os endereços escritos nas páginas (links, endereço canônico, ligações entre idiomas) e o sitemap usam a forma curta.
-_RE_HTML=re.compile(r'((?:href|content)=")((?:https://relaxenabica\.com\.br)?/(?:(?:en|es|fr|de)/)?(?:'+'|'.join(SLUGS)+r'))\.html(?=["#?])')
+_RE_HTML=re.compile(r'((?:href|content)=")((?:https://relaxenabica\.com\.br)?/(?:(?:'+_LG+')/)?(?:'+'|'.join(SLUGS)+r'))\.html(?=["#?])')
 def limpa(h): return _RE_HTML.sub(r'\1\2',h)
-_RE_LOC=re.compile(r'((?:href|content|data-h)=")((?:https://relaxenabica\.com\.br)?/(en|es|fr|de)/)('+'|'.join(sorted(SLUGS,key=len,reverse=True))+r')(?=["#?])')
+_RE_LOC=re.compile(r'((?:href|content|data-h)=")((?:https://relaxenabica\.com\.br)?/('+_LG+')/)('+'|'.join(sorted(SLUGS,key=len,reverse=True))+r')(?=["#?])')
 def loc(h): return _RE_LOC.sub(lambda m: m.group(1)+m.group(2)+nome(m.group(3),m.group(4)),h)
 def versao(h): return loc(limpa(h)).replace('href="/site.css"','href="/site.css?v='+_v('site.css')+'"').replace('src="/mapa.js"','src="/mapa.js?v='+_v('mapa.js')+'"').replace('src="/medicao.js"','src="/medicao.js?v='+_v('medicao.js')+'"')
 NAOTRAD={'SANTANA, Willian Lázaro Alves Muniz de.',': mapeamento colaborativo de banheiros, bebedouros e outros equipamentos públicos de água e saneamento. Versão 1.0. Salvador, 2026. Aplicativo para Android. Disponível em: https://github.com/willianlazaro/relaxe-na-bica. Acesso em: 22 dez. 2026.','Dados © colaboradores do OpenStreetMap, sob licença ODbL. Extraídos em 22/12/2026.','CARVALHO, Daniela da Silva.','Banheiros públicos em Salvador',': acessibilidade e direitos à água e ao saneamento. 2026. Trabalho de Conclusão de Curso (Bacharelado em Engenharia Sanitária e Ambiental), Escola Politécnica, Universidade Federal da Bahia, Salvador, 2026. Disponível em:','drive.google.com/file/d/1Gwn81-8K4nWpYJaAbJA_zg-XZs-PHlFA','Relaxe na Bica','OpenStreetMap','Google Play','App Store',E,'GitHub','#RelaxeNaBica','404'}
@@ -154,7 +157,7 @@ for l in LANGS:
         if '@@LISTA@@' in h: h=h.replace('@@LISTA@@',lista(T) if (not T or all(k in T for k in ['Bebedouro','Torneira','Banheiro público','Gratuito','Horário não informado'])) else lista())
         destino=url(l,(nome(l,u[:-5])+'.html') if u else 'index.html')
         open(destino,'w',encoding='utf-8').write(versao(h))
-        if u and destino!=url(l,u):  # endereço antigo: leva ao novo e mantém o que vem depois de # (o link de um ponto do mapa)
+        if u and destino!=url(l,u) and l not in ('it','ja'):  # endereço antigo: leva ao novo e mantém o que vem depois de # (o link de um ponto do mapa)
             novo='/'+destino[:-5]
             open(url(l,u),'w',encoding='utf-8').write(f'<!doctype html>\n<html lang="{LOC[l][0]}"><head><meta charset="utf-8"><title>Relaxe na Bica</title><meta name="robots" content="noindex"><link rel="canonical" href="https://relaxenabica.com.br{novo}"><script>location.replace("{novo}"+location.search+location.hash)</script><meta http-equiv="refresh" content="0; url={novo}"></head><body><p><a href="{novo}">Relaxe na Bica</a></p></body></html>\n')
 if faltas:
@@ -169,8 +172,8 @@ for l in LANGS[1:]:
 blocos=''.join(f'<div data-l="{l}" lang="{LOC[l][0]}"{" class=on" if l=="pt" else ""}><h1>{a}</h1><p class="lema">{b}</p><p><a class="botao" href="/{"" if l=="pt" else l+"/"}">{c}</a></p></div>' for l,(a,b,c) in M404.items())
 _nav=['Mapa','Como funciona','Recursos','Exemplo','Sobre','Perguntas','Pular para o conteúdo','Página não encontrada · Relaxe na Bica','Recusar','Aceitar','Preferências de cookies','Aviso de cookies','Política de Privacidade','Este site usa cookies do Google Analytics para contar os acessos, só se você aceitar.']
 _d404={l:{k:nb(json.load(open(f'i18n/{l}.json',encoding='utf-8')).get(k,k),l) for k in _nav} for l in LANGS[1:]}
-_d404['en']['Página não encontrada · Relaxe na Bica']='Page not found · Relaxe na Bica'; _d404['es']['Página não encontrada · Relaxe na Bica']='Página no encontrada · Relaxe na Bica'; _d404['fr']['Página não encontrada · Relaxe na Bica']='Page introuvable · Relaxe na Bica'; _d404['de']['Página não encontrada · Relaxe na Bica']='Seite nicht gefunden · Relaxe na Bica'
-_js404='(function(){function f(){var m=location.pathname.match(/^\\/(en|es|fr|de)\\//);if(!m)return;var l=m[1],D='+json.dumps(_d404,ensure_ascii=False)+'[l],N='+json.dumps(TSLUG)+'[l];document.documentElement.lang=l;document.title=D["Página não encontrada · Relaxe na Bica"];document.querySelectorAll("[data-l]").forEach(function(d){d.classList.toggle("on",d.getAttribute("data-l")===l)});var k=document.getElementById("ck");if(k){k.setAttribute("aria-label",D["Aviso de cookies"]);var kp=k.querySelector("p");if(kp&&kp.firstChild&&kp.firstChild.nodeType===3)kp.firstChild.nodeValue=D["Este site usa cookies do Google Analytics para contar os acessos, só se você aceitar."]+" "}document.querySelectorAll(".topo a, .pular, footer nav a, #ck a, #ck button, #ck-pref").forEach(function(a){var t=a.textContent.trim();if(D[t])a.textContent=D[t];var h=a.getAttribute("href");if(h&&h.charAt(0)==="/"&&!/^\\/(en|es|fr|de)\\//.test(h)&&!/\\.(css|svg|pdf)$/.test(h))a.setAttribute("href","/"+l+h.replace(/^\\/([a-z]+)(?=$|[#?])/,function(x,k){return "/"+(N[k]||k)}))})}f();document.addEventListener("DOMContentLoaded",f)})()'
+_d404['en']['Página não encontrada · Relaxe na Bica']='Page not found · Relaxe na Bica'; _d404['es']['Página não encontrada · Relaxe na Bica']='Página no encontrada · Relaxe na Bica'; _d404['fr']['Página não encontrada · Relaxe na Bica']='Page introuvable · Relaxe na Bica'; _d404['de']['Página não encontrada · Relaxe na Bica']='Seite nicht gefunden · Relaxe na Bica'; _d404['it']['Página não encontrada · Relaxe na Bica']='Pagina non trovata · Relaxe na Bica'; _d404['ja']['Página não encontrada · Relaxe na Bica']='ページが見つかりません · Relaxe na Bica'
+_js404='(function(){function f(){var m=location.pathname.match(/^\\/('+_LG+')\\//);if(!m)return;var l=m[1],D='+json.dumps(_d404,ensure_ascii=False)+'[l],N='+json.dumps(TSLUG)+'[l];document.documentElement.lang=l;document.title=D["Página não encontrada · Relaxe na Bica"];document.querySelectorAll("[data-l]").forEach(function(d){d.classList.toggle("on",d.getAttribute("data-l")===l)});var k=document.getElementById("ck");if(k){k.setAttribute("aria-label",D["Aviso de cookies"]);var kp=k.querySelector("p");if(kp&&kp.firstChild&&kp.firstChild.nodeType===3)kp.firstChild.nodeValue=D["Este site usa cookies do Google Analytics para contar os acessos, só se você aceitar."]+" "}document.querySelectorAll(".topo a, .pular, footer nav a, #ck a, #ck button, #ck-pref").forEach(function(a){var t=a.textContent.trim();if(D[t])a.textContent=D[t];var h=a.getAttribute("href");if(h&&h.charAt(0)==="/"&&!/^\\/('+_LG+')\\//.test(h)&&!/\\.(css|svg|pdf)$/.test(h))a.setAttribute("href","/"+l+h.replace(/^\\/([a-z]+)(?=$|[#?])/,function(x,k){return "/"+(N[k]||k)}))})}f();document.addEventListener("DOMContentLoaded",f)})()'
 open('404.html','w',encoding='utf-8').write(versao(page('Página não encontrada · Relaxe na Bica','Página não encontrada.','404.html',multi=False,body='<main id="conteudo" class="erro"><div class="w"><p class="cod" aria-hidden="true">404</p>'+blocos+'</div></main>\n<script>'+_js404+'</script>')))
 # /ponto: endereço dos links de ponto compartilhados pelo aplicativo. No navegador, leva ao mapa do site no mesmo ponto;
 # em celular Android com o aplicativo instalado, o sistema abre o aplicativo (ver .well-known/assetlinks.json).
