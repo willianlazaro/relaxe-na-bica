@@ -8,7 +8,7 @@ Al usar Relaxe na Bica, aceptas estos términos. Si no estás de acuerdo, no use
 
 ## 1. Qué es la aplicación
 
-Relaxe na Bica es una aplicación gratuita, sin anuncios, sin ánimo de lucro y de código abierto. Muestra y ayuda a mapear baños, bebederos y otras instalaciones públicas de agua y saneamiento, usando OpenStreetMap.
+Relaxe na Bica es una aplicación gratuita, sin anuncios, sin fines de lucro y de código abierto. Muestra y ayuda a mapear baños, bebederos y otras instalaciones públicas de agua y saneamiento, usando OpenStreetMap.
 
 ## 2. A qué se aplican estos términos
 
@@ -24,7 +24,7 @@ Relaxe na Bica es una aplicación gratuita, sin anuncios, sin ánimo de lucro y 
 
 ## 4. La información del mapa no tiene garantía
 
-Los puntos vienen de OpenStreetMap y los rellenan y mantienen diversos usuarios voluntarios. Por eso:
+Los puntos vienen de OpenStreetMap y los completan y mantienen diversos usuarios voluntarios. Por eso:
 
 - un punto puede **no existir ya, estar cerrado, roto, sucio, cobrar una tarifa o haber cambiado de horario**;
 - la posición, la distancia y el tiempo a pie son estimaciones;
@@ -36,11 +36,11 @@ La aplicación no evalúa la seguridad de los lugares ni de los caminos. Presta 
 
 ## 5. Reglas para contribuir
 
-Al añadir, corregir, verificar o quitar un punto, te comprometes a:
+Al agregar, corregir, verificar o quitar un punto, te comprometes a:
 
 - informar **solo de lo que viste en el lugar**, con verdad;
 - mapear **solo instalaciones de uso público** o abiertas al público. No mapees baños de casas ni de áreas privadas sin acceso al público;
-- **no añadir locales de entretenimiento para adultos**, ni instalaciones que estén dentro de esos locales, como burdeles, clubes de striptease, clubes de intercambio de parejas, moteles y sex shops;
+- **no agregar locales de entretenimiento para adultos**, ni instalaciones que estén dentro de esos locales, como burdeles, clubes de striptease, clubes de intercambio de parejas, moteles y sex shops;
 - **no incluir datos personales** de nadie, ni en el punto ni en los avisos;
 - no inventar puntos, no borrar puntos que existen y no vandalizar el mapa;
 - respetar las reglas de la comunidad de OpenStreetMap.
@@ -51,14 +51,14 @@ La aplicación procura no mostrar locales de entretenimiento para adultos, aunqu
 
 ## 6. Tus contribuciones son públicas
 
-Lo que envías con la cuenta conectada va a OpenStreetMap con tu nombre de usuario, el lugar y la hora, bajo la licencia Open Database License (ODbL). Queda público, de forma permanente, y cualquier persona puede reutilizarlo. Como hay que estar en el lugar para añadir, verificar o quitar un punto, tu historial de ediciones puede revelar por dónde anduviste. Un aviso enviado sin cuenta sale como nota anónima, aunque inicies sesión antes de que se envíe. Los detalles están en la Política de Privacidad.
+Lo que envías con la cuenta conectada va a OpenStreetMap con tu nombre de usuario, el lugar y la hora, bajo la licencia Open Database License (ODbL). Queda público, de forma permanente, y cualquier persona puede reutilizarlo. Como hay que estar en el lugar para agregar, verificar o quitar un punto, tu historial de ediciones puede revelar por dónde anduviste. Un aviso enviado sin cuenta sale como nota anónima, aunque inicies sesión antes de que se envíe. Los detalles están en la Política de Privacidad.
 
 La aplicación permite deshacer un envío durante un tiempo limitado. Aunque se deshaga, la edición sigue en el historial público de OpenStreetMap de forma permanente.
 
 ## 7. Campañas y modo de investigación
 
 - Quien crea una campaña es responsable de ella y de las personas a las que invita.
-- En el modo protocolo DHAS, las evaluaciones se quedan en tu móvil. Quien exporta y usa esos datos en una investigación responde por ese uso, incluidas las exigencias éticas de su institución.
+- En el modo protocolo DHAS, las evaluaciones se quedan en tu celular. Quien exporta y usa esos datos en una investigación responde por ese uso, incluidas las exigencias éticas de su institución.
 
 ## 8. Servicios de terceros
 
@@ -87,7 +87,7 @@ La aplicación se ofrece **gratuitamente y "tal cual"**, por una persona física
 En la medida permitida por la ley, no respondemos por:
 
 - información errónea o desactualizada en el mapa;
-- daños, gastos o contratiempos por confiar en una información de la aplicación, rellenada por diversos usuarios;
+- daños, gastos o contratiempos por confiar en una información de la aplicación, completada por diversos usuarios;
 - fallos de los servicios de terceros;
 - lo que otras personas envían al mapa.
 

@@ -4,7 +4,7 @@
 
 *Esta es una traducción. En caso de divergencia, prevalece la versión en portugués.*
 
-Relaxe na Bica es una aplicación gratuita, sin anuncios, sin ánimo de lucro y de código abierto. Muestra y ayuda a mapear baños, bebederos y otras instalaciones públicas de agua y saneamiento, usando OpenStreetMap.
+Relaxe na Bica es una aplicación gratuita, sin anuncios, sin fines de lucro y de código abierto. Muestra y ayuda a mapear baños, bebederos y otras instalaciones públicas de agua y saneamiento, usando OpenStreetMap.
 
 Esta política explica qué datos usa la aplicación, para qué, con quién se comparten y cuáles son tus derechos, conforme a la Ley General de Protección de Datos de Brasil (LGPD, Ley n.º 13.709/2018).
 
@@ -14,9 +14,9 @@ Esta política explica qué datos usa la aplicación, para qué, con quién se c
 - **En la aplicación, no hay anuncios, herramientas de análisis de uso ni venta de datos.** No sabemos quién la instaló, quién la usa ni qué hace cada persona en la aplicación.
 - **El sitio cuenta las visitas con Google Analytics, solo si aceptas** en el aviso de cookies. Sin tu aceptación, no se mide nada.
 - **La aplicación no sigue tus trayectos.** La ubicación se usa solo en el momento, con la aplicación abierta.
-- Lo que la aplicación usa para funcionar **se queda en tu móvil**.
+- Lo que la aplicación usa para funcionar **se queda en tu celular**.
 - Lo que envías al mapa va a **OpenStreetMap**, un proyecto abierto, y **queda público, de forma permanente**. Eso incluye tu nombre de usuario, el lugar y la hora de cada edición.
-- La aplicación **no usa fotos ni graba vídeos**, en ningún momento.
+- La aplicación **no usa fotos ni graba videos**, en ningún momento.
 - La aplicación está **destinada a personas de 18 años o más**.
 
 ## 2. Responsable
@@ -31,26 +31,26 @@ El proyecto es una iniciativa independiente, voluntaria y sin fines de lucro. El
 - los correos que decidas enviarnos (apartado 3.9);
 - por medio de un servicio contratado por el proyecto para entregar los archivos del mapa de fondo (Cloudflare R2, apartado 4.1), la dirección IP de tu dispositivo, como ocurre en cualquier acceso a internet. No usamos ese dato para identificar a personas.
 
-Todo lo demás se queda en tu móvil o va directamente de tu dispositivo a los servicios de terceros indicados en el apartado 4.2.
+Todo lo demás se queda en tu celular o va directamente de tu dispositivo a los servicios de terceros indicados en el apartado 4.2.
 
 ## 3. Qué datos usa la aplicación
 
 ### 3.1 Ubicación
 
-- **Qué es:** la posición del móvil, precisa o aproximada, según el permiso que des.
+- **Qué es:** la posición del celular, precisa o aproximada, según el permiso que des.
 - **Cuándo:** solo con la aplicación abierta. No hay uso en segundo plano.
-- **Para qué:** mostrar lo que hay cerca, calcular distancias y el tiempo estimado a pie y confirmar que estás en el lugar antes de añadir, verificar o quitar un punto.
-- **Dónde queda:** la última posición se guarda solo en el móvil, para que el mapa se abra más rápido. La aplicación no mantiene un historial de trayectos.
-- **Adónde va:** la aplicación no traza rutas y no envía tu posición a ningún servicio de rutas. La distancia y el tiempo a pie se estiman en el propio móvil. Al mover el mapa, la región visible se pide al servicio que entrega el mapa de fondo (apartado 4.1).
+- **Para qué:** mostrar lo que hay cerca, calcular distancias y el tiempo estimado a pie y confirmar que estás en el lugar antes de agregar, verificar o quitar un punto.
+- **Dónde queda:** la última posición se guarda solo en el celular, para que el mapa se abra más rápido. La aplicación no mantiene un historial de trayectos.
+- **Adónde va:** la aplicación no traza rutas y no envía tu posición a ningún servicio de rutas. La distancia y el tiempo a pie se estiman en el propio celular. Al mover el mapa, la región visible se pide al servicio que entrega el mapa de fondo (apartado 4.1).
 - **Base legal:** consentimiento (LGPD, art. 7, I).
 
 Puedes denegar el permiso. La aplicación sigue funcionando, sin las funciones que dependen de tu posición.
 
 ### 3.2 Cuenta de OpenStreetMap (opcional)
 
-Para enviar ediciones, inicias sesión con tu cuenta de OpenStreetMap. El inicio de sesión abre la página del propio OpenStreetMap en el navegador de tu móvil. **La aplicación nunca ve tu correo de acceso ni tu contraseña.**
+Para enviar ediciones, inicias sesión con tu cuenta de OpenStreetMap. El inicio de sesión abre la página del propio OpenStreetMap en el navegador de tu celular. **La aplicación nunca ve tu correo de acceso ni tu contraseña.**
 
-Después del inicio de sesión, OpenStreetMap entrega a la aplicación un token de acceso. La aplicación guarda en el móvil:
+Después del inicio de sesión, OpenStreetMap entrega a la aplicación un token de acceso. La aplicación guarda en el celular:
 
 - ese token de acceso;
 - tu nombre de usuario, el número de la cuenta, la fecha de creación de la cuenta y el total de ediciones.
@@ -61,14 +61,14 @@ Después del inicio de sesión, OpenStreetMap entrega a la aplicación un token 
 
 ### 3.3 Lo que envías al mapa
 
-Cuando añades, corriges, verificas o quitas un punto, la aplicación envía a OpenStreetMap:
+Cuando agregas, corriges, verificas o quitas un punto, la aplicación envía a OpenStreetMap:
 
 - la posición del punto y las respuestas que diste (por ejemplo: gratuito, accesible, horario);
 - un registro de la edición con tu **nombre de usuario**, **fecha y hora**, el nombre y la versión de la aplicación, el idioma, las etiquetas (hashtags) de la aplicación y de la campaña, si la hay, y tu elección de no aparecer en la clasificación, si es el caso.
 
 **Esta información es pública y queda en el historial del punto, en OpenStreetMap, de forma permanente**, bajo la licencia Open Database License (ODbL). Cualquier persona puede verla y reutilizarla.
 
-**Atención:** como la aplicación pide que estés en el lugar para añadir, verificar o quitar un punto, tus ediciones muestran, juntas, tu nombre de usuario, el lugar y la hora. **Quien mire tu historial público puede deducir por dónde anduviste y cuándo.** Si eso es un problema para ti, no envíes ediciones, o usa una cuenta de OpenStreetMap que no revele tu identidad.
+**Atención:** como la aplicación pide que estés en el lugar para agregar, verificar o quitar un punto, tus ediciones muestran, juntas, tu nombre de usuario, el lugar y la hora. **Quien mire tu historial público puede deducir por dónde anduviste y cuándo.** Si eso es un problema para ti, no envíes ediciones, o usa una cuenta de OpenStreetMap que no revele tu identidad.
 
 - **Base legal:** ejecución del servicio que pediste (LGPD, art. 7, V).
 
@@ -86,18 +86,18 @@ Se usa **solo** para leer el código QR de una invitación de campaña. La lectu
 
 ### 3.6 Notificaciones
 
-Si lo activas, la aplicación muestra como máximo un recordatorio por semana para actualizar los puntos. El recordatorio se genera en el propio móvil. No hay servidor de notificaciones.
+Si lo activas, la aplicación muestra como máximo un recordatorio por semana para actualizar los puntos. El recordatorio se genera en el propio celular. No hay servidor de notificaciones.
 
 - **Base legal:** consentimiento (LGPD, art. 7, I).
 
-### 3.7 Datos que se quedan solo en el móvil
+### 3.7 Datos que se quedan solo en el celular
 
 - preferencias y configuración;
 - puntos descargados de la ciudad y paquetes de mapa para usar sin internet;
 - cola de envíos pendientes e historial de tus envíos;
 - insignias y recuentos de tu perfil;
 - campañas en las que participas o participaste;
-- evaluaciones del protocolo DHAS (modo para investigación). **No van a OpenStreetMap** y solo salen del móvil si exportas el archivo.
+- evaluaciones del protocolo DHAS (modo para investigación). **No van a OpenStreetMap** y solo salen del celular si exportas el archivo.
 
 - **Base legal:** interés legítimo, para que la aplicación funcione (LGPD, art. 7, IX).
 
@@ -115,7 +115,7 @@ En Configuración > Cuenta, puedes elegir **no aparecer en la clasificación**:
 
 ### 3.9 Contacto
 
-"Entrar en contacto" abre tu aplicación de correo (o te pide que elijas una) con un mensaje ya rellenado: versión de la aplicación, modelo del dispositivo, versión del sistema y ciudad seleccionada. Puedes borrar esos datos antes de enviar.
+"Entrar en contacto" abre tu aplicación de correo (o te pide que elijas una) con un mensaje ya completado: versión de la aplicación, modelo del dispositivo, versión del sistema y ciudad seleccionada. Puedes borrar esos datos antes de enviar.
 
 Si lo envías, recibimos tu dirección de correo y lo que escribiste. Lo usamos solo para responder y, en su caso, corregir o mejorar la aplicación. Los mensajes pasan por el reenvío de correo de Cloudflare y quedan en un buzón de Gmail (Google).
 
@@ -140,7 +140,7 @@ Como en cualquier acceso a internet, GitHub recibe la dirección IP de quien vis
 
 La página Mapa del sitio es la excepción: para funcionar, busca el mapa de fondo en el almacenamiento del proyecto (Cloudflare R2, el mismo de la aplicación), los puntos en los servidores de Overpass y la ciudad buscada en Nominatim, de OpenStreetMap. Estos servicios reciben la dirección IP de quien abre la página, el área vista en el mapa y el nombre de la ciudad buscada.
 
-**Enlaces de puntos.** El enlace que la aplicación genera al compartir un punto abre el mapa del sitio en ese punto. En teléfonos Android con la aplicación instalada, el mismo enlace abre la ficha en la aplicación. Para eso, Android comprueba en el sitio un archivo público que confirma que la aplicación es del proyecto. Esta comprobación la hace el sistema del teléfono y no envía datos tuyos a Relaxe na Bica.
+**Enlaces de puntos.** El enlace que la aplicación genera al compartir un punto abre el mapa del sitio en ese punto. En teléfonos Android con la aplicación instalada, el mismo enlace abre la ficha en la aplicación. Para eso, Android verifica en el sitio un archivo público que confirma que la aplicación es del proyecto. Esta comprobación la hace el sistema del teléfono y no envía datos tuyos a Relaxe na Bica.
 
 **Medición de visitas, solo con tu aceptación.** Para saber cuántas personas visitan el sitio y qué páginas se usan más, el sitio usa Google Analytics. En la primera visita, un aviso pregunta si aceptas. Si rechazas, Google Analytics no se carga y no se guarda ninguna cookie. El sitio funciona igual.
 
@@ -191,9 +191,9 @@ Los servicios del apartado 4 usan servidores fuera de Brasil, principalmente en 
 
 | Uso | Base legal |
 |---|---|
-| Ubicación, cámara y notificaciones | Consentimiento (inciso I), revocable en los ajustes del móvil |
+| Ubicación, cámara y notificaciones | Consentimiento (inciso I), revocable en los ajustes del celular |
 | Inicio de sesión, ediciones, avisos, búsqueda de ciudad y exportación | Ejecución del servicio que pediste (inciso V) |
-| Preferencias, cola de envíos y datos guardados en el móvil | Interés legítimo (inciso IX) |
+| Preferencias, cola de envíos y datos guardados en el celular | Interés legítimo (inciso IX) |
 | Entrega del mapa de fondo | Ejecución del servicio que pediste (inciso V) |
 | Clasificación | Interés legítimo, con datos hechos públicos por ti (inciso IX y § 4) |
 | Correos de contacto | Atención a tu petición (inciso V) e interés legítimo (inciso IX) |
@@ -201,7 +201,7 @@ Los servicios del apartado 4 usan servidores fuera de Brasil, principalmente en 
 
 ## 7. Cuánto tiempo se guardan los datos
 
-- **En el móvil:** hasta que borres los datos de la aplicación o la desinstales. Cerrar sesión borra el token de acceso y los datos de la cuenta. La copia de seguridad de Android está desactivada para esta aplicación: los datos no van a la nube.
+- **En el celular:** hasta que borres los datos de la aplicación o la desinstales. Cerrar sesión borra el token de acceso y los datos de la cuenta. La copia de seguridad de Android está desactivada para esta aplicación: los datos no van a la nube.
 - **En OpenStreetMap:** las ediciones y los avisos quedan en el historial público, de forma permanente, bajo las reglas de ese proyecto.
 - **Correos de contacto:** hasta 12 meses después del último contacto.
 - **Medición de visitas al sitio:** los datos de cada visita quedan en Google Analytics durante 14 meses. Después, solo quedan los totales, sin identificación. Las cookies de medición duran hasta 2 años en tu navegador, o hasta que rechaces o las borres.
@@ -225,7 +225,7 @@ También puedes reclamar ante la **Autoridad Nacional de Protección de Datos de
 
 En la práctica:
 
-- lo que está en tu móvil lo controlas directamente: permisos en los ajustes del dispositivo, "Cerrar sesión" en la aplicación, con la opción de borrar también los datos del dispositivo, o la desinstalación;
+- lo que está en tu celular lo controlas directamente: permisos en los ajustes del dispositivo, "Cerrar sesión" en la aplicación, con la opción de borrar también los datos del dispositivo, o la desinstalación;
 - lo que tenemos son los correos que nos enviaste. Podemos mostrarlos, corregirlos o borrarlos;
 - para los datos que están en OpenStreetMap o en los demás servicios del apartado 4.2, la petición debe hacerse a cada uno de ellos, que son los responsables de esos datos.
 
