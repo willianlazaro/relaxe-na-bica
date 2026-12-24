@@ -24,7 +24,7 @@ Relaxe na Bica est une application gratuite, sans publicité, sans but lucratif 
 
 ## 4. Les informations de la carte sont sans garantie
 
-Les points viennent d'OpenStreetMap et sont renseignés et tenus à jour par de nombreux utilisateurs bénévoles. Par conséquent :
+Les points viennent d'OpenStreetMap et sont renseignés et tenus à jour par de nombreux cartographes. Par conséquent :
 
 - un point peut **ne plus exister, être fermé, cassé, sale, être payant ou avoir changé d'horaires** ;
 - la position, la distance et le temps à pied sont des estimations ;

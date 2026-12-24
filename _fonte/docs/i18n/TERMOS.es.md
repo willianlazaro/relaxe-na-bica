@@ -24,7 +24,7 @@ Relaxe na Bica es una aplicación gratuita, sin anuncios, sin fines de lucro y d
 
 ## 4. La información del mapa no tiene garantía
 
-Los puntos vienen de OpenStreetMap y los completan y mantienen diversos usuarios voluntarios. Por eso:
+Los puntos vienen de OpenStreetMap y los completan y mantienen diversos mapeadores. Por eso:
 
 - un punto puede **no existir ya, estar cerrado, roto, sucio, cobrar una tarifa o haber cambiado de horario**;
 - la posición, la distancia y el tiempo a pie son estimaciones;

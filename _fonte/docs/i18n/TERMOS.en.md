@@ -24,7 +24,7 @@ Relaxe na Bica is a free, ad-free, non-profit and open source app. It shows and 
 
 ## 4. Map information is not guaranteed
 
-The points come from OpenStreetMap and are filled in and maintained by many volunteer users. Therefore:
+The points come from OpenStreetMap and are filled in and maintained by many mappers. Therefore:
 
 - a point may **no longer exist, be closed, broken, dirty, charge a fee or have changed its opening hours**;
 - the position, the distance and the walking time are estimates;

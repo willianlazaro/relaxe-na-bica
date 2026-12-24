@@ -24,7 +24,7 @@ Relaxe na Bica ist eine kostenlose, werbefreie, nicht gewinnorientierte App mit 
 
 ## 4. Für die Angaben auf der Karte gibt es keine Gewähr
 
-Die Punkte stammen von OpenStreetMap und werden von vielen freiwilligen Nutzenden eingetragen und gepflegt. Deshalb gilt:
+Die Punkte stammen von OpenStreetMap und werden von vielen Mappern eingetragen und gepflegt. Deshalb gilt:
 
 - ein Punkt kann **nicht mehr existieren, geschlossen, kaputt oder schmutzig sein, eine Gebühr kosten oder andere Öffnungszeiten haben**;
 - die Position, die Entfernung und die Gehzeit sind Schätzungen;
