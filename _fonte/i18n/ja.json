@@ -373,7 +373,6 @@
  "O propósito": "目的",
  "Fomentar o mapeamento colaborativo e difundir esses mapas como informação pública e aberta, porque saber onde há água e banheiro também faz parte do direito à água e ao saneamento. Para quem não tem computador ou celular com internet, os mapas podem ser impressos.": "協働マッピングを広げ、その地図を公開された開かれた情報として届けることです。水とトイレの場所を知ることも、水と衛生への権利の一部だからです。パソコンやインターネットにつながる携帯電話がない人のために、地図は印刷できます。",
  "Willian Lázaro é graduando em Engenharia Sanitária e Ambiental na UFBA e técnico em Meio Ambiente e em Segurança do Trabalho pelo Senac RS, onde também cursa Desenvolvimento de Sistemas. Tem experiência em licenciamento e conformidade ambiental, indicadores de sustentabilidade, geoprocessamento e sistematização de dados ambientais. Na pesquisa, dedicou-se à biorremediação de áreas contaminadas por petróleo e, no trabalho de conclusão de curso, ao gerenciamento de áreas contaminadas e à vigilância em saúde ambiental.": "ウィリアン・ラザロ（Willian Lázaro）は、UFBA（バイーア連邦大学）の衛生・環境工学の学部生で、Senac RS で環境と労働安全の技術者資格を取得し、同校でシステム開発も学んでいます。環境許認可と環境コンプライアンス、持続可能性指標、地理情報処理、環境データの整理の経験があります。研究では石油で汚染された土地のバイオレメディエーションに取り組み、卒業研究では汚染地の管理と環境保健の監視を扱いました。",
- "Suas principais inspirações acadêmicas vêm de pesquisadoras que estudam os direitos humanos à água e ao saneamento. Por isso, sua contribuição com o Relaxe na Bica é somar a esse campo o geoprocessamento e o mapeamento colaborativo, para que a informação chegue a quem precisa dela.": "学問上の主な刺激は、水と衛生への人権を研究する女性研究者たちから受けています。そのため、Relaxe na Bica での貢献は、この分野に地理情報処理と協働マッピングを加え、必要とする人に情報が届くようにすることです。",
  "O Relaxe na Bica é uma iniciativa independente, voluntária e sem fins lucrativos, sem vínculo com a universidade ou com outros órgãos públicos.": "Relaxe na Bica は、独立した、ボランティアによる非営利の取り組みで、大学やそのほかの公的機関とは関係がありません。",
  "Como se mantém": "運営の仕組み",
  "O projeto é mantido de forma voluntária pelo autor, que arca com todos os custos. Não há anúncios, patrocínio nem venda de dados.": "このプロジェクトは作者がボランティアで運営し、費用もすべて作者が負担しています。広告、スポンサー、データの販売はありません。",
@@ -406,5 +405,6 @@
  "Fonte dos dados: © colaboradores do OpenStreetMap, licença ODbL. Limites de bairros: IBGE, Censo 2022.": "データの出典：© OpenStreetMap 協力者、ODbL ライセンス。地区の境界：IBGE、2022年国勢調査。",
  "Duas páginas novas:": "新しいページが2つ：",
  ", com o propósito do projeto e quem faz, e": "（プロジェクトの目的と作者について）と",
- ", com os números da cidade e a contagem por bairro.": "（市の数字と地区別の集計）。"
+ ", com os números da cidade e a contagem por bairro.": "（市の数字と地区別の集計）。",
+ "Suas principais inspirações acadêmicas vêm de pesquisadoras que estudam os direitos humanos à água e ao saneamento. Por isso, sua contribuição com o Relaxe na Bica é integrar esse campo de pesquisa ao geoprocessamento e ao mapeamento colaborativo, para que a informação chegue a quem precisa dela.": "学問上の主な刺激は、水と衛生への人権を研究する女性研究者たちから受けています。そのため、Relaxe na Bica での貢献は、この研究分野を地理情報処理と協働マッピングに結びつけ、必要とする人に情報が届くようにすることです。"
 }
