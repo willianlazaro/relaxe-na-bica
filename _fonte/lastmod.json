@@ -1,282 +1,338 @@
 {
 "acessibilidade.html": [
-"d493fa461d18",
+"0eccdb99b718",
 "2026-12-24"
 ],
 "dados.html": [
-"48f4e615d23c",
+"e90e83f0ba1b",
 "2026-12-24"
 ],
 "de/barrierefreiheit.html": [
-"552d8c268ea2",
+"3dcd18cf96fd",
 "2026-12-24"
 ],
 "de/daten.html": [
-"ee247b7b2bd6",
+"89a39b57f784",
 "2026-12-24"
 ],
 "de/datenschutz.html": [
-"b74f25486d0b",
+"77b4b5251fb8",
 "2026-12-24"
 ],
 "de/forschung.html": [
-"2fd6c2e44bc9",
+"33f428895039",
 "2026-12-24"
 ],
 "de/index.html": [
-"9d2dc046fb7a",
+"4e24a97afe31",
 "2026-12-24"
 ],
 "de/karte.html": [
-"5eea3097e177",
+"3b1464bdb1a4",
+"2026-12-24"
+],
+"de/karte/staedte/salvador-ba.html": [
+"843c896d6ca4",
 "2026-12-24"
 ],
 "de/karten.html": [
-"e6cc850bd1b9",
+"69122f13c117",
 "2026-12-24"
 ],
 "de/mitmachen.html": [
-"6c8f4737179c",
+"111a05ced293",
 "2026-12-24"
 ],
 "de/neuigkeiten.html": [
-"2d72c0acea5b",
+"66adde1bcfdb",
 "2026-12-24"
 ],
 "de/nutzungsbedingungen.html": [
-"17914dc2021d",
+"e446a4f55f78",
+"2026-12-24"
+],
+"de/ueber.html": [
+"ac9a964ac788",
+"2026-12-24"
+],
+"en/about.html": [
+"962af2e182ee",
 "2026-12-24"
 ],
 "en/accessibility.html": [
-"9b63856b2669",
+"7defc8cfe164",
 "2026-12-24"
 ],
 "en/data.html": [
-"0879142f3c0b",
+"97e47bd331bf",
 "2026-12-24"
 ],
 "en/index.html": [
-"605608192aec",
+"24e9fa591635",
 "2026-12-24"
 ],
 "en/map.html": [
-"84c26c6aa035",
+"f2cce6f44651",
+"2026-12-24"
+],
+"en/map/cities/salvador-ba.html": [
+"c5fe1552ee62",
 "2026-12-24"
 ],
 "en/maps.html": [
-"8df2d47787a0",
+"809feda3e97a",
 "2026-12-24"
 ],
 "en/news.html": [
-"dd7673c0b56d",
+"ac3c655cadc1",
 "2026-12-24"
 ],
 "en/participate.html": [
-"281e68061565",
+"b20f26ed56d6",
 "2026-12-24"
 ],
 "en/privacy.html": [
-"c7bbc93473fc",
+"ef84edeb621b",
 "2026-12-24"
 ],
 "en/research.html": [
-"afbf6e7a2429",
+"970b112af094",
 "2026-12-24"
 ],
 "en/terms.html": [
-"478cecd84908",
+"767866e418a1",
 "2026-12-24"
 ],
 "es/accesibilidad.html": [
-"5264aee59ed9",
+"c6f60df587be",
+"2026-12-24"
+],
+"es/acerca.html": [
+"61d3f6d6fabf",
 "2026-12-24"
 ],
 "es/datos.html": [
-"bc18022b1156",
+"33c44e8cf9f6",
 "2026-12-24"
 ],
 "es/index.html": [
-"3636fd6d2d03",
+"d1d775d01511",
 "2026-12-24"
 ],
 "es/investigacion.html": [
-"affda18f8260",
+"460284e619bd",
 "2026-12-24"
 ],
 "es/mapa.html": [
-"059c658ff91a",
+"57f32c0076e0",
+"2026-12-24"
+],
+"es/mapa/ciudades/salvador-ba.html": [
+"d65cc8025d4f",
 "2026-12-24"
 ],
 "es/mapas.html": [
-"f10a8d8e8021",
+"ae82e1eb486b",
 "2026-12-24"
 ],
 "es/novedades.html": [
-"3f0a060d6c64",
+"59d49ba3d4b1",
 "2026-12-24"
 ],
 "es/participa.html": [
-"c81be405bd85",
+"3937943844ff",
 "2026-12-24"
 ],
 "es/privacidad.html": [
-"51273da59b75",
+"015ab48e3ab7",
 "2026-12-24"
 ],
 "es/terminos.html": [
-"58ddb1665b71",
+"d6fad8248bf8",
+"2026-12-24"
+],
+"fr/a-propos.html": [
+"dd2f887d9e20",
 "2026-12-24"
 ],
 "fr/accessibilite.html": [
-"de917cb0f980",
+"430fd2e00677",
 "2026-12-24"
 ],
 "fr/carte.html": [
-"72b39f3c00c3",
+"d9a5d328c52f",
+"2026-12-24"
+],
+"fr/carte/villes/salvador-ba.html": [
+"bdfd62b79e56",
 "2026-12-24"
 ],
 "fr/cartes.html": [
-"3eb7790332b0",
+"f5af4cc52307",
 "2026-12-24"
 ],
 "fr/conditions.html": [
-"17e1e3b2a966",
+"6b6c7d3b4afe",
 "2026-12-24"
 ],
 "fr/confidentialite.html": [
-"96564985eb6d",
+"0cd516cc85ff",
 "2026-12-24"
 ],
 "fr/donnees.html": [
-"9108bb959e83",
+"2f0f4eba3d51",
 "2026-12-24"
 ],
 "fr/index.html": [
-"f0c839f549e9",
+"860842385956",
 "2026-12-24"
 ],
 "fr/nouveautes.html": [
-"c4129bb4ac5b",
+"1b235f930e7a",
 "2026-12-24"
 ],
 "fr/participer.html": [
-"06de3b87ec95",
+"29e3c8cf48ae",
 "2026-12-24"
 ],
 "fr/recherche.html": [
-"fef6d43e59ee",
+"12499981870b",
 "2026-12-24"
 ],
 "index.html": [
-"f0bd9550718b",
+"926c48a6bae1",
 "2026-12-24"
 ],
 "it/accessibilita.html": [
-"1f5472c06e37",
+"fd817cf71bb8",
 "2026-12-24"
 ],
 "it/dati.html": [
-"a132bc51858e",
+"d2fffc3d35a9",
 "2026-12-24"
 ],
 "it/index.html": [
-"79ba3bad4fbc",
+"fc00047d46bf",
 "2026-12-24"
 ],
 "it/mappa.html": [
-"96083b07d588",
+"fc13e2826136",
+"2026-12-24"
+],
+"it/mappa/citta/salvador-ba.html": [
+"d283e943a22b",
 "2026-12-24"
 ],
 "it/mappe.html": [
-"e5702bb572f4",
+"229f68a138b6",
 "2026-12-24"
 ],
 "it/novita.html": [
-"f5e375db1623",
+"b6f82b46b824",
 "2026-12-24"
 ],
 "it/partecipa.html": [
-"224c1e42d5dd",
+"f04333567d7f",
 "2026-12-24"
 ],
 "it/privacy.html": [
-"a0c443a95ae3",
+"d2e9e87b7ebe",
+"2026-12-24"
+],
+"it/progetto.html": [
+"0f84320e145e",
 "2026-12-24"
 ],
 "it/ricerca.html": [
-"e3519640eed1",
+"f7e38f151123",
 "2026-12-24"
 ],
 "it/termini.html": [
-"3fb8a11b3795",
+"a77b7e3edbce",
+"2026-12-24"
+],
+"ja/about.html": [
+"17d75c87382a",
 "2026-12-24"
 ],
 "ja/accessibility.html": [
-"1a459c4886b7",
+"24a65af3e961",
 "2026-12-24"
 ],
 "ja/data.html": [
-"68da905ca73e",
+"67449d3aa937",
 "2026-12-24"
 ],
 "ja/index.html": [
-"23eed92a080e",
+"766fc13ae9fb",
 "2026-12-24"
 ],
 "ja/map.html": [
-"8ef1168309b1",
+"eb5a6cd6bf57",
+"2026-12-24"
+],
+"ja/map/cities/salvador-ba.html": [
+"37ea1dca83d5",
 "2026-12-24"
 ],
 "ja/maps.html": [
-"21f08c71260a",
+"7cede29af71c",
 "2026-12-24"
 ],
 "ja/news.html": [
-"cf26f32c4d9a",
+"3506f6466669",
 "2026-12-24"
 ],
 "ja/participate.html": [
-"cfe7b8cbd519",
+"f08da952be8d",
 "2026-12-24"
 ],
 "ja/privacy.html": [
-"c30c25ebb121",
+"b024126490bf",
 "2026-12-24"
 ],
 "ja/research.html": [
-"0f3da6f6bcf9",
+"5f7e7132ab96",
 "2026-12-24"
 ],
 "ja/terms.html": [
-"0b467afdd3ba",
+"cd46192525e5",
 "2026-12-24"
 ],
 "mapa.html": [
-"92162ccffa63",
+"256ad0475f82",
+"2026-12-24"
+],
+"mapa/cidades/salvador-ba.html": [
+"2cca1744ed44",
 "2026-12-24"
 ],
 "mapas.html": [
-"8b73c088013e",
+"6a97372d159b",
 "2026-12-24"
 ],
 "novidades.html": [
-"0f632263e34b",
+"1ddf6e727b88",
 "2026-12-24"
 ],
 "participe.html": [
-"17a765d4045f",
+"f92efa8deed2",
 "2026-12-24"
 ],
 "pesquisa.html": [
-"607ae52c8dd3",
+"620fb011807a",
 "2026-12-24"
 ],
 "privacidade.html": [
-"8e5b53f818ba",
+"60824e8fa961",
+"2026-12-24"
+],
+"sobre.html": [
+"39331888569e",
 "2026-12-24"
 ],
 "termos.html": [
-"ca5a083bf80f",
+"543a45b9a1d2",
 "2026-12-24"
 ]
 }

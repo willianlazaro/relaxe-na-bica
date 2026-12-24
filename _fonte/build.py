@@ -11,25 +11,27 @@ TIT={'acessibilidade':('Acessibilidade do site e do aplicativo · Relaxe na Bica
  'pesquisa':('Protocolo DHAS: avaliação de banheiros públicos · Relaxe na Bica','Recursos para quem pesquisa: protocolo DHAS de avaliação de banheiros públicos, campanhas de mapeamento e exportação de dados.'),
  'dados':('Dados abertos de banheiros públicos e bebedouros · Relaxe na Bica','De onde vêm os dados de banheiros, bebedouros e outros equipamentos públicos, com que licença e como obtê-los em GeoJSON e CSV.'),
  'participe':('Como participar do mapeamento colaborativo de banheiros e bebedouros · Relaxe na Bica','Quatro formas de ajudar: testar o aplicativo, revisar traduções, mapear banheiros e bebedouros no OpenStreetMap e contribuir com o código.'),
- 'novidades':('Novidades do site e do aplicativo · Relaxe na Bica',None)}
+ 'novidades':('Novidades do site e do aplicativo · Relaxe na Bica',None),
+ 'sobre':('Sobre o projeto: quem faz e por quê · Relaxe na Bica',None)}
 PAG=[('acessibilidade','Acessibilidade','O que o site e o aplicativo Relaxe na Bica oferecem em acessibilidade e como relatar uma barreira.'),
      ('pesquisa','Pesquisa','Recursos do Relaxe na Bica para quem pesquisa: avaliação de banheiros públicos, campanhas e exportação de dados.'),
      ('dados','Dados abertos','De onde vêm os dados do Relaxe na Bica, com que licença e como obtê-los.'),
      ('participe','Participe','Como ajudar o Relaxe na Bica: testar o aplicativo, revisar traduções, mapear e contribuir com o código.'),
-     ('novidades','Novidades','O que mudou no site e no aplicativo Relaxe na Bica.')]
+     ('novidades','Novidades','O que mudou no site e no aplicativo Relaxe na Bica.'),
+     ('sobre','Sobre','O que é o Relaxe na Bica, quem faz, como se mantém e de onde vêm os dados.')]
 SLUGS=['privacidade','termos','mapa','mapas']+[p[0] for p in PAG]
 # A última parte do endereço acompanha o idioma da página: /en/map, /es/privacidad, /fr/donnees, /de/karte.
 # O endereço antigo (com a palavra em português) continua existindo como uma página que só leva ao novo.
-TSLUG={'en':{'privacidade':'privacy','termos':'terms','mapa':'map','mapas':'maps','acessibilidade':'accessibility','pesquisa':'research','dados':'data','participe':'participate','novidades':'news'},
- 'es':{'privacidade':'privacidad','termos':'terminos','mapa':'mapa','mapas':'mapas','acessibilidade':'accesibilidad','pesquisa':'investigacion','dados':'datos','participe':'participa','novidades':'novedades'},
- 'fr':{'privacidade':'confidentialite','termos':'conditions','mapa':'carte','mapas':'cartes','acessibilidade':'accessibilite','pesquisa':'recherche','dados':'donnees','participe':'participer','novidades':'nouveautes'},
- 'de':{'privacidade':'datenschutz','termos':'nutzungsbedingungen','mapa':'karte','mapas':'karten','acessibilidade':'barrierefreiheit','pesquisa':'forschung','dados':'daten','participe':'mitmachen','novidades':'neuigkeiten'},
- 'it':{'privacidade':'privacy','termos':'termini','mapa':'mappa','mapas':'mappe','acessibilidade':'accessibilita','pesquisa':'ricerca','dados':'dati','participe':'partecipa','novidades':'novita'},
- 'ja':{'privacidade':'privacy','termos':'terms','mapa':'map','mapas':'maps','acessibilidade':'accessibility','pesquisa':'research','dados':'data','participe':'participate','novidades':'news'}}
+TSLUG={'en':{'privacidade':'privacy','termos':'terms','mapa':'map','mapas':'maps','acessibilidade':'accessibility','pesquisa':'research','dados':'data','participe':'participate','novidades':'news','sobre':'about'},
+ 'es':{'privacidade':'privacidad','termos':'terminos','mapa':'mapa','mapas':'mapas','acessibilidade':'accesibilidad','pesquisa':'investigacion','dados':'datos','participe':'participa','novidades':'novedades','sobre':'acerca'},
+ 'fr':{'privacidade':'confidentialite','termos':'conditions','mapa':'carte','mapas':'cartes','acessibilidade':'accessibilite','pesquisa':'recherche','dados':'donnees','participe':'participer','novidades':'nouveautes','sobre':'a-propos'},
+ 'de':{'privacidade':'datenschutz','termos':'nutzungsbedingungen','mapa':'karte','mapas':'karten','acessibilidade':'barrierefreiheit','pesquisa':'forschung','dados':'daten','participe':'mitmachen','novidades':'neuigkeiten','sobre':'ueber'},
+ 'it':{'privacidade':'privacy','termos':'termini','mapa':'mappa','mapas':'mappe','acessibilidade':'accessibilita','pesquisa':'ricerca','dados':'dati','participe':'partecipa','novidades':'novita','sobre':'progetto'},
+ 'ja':{'privacidade':'privacy','termos':'terms','mapa':'map','mapas':'maps','acessibilidade':'accessibility','pesquisa':'research','dados':'data','participe':'participate','novidades':'news','sobre':'about'}}
 assert all(set(TSLUG[l])==set(SLUGS) and len(set(TSLUG[l].values()))==len(SLUGS) for l in TSLUG)
-def nome(l,s): return TSLUG.get(l,{}).get(s,s)
+def nome(l,s): return (CSLUG[l]+s[len('mapa/cidades'):]) if s.startswith('mapa/cidades/') else TSLUG.get(l,{}).get(s,s)
 ICO_ACES='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.25" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="6.6" r="1.6" fill="currentColor"/><path d="M6.6 9.6c3.6 1 7.2 1 10.8 0M12 10.4v4.2m0 0l-2.6 4.4m2.6-4.4l2.6 4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-NAV='<a href="/mapa.html">Mapa</a><a href="/#como">Como funciona</a><a href="/#recursos">Recursos</a><a href="/#sobre">Sobre</a><a href="/#perguntas">Perguntas</a>'
+NAV='<a href="/mapa.html">Mapa</a><a href="/#como">Como funciona</a><a href="/#recursos">Recursos</a><a href="/sobre.html">Sobre</a><a href="/#perguntas">Perguntas</a>'
 ICO_GLOBO='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2.8 12h18.4M12 2.8c3 3 3 15.4 0 18.4M12 2.8c-3 3-3 15.4 0 18.4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
 ICO_SETA='<svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true" focusable="false"><path d="M2 4.2l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 NOMES={'pt':'Português','en':'English','es':'Español','fr':'Français','de':'Deutsch','it':'Italiano','ja':'日本語'}
@@ -72,6 +74,9 @@ FOOT='''<footer><div class="w">
 </html>'''
 FOOT=FOOT.replace('@@PREF@@',PREF)
 def url(l,u): return ('' if l=='pt' else l+'/')+u
+# Páginas de cidade: /mapa/cidades/salvador-ba e, em cada idioma, o caminho traduzido (/en/map/cities/salvador-ba).
+CSLUG={'pt':'mapa/cidades','en':'map/cities','es':'mapa/ciudades','fr':'carte/villes','de':'karte/staedte','it':'mappa/citta','ja':'map/cities'}
+CIDADES=[dict(slug='salvador-ba',nome='Salvador',uf='Bahia',rot='Salvador, BA',bairros=170)]
 # hreflang: "pt" vale para quem lê português em qualquer país; quem não tem idioma na lista (x-default) recebe a versão em inglês
 def alts(u): return ''.join(f'<link rel="alternate" hreflang="{l}" href="https://relaxenabica.com.br/{url(l,u)}">' for l in LANGS)+f'<link rel="alternate" hreflang="x-default" href="https://relaxenabica.com.br/{url("en",u)}">'
 def idi(u,cur='pt',rot='Idioma'):  # seletor de idioma: menu suspenso ao lado do botão de acessibilidade
@@ -100,6 +105,26 @@ for s,t,d in PAG:
     b=open(f'paginas/{s}.html',encoding='utf-8').read().replace('{E}',E).replace('{R}',R)
     guarda(s+'.html',(page(TIT.get(s,(f'{t} · Relaxe na Bica',None))[0],TIT.get(s,(None,None))[1] or d,s+'.html',f'<main id="conteudo" class="doc"><div class="w estreito">{b}</div></main>'),None,None))
 guarda('mapa.html',(page('Mapa de banheiros públicos e bebedouros · Relaxe na Bica','Mapa de banheiros, bebedouros e outros equipamentos públicos de água e saneamento em qualquer cidade do mundo, com a contagem por bairro nas cidades brasileiras.','mapa.html','<main id="conteudo" class="doc mapa-pg"><div class="w">'+open('paginas/mapa.html',encoding='utf-8').read()+'</div></main>'),None,None))
+# Página de cidade: a mesma página do mapa, com a cidade fixa, um resumo no alto e a busca escondida.
+# Os números são preenchidos pelo mesmo script e pelos mesmos dados do mapa; sem os dados, a página não mostra número nenhum.
+def cidade_pg(c):
+    m=open('paginas/mapa.html',encoding='utf-8').read()
+    topo=(f'<p class="migalha"><a href="/mapa.html">Mapa</a> › <span translate="no">{c["rot"]}</span></p>\n<h1>Banheiros e bebedouros públicos em {c["nome"]}</h1>\n'
+     f'<p class="intro" id="cid-intro">Banheiros, bebedouros, chuveiros, torneiras e outros equipamentos públicos de água e saneamento de {c["nome"]}, {c["uf"]}, mapeados no OpenStreetMap.</p>\n'
+     f'<template id="cid-tx"><span data-k="intro">{c["nome"]}, {c["uf"]}, tem {{n}} pontos públicos mapeados no OpenStreetMap. Eles se dividem em banheiros, bebedouros, chuveiros, torneiras e outros equipamentos públicos de água e saneamento. Dados de {{d}}.</span></template>\n'
+     f'<div class="acoes2"><a class="botao" href="/mapa.html?cidade={c["slug"]}">Abrir {c["nome"]} no mapa</a><a class="botao sec" href="/mapas.html">Mapas dos bairros para imprimir</a></div>\n'
+     '<ul class="cartoes" id="cid-cartoes" hidden><li data-t="wc"><b></b><span>Banheiros</span></li><li data-t="dw"><b></b><span>Bebedouros</span></li><li data-t="sh"><b></b><span>Chuveiros</span></li><li data-t="tp"><b></b><span>Torneiras</span></li><li data-t="an"><b></b><span>Bebedouros para animais</span></li><li data-t="ft"><b></b><span>Fontes naturais</span></li></ul>\n'
+     '<p class="aviso">Um ponto ausente não prova que o equipamento não existe: pode ser que ninguém o tenha mapeado ainda. As informações são preenchidas por voluntários e podem estar desatualizadas, então confira sempre no local. Cada ponto adicionado ou conferido melhora o mapa para quem passa depois. <a href="/participe.html">Veja como participar</a>.</p>\n'
+     f'<h2>{c["nome"]} no mapa</h2>\n<p>A área em azul tem pelo menos um equipamento mapeado e a área em laranja não tem nenhum. Ao aproximar, o mapa mostra os pontos. A contagem usa os {c["bairros"]} bairros da base do IBGE (Censo 2022), que é de uso livre com citação da fonte. A divisão oficial da prefeitura tem alguns bairros a mais.</p>\n')
+    i=m.index('<h1>'); j=m.index('</p>',m.index('<p class="intro">'))+4
+    m=m[:i]+topo+m[j:]
+    m=m.replace('<form id="busca"','<form id="busca" hidden',1).replace('<p class="dica">','<p class="dica" hidden>',1)
+    m=m.replace('<h2>Equipamentos por bairro</h2>','<details class="bairros"><summary>Ver a contagem por bairro</summary>',1)
+    k=m.index('</section>',m.index('<details class="bairros">')); m=m[:k]+'</details>'+m[k:]
+    a=m.index('<section id="como-ler">'); b=m.index('</section>',a)
+    m=m[:a]+'<section id="como-ler"><a id="volta" hidden></a>\n<h2>Como ler</h2>\n<ul>\n<li>Entram os equipamentos de uso público que estão em funcionamento. O que está marcado como privado, sem acesso ou fora de uso não aparece nem é contabilizado.</li>\n<li>Bebedouro é tratado como fonte de água potável, mas a água em si não foi analisada. Torneiras e fontes naturais ficam fora da presunção de potabilidade.</li>\n<li>Os números mudam conforme o mapa é atualizado. A data no alto da página mostra a última atualização dos dados.</li>\n<li>Fonte dos dados: © colaboradores do OpenStreetMap, licença ODbL. Limites de bairros: IBGE, Censo 2022.</li>\n</ul>\n'+m[b:]
+    return m
+for c in CIDADES: guarda(f'mapa/cidades/{c["slug"]}.html',(page(f'Banheiros e bebedouros públicos em {c["nome"]} · Relaxe na Bica',f'Onde ficam os banheiros, bebedouros e outros equipamentos públicos de água e saneamento de {c["nome"]}, {c["uf"]}, no mapa e por bairro.',f'mapa/cidades/{c["slug"]}.html','<main id="conteudo" class="doc mapa-pg"><div class="w">'+cidade_pg(c)+'</div></main>'),None,None))
 # biblioteca de mapas para imprimir: PDFs gerados pelo aplicativo, um por bairro (mapas/lista.json)
 MAPAS=json.load(open('mapas/lista.json',encoding='utf-8'))
 def _lin(m):
@@ -121,7 +146,9 @@ _RE_HTML=re.compile(r'((?:href|content)=")((?:https://relaxenabica\.com\.br)?/(?
 def limpa(h): return _RE_HTML.sub(r'\1\2',h)
 _RE_LOC=re.compile(r'((?:href|content|data-h)=")((?:https://relaxenabica\.com\.br)?/('+_LG+')/)('+'|'.join(sorted(SLUGS,key=len,reverse=True))+r')(?=["#?])')
 def loc(h): return _RE_LOC.sub(lambda m: m.group(1)+m.group(2)+nome(m.group(3),m.group(4)),h)
-def versao(h): return loc(limpa(h)).replace('href="/site.css"','href="/site.css?v='+_v('site.css')+'"').replace('src="/mapa.js"','src="/mapa.js?v='+_v('mapa.js')+'"').replace('src="/medicao.js"','src="/medicao.js?v='+_v('medicao.js')+'"')
+_RE_CID=re.compile(r'((?:href|content)=")((?:https://relaxenabica\.com\.br)?/)(?:('+_LG+r')/)?mapa/cidades/([a-z0-9-]+)\.html')
+def cid(h): return _RE_CID.sub(lambda m: m.group(1)+m.group(2)+((m.group(3)+'/') if m.group(3) else '')+CSLUG[m.group(3) or 'pt']+'/'+m.group(4),h)
+def versao(h): return cid(loc(limpa(h))).replace('href="/site.css"','href="/site.css?v='+_v('site.css')+'"').replace('src="/mapa.js"','src="/mapa.js?v='+_v('mapa.js')+'"').replace('src="/medicao.js"','src="/medicao.js?v='+_v('medicao.js')+'"')
 NAOTRAD={'SANTANA, Willian Lázaro Alves Muniz de.',': mapeamento colaborativo de banheiros, bebedouros e outros equipamentos públicos de água e saneamento. Versão 1.0. Salvador, 2026. Aplicativo para Android. Disponível em: https://github.com/willianlazaro/relaxe-na-bica. Acesso em: 22 dez. 2026.','Dados © colaboradores do OpenStreetMap, sob licença ODbL. Extraídos em 22/12/2026.','CARVALHO, Daniela da Silva.','Banheiros públicos em Salvador',': acessibilidade e direitos à água e ao saneamento. 2026. Trabalho de Conclusão de Curso (Bacharelado em Engenharia Sanitária e Ambiental), Escola Politécnica, Universidade Federal da Bahia, Salvador, 2026. Disponível em:','drive.google.com/file/d/1Gwn81-8K4nWpYJaAbJA_zg-XZs-PHlFA','Relaxe na Bica','OpenStreetMap','Google Play','App Store',E,'GitHub','#RelaxeNaBica','404'}
 NAOTRAD|={'https://drive.google.com/file/d/1Gwn81-8K4nWpYJaAbJA_zg-XZs-PHlFA','. Acesso em: 22 dez. 2026.','OPENSTREETMAP.','Dados geográficos de Salvador, BA','. © colaboradores do OpenStreetMap, sob licença ODbL. [S. l.]: OpenStreetMap Foundation, 2026. Disponível em:','https://www.openstreetmap.org',': mapeamento colaborativo de banheiros, bebedouros e outros equipamentos públicos de água e saneamento. Versão 1.0. Salvador, 2026. Aplicativo para Android. Disponível em:','https://github.com/willianlazaro/relaxe-na-bica'} # referências ABNT ficam em português
 NAOTRAD|={'. Acesso em:','22 dez. 2026','OPENSTREETMAP (OSM).','Dados geográficos de [local do estudo]','. © colaboradores do OpenStreetMap, sob licença ODbL. [S. l.]: OpenStreetMap Foundation,','. Disponível em:'}
@@ -142,7 +169,7 @@ def traduz(h,l,u,T):
     h=re.sub(r'((?:alt|aria-label|content)=")([^"]+)(")',lambda m: at(m) if (m.group(1).startswith(('alt','aria')) or _html.unescape(m.group(2)) in T) else m.group(0),h)
     h=re.sub(r'(<title>)([^<]+)(</title>)',lambda m: m.group(1)+_html.escape(T.get(_html.unescape(m.group(2)),m.group(2)),quote=False)+m.group(3),h)
     h=h.replace('<html lang="pt-BR">',f'<html lang="{LOC[l][0]}">').replace('content="pt_BR"',f'content="{LOC[l][1]}"')
-    h=re.sub(r'href="/(#[a-z]+|(?:'+'|'.join(SLUGS)+r')\.html)?"',lambda m: f'href="/{l}/{m.group(1) or ""}"',h)
+    h=re.sub(r'href="/(#[a-z]+|(?:'+'|'.join(SLUGS)+r')\.html(?:\?cidade=[a-z0-9-]+)?|mapa/cidades/[a-z0-9-]+\.html)?"',lambda m: f'href="/{l}/{m.group(1) or ""}"',h)
     h=h.replace(f'<link rel="canonical" href="https://relaxenabica.com.br/{u}">',f'<link rel="canonical" href="https://relaxenabica.com.br/{l}/{u}">').replace(f'property="og:url" content="https://relaxenabica.com.br/{u}"',f'property="og:url" content="https://relaxenabica.com.br/{l}/{u}"')
     aviso=T['Tradução feita com inteligência artificial. Se você é falante nativo e quer revisar, escreva para']
     h=h.replace('</div></footer>',f'<p class="ia">{aviso} <a href="mailto:{E}">{E}</a>.</p>\n</div></footer>')
@@ -177,8 +204,9 @@ for l in LANGS:
         h=h.replace('@@IDI@@',idi(u,l,T['Idioma'] if T else 'Idioma')).replace('@@MIOLO@@',miolo or '')
         if '@@LISTA@@' in h: h=h.replace('@@LISTA@@',lista(T) if (not T or all(k in T for k in ['Bebedouro','Torneira','Banheiro público','Gratuito','Horário não informado'])) else lista())
         destino=url(l,(nome(l,u[:-5])+'.html') if u else 'index.html')
+        os.makedirs(os.path.dirname(destino) or '.',exist_ok=True)
         open(destino,'w',encoding='utf-8').write(dados_est(versao(h),destino,l,not u))
-        if u and destino!=url(l,u) and l not in ('it','ja'):  # endereço antigo: leva ao novo e mantém o que vem depois de # (o link de um ponto do mapa)
+        if u and destino!=url(l,u) and l not in ('it','ja') and '/' not in u and u!='sobre.html':  # páginas novas não têm endereço antigo  # endereço antigo: leva ao novo e mantém o que vem depois de # (o link de um ponto do mapa)
             novo='/'+destino[:-5]
             open(url(l,u),'w',encoding='utf-8').write(f'<!doctype html>\n<html lang="{LOC[l][0]}"><head><meta charset="utf-8"><title>Relaxe na Bica</title><meta name="robots" content="noindex"><link rel="canonical" href="https://relaxenabica.com.br{novo}"><script>location.replace("{novo}"+location.search+location.hash)</script><meta http-equiv="refresh" content="0; url={novo}"></head><body><p><a href="{novo}">Relaxe na Bica</a></p></body></html>\n')
 if faltas:
@@ -201,7 +229,7 @@ open('404.html','w',encoding='utf-8').write(versao(page('Página não encontrada
 open('ponto.html','w',encoding='utf-8').write('<!doctype html>\n<html lang="pt-BR"><head><meta charset="utf-8"><title>Ponto no mapa · Relaxe na Bica</title><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/icone.svg" type="image/svg+xml"><script>location.replace("/mapa"+(/^#p=[nwr]\\d+$/.test(location.hash)?location.hash:""))</script></head><body><main><h1>Relaxe na Bica</h1><p><a href="/mapa">Abrir o mapa</a></p></main></body></html>\n')
 os.makedirs('.well-known',exist_ok=True)
 open('.well-known/assetlinks.json','w').write(json.dumps([{"relation":["delegate_permission/common.handle_all_urls"],"target":{"namespace":"android_app","package_name":"com.willbarril.relaxenabica","sha256_cert_fingerprints":["8E:B7:A9:12:60:9B:ED:E8:18:A1:E8:E5:F1:D1:B7:8D:40:9A:E8:C4:28:7F:B6:4D:6A:D0:C3:98:64:E4:6F:22"]}}],indent=1)+'\n')  # impressão digital da assinatura de teste; trocar pela de lançamento quando ela existir
-urls=['']+[s+'.html' for s in SLUGS]
+urls=['']+[s+'.html' for s in SLUGS]+[f'mapa/cidades/{c["slug"]}.html' for c in CIDADES]
 open('sitemap.xml','w',encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>https://relaxenabica.com.br/{url(l,nome(l,u[:-5])) if u else url(l,u)}</loc><lastmod>{_LM[url(l,(nome(l,u[:-5])+".html") if u else "index.html")][1]}</lastmod></url>' for l in LANGS for u in urls)+'</urlset>\n')
 json.dump(_LM,open(_LM_ARQ,'w',encoding='utf-8'),ensure_ascii=False,indent=0,sort_keys=True)
 if FALHOU:
