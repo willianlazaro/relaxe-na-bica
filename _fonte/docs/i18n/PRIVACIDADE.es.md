@@ -115,7 +115,7 @@ En Configuración > Cuenta, puedes elegir **no aparecer en la clasificación**:
 
 ### 3.9 Contacto
 
-"Escríbenos" abre tu aplicación de correo (o te pide que elijas una) con un mensaje ya rellenado: versión de la aplicación, modelo del dispositivo, versión del sistema y ciudad seleccionada. Puedes borrar esos datos antes de enviar.
+"Entrar en contacto" abre tu aplicación de correo (o te pide que elijas una) con un mensaje ya rellenado: versión de la aplicación, modelo del dispositivo, versión del sistema y ciudad seleccionada. Puedes borrar esos datos antes de enviar.
 
 Si lo envías, recibimos tu dirección de correo y lo que escribiste. Lo usamos solo para responder y, en su caso, corregir o mejorar la aplicación. Los mensajes pasan por el reenvío de correo de Cloudflare y quedan en un buzón de Gmail (Google).
 

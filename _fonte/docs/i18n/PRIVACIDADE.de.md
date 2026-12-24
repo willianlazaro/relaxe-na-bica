@@ -115,7 +115,7 @@ Unter Einstellungen > Konto kannst du wählen, **nicht in der Rangliste zu ersch
 
 ### 3.9 Kontakt
 
-„Schreib uns“ öffnet deine E-Mail-App (oder bittet dich, eine auszuwählen) mit einer bereits ausgefüllten Nachricht: App-Version, Gerätemodell, Systemversion und ausgewählte Stadt. Du kannst diese Angaben vor dem Senden löschen.
+„Kontakt aufnehmen“ öffnet deine E-Mail-App (oder bittet dich, eine auszuwählen) mit einer bereits ausgefüllten Nachricht: App-Version, Gerätemodell, Systemversion und ausgewählte Stadt. Du kannst diese Angaben vor dem Senden löschen.
 
 Wenn du sie sendest, erhalten wir deine E-Mail-Adresse und das, was du geschrieben hast. Wir verwenden das nur, um zu antworten und gegebenenfalls die App zu korrigieren oder zu verbessern. Die Nachrichten laufen über die E-Mail-Weiterleitung von Cloudflare und liegen in einem Gmail-Postfach (Google).
 

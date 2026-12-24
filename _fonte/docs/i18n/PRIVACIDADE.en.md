@@ -115,7 +115,7 @@ Under Settings > Account, you can choose **not to appear in the ranking**:
 
 ### 3.9 Contact
 
-"Contact us" opens your email app (or asks you to choose one) with a message already filled in: app version, device model, system version and selected city. You can delete this information before sending.
+"Get in touch" opens your email app (or asks you to choose one) with a message already filled in: app version, device model, system version and selected city. You can delete this information before sending.
 
 If you send it, we receive your email address and what you wrote. We use this only to reply and, where applicable, to fix or improve the app. Messages go through Cloudflare's email routing and are kept in a Gmail (Google) mailbox.
 
