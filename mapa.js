@@ -236,7 +236,7 @@
     var geoC = await gp; if (my !== seq) return; /* chegou depois de outra busca: não mexe em nada */
     pts = soDentro(novos, geoC); if (extra && !pts.some(function (x) { return x.id === extra.id; })) pts.push(extra); /* ponto do link que a busca da área não traz */ bairros = null; lyB.clearLayers(); lyL.clearLayers(); $('painel').hidden = true;
     draw(); $('atualizar').hidden = false; estado.textContent = city.name + ' · ' + num(pts.length) + ' ' + T.pontos + dia;
-    if (foco) { var p = pts.filter(function (x) { return x.id === foco; })[0]; if (p) { focoId = p.id; map.setView([p.lat, p.lon], 19, { animate: false }); draw(); } }
+    if (foco && !manter) { var p = pts.filter(function (x) { return x.id === foco; })[0]; if (p) { focoId = p.id; map.setView([p.lat, p.lon], 19, { animate: false }); draw(); } } /* com o ponto do link já na tela, o mapa não volta para ele se a pessoa já saiu dali */
     if (!city.id) return;
     var bs = await loadBairros(city.id); if (my !== seq) return;
     if (bs === 'erro') { $('falhab').hidden = false; return; } /* falha de leitura não é falta de cobertura */
@@ -384,8 +384,8 @@
         if (!one && j.elements[0] && (j.elements[0].tags || {}).toilets === 'yes') { var e = j.elements[0], la = e.lat != null ? e.lat : e.center && e.center.lat, lo = e.lon != null ? e.lon : e.center && e.center.lon; if (la != null) one = hosp = { id: e.type[0] + e.id, type: e.type, n: e.id, lat: la, lon: lo, tags: e.tags, t: 'wc' }; } /* banheiro dentro de outro local (shopping, bar): o aplicativo compartilha o local, então o link precisa abrir */
         if (my !== seq) return; /* a pessoa já pediu outra coisa */
         if (!one) { await abrir(SALVADOR); if (seq === my + 1) estado.textContent = T.pnao + ' ' + estado.textContent; return; } /* o aviso fica; o mapa abre na cidade padrão */
-        map.setView([one.lat, one.lon], 18); var d = 0.012;
-        abrir({ id: null, name: one.tags.name || T[one.t], bbox: [one.lon - d, one.lat - d, one.lon + d, one.lat + d], extra: hosp }, one.id); /* o ponto do link fica guardado com a área, para continuar no mapa em "Atualizar pontos" */
+        var d = 0.012; pts = [one]; bairros = null; lyB.clearLayers(); lyL.clearLayers(); $('painel').hidden = true; focoId = one.id; map.setView([one.lat, one.lon], 19, { animate: false }); draw(); /* o ponto do link aparece na hora, com a ficha aberta; os vizinhos chegam depois */
+        abrir({ id: null, name: one.tags.name || T[one.t], bbox: [one.lon - d, one.lat - d, one.lon + d, one.lat + d], extra: one }, one.id, true); /* o ponto do link fica guardado com a área, para continuar no mapa em "Atualizar pontos" */
       } catch (e) { if (my === seq) estado.textContent = T.falhou; }
     })(); return true; }
   window.addEventListener('hashchange', ponto);
