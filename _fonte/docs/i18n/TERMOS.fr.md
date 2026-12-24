@@ -8,7 +8,7 @@ En utilisant Relaxe na Bica, vous acceptez ces conditions. Si vous ne les accept
 
 ## 1. Ce qu'est l'application
 
-Relaxe na Bica est une application gratuite, sans publicité, sans but lucratif et à code ouvert. Elle affiche et aide à cartographier les toilettes, fontaines à eau et autres équipements publics d'eau et d'assainissement, à l'aide d'OpenStreetMap.
+Relaxe na Bica est une application gratuite, sans publicité, sans but lucratif et à code ouvert. Elle affiche et aide à cartographier les toilettes, fontaines d'eau potable et autres équipements publics d'eau et d'assainissement, à l'aide d'OpenStreetMap.
 
 ## 2. À quoi s'appliquent ces conditions
 

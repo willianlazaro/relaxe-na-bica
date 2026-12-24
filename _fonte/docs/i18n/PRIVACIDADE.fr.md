@@ -4,7 +4,7 @@
 
 *Ceci est une traduction. En cas de divergence, la version en portugais prévaut.*
 
-Relaxe na Bica est une application gratuite, sans publicité, sans but lucratif et à code ouvert. Elle affiche et aide à cartographier les toilettes, fontaines à eau et autres équipements publics d'eau et d'assainissement, à l'aide d'OpenStreetMap.
+Relaxe na Bica est une application gratuite, sans publicité, sans but lucratif et à code ouvert. Elle affiche et aide à cartographier les toilettes, fontaines d'eau potable et autres équipements publics d'eau et d'assainissement, à l'aide d'OpenStreetMap.
 
 Cette politique indique quelles données l'application utilise, dans quel but, avec qui elles sont partagées et quels sont vos droits, conformément à la Loi générale brésilienne sur la protection des données (LGPD, loi n° 13.709/2018).
 
@@ -24,7 +24,7 @@ Cette politique indique quelles données l'application utilise, dans quel but, a
 - **Willian Lázaro Alves Muniz de Santana**, personne physique, Salvador, Bahia, Brésil.
 - Contact, y compris pour les questions relatives à la vie privée : **contato@relaxenabica.com.br**
 
-Le projet est une initiative indépendante, bénévole et à but non lucratif. L'objectif de l'application est de faciliter la consultation des toilettes, fontaines à eau et autres équipements publics et de soutenir la cartographie collaborative de ces équipements.
+Le projet est une initiative indépendante, bénévole et à but non lucratif. L'objectif de l'application est de faciliter la consultation des toilettes, fontaines d'eau potable et autres équipements publics et de soutenir la cartographie collaborative de ces équipements.
 
 **Ce qui nous parvient :**
 
@@ -144,7 +144,7 @@ La page Carte du site est l'exception : pour fonctionner, elle récupère le fon
 
 **Mesure des visites, seulement avec votre accord.** Pour savoir combien de personnes visitent le site et quelles pages sont les plus utilisées, le site utilise Google Analytics. Lors de la première visite, un avis vous demande si vous acceptez. Si vous refusez, Google Analytics n'est pas chargé et aucun cookie n'est enregistré. Le site fonctionne de la même façon.
 
-Si vous acceptez, Google Analytics enregistre des cookies de mesure dans votre navigateur et reçoit : les pages vues, les clics sur les liens sortants et sur les fichiers téléchargés, le défilement de la page, la provenance de la visite, la langue, le type d'appareil et de navigateur, ainsi que le pays et la ville approximatifs, estimés à partir de l'adresse IP. Google indique ne pas conserver l'adresse IP. Nous ne relions pas ces données à votre nom ni à un compte, et elles ne servent pas à la publicité.
+Si vous acceptez, Google Analytics enregistre des cookies de mesure dans votre navigateur et reçoit : les pages vues, les clics sur les liens sortants et sur les fichiers téléchargés, le défilement de la page, la ville recherchée sur la carte, le type du point dont la fiche a été ouverte, la provenance de la visite, la langue, le type d'appareil et de navigateur, ainsi que le pays et la ville approximatifs, estimés à partir de l'adresse IP. Google indique ne pas conserver l'adresse IP. Nous ne relions pas ces données à votre nom ni à un compte, et elles ne servent pas à la publicité.
 
 Vous pouvez changer d'avis à tout moment dans **Préférences de cookies**, en bas du site. Quand vous refusez, le site efface les cookies de mesure.
 
@@ -170,7 +170,7 @@ Cloudflare agit pour le compte du projet. Nous n'utilisons pas les données d'ac
 | OpenStreetMap | Connexion, modifications, signalements et consultation des modifications | Clé d'accès, modifications, signalements et IP |
 | Overpass | Récupérer les points et les rues de la ville | La zone consultée (ville ou quartier) et l'IP |
 | Nominatim | Chercher une ville par son nom | Le texte saisi dans la recherche et l'IP |
-| Google Analytics, seulement sur le site et seulement si vous acceptez | Compter les visites du site | Pages vues, provenance de la visite, appareil, navigateur, langue, cookies de mesure et IP |
+| Google Analytics, seulement sur le site et seulement si vous acceptez | Compter les visites du site | Pages vues, ville recherchée sur la carte, type du point ouvert, provenance de la visite, appareil, navigateur, langue, cookies de mesure et IP |
 | Votre application de cartes | « Aller jusqu'au point », si vous le choisissez | La position de la destination |
 
 **Chaque service a sa propre politique de confidentialité :**

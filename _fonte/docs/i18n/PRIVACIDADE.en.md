@@ -144,7 +144,7 @@ The Map page of the website is the exception: to work, it fetches the background
 
 **Visit measurement, only with your acceptance.** To know how many people visit the website and which pages are used the most, the website uses Google Analytics. On your first visit, a notice asks whether you accept. If you decline, Google Analytics is not loaded and no cookie is stored. The website works the same way.
 
-If you accept, Google Analytics stores measurement cookies in your browser and receives: the pages viewed, clicks on outbound links and on downloaded files, page scrolling, where the visit came from, the language, the type of device and browser, and the approximate country and city, estimated from the IP address. Google states that it does not keep the IP address. We do not link this data to your name or to an account, and it is not used for ads.
+If you accept, Google Analytics stores measurement cookies in your browser and receives: the pages viewed, clicks on outbound links and on downloaded files, page scrolling, the city searched on the map, the type of the point whose details were opened, where the visit came from, the language, the type of device and browser, and the approximate country and city, estimated from the IP address. Google states that it does not keep the IP address. We do not link this data to your name or to an account, and it is not used for ads.
 
 You can change your mind at any time in **Cookie preferences**, in the website footer. When you decline, the website deletes the measurement cookies.
 
@@ -170,7 +170,7 @@ Cloudflare acts on behalf of the project. We do not use access data to identify 
 | OpenStreetMap | Sign-in, edits, reports and lookup of edits | Access key, edits, reports and IP |
 | Overpass | Fetching the points and streets of the city | The area queried (city or neighborhood) and IP |
 | Nominatim | Searching for a city by name | The text typed in the search and IP |
-| Google Analytics, only on the website and only if you accept | Counting visits to the website | Pages viewed, source of the visit, device, browser, language, measurement cookies and IP |
+| Google Analytics, only on the website and only if you accept | Counting visits to the website | Pages viewed, city searched on the map, type of point opened, source of the visit, device, browser, language, measurement cookies and IP |
 | Your maps app | "Go to the point", if you choose | The destination's position |
 
 **Each service has its own privacy policy:**

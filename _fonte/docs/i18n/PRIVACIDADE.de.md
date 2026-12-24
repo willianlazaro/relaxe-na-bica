@@ -4,7 +4,7 @@
 
 *Dies ist eine Übersetzung. Bei Abweichungen gilt die portugiesische Fassung.*
 
-Relaxe na Bica ist eine kostenlose, werbefreie, nicht gewinnorientierte App mit offenem Quellcode. Sie zeigt Toiletten, Trinkbrunnen und andere öffentliche Wasser- und Sanitäreinrichtungen und hilft, sie mit OpenStreetMap zu kartieren.
+Relaxe na Bica ist eine kostenlose, werbefreie, nicht gewinnorientierte App mit offenem Quellcode. Sie zeigt Toiletten, Trinkwasserbrunnen und andere öffentliche Wasser- und Sanitäreinrichtungen und hilft, sie mit OpenStreetMap zu kartieren.
 
 Diese Erklärung beschreibt, welche Daten die App verwendet, wofür, mit wem sie geteilt werden und welche Rechte du hast, gemäß dem brasilianischen Datenschutzgesetz (LGPD, Gesetz Nr. 13.709/2018).
 
@@ -24,7 +24,7 @@ Diese Erklärung beschreibt, welche Daten die App verwendet, wofür, mit wem sie
 - **Willian Lázaro Alves Muniz de Santana**, natürliche Person, Salvador, Bahia, Brasilien.
 - Kontakt, auch für Datenschutzfragen: **contato@relaxenabica.com.br**
 
-Das Projekt ist eine unabhängige, ehrenamtliche und gemeinnützige Initiative. Zweck der App ist es, das Auffinden von Toiletten, Trinkbrunnen und anderen öffentlichen Einrichtungen zu erleichtern und das gemeinschaftliche Kartieren dieser Einrichtungen zu unterstützen.
+Das Projekt ist eine unabhängige, ehrenamtliche und gemeinnützige Initiative. Zweck der App ist es, das Auffinden von Toiletten, Trinkwasserbrunnen und anderen öffentlichen Einrichtungen zu erleichtern und das gemeinschaftliche Kartieren dieser Einrichtungen zu unterstützen.
 
 **Was bei uns ankommt:**
 
@@ -144,7 +144,7 @@ Die Seite Karte der Website ist die Ausnahme: Damit sie funktioniert, lädt sie 
 
 **Besuchsmessung, nur mit deiner Zustimmung.** Um zu wissen, wie viele Personen die Website besuchen und welche Seiten am meisten genutzt werden, verwendet die Website Google Analytics. Beim ersten Besuch fragt ein Hinweis, ob du zustimmst. Wenn du ablehnst, wird Google Analytics nicht geladen und kein Cookie gespeichert. Die Website funktioniert genauso.
 
-Wenn du zustimmst, speichert Google Analytics Mess-Cookies in deinem Browser und erhält: die aufgerufenen Seiten, Klicks auf ausgehende Links und auf heruntergeladene Dateien, das Scrollen der Seite, die Herkunft des Besuchs, die Sprache, die Art des Geräts und des Browsers sowie das ungefähre Land und die ungefähre Stadt, geschätzt anhand der IP-Adresse. Google gibt an, die IP-Adresse nicht zu speichern. Wir verknüpfen diese Daten nicht mit deinem Namen oder einem Konto, und sie werden nicht für Werbung verwendet.
+Wenn du zustimmst, speichert Google Analytics Mess-Cookies in deinem Browser und erhält: die aufgerufenen Seiten, Klicks auf ausgehende Links und auf heruntergeladene Dateien, das Scrollen der Seite, die auf der Karte gesuchte Stadt, die Art des Punkts, dessen Details geöffnet wurden, die Herkunft des Besuchs, die Sprache, die Art des Geräts und des Browsers sowie das ungefähre Land und die ungefähre Stadt, geschätzt anhand der IP-Adresse. Google gibt an, die IP-Adresse nicht zu speichern. Wir verknüpfen diese Daten nicht mit deinem Namen oder einem Konto, und sie werden nicht für Werbung verwendet.
 
 Du kannst deine Entscheidung jederzeit unter **Cookie-Einstellungen** im Fußbereich der Website ändern. Wenn du ablehnst, löscht die Website die Mess-Cookies.
 
@@ -170,7 +170,7 @@ Cloudflare handelt im Auftrag des Projekts. Wir verwenden die Zugriffsdaten nich
 | OpenStreetMap | Login, Bearbeitungen, Meldungen und Abfrage von Bearbeitungen | Zugangsschlüssel, Bearbeitungen, Meldungen und IP |
 | Overpass | Abrufen der Punkte und Straßen der Stadt | Das abgefragte Gebiet (Stadt oder Stadtteil) und IP |
 | Nominatim | Suche einer Stadt nach Namen | Den in die Suche eingegebenen Text und IP |
-| Google Analytics, nur auf der Website und nur mit deiner Zustimmung | Besuche der Website zählen | Aufgerufene Seiten, Herkunft des Besuchs, Gerät, Browser, Sprache, Mess-Cookies und IP |
+| Google Analytics, nur auf der Website und nur mit deiner Zustimmung | Besuche der Website zählen | Aufgerufene Seiten, auf der Karte gesuchte Stadt, Art des geöffneten Punkts, Herkunft des Besuchs, Gerät, Browser, Sprache, Mess-Cookies und IP |
 | Deine Karten-App | „Zum Punkt gehen“, wenn du das auswählst | Die Position des Ziels |
 
 **Jeder Dienst hat seine eigene Datenschutzerklärung:**

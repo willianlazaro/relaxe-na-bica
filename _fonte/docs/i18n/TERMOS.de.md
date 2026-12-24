@@ -8,7 +8,7 @@ Mit der Nutzung von Relaxe na Bica stimmst du diesen Bedingungen zu. Wenn du nic
 
 ## 1. Was die App ist
 
-Relaxe na Bica ist eine kostenlose, werbefreie, nicht gewinnorientierte App mit offenem Quellcode. Sie zeigt Toiletten, Trinkbrunnen und andere öffentliche Wasser- und Sanitäreinrichtungen und hilft, sie mit OpenStreetMap zu kartieren.
+Relaxe na Bica ist eine kostenlose, werbefreie, nicht gewinnorientierte App mit offenem Quellcode. Sie zeigt Toiletten, Trinkwasserbrunnen und andere öffentliche Wasser- und Sanitäreinrichtungen und hilft, sie mit OpenStreetMap zu kartieren.
 
 ## 2. Wofür diese Bedingungen gelten
 
