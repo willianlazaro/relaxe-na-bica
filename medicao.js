@@ -14,6 +14,8 @@
   /* recusa que não pôde ser guardada: vale ao menos até fechar a aba, para a medição não voltar sozinha ao recarregar */
   function recusouAqui() { try { return sessionStorage.getItem(K) === 'nao'; } catch (e) { return false; } }
   function marcaRecusa(sim) { try { if (sim) sessionStorage.setItem(K, 'nao'); else sessionStorage.removeItem(K); } catch (e) {} }
+  /* Eventos do mapa (cidade buscada, ficha aberta): só saem com a medição aceita. Sem aceite, a função não faz nada. */
+  window.rnbEv = function (nome, dados) { if (ligado && window.gtag && aceito()) window.gtag('event', nome, dados || {}); };
   function liga() {
     if (ligado) return; ligado = true;
     window.dataLayer = window.dataLayer || [];

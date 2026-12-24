@@ -5,6 +5,9 @@
 ### 24 de dezembro de 2026
 
 - Site em mais dois idiomas: italiano e japonês. O espanhol foi revisado para um espanhol neutro, da América Latina.
+- O tipo "Fonte pública" passou a se chamar "Fonte natural". A busca do mapa passou a se chamar "Cidade ou município".
+- Para os buscadores: ligações entre idiomas revistas, data de mudança de cada página e dados estruturados básicos.
+- Medição, só para quem aceita: cidade buscada no mapa e tipo do ponto aberto. A Política de Privacidade foi atualizada.
 
 ### 22 de dezembro de 2026
 

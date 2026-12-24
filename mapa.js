@@ -100,7 +100,7 @@
   /* largura da ficha: 400 no computador; no celular, o que couber no mapa */
   function popOpt() { var m = map.getContainer(); var w = Math.max(220, Math.min(400, ((m && m.clientWidth) || 400) - 64)); var largo = ((m && m.clientWidth) || 400) >= 520; return { maxWidth: w, minWidth: w, autoPanPaddingTopLeft: [largo ? 60 : 10, 10], autoPanPaddingBottomRight: [10, 10] }; }
   /* no mapa estreito (celular) a ficha ocupa a largura toda: os botões de zoom saem da frente enquanto ela está aberta */
-  map.on('popupopen', function () { var c = map.getContainer(); if (c.clientWidth < 520) c.classList.add('com-ficha'); });
+  map.on('popupopen', function (e) { var c = map.getContainer(); if (c.clientWidth < 520) c.classList.add('com-ficha'); var s = e.popup && e.popup._source; if (s && s.rnbT && s.rnbI !== ultFicha) { ultFicha = s.rnbI; mede('abrir_ficha', { tipo: s.rnbT }); } });
   map.on('popupclose', function () { map.getContainer().classList.remove('com-ficha'); });
   /* Ficha do ponto no mapa, em duas colunas: à esquerda o essencial, sempre; à direita o que mais estiver informado no mapa. */
   function popup(p) {
@@ -137,7 +137,7 @@
       var g = groups[k], p = g[0], one = g.length === 1 || z >= 19;
       (one ? g : [p]).forEach(function (x) {
         var mk = L.marker([x.lat, x.lon], { icon: L.divIcon({ className: '', html: pin(x, one ? 1 : g.length), iconSize: [34, 42], iconAnchor: [17, 40], popupAnchor: [0, -36] }), title: one ? T[x.t] : g.length + ' ' + T.npts, alt: one ? T[x.t] : g.length + ' ' + T.npts, keyboard: true }).addTo(lyP);
-        if (one) { mk.bindPopup(function () { return popup(x); }, popOpt()); x.mk = mk; }
+        if (one) { mk.bindPopup(function () { return popup(x); }, popOpt()); x.mk = mk; mk.rnbT = x.t; mk.rnbI = x.id; }
         else { var abre = function () { map.fitBounds(L.latLngBounds(g.map(function (y) { return [y.lat, y.lon]; })).pad(0.3), { maxZoom: 19 }); }; mk.on('click', abre); var el = mk.getElement(); if (el) { el.setAttribute('role', 'button'); el.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); abre(); } }); } }
       });
     });
@@ -208,7 +208,9 @@
   map.createPane('rotulos').style.zIndex = 450; map.getPane('rotulos').style.pointerEvents = 'none';
   map.on('moveend', rotulos);
 
-  var atual = null;
+  var atual = null, daBusca = false, ultFicha = null;
+  /* medição: só registra se a pessoa aceitou no aviso de cookies (ver medicao.js) */
+  function mede(n, d) { try { if (window.rnbEv) window.rnbEv(n, d); } catch (e) {} }
   /* O município vale pelo contorno dele, não pelo retângulo em volta: ponto do município vizinho não entra no mapa nem na contagem.
      O contorno vem do OpenStreetMap (Nominatim) e fica guardado no navegador, para não ser pedido de novo a cada visita.
      Se não der para obter (sem resposta, ou lugar que não tem contorno no mapa), vale o retângulo, como antes. */
@@ -223,7 +225,7 @@
     } catch (e) { return null; }
   }
   function soDentro(lista, g) { if (!poligono(g)) return lista; var rg = rings(g); return lista.filter(function (p) { return inGeom(p.lon, p.lat, rg); }); }
-  async function abrir(city, foco, manter, vivo) { var extra = city.extra, gp = contorno(city);
+  async function abrir(city, foco, manter, vivo) { if (daBusca) { daBusca = false; mede('busca_cidade', { cidade: city.name }); } var extra = city.extra, gp = contorno(city);
     atual = city; $('atualizar').hidden = true;
     $('painel2').hidden = true; $('falhag').hidden = true; rotG = null; LEG.hidden = false;
     var my = ++seq; estado.textContent = T.carregando; $('falhab').hidden = true;
@@ -253,7 +255,7 @@
   var nomes = [], busca = 0;
   fetch('/bairros/nomes.json').then(function (r) { return r.ok ? r.json() : []; }).then(function (l) { nomes = l; var d = $('cidades'); l.forEach(function (n) { var o = document.createElement('option'); o.value = n; d.appendChild(o); }); }).catch(function () {});
   $('busca').addEventListener('submit', async function (ev) {
-    ev.preventDefault(); var q = $('q').value.trim(); if (!q) { soltaPonto(); if ($('se').value) return verEstado($('se').value); if ($('sr').value) return verRegiao($('sr').value); var pa = $('sp').value; return !pa ? verMundo() : pa === 'BR' ? verBrasil() : verPais(pa); } /* sem município: vale o estado, depois a região, depois o país */ $('se').value = ''; $('sr').value = ''; $('sp').value = ''; var minha = ++busca; ++seq; soltaPonto(); var daLista = nomes.indexOf(q) >= 0, alvo = daLista ? q.replace(/^(.*), ([A-Z]{2})$/, function (m, n, u) { return (u + '-' + n).toLowerCase().normalize('NFD').replace(/[^a-z0-9-]/g, ''); }) : null; if (daLista) q += ', Brasil'; var ul = $('res'); ul.hidden = true; ul.textContent = ''; estado.textContent = T.buscando;
+    ev.preventDefault(); var q = $('q').value.trim(); daBusca = !!q; if (!q) { soltaPonto(); if ($('se').value) return verEstado($('se').value); if ($('sr').value) return verRegiao($('sr').value); var pa = $('sp').value; return !pa ? verMundo() : pa === 'BR' ? verBrasil() : verPais(pa); } /* sem município: vale o estado, depois a região, depois o país */ $('se').value = ''; $('sr').value = ''; $('sp').value = ''; var minha = ++busca; ++seq; soltaPonto(); var daLista = nomes.indexOf(q) >= 0, alvo = daLista ? q.replace(/^(.*), ([A-Z]{2})$/, function (m, n, u) { return (u + '-' + n).toLowerCase().normalize('NFD').replace(/[^a-z0-9-]/g, ''); }) : null; if (daLista) q += ', Brasil'; var ul = $('res'); ul.hidden = true; ul.textContent = ''; estado.textContent = T.buscando;
     try {
       var r = await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&polygon_geojson=1&polygon_threshold=0.0001&limit=5&featuretype=city&accept-language=' + encodeURIComponent(LANG) + '&q=' + encodeURIComponent(q)); var list = (await r.json()).map(nomToCity).filter(Boolean); if (minha !== busca) return; /* a pessoa já pediu outra cidade */
       var seen = {}; list = list.filter(function (c) { if (seen[c.name]) return false; seen[c.name] = 1; return true; });
