@@ -339,5 +339,13 @@
  "Novidades · Relaxe na Bica": "お知らせ · Relaxe na Bica",
  "O site e o aplicativo estão em português, inglês, espanhol, francês, alemão, italiano e japonês. As traduções foram feitas com inteligência artificial. Se você é falante nativo, a sua revisão é bem-vinda.": "サイトとアプリは、ポルトガル語、英語、スペイン語、フランス語、ドイツ語、イタリア語、日本語に対応しています。翻訳は人工知能によるものです。母語話者の方の見直しを歓迎します。",
  "24 de dezembro de 2026": "2026年12月24日",
- "Site em mais dois idiomas: italiano e japonês. O espanhol foi revisado para um espanhol neutro, da América Latina.": "サイトが新たに2言語に対応：イタリア語と日本語。スペイン語は、ラテンアメリカ向けの中立的なスペイン語に見直しました。"
+ "Site em mais dois idiomas: italiano e japonês. O espanhol foi revisado para um espanhol neutro, da América Latina.": "サイトが新たに2言語に対応：イタリア語と日本語。スペイン語は、ラテンアメリカ向けの中立的なスペイン語に見直しました。",
+ "O bairro de Ondina, em Salvador, Bahia, pronto para imprimir.": "ブラジル・バイーア州サルヴァドールのオンジーナ地区を、印刷できる形で。",
+ "Fonte natural": "自然の湧き水",
+ "Fontes naturais": "自然の湧き水",
+ "A coluna Equipamentos soma banheiros, bebedouros, chuveiros, torneiras e fontes naturais mapeados no dia. No celular, a tabela mostra só esse total. No computador, mostra também cada tipo.": "「設備」の列は、その日に登録されていたトイレ、水飲み場、シャワー、蛇口、自然の湧き水の合計です。スマートフォンでは、表はこの合計だけを表示します。パソコンでは、種類ごとの数も表示します。",
+ "Cidade ou município": "都市・自治体",
+ "O campo Cidade ou município busca qualquer cidade do mundo. As sugestões são dos municípios brasileiros com bairros no IBGE. Ao escolher estado, região ou país, o mapa muda na hora.": "「都市・自治体」の欄では、世界中のどの都市でも検索できます。候補に出るのは、IBGE に地区があるブラジルの自治体です。州、地方、国を選ぶと、地図はすぐに切り替わります。",
+ "Mapa de banheiros, bebedouros e outros equipamentos públicos de água e saneamento em qualquer cidade do mundo, com a contagem por bairro nas cidades brasileiras.": "世界中の都市の公衆トイレ、水飲み場、そのほかの水と衛生の公共設備の地図。ブラジルの都市では地区別の集計付き。",
+ "A Política de Privacidade foi atualizada: para quem aceita a medição, o site também registra a cidade buscada no mapa e o tipo do ponto aberto.": "プライバシーポリシーを更新しました。計測に同意した方については、地図で検索した都市と、開いた地点の種類もサイトが記録します。"
 }
