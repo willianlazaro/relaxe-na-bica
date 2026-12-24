@@ -22,7 +22,7 @@ O Relaxe na Bica é um aplicativo gratuito, sem anúncios, sem fins lucrativos e
 
 ## 4. As informações do mapa não têm garantia
 
-Os pontos vêm do OpenStreetMap e são preenchidos e mantidos por diversos usuários voluntários. Por isso:
+Os pontos vêm do OpenStreetMap e são preenchidos e mantidos por diversos mapeadores. Por isso:
 
 - um ponto pode **não existir mais, estar fechado, quebrado, sujo, cobrar taxa ou ter mudado de horário**;
 - a posição, a distância e o tempo a pé são estimativas;
