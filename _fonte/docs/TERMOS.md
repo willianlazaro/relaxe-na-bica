@@ -49,7 +49,7 @@ O aplicativo procura não exibir locais de entretenimento adulto, mesmo que este
 
 ## 6. Suas contribuições são públicas
 
-O que você envia vai para o OpenStreetMap com o seu nome de usuário, o local e o horário, sob a licença Open Database License (ODbL). Fica público, de forma permanente, e pode ser reutilizado por qualquer pessoa. Como é preciso estar no local para adicionar, conferir ou remover um ponto, o seu histórico de edições pode revelar por onde você andou. Os detalhes estão na Política de Privacidade.
+O que você envia com a conta conectada vai para o OpenStreetMap com o seu nome de usuário, o local e o horário, sob a licença Open Database License (ODbL). Fica público, de forma permanente, e pode ser reutilizado por qualquer pessoa. Como é preciso estar no local para adicionar, conferir ou remover um ponto, o seu histórico de edições pode revelar por onde você andou. Um aviso enviado sem conta sai como nota anônima, mesmo que você entre na conta antes de ele ser enviado. Os detalhes estão na Política de Privacidade.
 
 O aplicativo permite desfazer um envio por um tempo limitado. Mesmo desfeita, a edição continua no histórico público do OpenStreetMap permanentemente.
 
