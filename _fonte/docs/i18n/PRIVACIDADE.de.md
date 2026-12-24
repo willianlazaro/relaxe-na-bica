@@ -39,9 +39,9 @@ Alles andere bleibt auf deinem Handy oder geht direkt von deinem Gerät an die i
 
 - **Was das ist:** die Position des Handys, genau oder ungefähr, je nach der Berechtigung, die du erteilst.
 - **Wann:** nur bei geöffneter App. Es gibt keine Nutzung im Hintergrund.
-- **Wofür:** um zu zeigen, was in der Nähe ist, Entfernungen und Fußwege zu berechnen und zu bestätigen, dass du vor Ort bist, bevor du einen Punkt hinzufügst, überprüfst oder entfernst.
+- **Wofür:** um zu zeigen, was in der Nähe ist, Entfernungen und die geschätzte Gehzeit zu berechnen und zu bestätigen, dass du vor Ort bist, bevor du einen Punkt hinzufügst, überprüfst oder entfernst.
 - **Wo er bleibt:** Die letzte Position wird nur auf dem Handy gespeichert, damit die Karte schneller öffnet. Die App führt keinen Verlauf deiner Wege.
-- **Wohin er geht:** Wenn du eine Route anforderst, wird deine Position an den Routendienst gesendet (Abschnitt 4.2). Wenn du die Karte bewegst, wird der sichtbare Bereich bei dem Dienst angefragt, der die Hintergrundkarte ausliefert (Abschnitt 4.1).
+- **Wohin er geht:** Die App zeichnet keine Routen und sendet deine Position an keinen Routendienst. Entfernung und Gehzeit werden auf dem Handy selbst geschätzt. Wenn du die Karte bewegst, wird der sichtbare Bereich bei dem Dienst angefragt, der die Hintergrundkarte ausliefert (Abschnitt 4.1).
 - **Rechtsgrundlage:** Einwilligung (LGPD, Art. 7, I).
 
 Du kannst die Berechtigung verweigern. Die App funktioniert weiter, ohne die Funktionen, die von deiner Position abhängen.
@@ -167,15 +167,14 @@ Cloudflare handelt im Auftrag des Projekts. Wir verwenden die Zugriffsdaten nich
 |---|---|---|
 | OpenStreetMap | Login, Bearbeitungen, Meldungen und Abfrage von Bearbeitungen | Zugangsschlüssel, Bearbeitungen, Meldungen und IP |
 | Overpass | Abrufen der Punkte und Straßen der Stadt | Das abgefragte Gebiet (Stadt oder Stadtteil) und IP |
-| Routing von OpenStreetMap | Berechnen des Fußwegs | **Deine Position**, die Position des Ziels und IP |
 | Nominatim | Suche einer Stadt nach Namen | Den in die Suche eingegebenen Text und IP |
 | Google Analytics, nur auf der Website und nur mit deiner Zustimmung | Besuche der Website zählen | Aufgerufene Seiten, Herkunft des Besuchs, Gerät, Browser, Sprache, Mess-Cookies und IP |
-| Deine Karten-App | „Route folgen“, wenn du das auswählst | Die Position des Ziels |
+| Deine Karten-App | „Zum Punkt gehen“, wenn du das auswählst | Die Position des Ziels |
 
 **Jeder Dienst hat seine eigene Datenschutzerklärung:**
 
 - OpenStreetMap und Nominatim (OpenStreetMap Foundation): <https://osmfoundation.org/wiki/Privacy_Policy>
-- Overpass (overpass-api.de) und Routing (routing.openstreetmap.de), betrieben vom FOSSGIS: <https://www.fossgis.de>
+- Overpass (overpass-api.de), betrieben vom FOSSGIS: <https://www.fossgis.de>
 - Overpass, Ersatzserver: <https://private.coffee> und <https://kumi.systems>
 - Cloudflare: <https://www.cloudflare.com/privacypolicy/>
 - Google (Gmail, Google Analytics auf der Website und Google Maps, wenn das deine Karten-App ist): <https://policies.google.com/privacy>
@@ -191,7 +190,7 @@ Die Dienste aus Abschnitt 4 nutzen Server außerhalb Brasiliens, vor allem in Eu
 | Verwendung | Rechtsgrundlage |
 |---|---|
 | Standort, Kamera und Benachrichtigungen | Einwilligung (Ziffer I), widerrufbar in den Einstellungen des Handys |
-| Login, Bearbeitungen, Meldungen, Route, Stadtsuche und Export | Erbringung des von dir angeforderten Dienstes (Ziffer V) |
+| Login, Bearbeitungen, Meldungen, Stadtsuche und Export | Erbringung des von dir angeforderten Dienstes (Ziffer V) |
 | Einstellungen, Warteschlange und auf dem Handy gespeicherte Daten | Berechtigtes Interesse (Ziffer IX) |
 | Auslieferung der Hintergrundkarte | Erbringung des von dir angeforderten Dienstes (Ziffer V) |
 | Rangliste | Berechtigtes Interesse, mit von dir öffentlich gemachten Daten (Ziffer IX und § 4) |

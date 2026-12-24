@@ -39,9 +39,9 @@ Todo lo demás se queda en tu móvil o va directamente de tu dispositivo a los s
 
 - **Qué es:** la posición del móvil, precisa o aproximada, según el permiso que des.
 - **Cuándo:** solo con la aplicación abierta. No hay uso en segundo plano.
-- **Para qué:** mostrar lo que hay cerca, calcular distancias y rutas a pie y confirmar que estás en el lugar antes de añadir, verificar o quitar un punto.
+- **Para qué:** mostrar lo que hay cerca, calcular distancias y el tiempo estimado a pie y confirmar que estás en el lugar antes de añadir, verificar o quitar un punto.
 - **Dónde queda:** la última posición se guarda solo en el móvil, para que el mapa se abra más rápido. La aplicación no mantiene un historial de trayectos.
-- **Adónde va:** al pedir una ruta, tu posición se envía al servicio de rutas (apartado 4.2). Al mover el mapa, la región visible se pide al servicio que entrega el mapa de fondo (apartado 4.1).
+- **Adónde va:** la aplicación no traza rutas y no envía tu posición a ningún servicio de rutas. La distancia y el tiempo a pie se estiman en el propio móvil. Al mover el mapa, la región visible se pide al servicio que entrega el mapa de fondo (apartado 4.1).
 - **Base legal:** consentimiento (LGPD, art. 7, I).
 
 Puedes denegar el permiso. La aplicación sigue funcionando, sin las funciones que dependen de tu posición.
@@ -167,15 +167,14 @@ Cloudflare actúa en nombre del proyecto. No usamos los datos de conexión para 
 |---|---|---|
 | OpenStreetMap | Inicio de sesión, ediciones, avisos y consulta de ediciones | Token de acceso, ediciones, avisos e IP |
 | Overpass | Buscar los puntos y las calles de la ciudad | El área consultada (ciudad o barrio) e IP |
-| Rutas de OpenStreetMap | Calcular la ruta a pie | **Tu posición**, la posición del destino e IP |
 | Nominatim | Buscar una ciudad por el nombre | El texto escrito en la búsqueda e IP |
 | Google Analytics, solo en el sitio y solo si aceptas | Contar las visitas al sitio | Páginas vistas, origen de la visita, dispositivo, navegador, idioma, cookies de medición e IP |
-| Tu aplicación de mapas | "Seguir ruta", si lo eliges | La posición del destino |
+| Tu aplicación de mapas | "Ir al punto", si lo eliges | La posición del destino |
 
 **Cada servicio tiene su propia política de privacidad:**
 
 - OpenStreetMap y Nominatim (OpenStreetMap Foundation): <https://osmfoundation.org/wiki/Privacy_Policy>
-- Overpass (overpass-api.de) y rutas (routing.openstreetmap.de), mantenidos por FOSSGIS: <https://www.fossgis.de>
+- Overpass (overpass-api.de), mantenido por FOSSGIS: <https://www.fossgis.de>
 - Overpass, servidores de reserva: <https://private.coffee> y <https://kumi.systems>
 - Cloudflare: <https://www.cloudflare.com/privacypolicy/>
 - Google (Gmail, Google Analytics en el sitio y Google Maps, si es tu aplicación de mapas): <https://policies.google.com/privacy>
@@ -191,7 +190,7 @@ Los servicios del apartado 4 usan servidores fuera de Brasil, principalmente en 
 | Uso | Base legal |
 |---|---|
 | Ubicación, cámara y notificaciones | Consentimiento (inciso I), revocable en los ajustes del móvil |
-| Inicio de sesión, ediciones, avisos, ruta, búsqueda de ciudad y exportación | Ejecución del servicio que pediste (inciso V) |
+| Inicio de sesión, ediciones, avisos, búsqueda de ciudad y exportación | Ejecución del servicio que pediste (inciso V) |
 | Preferencias, cola de envíos y datos guardados en el móvil | Interés legítimo (inciso IX) |
 | Entrega del mapa de fondo | Ejecución del servicio que pediste (inciso V) |
 | Clasificación | Interés legítimo, con datos hechos públicos por ti (inciso IX y § 4) |

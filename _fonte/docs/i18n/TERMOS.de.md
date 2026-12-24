@@ -1,6 +1,6 @@
 # Nutzungsbedingungen von Relaxe na Bica
 
-**Letzte Aktualisierung: 22. Dezember 2026**
+**Letzte Aktualisierung: 23. Dezember 2026**
 
 *Dies ist eine Übersetzung. Bei Abweichungen gilt die portugiesische Fassung.*
 
@@ -27,7 +27,7 @@ Relaxe na Bica ist eine kostenlose, werbefreie, nicht gewinnorientierte App mit 
 Die Punkte stammen von OpenStreetMap und werden von vielen freiwilligen Nutzenden eingetragen und gepflegt. Deshalb gilt:
 
 - ein Punkt kann **nicht mehr existieren, geschlossen, kaputt oder schmutzig sein, eine Gebühr kosten oder andere Öffnungszeiten haben**;
-- die Position, die Route und die Gehzeit sind Schätzungen;
+- die Position, die Entfernung und die Gehzeit sind Schätzungen;
 - „wahrscheinliche Toilette“ ist nur ein Hinweis auf Orte, die meist eine Toilette haben. Es ist keine Bestätigung.
 
 **Prüfe immer vor Ort.** Nutze die App in dringenden oder gesundheitlichen Situationen nicht als einzige Quelle.
@@ -62,7 +62,7 @@ Die App erlaubt es, eine Übertragung für begrenzte Zeit rückgängig zu machen
 
 ## 8. Dienste Dritter
 
-Die App hängt von Diensten ab, die wir nicht kontrollieren: OpenStreetMap, Overpass, Routing, Nominatim und deine Karten-App. Sie hängt auch von Cloudflare ab, das vom Projekt beauftragt ist, die Hintergrundkarte auszuliefern. Diese Dienste können langsam werden, ausfallen oder ihre Regeln ändern. Jeder hat seine eigenen Bedingungen.
+Die App hängt von Diensten ab, die wir nicht kontrollieren: OpenStreetMap, Overpass, Nominatim und deine Karten-App. Sie hängt auch von Cloudflare ab, das vom Projekt beauftragt ist, die Hintergrundkarte auszuliefern. Diese Dienste können langsam werden, ausfallen oder ihre Regeln ändern. Jeder hat seine eigenen Bedingungen.
 
 ## 9. Lizenzen, Nachweise und Name
 

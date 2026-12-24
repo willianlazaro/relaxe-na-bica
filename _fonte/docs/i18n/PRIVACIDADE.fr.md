@@ -39,9 +39,9 @@ Tout le reste demeure sur votre téléphone ou va directement de votre appareil 
 
 - **De quoi il s'agit :** la position du téléphone, précise ou approximative, selon l'autorisation que vous donnez.
 - **Quand :** uniquement avec l'application ouverte. Il n'y a pas d'utilisation en arrière-plan.
-- **Dans quel but :** montrer ce qui est proche, calculer les distances et les itinéraires à pied et confirmer que vous êtes sur place avant d'ajouter, de vérifier ou de retirer un point.
+- **Dans quel but :** montrer ce qui est proche, calculer les distances et le temps estimé à pied et confirmer que vous êtes sur place avant d'ajouter, de vérifier ou de retirer un point.
 - **Où elle reste :** la dernière position est conservée uniquement sur le téléphone, pour que la carte s'ouvre plus vite. L'application ne conserve pas d'historique de trajets.
-- **Où elle va :** lorsque vous demandez un itinéraire, votre position est envoyée au service d'itinéraires (point 4.2). Lorsque vous déplacez la carte, la région visible est demandée au service qui distribue le fond de carte (point 4.1).
+- **Où elle va :** l'application ne trace pas d'itinéraires et n'envoie votre position à aucun service d'itinéraires. La distance et le temps à pied sont estimés sur le téléphone lui-même. Lorsque vous déplacez la carte, la région visible est demandée au service qui distribue le fond de carte (point 4.1).
 - **Base légale :** consentement (LGPD, art. 7, I).
 
 Vous pouvez refuser l'autorisation. L'application continue de fonctionner, sans les fonctions qui dépendent de votre position.
@@ -167,15 +167,14 @@ Cloudflare agit pour le compte du projet. Nous n'utilisons pas les données d'ac
 |---|---|---|
 | OpenStreetMap | Connexion, modifications, signalements et consultation des modifications | Clé d'accès, modifications, signalements et IP |
 | Overpass | Récupérer les points et les rues de la ville | La zone consultée (ville ou quartier) et l'IP |
-| Itinéraires d'OpenStreetMap | Calculer l'itinéraire à pied | **Votre position**, la position de la destination et l'IP |
 | Nominatim | Chercher une ville par son nom | Le texte saisi dans la recherche et l'IP |
 | Google Analytics, seulement sur le site et seulement si vous acceptez | Compter les visites du site | Pages vues, provenance de la visite, appareil, navigateur, langue, cookies de mesure et IP |
-| Votre application de cartes | « Suivre l'itinéraire », si vous le choisissez | La position de la destination |
+| Votre application de cartes | « Aller jusqu'au point », si vous le choisissez | La position de la destination |
 
 **Chaque service a sa propre politique de confidentialité :**
 
 - OpenStreetMap et Nominatim (OpenStreetMap Foundation) : <https://osmfoundation.org/wiki/Privacy_Policy>
-- Overpass (overpass-api.de) et itinéraires (routing.openstreetmap.de), maintenus par FOSSGIS : <https://www.fossgis.de>
+- Overpass (overpass-api.de), maintenu par FOSSGIS : <https://www.fossgis.de>
 - Overpass, serveurs de secours : <https://private.coffee> et <https://kumi.systems>
 - Cloudflare : <https://www.cloudflare.com/privacypolicy/>
 - Google (Gmail, Google Analytics sur le site et Google Maps, s'il s'agit de votre application de cartes) : <https://policies.google.com/privacy>
@@ -191,7 +190,7 @@ Les services du point 4 utilisent des serveurs situés hors du Brésil, principa
 | Utilisation | Base légale |
 |---|---|
 | Localisation, appareil photo et notifications | Consentement (alinéa I), révocable dans les réglages du téléphone |
-| Connexion, modifications, signalements, itinéraire, recherche de ville et export | Exécution du service que vous avez demandé (alinéa V) |
+| Connexion, modifications, signalements, recherche de ville et export | Exécution du service que vous avez demandé (alinéa V) |
 | Préférences, file d'attente des envois et données conservées sur le téléphone | Intérêt légitime (alinéa IX) |
 | Distribution du fond de carte | Exécution du service que vous avez demandé (alinéa V) |
 | Classement | Intérêt légitime, avec des données rendues publiques par vous (alinéa IX et § 4) |

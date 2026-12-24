@@ -39,9 +39,9 @@ Everything else stays on your phone or goes straight from your device to the thi
 
 - **What it is:** the position of the phone, precise or approximate, according to the permission you give.
 - **When:** only with the app open. There is no background use.
-- **What for:** to show what is nearby, calculate walking distances and routes, and confirm that you are on site before adding, verifying or removing a point.
+- **What for:** to show what is nearby, calculate distances and the estimated walking time, and confirm that you are on site before adding, verifying or removing a point.
 - **Where it stays:** the last position is kept only on the phone, so the map opens faster. The app keeps no history of routes.
-- **Where it goes:** when you ask for a route, your position is sent to the routing service (section 4.2). When you move the map, the visible region is requested from the service that delivers the background map (section 4.1).
+- **Where it goes:** the app does not draw routes and does not send your position to any routing service. Distance and walking time are estimated on the phone itself. When you move the map, the visible region is requested from the service that delivers the background map (section 4.1).
 - **Legal basis:** consent (LGPD, art. 7, I).
 
 You can deny the permission. The app keeps working, without the features that depend on your position.
@@ -167,15 +167,14 @@ Cloudflare acts on behalf of the project. We do not use access data to identify 
 |---|---|---|
 | OpenStreetMap | Sign-in, edits, reports and lookup of edits | Access key, edits, reports and IP |
 | Overpass | Fetching the points and streets of the city | The area queried (city or neighborhood) and IP |
-| OpenStreetMap routing | Calculating the walking route | **Your position**, the destination's position and IP |
 | Nominatim | Searching for a city by name | The text typed in the search and IP |
 | Google Analytics, only on the website and only if you accept | Counting visits to the website | Pages viewed, source of the visit, device, browser, language, measurement cookies and IP |
-| Your maps app | "Follow route", if you choose | The destination's position |
+| Your maps app | "Go to the point", if you choose | The destination's position |
 
 **Each service has its own privacy policy:**
 
 - OpenStreetMap and Nominatim (OpenStreetMap Foundation): <https://osmfoundation.org/wiki/Privacy_Policy>
-- Overpass (overpass-api.de) and routing (routing.openstreetmap.de), maintained by FOSSGIS: <https://www.fossgis.de>
+- Overpass (overpass-api.de), maintained by FOSSGIS: <https://www.fossgis.de>
 - Overpass, backup servers: <https://private.coffee> and <https://kumi.systems>
 - Cloudflare: <https://www.cloudflare.com/privacypolicy/>
 - Google (Gmail, Google Analytics on the website and Google Maps, if that is your maps app): <https://policies.google.com/privacy>
@@ -191,7 +190,7 @@ The services in section 4 use servers outside Brazil, mainly in Europe and the U
 | Use | Legal basis |
 |---|---|
 | Location, camera and notifications | Consent (item I), revocable in the phone's settings |
-| Sign-in, edits, reports, route, city search and export | Performance of the service you requested (item V) |
+| Sign-in, edits, reports, city search and export | Performance of the service you requested (item V) |
 | Preferences, submission queue and data stored on the phone | Legitimate interest (item IX) |
 | Delivery of the background map | Performance of the service you requested (item V) |
 | Ranking | Legitimate interest, with data made public by you (item IX and § 4) |
