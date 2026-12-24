@@ -113,7 +113,7 @@ Em Configurações > Conta, você pode escolher **não aparecer no ranking**:
 
 ### 3.9 Contato
 
-"Fale com a gente" abre o seu aplicativo de e-mail (ou pede que você escolha um) com uma mensagem já preenchida: versão do aplicativo, modelo do aparelho, versão do sistema e cidade selecionada. Você pode apagar esses dados antes de enviar.
+"Entre em contato" abre o seu aplicativo de e-mail (ou pede que você escolha um) com uma mensagem já preenchida: versão do aplicativo, modelo do aparelho, versão do sistema e cidade selecionada. Você pode apagar esses dados antes de enviar.
 
 Se você enviar, recebemos o seu endereço de e-mail e o que você escreveu. Usamos isso só para responder e, se for o caso, corrigir ou melhorar o aplicativo. As mensagens passam pelo encaminhamento de e-mail da Cloudflare e ficam numa caixa do Gmail (Google).
 
