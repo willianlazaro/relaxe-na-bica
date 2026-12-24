@@ -37,9 +37,9 @@ Todo o resto fica no seu celular ou vai direto do seu aparelho para os serviços
 
 - **O que é:** a posição do celular, precisa ou aproximada, conforme a permissão que você der.
 - **Quando:** só com o aplicativo aberto. Não há uso em segundo plano.
-- **Para quê:** mostrar o que está perto, calcular distâncias e rotas a pé e confirmar que você está no local antes de adicionar, conferir ou remover um ponto.
+- **Para quê:** mostrar o que está perto, calcular distâncias e o tempo estimado a pé e confirmar que você está no local antes de adicionar, conferir ou remover um ponto.
 - **Onde fica:** a última posição fica guardada só no celular, para o mapa abrir mais rápido. O aplicativo não mantém histórico de trajetos.
-- **Para onde vai:** ao pedir uma rota, a sua posição é enviada ao serviço de roteamento (item 4.2). Ao mover o mapa, a região visível é pedida ao serviço que entrega o mapa de fundo (item 4.1).
+- **Para onde vai:** o aplicativo não traça rotas e não envia a sua posição a nenhum serviço de rotas. A distância e o tempo a pé são estimados no próprio celular. Ao mover o mapa, a região visível é pedida ao serviço que entrega o mapa de fundo (item 4.1).
 - **Base legal:** consentimento (LGPD, art. 7º, I).
 
 Você pode negar a permissão. O aplicativo continua funcionando, sem as funções que dependem da sua posição.
@@ -165,15 +165,14 @@ A Cloudflare atua em nome do projeto. Não usamos os dados de acesso para identi
 |---|---|---|
 | OpenStreetMap | Login, edições, avisos e consulta de edições | Chave de acesso, edições, avisos e IP |
 | Overpass | Buscar os pontos e as ruas da cidade | A área consultada (cidade ou bairro) e IP |
-| Roteamento do OpenStreetMap | Calcular a rota a pé | **A sua posição**, a posição do destino e IP |
 | Nominatim | Buscar uma cidade pelo nome | O texto digitado na busca e IP |
 | Google Analytics, só no site e só se você aceitar | Contar as visitas ao site | Páginas vistas, origem da visita, aparelho, navegador, idioma, cookies de medição e IP |
-| Seu aplicativo de mapas | "Seguir rota", se você escolher | A posição do destino |
+| Seu aplicativo de mapas | "Ir até o ponto", se você escolher | A posição do destino |
 
 **Cada serviço tem a sua própria política de privacidade:**
 
 - OpenStreetMap e Nominatim (OpenStreetMap Foundation): <https://osmfoundation.org/wiki/Privacy_Policy>
-- Overpass (overpass-api.de) e roteamento (routing.openstreetmap.de), mantidos pela FOSSGIS: <https://www.fossgis.de>
+- Overpass (overpass-api.de), mantido pela FOSSGIS: <https://www.fossgis.de>
 - Overpass, servidores reserva: <https://private.coffee> e <https://kumi.systems>
 - Cloudflare: <https://www.cloudflare.com/privacypolicy/>
 - Google (Gmail, Google Analytics no site e Google Maps, se for o seu aplicativo de mapas): <https://policies.google.com/privacy>
@@ -189,7 +188,7 @@ Os serviços do item 4 usam servidores fora do Brasil, principalmente na Europa 
 | Uso | Base legal |
 |---|---|
 | Localização, câmera e notificações | Consentimento (inciso I), revogável nas configurações do celular |
-| Login, edições, avisos, rota, busca de cidade e exportação | Execução do serviço pedido por você (inciso V) |
+| Login, edições, avisos, busca de cidade e exportação | Execução do serviço pedido por você (inciso V) |
 | Preferências, fila de envios e dados guardados no celular | Legítimo interesse (inciso IX) |
 | Entrega do mapa de fundo | Execução do serviço pedido por você (inciso V) |
 | Ranking | Legítimo interesse, com dados tornados públicos por você (inciso IX e § 4º) |
