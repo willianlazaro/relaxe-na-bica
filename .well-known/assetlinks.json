@@ -1,0 +1,14 @@
+[
+ {
+  "relation": [
+   "delegate_permission/common.handle_all_urls"
+  ],
+  "target": {
+   "namespace": "android_app",
+   "package_name": "com.willbarril.relaxenabica",
+   "sha256_cert_fingerprints": [
+    "8E:B7:A9:12:60:9B:ED:E8:18:A1:E8:E5:F1:D1:B7:8D:40:9A:E8:C4:28:7F:B6:4D:6A:D0:C3:98:64:E4:6F:22"
+   ]
+  }
+ }
+]
