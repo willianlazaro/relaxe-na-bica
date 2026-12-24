@@ -2,6 +2,10 @@
 
 ## Site
 
+### 24 de dezembro de 2026
+
+- Site em mais dois idiomas: italiano e japonês. O espanhol foi revisado para um espanhol neutro, da América Latina.
+
 ### 22 de dezembro de 2026
 
 - Site em cinco idiomas: português, inglês, espanhol, francês e alemão.

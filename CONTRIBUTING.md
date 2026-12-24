@@ -5,7 +5,7 @@ Obrigado pelo interesse. O Relaxe na Bica é um projeto gratuito, sem anúncios 
 ## Formas de ajudar
 
 1. **Avisar de um erro.** Abra uma issue neste repositório ou escreva para <contato@relaxenabica.com.br>. Diga a página ou a tela, o que você fez e o que aconteceu.
-2. **Revisar uma tradução.** As traduções para inglês, espanhol, francês e alemão foram feitas com inteligência artificial. Os textos do site ficam em `_fonte/i18n/` e em `_fonte/docs/i18n/`. Cada entrada tem o texto em português e a tradução.
+2. **Revisar uma tradução.** As traduções para inglês, espanhol, francês, alemão, italiano e japonês foram feitas com inteligência artificial. Os textos do site ficam em `_fonte/i18n/` e em `_fonte/docs/i18n/`. Cada entrada tem o texto em português e a tradução.
 3. **Sugerir uma melhoria.** Abra uma issue explicando o problema que a mudança resolve.
 4. **Mapear.** Os dados são do OpenStreetMap. Quem já contribui com o OpenStreetMap pode adicionar e conferir banheiros e bebedouros com as ferramentas do próprio projeto.
 

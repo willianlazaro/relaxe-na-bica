@@ -71,7 +71,7 @@
       var dia = espIdx[city.uf]; if (!dia) return null;
       var r = await fetch('/pontos/' + city.uf + '.json'); if (!r.ok) return null;
       var b = city.bbox, TP = { n: 'node', w: 'way', r: 'relation' }, lista = (await r.json()).filter(function (e) { return e[2] >= b[0] && e[2] <= b[2] && e[1] >= b[1] && e[1] <= b[3]; }).map(function (e) { return { id: e[0], type: TP[e[0][0]], n: e[0].slice(1), lat: e[1], lon: e[2], tags: e[3] || {} }; }).filter(function (p) { p.t = typeOf(p.tags); return p.t && !semAcesso(p.tags); });
-      return { pts: lista, dia: dia.split('-').reverse().join('/') };
+      return { pts: lista, dia: dataBr(dia) };
     } catch (e) { return null; }
   }
   function queryBBox(b) { return '[out:json][timeout:60][bbox:' + b[1] + ',' + b[0] + ',' + b[3] + ',' + b[2] + '];(nwr["amenity"~"^(toilets|drinking_water|shower|water_point|watering_place)$"];nwr["man_made"="water_tap"];nwr["natural"="spring"];nwr["disused:amenity"~"^(toilets|drinking_water|shower|water_point|watering_place)$"];nwr["disused:man_made"="water_tap"];nwr["disused:natural"="spring"];nwr["toilets"="yes"]["shop"="mall"];nwr["toilets"="yes"]["amenity"="bus_station"];nwr["toilets"="yes"]["public_transport"="station"];nwr["toilets"="yes"]["railway"="station"];nwr["toilets"="yes"]["aeroway"="terminal"];);out center;'; }
@@ -82,15 +82,17 @@
     en: { Mo: 'Mon', Tu: 'Tue', We: 'Wed', Th: 'Thu', Fr: 'Fri', Sa: 'Sat', Su: 'Sun', PH: 'holidays', a: ' to ', as: ' to ', e: ' and ', todo: 'every day', off: 'closed', sempre: 'Always open' },
     es: { Mo: 'lun', Tu: 'mar', We: 'mié', Th: 'jue', Fr: 'vie', Sa: 'sáb', Su: 'dom', PH: 'festivos', a: ' a ', as: ' a ', e: ' y ', todo: 'todos los días', off: 'cerrado', sempre: 'Siempre abierto' },
     fr: { Mo: 'lun', Tu: 'mar', We: 'mer', Th: 'jeu', Fr: 'ven', Sa: 'sam', Su: 'dim', PH: 'jours fériés', a: ' au ', as: ' à ', e: ' et ', todo: 'tous les jours', off: 'fermé', sempre: 'Toujours ouvert' },
-    de: { Mo: 'Mo', Tu: 'Di', We: 'Mi', Th: 'Do', Fr: 'Fr', Sa: 'Sa', Su: 'So', PH: 'Feiertage', a: ' bis ', as: ' bis ', e: ' und ', todo: 'täglich', off: 'geschlossen', sempre: 'Immer geöffnet' }
+    de: { Mo: 'Mo', Tu: 'Di', We: 'Mi', Th: 'Do', Fr: 'Fr', Sa: 'Sa', Su: 'So', PH: 'Feiertage', a: ' bis ', as: ' bis ', e: ' und ', todo: 'täglich', off: 'geschlossen', sempre: 'Immer geöffnet' },
+    it: { Mo: 'lun', Tu: 'mar', We: 'mer', Th: 'gio', Fr: 'ven', Sa: 'sab', Su: 'dom', PH: 'festivi', a: ' a ', as: '–', e: ' e ', todo: 'tutti i giorni', off: 'chiuso', sempre: 'Sempre aperto', cl: 1 },
+    ja: { Mo: '月', Tu: '火', We: '水', Th: '木', Fr: '金', Sa: '土', Su: '日', PH: '祝日', a: '〜', as: '〜', e: '、', todo: '毎日', off: '休み', sempre: '24時間', h: '時', m: '分', dl: '・', dt: ' ' }
   };
   function ohTxt(o) {
     if (!o) return null; var W = OHL[LANG.slice(0, 2)] || OHL.pt; if (o.trim() === '24/7') return W.sempre;
-    var hora = function (h, m) { return (+h) + 'h' + (m === '00' ? '' : m); };
+    var hora = function (h, m) { if (W.cl) return (+h) + ':' + m; return (+h) + (W.h || 'h') + (m === '00' ? '' : m + (W.m || '')); };
     try {
       return o.split(';').map(function (r) { return r.trim(); }).filter(Boolean).map(function (r) {
-        return r.replace(/^Mo-Su\b/, '\u0001').replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su|PH)-(Mo|Tu|We|Th|Fr|Sa|Su)\b/g, function (a, x, y) { return '\u0002' + x + '\u0003' + y + '\u0002'; }).replace(/,(?=\D)/g, ', ').replace(/\boff\b/g, '\u0004')
-          .replace(/(\d\d):(\d\d)-(\d\d):(\d\d)/g, function (a, h1, m1, h2, m2) { return hora(h1, m1) + W.as + hora(h2, m2); }).replace(/,(?=\d)/g, W.e).replace(/^([^\d]+?) (\d)/, '$1, $2').replace(/^(\d)/, '\u0001, $1')
+        return r.replace(/^Mo-Su\b/, '\u0001').replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su|PH)-(Mo|Tu|We|Th|Fr|Sa|Su)\b/g, function (a, x, y) { return '\u0002' + x + '\u0003' + y + '\u0002'; }).replace(/,(?=\D)/g, W.dl || ', ').replace(/\boff\b/g, '\u0004')
+          .replace(/(\d\d):(\d\d)-(\d\d):(\d\d)/g, function (a, h1, m1, h2, m2) { return hora(h1, m1) + W.as + hora(h2, m2); }).replace(/,(?=\d)/g, W.e).replace(/^([^\d]+?) (\d)/, '$1' + (W.dt || ', ') + '$2').replace(/^(\d)/, '\u0001' + (W.dt || ', ') + '$1')
           .replace(/\u0002(\w\w)\u0003(\w\w)\u0002/g, function (a, x, y) { return W[x] + W.a + W[y]; }).replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su|PH)\b/g, function (d) { return W[d]; }).replace(/\u0001/g, W.todo).replace(/\u0004/g, W.off);
       }).join(' · ').replace(/^./, function (c) { return c.toUpperCase(); });
     } catch (e) { return o; }
@@ -118,7 +120,7 @@
     dir = dir.slice(0, 4);
     var dl = el('dl', null, 'cols'); dl.style.gridTemplateRows = 'repeat(4,auto)';
     esq.concat(dir).forEach(function (x) { var w = el('div', null, '', dl); el('dt', x[0], '', w); el('dd', x[1], x[2] || '', w); });
-    var pe = el('div', null, 'pe'), cd = /^\d{4}-\d{2}-\d{2}$/.test(t.check_date || '') ? t.check_date.split('-').reverse().join('/') : '';
+    var pe = el('div', null, 'pe'), cd = /^\d{4}-\d{2}-\d{2}$/.test(t.check_date || '') ? dataBr(t.check_date) : '';
     el('span', cd ? T.conferido + ' ' + cd : '', '', pe);
     var a = el('a', T.verosm, '', pe); a.href = 'https://www.openstreetmap.org/' + p.type + '/' + p.n; a.target = '_blank'; a.rel = 'noopener';
     return d;
@@ -301,7 +303,7 @@
   function d1(v) { return num(v, v > 0 && v < 0.1 ? 2 : 1); } // abaixo de 0,1 mostra duas casas, para não virar 0,0
   var NP = null; function nomePais(i) { try { NP = NP || new Intl.DisplayNames([LANG], { type: 'region' }); return NP.of(i) || i; } catch (e) { return i; } }
   function dens(c, a) { return c == null || !a ? [T.semd, null] : [d1(c / a * 1000), c / a]; }
-  function dataBr(d) { return d ? d.split('-').reverse().join('/') : ''; }
+  function dataBr(d) { return d ? (LANG === 'ja' ? d.split('-').join('/') : d.split('-').reverse().join('/')) : ''; }
   function nomesTipo() { var o = {}; document.querySelectorAll('#tab thead button').forEach(function (b) { o[b.getAttribute('data-s')] = b.textContent; }); return o; }
   async function base() { var u = await pega('ufs', '/geo/ufs.json'), t = {}; try { t = await pega('tot', '/pontos/totais.json'); } catch (e) {} if (!espIdx) { try { espIdx = await (await fetch('/pontos/idx.json')).json(); } catch (e) { espIdx = {}; } } return u.ufs.map(function (x) { var c = t[x.s.toLowerCase()]; return { s: x.s, n: x.n, r: x.r, a: x.a, g: x.g, c: c ? c.tot : null, t: c || null }; }); }
   function ultima() { var d = ''; Object.keys(espIdx || {}).forEach(function (k) { if (espIdx[k] > d) d = espIdx[k]; }); return d; }

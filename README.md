@@ -5,7 +5,7 @@ Aplicativo gratuito para encontrar e mapear banheiros, bebedouros e outros equip
 - Site: <https://relaxenabica.com.br>
 - Situação: versão 1.0 para Android em teste. A versão para iPhone vem depois.
 - Licença: GNU GPL versão 3 (arquivo `LICENSE`).
-- Idiomas: português, inglês, espanhol, francês e alemão. As traduções foram feitas com inteligência artificial, e a revisão de falantes nativos é bem-vinda.
+- Idiomas: português, inglês, espanhol, francês, alemão, italiano e japonês. As traduções foram feitas com inteligência artificial, e a revisão de falantes nativos é bem-vinda.
 
 ## O que há neste repositório
 
@@ -14,7 +14,7 @@ Por enquanto, o site do projeto.
 | Caminho | Conteúdo |
 |---|---|
 | `index.html`, `privacidade.html`, `termos.html` e as demais páginas | Site publicado, em português |
-| `en/`, `es/`, `fr/`, `de/` | As mesmas páginas nos outros idiomas |
+| `en/`, `es/`, `fr/`, `de/`, `it/`, `ja/` | As mesmas páginas nos outros idiomas |
 | `_fonte/` | Arquivos que geram o site: textos, traduções e o programa `build.py` |
 | `mapa.js`, `vendor/`, `bairros/` | Página Mapa: programa, biblioteca Leaflet e limites de bairros do IBGE, Censo 2022 |
 | `exemplo-ondina.pdf`, `mapas/` | Mapas de bairros em PDF, gerados pelo aplicativo |
