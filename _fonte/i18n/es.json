@@ -30,7 +30,6 @@
  "Veja o que está perto": "Mira lo que hay cerca",
  "O mapa e a lista mostram a distância, o tempo estimado a pé, o custo e o horário de cada ponto.": "El mapa y la lista muestran la distancia, el tiempo estimado a pie, el coste y el horario de cada punto.",
  "Vá até lá": "Ve hasta allí",
- "Trace a rota a pé no próprio aplicativo ou siga pelo serviço de mapas que preferir no seu celular.": "Traza la ruta a pie en la propia aplicación o síguela en el servicio de mapas que prefieras en tu móvil.",
  "Confira e contribua": "Verifica y contribuye",
  "Confirme o que está certo, corrija o que mudou e adicione o que ainda falta no mapa da sua cidade.": "Confirma lo que está bien, corrige lo que cambió y añade lo que todavía falta en el mapa de tu ciudad.",
  "O que o aplicativo faz.": "Qué hace la aplicación.",
@@ -336,5 +335,6 @@
  "O site passou a contar as visitas com o Google Analytics, só para quem aceita no aviso de cookies.": "El sitio ahora cuenta las visitas con Google Analytics, solo para quien acepta en el aviso de cookies.",
  "A Política de Privacidade foi atualizada para explicar essa medição.": "La Política de Privacidad se actualizó para explicar esta medición.",
  "Este site usa cookies do Google Analytics para contar os acessos, só se você aceitar.": "Este sitio usa cookies de Google Analytics para contar los accesos, solo si aceptas.",
- "O aplicativo deixou de traçar rotas: ele mostra a distância e o tempo estimados e abre o aplicativo de mapas que você escolher. A Política de Privacidade e os Termos de Uso foram atualizados.": "La aplicación ya no traza rutas: muestra la distancia y el tiempo estimados y abre la aplicación de mapas que elijas. La Política de Privacidad y los Términos de Uso se han actualizado."
+ "O aplicativo deixou de traçar rotas: ele mostra a distância e o tempo estimados e abre o aplicativo de mapas que você escolher. A Política de Privacidade e os Termos de Uso foram atualizados.": "La aplicación ya no traza rutas: muestra la distancia y el tiempo estimados y abre la aplicación de mapas que elijas. La Política de Privacidad y los Términos de Uso se han actualizado.",
+ "Veja a distância e o tempo estimado a pé e siga pelo aplicativo de mapas que preferir no seu celular.": "Mira la distancia y el tiempo estimado a pie y sigue con la aplicación de mapas que prefieras en tu móvil."
 }

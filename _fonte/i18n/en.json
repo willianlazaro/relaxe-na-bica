@@ -30,7 +30,6 @@
  "Veja o que está perto": "See what is nearby",
  "O mapa e a lista mostram a distância, o tempo estimado a pé, o custo e o horário de cada ponto.": "The map and the list show the distance, the estimated walking time, the cost and the opening hours of each point.",
  "Vá até lá": "Go there",
- "Trace a rota a pé no próprio aplicativo ou siga pelo serviço de mapas que preferir no seu celular.": "Plot the walking route in the app itself or follow it in the maps service you prefer on your phone.",
  "Confira e contribua": "Verify and contribute",
  "Confirme o que está certo, corrija o que mudou e adicione o que ainda falta no mapa da sua cidade.": "Confirm what is right, correct what has changed and add what is still missing from your city's map.",
  "O que o aplicativo faz.": "What the app does.",
@@ -336,5 +335,6 @@
  "O site passou a contar as visitas com o Google Analytics, só para quem aceita no aviso de cookies.": "The website now counts visits with Google Analytics, only for those who accept in the cookie notice.",
  "A Política de Privacidade foi atualizada para explicar essa medição.": "The Privacy Policy was updated to explain this measurement.",
  "Este site usa cookies do Google Analytics para contar os acessos, só se você aceitar.": "This website uses Google Analytics cookies to count visits, only if you accept.",
- "O aplicativo deixou de traçar rotas: ele mostra a distância e o tempo estimados e abre o aplicativo de mapas que você escolher. A Política de Privacidade e os Termos de Uso foram atualizados.": "The app no longer draws routes: it shows the estimated distance and time and opens the maps app you choose. The Privacy Policy and the Terms of Use have been updated."
+ "O aplicativo deixou de traçar rotas: ele mostra a distância e o tempo estimados e abre o aplicativo de mapas que você escolher. A Política de Privacidade e os Termos de Uso foram atualizados.": "The app no longer draws routes: it shows the estimated distance and time and opens the maps app you choose. The Privacy Policy and the Terms of Use have been updated.",
+ "Veja a distância e o tempo estimado a pé e siga pelo aplicativo de mapas que preferir no seu celular.": "See the distance and the estimated walking time, and follow the route in the maps app you prefer on your phone."
 }

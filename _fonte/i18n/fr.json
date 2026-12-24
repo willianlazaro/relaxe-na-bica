@@ -30,7 +30,6 @@
  "Veja o que está perto": "Voyez ce qui est proche",
  "O mapa e a lista mostram a distância, o tempo estimado a pé, o custo e o horário de cada ponto.": "La carte et la liste indiquent la distance, le temps estimé à pied, le coût et les horaires de chaque point.",
  "Vá até lá": "Rendez-vous sur place",
- "Trace a rota a pé no próprio aplicativo ou siga pelo serviço de mapas que preferir no seu celular.": "Tracez l'itinéraire à pied dans l'application elle-même ou suivez-le dans le service de cartes de votre choix sur votre téléphone.",
  "Confira e contribua": "Vérifiez et contribuez",
  "Confirme o que está certo, corrija o que mudou e adicione o que ainda falta no mapa da sua cidade.": "Confirmez ce qui est correct, corrigez ce qui a changé et ajoutez ce qui manque encore sur la carte de votre ville.",
  "O que o aplicativo faz.": "Ce que fait l'application.",
@@ -336,5 +335,6 @@
  "O site passou a contar as visitas com o Google Analytics, só para quem aceita no aviso de cookies.": "Le site compte désormais les visites avec Google Analytics, seulement pour les personnes qui acceptent dans l'avis sur les cookies.",
  "A Política de Privacidade foi atualizada para explicar essa medição.": "La Politique de confidentialité a été mise à jour pour expliquer cette mesure.",
  "Este site usa cookies do Google Analytics para contar os acessos, só se você aceitar.": "Ce site utilise des cookies Google Analytics pour compter les visites, seulement si vous acceptez.",
- "O aplicativo deixou de traçar rotas: ele mostra a distância e o tempo estimados e abre o aplicativo de mapas que você escolher. A Política de Privacidade e os Termos de Uso foram atualizados.": "L'application ne trace plus d'itinéraires : elle affiche la distance et le temps estimés et ouvre l'application de cartes que vous choisissez. La Politique de confidentialité et les Conditions d'utilisation ont été mises à jour."
+ "O aplicativo deixou de traçar rotas: ele mostra a distância e o tempo estimados e abre o aplicativo de mapas que você escolher. A Política de Privacidade e os Termos de Uso foram atualizados.": "L'application ne trace plus d'itinéraires : elle affiche la distance et le temps estimés et ouvre l'application de cartes que vous choisissez. La Politique de confidentialité et les Conditions d'utilisation ont été mises à jour.",
+ "Veja a distância e o tempo estimado a pé e siga pelo aplicativo de mapas que preferir no seu celular.": "Consultez la distance et le temps estimé à pied, puis suivez le trajet dans l'application de cartes de votre choix sur votre téléphone."
 }
