@@ -208,7 +208,12 @@
   map.createPane('rotulos').style.zIndex = 450; map.getPane('rotulos').style.pointerEvents = 'none';
   map.on('moveend', rotulos);
 
-  var atual = null, daBusca = false, ultFicha = null;
+  var atual = null, daBusca = false, ultFicha = null, poeCidade = false, doEndereco = false;
+  /* Endereço próprio da busca por cidade: /mapa?cidade=salvador-ba. Quem recebe o link abre a mesma cidade.
+     Sem o parâmetro, a página abre como sempre. O endereço canônico continua sendo o da página do mapa. */
+  function slugC(n) { return String(n).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
+  function cidadeDoEndereco() { try { var c = new URLSearchParams(location.search).get('cidade'); return c && /^[a-z0-9-]{2,80}$/.test(c) ? c : null; } catch (e) { return null; } }
+  function endCidade(s, nova) { try { var q = s ? '?cidade=' + s : ''; if (q === location.search) return; history[nova ? 'pushState' : 'replaceState'](null, '', location.pathname + q + location.hash); idi.forEach(function (a) { a.setAttribute('data-q', q); }); idiomas(location.hash); } catch (e) {} }
   /* medição: só registra se a pessoa aceitou no aviso de cookies (ver medicao.js) */
   function mede(n, d) { try { if (window.rnbEv) window.rnbEv(n, d); } catch (e) {} }
   /* O município vale pelo contorno dele, não pelo retângulo em volta: ponto do município vizinho não entra no mapa nem na contagem.
@@ -225,7 +230,7 @@
     } catch (e) { return null; }
   }
   function soDentro(lista, g) { if (!poligono(g)) return lista; var rg = rings(g); return lista.filter(function (p) { return inGeom(p.lon, p.lat, rg); }); }
-  async function abrir(city, foco, manter, vivo) { if (daBusca) { daBusca = false; mede('busca_cidade', { cidade: city.name }); } var extra = city.extra, gp = contorno(city);
+  async function abrir(city, foco, manter, vivo) { if (daBusca) { daBusca = false; mede('busca_cidade', { cidade: city.name }); } if (poeCidade) { poeCidade = false; endCidade(slugC(city.name), true); } var extra = city.extra, gp = contorno(city);
     atual = city; $('atualizar').hidden = true;
     $('painel2').hidden = true; $('falhag').hidden = true; rotG = null; LEG.hidden = false;
     var my = ++seq; estado.textContent = T.carregando; $('falhab').hidden = true;
@@ -253,9 +258,9 @@
 
   /* sugestões ao digitar: lista guardada no site, com as cidades que têm bairros no IBGE (o Nominatim não permite sugerir ao digitar) */
   var nomes = [], busca = 0;
-  fetch('/bairros/nomes.json').then(function (r) { return r.ok ? r.json() : []; }).then(function (l) { nomes = l; var d = $('cidades'); l.forEach(function (n) { var o = document.createElement('option'); o.value = n; d.appendChild(o); }); }).catch(function () {});
+  var nomesProntos = fetch('/bairros/nomes.json').then(function (r) { return r.ok ? r.json() : []; }).then(function (l) { nomes = l; var d = $('cidades'); l.forEach(function (n) { var o = document.createElement('option'); o.value = n; d.appendChild(o); }); }).catch(function () {});
   $('busca').addEventListener('submit', async function (ev) {
-    ev.preventDefault(); var q = $('q').value.trim(); daBusca = !!q; if (!q) { soltaPonto(); if ($('se').value) return verEstado($('se').value); if ($('sr').value) return verRegiao($('sr').value); var pa = $('sp').value; return !pa ? verMundo() : pa === 'BR' ? verBrasil() : verPais(pa); } /* sem município: vale o estado, depois a região, depois o país */ $('se').value = ''; $('sr').value = ''; $('sp').value = ''; var minha = ++busca; ++seq; soltaPonto(); var daLista = nomes.indexOf(q) >= 0, alvo = daLista ? q.replace(/^(.*), ([A-Z]{2})$/, function (m, n, u) { return (u + '-' + n).toLowerCase().normalize('NFD').replace(/[^a-z0-9-]/g, ''); }) : null; if (daLista) q += ', Brasil'; var ul = $('res'); ul.hidden = true; ul.textContent = ''; estado.textContent = T.buscando;
+    ev.preventDefault(); var q = $('q').value.trim(); var veioEnd = doEndereco; doEndereco = false; daBusca = !!q && !veioEnd; poeCidade = !!q && !veioEnd; if (!q) { endCidade(null, true); soltaPonto(); if ($('se').value) return verEstado($('se').value); if ($('sr').value) return verRegiao($('sr').value); var pa = $('sp').value; return !pa ? verMundo() : pa === 'BR' ? verBrasil() : verPais(pa); } /* sem município: vale o estado, depois a região, depois o país */ $('se').value = ''; $('sr').value = ''; $('sp').value = ''; var minha = ++busca; ++seq; soltaPonto(); var daLista = nomes.indexOf(q) >= 0, alvo = daLista ? q.replace(/^(.*), ([A-Z]{2})$/, function (m, n, u) { return (u + '-' + n).toLowerCase().normalize('NFD').replace(/[^a-z0-9-]/g, ''); }) : null; if (daLista) q += ', Brasil'; var ul = $('res'); ul.hidden = true; ul.textContent = ''; estado.textContent = T.buscando;
     try {
       var r = await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&polygon_geojson=1&polygon_threshold=0.0001&limit=5&featuretype=city&accept-language=' + encodeURIComponent(LANG) + '&q=' + encodeURIComponent(q)); var list = (await r.json()).map(nomToCity).filter(Boolean); if (minha !== busca) return; /* a pessoa já pediu outra cidade */
       var seen = {}; list = list.filter(function (c) { if (seen[c.name]) return false; seen[c.name] = 1; return true; });
@@ -379,7 +384,7 @@
 
   /* link de um ponto, vindo do aplicativo: mapa.html#p=n123 */
   var idi = [].slice.call(document.querySelectorAll('.idiomas a')); idi.forEach(function (a) { a.setAttribute('data-h', a.getAttribute('href')); });
-  function idiomas(h) { idi.forEach(function (a) { a.href = a.getAttribute('data-h') + (h || ''); }); } /* trocar de idioma mantém o ponto, enquanto ele estiver aberto */
+  function idiomas(h) { idi.forEach(function (a) { a.href = a.getAttribute('data-h') + (a.getAttribute('data-q') || '') + (h || ''); }); } /* trocar de idioma mantém o ponto, enquanto ele estiver aberto */
   function soltaPonto() { focoId = null; idiomas(''); if (location.hash) try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} } /* a pessoa foi para outra cidade: o link do ponto deixa de valer */
   function ponto() { var m = /^#p=([nwr])(\d+)$/.exec(location.hash); if (!m) return false; idiomas(location.hash); var my = ++seq; ++busca; $('res').hidden = true;
     (async function () {
@@ -394,5 +399,12 @@
       } catch (e) { if (my === seq) estado.textContent = T.falhou; }
     })(); return true; }
   window.addEventListener('hashchange', ponto);
-  if (!ponto()) abrir(SALVADOR);
+  function abreDoEndereco() {
+    var c = cidadeDoEndereco(); if (!c) return false;
+    var achou = nomes.filter(function (n) { return slugC(n) === c; })[0];
+    $('q').value = achou || c.replace(/-/g, ' '); doEndereco = true;
+    $('busca').dispatchEvent(new Event('submit', { cancelable: true })); return true;
+  }
+  window.addEventListener('popstate', function () { if (ponto()) return; idi.forEach(function (a) { a.setAttribute('data-q', location.search); }); idiomas(''); if (!abreDoEndereco()) { $('q').value = ''; ++busca; abrir(SALVADOR); } });
+  if (!ponto()) { if (cidadeDoEndereco()) { idi.forEach(function (a) { a.setAttribute('data-q', location.search); }); idiomas(''); nomesProntos.then(function () { if (!abreDoEndereco()) abrir(SALVADOR); }); } else abrir(SALVADOR); }
 })();
