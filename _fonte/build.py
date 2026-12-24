@@ -6,6 +6,12 @@ DOCS=os.environ.get('RNB_DOCS',os.path.join(os.path.dirname(os.path.abspath(__fi
 LANGS=['pt','en','es','fr','de','it','ja']
 _LG='|'.join(LANGS[1:])  # para as expressões que reconhecem a pasta do idioma no endereço
 LOC={'pt':('pt-BR','pt_BR'),'en':('en','en_US'),'es':('es','es_LA'),'fr':('fr','fr_FR'),'de':('de','de_DE'),'it':('it','it_IT'),'ja':('ja','ja_JP')}
+# Título e descrição que aparecem na busca: o assunto vem antes da marca. Sem entrada aqui, vale "Nome da página · Relaxe na Bica".
+TIT={'acessibilidade':('Acessibilidade do site e do aplicativo · Relaxe na Bica',None),
+ 'pesquisa':('Protocolo DHAS: avaliação de banheiros públicos · Relaxe na Bica','Recursos para quem pesquisa: protocolo DHAS de avaliação de banheiros públicos, campanhas de mapeamento e exportação de dados.'),
+ 'dados':('Dados abertos de banheiros públicos e bebedouros · Relaxe na Bica','De onde vêm os dados de banheiros, bebedouros e outros equipamentos públicos, com que licença e como obtê-los em GeoJSON e CSV.'),
+ 'participe':('Como participar do mapeamento colaborativo de banheiros e bebedouros · Relaxe na Bica','Quatro formas de ajudar: testar o aplicativo, revisar traduções, mapear banheiros e bebedouros no OpenStreetMap e contribuir com o código.'),
+ 'novidades':('Novidades do site e do aplicativo · Relaxe na Bica',None)}
 PAG=[('acessibilidade','Acessibilidade','O que o site e o aplicativo Relaxe na Bica oferecem em acessibilidade e como relatar uma barreira.'),
      ('pesquisa','Pesquisa','Recursos do Relaxe na Bica para quem pesquisa: avaliação de banheiros públicos, campanhas e exportação de dados.'),
      ('dados','Dados abertos','De onde vêm os dados do Relaxe na Bica, com que licença e como obtê-los.'),
@@ -92,19 +98,19 @@ for src,dst,t in [('PRIVACIDADE','privacidade','Política de Privacidade'),('TER
     guarda(dst+'.html',(page(f'{t} · Relaxe na Bica',f'{t} do aplicativo Relaxe na Bica.',dst+'.html','<main id="conteudo" class="doc"><div class="w estreito">@@MIOLO@@</div></main>'),tabelas(markdown.markdown(md,extensions=['tables'])),src))
 for s,t,d in PAG:
     b=open(f'paginas/{s}.html',encoding='utf-8').read().replace('{E}',E).replace('{R}',R)
-    guarda(s+'.html',(page(f'{t} · Relaxe na Bica',d,s+'.html',f'<main id="conteudo" class="doc"><div class="w estreito">{b}</div></main>'),None,None))
-guarda('mapa.html',(page('Mapa · Relaxe na Bica','Mapa de banheiros, bebedouros e outros equipamentos públicos de água e saneamento em qualquer cidade do mundo, com a contagem por bairro nas cidades brasileiras.','mapa.html','<main id="conteudo" class="doc mapa-pg"><div class="w">'+open('paginas/mapa.html',encoding='utf-8').read()+'</div></main>'),None,None))
+    guarda(s+'.html',(page(TIT.get(s,(f'{t} · Relaxe na Bica',None))[0],TIT.get(s,(None,None))[1] or d,s+'.html',f'<main id="conteudo" class="doc"><div class="w estreito">{b}</div></main>'),None,None))
+guarda('mapa.html',(page('Mapa de banheiros públicos e bebedouros · Relaxe na Bica','Mapa de banheiros, bebedouros e outros equipamentos públicos de água e saneamento em qualquer cidade do mundo, com a contagem por bairro nas cidades brasileiras.','mapa.html','<main id="conteudo" class="doc mapa-pg"><div class="w">'+open('paginas/mapa.html',encoding='utf-8').read()+'</div></main>'),None,None))
 # biblioteca de mapas para imprimir: PDFs gerados pelo aplicativo, um por bairro (mapas/lista.json)
 MAPAS=json.load(open('mapas/lista.json',encoding='utf-8'))
 def _lin(m):
     q=dict(m['leg']); url='/exemplo-ondina.pdf' if m['slug']=='ondina' else f"/mapas/{m['slug']}.pdf"
     return f'<tr><th scope="row" translate="no">{m["bairro"]}</th><td><a href="{url}" download aria-label="{m["bairro"]} · PDF" translate="no">PDF</a></td><td>{m["tot"]}</td>'+''.join(f'<td class="so-pc">{q.get(k,0)}</td>' for k in ['Banheiro','Bebedouro','Chuveiro','Torneira','Fonte pública'])+'</tr>'
-_mp=('<h1>Mapas para imprimir</h1>\n<p class="intro">Mapas de 26 bairros de Salvador, Bahia, gerados pelo aplicativo em 22 de dezembro de 2026, com os dados que estavam no OpenStreetMap naquele dia. Por retratarem aquele momento, os números podem ser diferentes dos que o mapa do site mostra hoje.</p>\n'
+_mp=('<h1>Mapas de Salvador para imprimir</h1>\n<p class="intro">Mapas de 26 bairros de Salvador, Bahia, gerados pelo aplicativo em 22 de dezembro de 2026, com os dados que estavam no OpenStreetMap naquele dia. Por retratarem aquele momento, os números podem ser diferentes dos que o mapa do site mostra hoje.</p>\n'
  '<p>Cada arquivo traz o mapa do bairro, a legenda e a lista de pontos, em folha A4. Quase todos têm uma página; o de Ondina tem três. Os arquivos estão em português.</p>\n'
  '<div class="rolagem" tabindex="0" role="region" aria-label="Tabela de mapas por bairro"><table class="mapas"><thead><tr><th scope="col">Bairro</th><th scope="col">Arquivo</th><th scope="col">Equipamentos</th><th scope="col" class="so-pc">Banheiros</th><th scope="col" class="so-pc">Bebedouros</th><th scope="col" class="so-pc">Chuveiros</th><th scope="col" class="so-pc">Torneiras</th><th scope="col" class="so-pc">Fontes naturais</th></tr></thead><tbody>'+''.join(_lin(m) for m in MAPAS)+'</tbody></table></div>\n'
  '<h2>Como ler</h2>\n<ul>\n<li>A coluna Equipamentos soma banheiros, bebedouros, chuveiros, torneiras e fontes naturais mapeados no dia. No celular, a tabela mostra só esse total. No computador, mostra também cada tipo.</li>\n<li>Um bairro que não aparece aqui pode não ter pontos mapeados ainda.</li>\n<li>Os dados podem ter mudado desde então. Antes de sair, confira no local.</li>\n<li>Os PDFs não têm marcação para leitores de tela.</li>\n<li>Dados © colaboradores do OpenStreetMap, licença ODbL. Limites de bairros: IBGE, Censo 2022.</li>\n</ul>')
-guarda('mapas.html',(page('Mapas para imprimir · Relaxe na Bica','Mapas de bairros de Salvador em PDF, com banheiros, bebedouros e outros equipamentos públicos de água e saneamento, prontos para imprimir.','mapas.html','<main id="conteudo" class="doc"><div class="w">'+_mp+'</div></main>'),None,None))
-guarda('',(page('Relaxe na Bica · banheiros e bebedouros públicos no mapa','Aplicativo gratuito para encontrar e mapear banheiros, bebedouros e outros equipamentos públicos de água e saneamento.','',open('corpo.html',encoding='utf-8').read()),None,None))
+guarda('mapas.html',(page('Mapas de banheiros e bebedouros de Salvador para imprimir (PDF) · Relaxe na Bica','Mapas de 26 bairros de Salvador em PDF, com banheiros, bebedouros e outros equipamentos públicos de água e saneamento, prontos para imprimir em A4.','mapas.html','<main id="conteudo" class="doc"><div class="w">'+_mp+'</div></main>'),None,None))
+guarda('',(page('Banheiros públicos e bebedouros no mapa · Relaxe na Bica','Mapa colaborativo e gratuito de banheiros, bebedouros e outros equipamentos públicos de água e saneamento. Consulte no navegador ou imprima por bairro.','',open('corpo.html',encoding='utf-8').read()),None,None))
 
 # O navegador guarda site.css e mapa.js por alguns minutos. Com a versão no endereço (os 8 primeiros caracteres do resumo do arquivo),
 # toda mudança nesses arquivos muda o endereço, e ninguém recebe página nova com estilo ou script antigo.

@@ -1,18 +1,18 @@
 {
 "acessibilidade.html": [
-"47a40ab6e955",
+"d493fa461d18",
 "2026-12-24"
 ],
 "dados.html": [
-"a75feafa0b68",
+"48f4e615d23c",
 "2026-12-24"
 ],
 "de/barrierefreiheit.html": [
-"a4129cc47635",
+"552d8c268ea2",
 "2026-12-24"
 ],
 "de/daten.html": [
-"9dec9988dd8b",
+"ee247b7b2bd6",
 "2026-12-24"
 ],
 "de/datenschutz.html": [
@@ -20,27 +20,27 @@
 "2026-12-24"
 ],
 "de/forschung.html": [
-"cecb14d39310",
+"2fd6c2e44bc9",
 "2026-12-24"
 ],
 "de/index.html": [
-"867d362c7ea6",
+"9d2dc046fb7a",
 "2026-12-24"
 ],
 "de/karte.html": [
-"dcc9f36c42df",
+"5eea3097e177",
 "2026-12-24"
 ],
 "de/karten.html": [
-"6c2bef42bde0",
+"e6cc850bd1b9",
 "2026-12-24"
 ],
 "de/mitmachen.html": [
-"bc114314dd60",
+"6c8f4737179c",
 "2026-12-24"
 ],
 "de/neuigkeiten.html": [
-"49638a326344",
+"2d72c0acea5b",
 "2026-12-24"
 ],
 "de/nutzungsbedingungen.html": [
@@ -48,31 +48,31 @@
 "2026-12-24"
 ],
 "en/accessibility.html": [
-"684def2f4d91",
+"9b63856b2669",
 "2026-12-24"
 ],
 "en/data.html": [
-"d9e9d59793c9",
+"0879142f3c0b",
 "2026-12-24"
 ],
 "en/index.html": [
-"f5294dbb3fdf",
+"605608192aec",
 "2026-12-24"
 ],
 "en/map.html": [
-"c80210ae7b48",
+"84c26c6aa035",
 "2026-12-24"
 ],
 "en/maps.html": [
-"1fa26ce68732",
+"8df2d47787a0",
 "2026-12-24"
 ],
 "en/news.html": [
-"c729b85fa5c8",
+"dd7673c0b56d",
 "2026-12-24"
 ],
 "en/participate.html": [
-"dfee0c208083",
+"281e68061565",
 "2026-12-24"
 ],
 "en/privacy.html": [
@@ -80,7 +80,7 @@
 "2026-12-24"
 ],
 "en/research.html": [
-"862f7febf14f",
+"afbf6e7a2429",
 "2026-12-24"
 ],
 "en/terms.html": [
@@ -88,35 +88,35 @@
 "2026-12-24"
 ],
 "es/accesibilidad.html": [
-"bf78bc07dbba",
+"5264aee59ed9",
 "2026-12-24"
 ],
 "es/datos.html": [
-"053996d21aec",
+"bc18022b1156",
 "2026-12-24"
 ],
 "es/index.html": [
-"de8fbc66da2b",
+"3636fd6d2d03",
 "2026-12-24"
 ],
 "es/investigacion.html": [
-"837591a79d6a",
+"affda18f8260",
 "2026-12-24"
 ],
 "es/mapa.html": [
-"4d5cc9d5abcd",
+"059c658ff91a",
 "2026-12-24"
 ],
 "es/mapas.html": [
-"c6d5b910e1c1",
+"f10a8d8e8021",
 "2026-12-24"
 ],
 "es/novedades.html": [
-"8907207f3359",
+"3f0a060d6c64",
 "2026-12-24"
 ],
 "es/participa.html": [
-"03c403fec0c2",
+"c81be405bd85",
 "2026-12-24"
 ],
 "es/privacidad.html": [
@@ -128,15 +128,15 @@
 "2026-12-24"
 ],
 "fr/accessibilite.html": [
-"f5da8d12e6de",
+"de917cb0f980",
 "2026-12-24"
 ],
 "fr/carte.html": [
-"eadfff5eb41b",
+"72b39f3c00c3",
 "2026-12-24"
 ],
 "fr/cartes.html": [
-"90b460e6f282",
+"3eb7790332b0",
 "2026-12-24"
 ],
 "fr/conditions.html": [
@@ -148,55 +148,55 @@
 "2026-12-24"
 ],
 "fr/donnees.html": [
-"9679573caef2",
+"9108bb959e83",
 "2026-12-24"
 ],
 "fr/index.html": [
-"247aa6c55bc4",
+"f0c839f549e9",
 "2026-12-24"
 ],
 "fr/nouveautes.html": [
-"5ab49ee33559",
+"c4129bb4ac5b",
 "2026-12-24"
 ],
 "fr/participer.html": [
-"fb5e800792a0",
+"06de3b87ec95",
 "2026-12-24"
 ],
 "fr/recherche.html": [
-"0a7948e803ce",
+"fef6d43e59ee",
 "2026-12-24"
 ],
 "index.html": [
-"90e26aab5583",
+"f0bd9550718b",
 "2026-12-24"
 ],
 "it/accessibilita.html": [
-"69c8b5aeac03",
+"1f5472c06e37",
 "2026-12-24"
 ],
 "it/dati.html": [
-"5e8c57b48ede",
+"a132bc51858e",
 "2026-12-24"
 ],
 "it/index.html": [
-"dff74f20892d",
+"79ba3bad4fbc",
 "2026-12-24"
 ],
 "it/mappa.html": [
-"688fb67cc19d",
+"96083b07d588",
 "2026-12-24"
 ],
 "it/mappe.html": [
-"dfb0bba67f76",
+"e5702bb572f4",
 "2026-12-24"
 ],
 "it/novita.html": [
-"0182b36f9435",
+"f5e375db1623",
 "2026-12-24"
 ],
 "it/partecipa.html": [
-"06ce3d3aedf8",
+"224c1e42d5dd",
 "2026-12-24"
 ],
 "it/privacy.html": [
@@ -204,7 +204,7 @@
 "2026-12-24"
 ],
 "it/ricerca.html": [
-"86879736d98c",
+"e3519640eed1",
 "2026-12-24"
 ],
 "it/termini.html": [
@@ -212,31 +212,31 @@
 "2026-12-24"
 ],
 "ja/accessibility.html": [
-"656cba36e130",
+"1a459c4886b7",
 "2026-12-24"
 ],
 "ja/data.html": [
-"e97a3e70cca7",
+"68da905ca73e",
 "2026-12-24"
 ],
 "ja/index.html": [
-"52dc2954bde6",
+"23eed92a080e",
 "2026-12-24"
 ],
 "ja/map.html": [
-"d1fa22cb595b",
+"8ef1168309b1",
 "2026-12-24"
 ],
 "ja/maps.html": [
-"304e4c8d89ee",
+"21f08c71260a",
 "2026-12-24"
 ],
 "ja/news.html": [
-"46c2c20c48cf",
+"cf26f32c4d9a",
 "2026-12-24"
 ],
 "ja/participate.html": [
-"f8a75d49e14b",
+"cfe7b8cbd519",
 "2026-12-24"
 ],
 "ja/privacy.html": [
@@ -244,7 +244,7 @@
 "2026-12-24"
 ],
 "ja/research.html": [
-"6ce5c024472b",
+"0f3da6f6bcf9",
 "2026-12-24"
 ],
 "ja/terms.html": [
@@ -252,23 +252,23 @@
 "2026-12-24"
 ],
 "mapa.html": [
-"90bfb8998df5",
+"92162ccffa63",
 "2026-12-24"
 ],
 "mapas.html": [
-"e6db408ee7c6",
+"8b73c088013e",
 "2026-12-24"
 ],
 "novidades.html": [
-"a19e669138d9",
+"0f632263e34b",
 "2026-12-24"
 ],
 "participe.html": [
-"511e4efa217b",
+"17a765d4045f",
 "2026-12-24"
 ],
 "pesquisa.html": [
-"71adee147416",
+"607ae52c8dd3",
 "2026-12-24"
 ],
 "privacidade.html": [
