@@ -336,5 +336,20 @@
  "A Política de Privacidade foi atualizada para explicar essa medição.": "La Política de Privacidad se actualizó para explicar esta medición.",
  "Este site usa cookies do Google Analytics para contar os acessos, só se você aceitar.": "Este sitio usa cookies de Google Analytics para contar los accesos, solo si aceptas.",
  "O aplicativo deixou de traçar rotas: ele mostra a distância e o tempo estimados e abre o aplicativo de mapas que você escolher. A Política de Privacidade e os Termos de Uso foram atualizados.": "La aplicación ya no traza rutas: muestra la distancia y el tiempo estimados y abre la aplicación de mapas que elijas. La Política de Privacidad y los Términos de Uso se han actualizado.",
- "Veja a distância e o tempo estimado a pé e siga pelo aplicativo de mapas que preferir no seu celular.": "Mira la distancia y el tiempo estimado a pie y sigue con la aplicación de mapas que prefieras en tu móvil."
+ "Veja a distância e o tempo estimado a pé e siga pelo aplicativo de mapas que preferir no seu celular.": "Mira la distancia y el tiempo estimado a pie y sigue con la aplicación de mapas que prefieras en tu móvil.",
+ "Status": "Estado",
+ "Operante": "Funciona",
+ "Inoperante": "No funciona",
+ "Andar": "Planta",
+ "Térreo": "Planta baja",
+ "Para quem": "Para quién",
+ "Feminino e masculino": "Mujeres y hombres",
+ "Só feminino": "Solo mujeres",
+ "Só masculino": "Solo hombres",
+ "Unissex": "Unisex",
+ "Fraldário": "Cambiador de bebés",
+ "Encher garrafinha": "Llenar botella",
+ "Água gelada": "Agua fría",
+ "Água quente": "Agua caliente",
+ "Conferido em": "Verificado el"
 }
