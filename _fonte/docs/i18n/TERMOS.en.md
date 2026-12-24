@@ -51,7 +51,7 @@ The app tries not to display adult entertainment venues, even if they are on Ope
 
 ## 6. Your contributions are public
 
-What you send goes to OpenStreetMap with your username, the place and the time, under the Open Database License (ODbL). It is public, permanently, and can be reused by anyone. Since you need to be on site to add, verify or remove a point, your edit history may reveal where you have been. The details are in the Privacy Policy.
+What you send while signed in goes to OpenStreetMap with your username, the place and the time, under the Open Database License (ODbL). It is public, permanently, and can be reused by anyone. Since you need to be on site to add, verify or remove a point, your edit history may reveal where you have been. A report sent without an account goes out as an anonymous note, even if you sign in before it is sent. The details are in the Privacy Policy.
 
 The app lets you undo a submission for a limited time. Even when undone, the edit remains in OpenStreetMap's public history permanently.
 

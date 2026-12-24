@@ -51,7 +51,7 @@ Die App versucht, Orte der Erwachsenenunterhaltung nicht anzuzeigen, auch wenn s
 
 ## 6. Deine Beiträge sind öffentlich
 
-Was du sendest, geht mit deinem Benutzernamen, dem Ort und der Uhrzeit an OpenStreetMap, unter der Open Database License (ODbL). Es ist dauerhaft öffentlich und kann von allen weiterverwendet werden. Da du vor Ort sein musst, um einen Punkt hinzuzufügen, zu überprüfen oder zu entfernen, kann dein Bearbeitungsverlauf zeigen, wo du warst. Die Einzelheiten stehen in der Datenschutzerklärung.
+Was du angemeldet sendest, geht mit deinem Benutzernamen, dem Ort und der Uhrzeit an OpenStreetMap, unter der Open Database License (ODbL). Es ist dauerhaft öffentlich und kann von allen weiterverwendet werden. Da du vor Ort sein musst, um einen Punkt hinzuzufügen, zu überprüfen oder zu entfernen, kann dein Bearbeitungsverlauf zeigen, wo du warst. Eine ohne Konto gesendete Meldung geht als anonyme Notiz hinaus, auch wenn du dich vor dem Senden anmeldest. Die Einzelheiten stehen in der Datenschutzerklärung.
 
 Die App erlaubt es, eine Übertragung für begrenzte Zeit rückgängig zu machen. Auch dann bleibt die Bearbeitung dauerhaft im öffentlichen Verlauf von OpenStreetMap.
 

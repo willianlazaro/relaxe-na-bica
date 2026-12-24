@@ -51,7 +51,7 @@ L'application s'efforce de ne pas afficher les lieux de divertissement pour adul
 
 ## 6. Vos contributions sont publiques
 
-Ce que vous envoyez va sur OpenStreetMap avec votre nom d'utilisateur, le lieu et l'heure, sous la licence Open Database License (ODbL). Cela reste public, de façon permanente, et peut être réutilisé par tout le monde. Comme il faut être sur place pour ajouter, vérifier ou retirer un point, votre historique de modifications peut révéler où vous êtes passé. Les détails figurent dans la Politique de confidentialité.
+Ce que vous envoyez en étant connecté va sur OpenStreetMap avec votre nom d'utilisateur, le lieu et l'heure, sous la licence Open Database License (ODbL). Cela reste public, de façon permanente, et peut être réutilisé par tout le monde. Comme il faut être sur place pour ajouter, vérifier ou retirer un point, votre historique de modifications peut révéler où vous êtes passé. Un signalement envoyé sans compte part comme une note anonyme, même si vous vous connectez avant son envoi. Les détails figurent dans la Politique de confidentialité.
 
 L'application permet d'annuler un envoi pendant un temps limité. Même annulée, la modification reste dans l'historique public d'OpenStreetMap de façon permanente.
 
