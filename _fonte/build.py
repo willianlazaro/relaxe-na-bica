@@ -20,7 +20,10 @@ TSLUG={'en':{'privacidade':'privacy','termos':'terms','mapa':'map','mapas':'maps
 assert all(set(TSLUG[l])==set(SLUGS) and len(set(TSLUG[l].values()))==len(SLUGS) for l in TSLUG)
 def nome(l,s): return TSLUG.get(l,{}).get(s,s)
 ICO_ACES='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.25" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="6.6" r="1.6" fill="currentColor"/><path d="M6.6 9.6c3.6 1 7.2 1 10.8 0M12 10.4v4.2m0 0l-2.6 4.4m2.6-4.4l2.6 4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-NAV='<a href="/#como">Como funciona</a><a href="/#recursos">Recursos</a><a href="/#exemplo">Exemplo</a><a href="/#sobre">Sobre</a><a href="/#perguntas">Perguntas</a>'
+NAV='<a href="/mapa.html">Mapa</a><a href="/#como">Como funciona</a><a href="/#recursos">Recursos</a><a href="/#sobre">Sobre</a><a href="/#perguntas">Perguntas</a>'
+ICO_GLOBO='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2.8 12h18.4M12 2.8c3 3 3 15.4 0 18.4M12 2.8c-3 3-3 15.4 0 18.4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
+ICO_SETA='<svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true" focusable="false"><path d="M2 4.2l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+NOMES={'pt':'Português','en':'English','es':'Español','fr':'Français','de':'Deutsch'}
 HEAD='''<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -41,9 +44,9 @@ HEAD='''<!DOCTYPE html>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 {ck}<header class="topo"><div class="w"><a class="marca" href="/"><img src="/icone.svg" width="32" height="32" alt="Ícone do aplicativo Relaxe na Bica">Relaxe na Bica</a>
-<nav class="larga" aria-label="Principal">'''+NAV+'''{idi}</nav>
-<div class="acoes"><a class="aces" href="/acessibilidade.html" aria-label="Acessibilidade">'''+ICO_ACES+'''</a>
-<details class="menu"><summary aria-label="Abrir o menu"><span></span><span></span><span></span></summary><nav aria-label="Principal, no celular">'''+NAV+'''{idi}</nav></details></div></div></header>
+<nav class="larga" aria-label="Principal">'''+NAV+'''</nav>
+<div class="acoes">{idi}<a class="aces" href="/acessibilidade.html" aria-label="Acessibilidade">'''+ICO_ACES+'''</a>
+<details class="menu"><summary aria-label="Abrir o menu"><span></span><span></span><span></span></summary><nav aria-label="Principal, no celular">'''+NAV+'''</nav></details></div></div></header>
 '''
 CK='''<div id="ck" class="ck" role="region" aria-label="Aviso de cookies" tabindex="-1" hidden><div class="w"><p>Este site usa cookies do Google Analytics para contar os acessos, só se você aceitar. <a href="/privacidade.html">Política de Privacidade</a></p><div class="ck-b"><button type="button" id="ck-nao">Recusar</button><button type="button" id="ck-sim">Aceitar</button></div></div></div>
 '''
@@ -55,13 +58,14 @@ FOOT='''<footer><div class="w">
 <p>O Relaxe na Bica não tem vínculo com o OpenStreetMap, com o IBGE nem com órgãos públicos.</p>
 @@PREF@@</div></footer>
 <script src="/medicao.js" defer></script>
-<script>document.querySelectorAll("details.menu nav a").forEach(function(a){a.addEventListener("click",function(){a.closest("details").removeAttribute("open")})})</script>
+<script>document.addEventListener("DOMContentLoaded",function(){var ds=[].slice.call(document.querySelectorAll(".topo details"));document.querySelectorAll("details.menu nav a").forEach(function(a){a.addEventListener("click",function(){a.closest("details").removeAttribute("open")})});ds.forEach(function(d){d.addEventListener("toggle",function(){if(d.open)ds.forEach(function(o){if(o!==d)o.removeAttribute("open")})})});document.addEventListener("click",function(e){ds.forEach(function(d){if(d.open&&!d.contains(e.target))d.removeAttribute("open")})});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;ds.forEach(function(d){if(d.open){d.removeAttribute("open");if(d.contains(document.activeElement))d.querySelector("summary").focus()}})})})</script>
 </body>
 </html>'''
 FOOT=FOOT.replace('@@PREF@@',PREF)
 def url(l,u): return ('' if l=='pt' else l+'/')+u
 def alts(u): return ''.join(f'<link rel="alternate" hreflang="{"pt-BR" if l=="pt" else l}" href="https://relaxenabica.com.br/{url(l,u)}">' for l in LANGS)+f'<link rel="alternate" hreflang="x-default" href="https://relaxenabica.com.br/{u}">'
-def idi(u,cur='pt',rot='Idioma'): return f'<span class="idiomas notranslate" translate="no" role="group" aria-label="{rot}">'+''.join(f'<a href="/{url(l,u)}" lang="{l}" hreflang="{l}"'+(' aria-current="true"' if l==cur else '')+f'>{l.upper()}</a>' for l in LANGS)+'</span>'
+def idi(u,cur='pt',rot='Idioma'):  # seletor de idioma: menu suspenso ao lado do botão de acessibilidade
+    return f'<details class="lg notranslate" translate="no"><summary>{ICO_GLOBO}<span class="lgr">{rot}: </span><span class="lgn" lang="{cur}">{NOMES[cur]}</span><span class="lgc" aria-hidden="true">{cur.upper()}</span>{ICO_SETA}</summary><div class="idiomas" role="group" aria-label="{rot}">'+''.join(f'<a href="/{url(l,u)}" lang="{l}" hreflang="{l}"'+(' aria-current="true"' if l==cur else '')+f'>{NOMES[l]}</a>' for l in LANGS)+'</div></details>'
 def page(t,d,u,body,multi=True): return HEAD.format(t=t,d=d,u=u,alt=alts(u) if multi else '',idi='@@IDI@@' if multi else '',ck=CK)+body+FOOT  # a página de erro também traz o aviso e as preferências de cookies
 def tabelas(h):  # tabela larga rola para o lado, também pelo teclado
     n=[0]
@@ -163,11 +167,16 @@ M404={'pt':('Este ponto não está no mapa.','A página que você procura não e
 for l in LANGS[1:]:
     T=json.load(open(f'i18n/{l}.json',encoding='utf-8')); M404[l]=tuple(nb(T[x],l) for x in M404['pt'])
 blocos=''.join(f'<div data-l="{l}" lang="{LOC[l][0]}"{" class=on" if l=="pt" else ""}><h1>{a}</h1><p class="lema">{b}</p><p><a class="botao" href="/{"" if l=="pt" else l+"/"}">{c}</a></p></div>' for l,(a,b,c) in M404.items())
-_nav=['Como funciona','Recursos','Exemplo','Sobre','Perguntas','Pular para o conteúdo','Página não encontrada · Relaxe na Bica','Recusar','Aceitar','Preferências de cookies','Aviso de cookies','Política de Privacidade','Este site usa cookies do Google Analytics para contar os acessos, só se você aceitar.']
+_nav=['Mapa','Como funciona','Recursos','Exemplo','Sobre','Perguntas','Pular para o conteúdo','Página não encontrada · Relaxe na Bica','Recusar','Aceitar','Preferências de cookies','Aviso de cookies','Política de Privacidade','Este site usa cookies do Google Analytics para contar os acessos, só se você aceitar.']
 _d404={l:{k:nb(json.load(open(f'i18n/{l}.json',encoding='utf-8')).get(k,k),l) for k in _nav} for l in LANGS[1:]}
 _d404['en']['Página não encontrada · Relaxe na Bica']='Page not found · Relaxe na Bica'; _d404['es']['Página não encontrada · Relaxe na Bica']='Página no encontrada · Relaxe na Bica'; _d404['fr']['Página não encontrada · Relaxe na Bica']='Page introuvable · Relaxe na Bica'; _d404['de']['Página não encontrada · Relaxe na Bica']='Seite nicht gefunden · Relaxe na Bica'
 _js404='(function(){function f(){var m=location.pathname.match(/^\\/(en|es|fr|de)\\//);if(!m)return;var l=m[1],D='+json.dumps(_d404,ensure_ascii=False)+'[l],N='+json.dumps(TSLUG)+'[l];document.documentElement.lang=l;document.title=D["Página não encontrada · Relaxe na Bica"];document.querySelectorAll("[data-l]").forEach(function(d){d.classList.toggle("on",d.getAttribute("data-l")===l)});var k=document.getElementById("ck");if(k){k.setAttribute("aria-label",D["Aviso de cookies"]);var kp=k.querySelector("p");if(kp&&kp.firstChild&&kp.firstChild.nodeType===3)kp.firstChild.nodeValue=D["Este site usa cookies do Google Analytics para contar os acessos, só se você aceitar."]+" "}document.querySelectorAll(".topo a, .pular, footer nav a, #ck a, #ck button, #ck-pref").forEach(function(a){var t=a.textContent.trim();if(D[t])a.textContent=D[t];var h=a.getAttribute("href");if(h&&h.charAt(0)==="/"&&!/^\\/(en|es|fr|de)\\//.test(h)&&!/\\.(css|svg|pdf)$/.test(h))a.setAttribute("href","/"+l+h.replace(/^\\/([a-z]+)(?=$|[#?])/,function(x,k){return "/"+(N[k]||k)}))})}f();document.addEventListener("DOMContentLoaded",f)})()'
 open('404.html','w',encoding='utf-8').write(versao(page('Página não encontrada · Relaxe na Bica','Página não encontrada.','404.html',multi=False,body='<main id="conteudo" class="erro"><div class="w"><p class="cod" aria-hidden="true">404</p>'+blocos+'</div></main>\n<script>'+_js404+'</script>')))
+# /ponto: endereço dos links de ponto compartilhados pelo aplicativo. No navegador, leva ao mapa do site no mesmo ponto;
+# em celular Android com o aplicativo instalado, o sistema abre o aplicativo (ver .well-known/assetlinks.json).
+open('ponto.html','w',encoding='utf-8').write('<!doctype html>\n<html lang="pt-BR"><head><meta charset="utf-8"><title>Ponto no mapa · Relaxe na Bica</title><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/icone.svg" type="image/svg+xml"><script>location.replace("/mapa"+(/^#p=[nwr]\\d+$/.test(location.hash)?location.hash:""))</script></head><body><main><h1>Relaxe na Bica</h1><p><a href="/mapa">Abrir o mapa</a></p></main></body></html>\n')
+os.makedirs('.well-known',exist_ok=True)
+open('.well-known/assetlinks.json','w').write(json.dumps([{"relation":["delegate_permission/common.handle_all_urls"],"target":{"namespace":"android_app","package_name":"com.willbarril.relaxenabica","sha256_cert_fingerprints":["8E:B7:A9:12:60:9B:ED:E8:18:A1:E8:E5:F1:D1:B7:8D:40:9A:E8:C4:28:7F:B6:4D:6A:D0:C3:98:64:E4:6F:22"]}}],indent=1)+'\n')  # impressão digital da assinatura de teste; trocar pela de lançamento quando ela existir
 urls=['']+[s+'.html' for s in SLUGS]
 open('sitemap.xml','w',encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>https://relaxenabica.com.br/{url(l,nome(l,u[:-5])) if u else url(l,u)}</loc></url>' for l in LANGS for u in urls)+'</urlset>\n')
 if FALHOU:
