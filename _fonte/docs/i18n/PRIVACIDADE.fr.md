@@ -24,7 +24,7 @@ Cette politique indique quelles données l'application utilise, dans quel but, a
 - **Willian Lázaro Alves Muniz de Santana**, personne physique, Salvador, Bahia, Brésil.
 - Contact, y compris pour les questions relatives à la vie privée : **contato@relaxenabica.com.br**
 
-Le projet est développé dans le cadre d'une recherche universitaire sur les droits humains à l'eau et à l'assainissement. L'objectif de l'application est de faciliter la consultation des toilettes, fontaines à eau et autres équipements publics et de soutenir la cartographie collaborative de ces équipements.
+Le projet est une initiative indépendante, bénévole et à but non lucratif. L'objectif de l'application est de faciliter la consultation des toilettes, fontaines à eau et autres équipements publics et de soutenir la cartographie collaborative de ces équipements.
 
 **Ce qui nous parvient :**
 

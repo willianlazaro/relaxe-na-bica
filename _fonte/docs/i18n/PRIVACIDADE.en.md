@@ -24,7 +24,7 @@ This policy explains which data the app uses, what for, with whom it is shared a
 - **Willian Lázaro Alves Muniz de Santana**, an individual, Salvador, Bahia, Brazil.
 - Contact, including for privacy matters: **contato@relaxenabica.com.br**
 
-The project is developed in the context of academic research on the human rights to water and sanitation. The purpose of the app is to make it easier to see toilets, drinking fountains and other public facilities and to support the collaborative mapping of these facilities.
+The project is an independent, volunteer and non-profit initiative. The purpose of the app is to make it easier to see toilets, drinking fountains and other public facilities and to support the collaborative mapping of these facilities.
 
 **What reaches us:**
 

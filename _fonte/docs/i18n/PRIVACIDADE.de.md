@@ -24,7 +24,7 @@ Diese Erklärung beschreibt, welche Daten die App verwendet, wofür, mit wem sie
 - **Willian Lázaro Alves Muniz de Santana**, natürliche Person, Salvador, Bahia, Brasilien.
 - Kontakt, auch für Datenschutzfragen: **contato@relaxenabica.com.br**
 
-Das Projekt wird im Rahmen akademischer Forschung zu den Menschenrechten auf Wasser und Sanitärversorgung entwickelt. Zweck der App ist es, das Auffinden von Toiletten, Trinkbrunnen und anderen öffentlichen Einrichtungen zu erleichtern und das gemeinschaftliche Kartieren dieser Einrichtungen zu unterstützen.
+Das Projekt ist eine unabhängige, ehrenamtliche und gemeinnützige Initiative. Zweck der App ist es, das Auffinden von Toiletten, Trinkbrunnen und anderen öffentlichen Einrichtungen zu erleichtern und das gemeinschaftliche Kartieren dieser Einrichtungen zu unterstützen.
 
 **Was bei uns ankommt:**
 
