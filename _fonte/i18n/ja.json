@@ -246,7 +246,7 @@
  "Este município não tem bairros no IBGE, Censo 2022. O mapa mostra os pontos com o contorno do município, sem a tabela por bairro.": "この自治体は、IBGE の2022年国勢調査に地区がありません。地図は自治体の輪郭とともに地点を表示し、地区別の表はありません。",
  "Este município não tem bairros no IBGE, Censo 2022. O mapa mostra os pontos, sem a tabela por bairro.": "この自治体は、IBGE の2022年国勢調査に地区がありません。地図は地点を表示し、地区別の表はありません。",
  "Buscando os pontos no OpenStreetMap… A consulta depende de servidores externos e pode demorar um pouco. Se eles estiverem ocupados, será preciso tentar de novo em alguns minutos.": "OpenStreetMap で地点を検索しています… 検索は外部のサーバーに依存するため、少し時間がかかることがあります。混み合っている場合は、数分後にもう一度お試しください。",
- "As referências seguem a ABNT e estão em ordem alfabética. A dos dados, que são do OpenStreetMap, e a do aplicativo são necessárias. Quem usa o protocolo DHAS cita também o trabalho que deu origem a ele. As datas de acesso são as de hoje. Na referência dos dados, troque [local do estudo] pelo lugar que você analisou.": "参考文献はブラジルの規格 ABNT に従い、アルファベット順に並んでいます。OpenStreetMap のデータの文献と、アプリの文献は必須です。DHAS プロトコルを使う場合は、そのもとになった論文も引用してください。アクセス日は今日の日付です。データの文献では、[local do estudo] を分析した場所に置き換えてください。",
+ "As referências seguem a ABNT e estão em ordem alfabética. A dos dados, que são do OpenStreetMap, e a do aplicativo são necessárias. Quem usa o protocolo DHAS cita também o trabalho que deu origem a ele. As datas de acesso são as de hoje. Na referência dos dados, troque [local do estudo] pelo lugar que você analisou.": "参考文献はAPA スタイル（第7版）に従い、アルファベット順に並んでいます。OpenStreetMap のデータの文献と、アプリの文献は必須です。DHAS プロトコルを使う場合は、そのもとになった論文も引用してください。アクセス日は今日の日付です。データの文献では、[調査の対象地] を分析した場所に置き換えてください。",
  "Saiba como ler o mapa": "地図の見方を見る",
  "No mapa, a área em azul tem pelo menos um equipamento mapeado e a área em laranja não tem nenhum. A área é o bairro ou, quando o município não tem bairros no IBGE, o município inteiro.": "地図では、青い区域には登録済みの設備が1つ以上あり、オレンジの区域には1つもありません。区域は地区、または自治体が IBGE に地区を持たない場合は自治体全体です。",
  "Você sabia que o acesso à água e ao saneamento é um direito humano, reconhecido pela ONU desde 2010? Saber onde há banheiros e bebedouros públicos funcionando é um passo em direção à garantia desse direito. Colocar esses pontos no mapa, como informação pública e de qualidade, ajuda a cobrar esses equipamentos nos espaços onde faltam.": "水と衛生へのアクセスは、2010年から国連が認める人権であることをご存じですか。使える公衆トイレや水飲み場がどこにあるかを知ることは、この権利の保障に向けた一歩です。これらの地点を、質の高い公共の情報として地図に載せることは、設備が足りない場所で整備を求める助けになります。",
@@ -799,5 +799,6 @@
  "Mapa da orla de Salvador entre Ondina e o Rio Vermelho, com os pontos mapeados": "オンジーナからヒオ・ヴェルメーリョまでのサルヴァドールの海岸沿いの地図と、登録された地点",
  "Como encontrar o banheiro público mais próximo pelo celular, com o botão Perto de mim ou a busca por cidade, sem instalar nada e sem criar conta.": "何もインストールせず、アカウントも作らずに、「現在地の近く」のボタンか都市の検索を使って、スマートフォンからいちばん近い公衆トイレを見つける方法。",
  "Os banheiros e chuveiros já mapeados junto às praias de Salvador, Bahia, praia por praia, com base nos dados do OpenStreetMap de 24 de dezembro de 2026.": "2026年12月24日のOpenStreetMapのデータをもとに、バイーア州サルヴァドールの海岸のそばですでに登録されているトイレとシャワーを、海岸ごとに紹介します。",
- "Como citar esta página (ABNT)": "このページの引用方法（APA）"
+ "Como citar esta página (ABNT)": "このページの引用方法（APA）",
+ "Como citar (ABNT)": "引用の方法（APA）"
 }

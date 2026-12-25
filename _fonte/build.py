@@ -186,7 +186,7 @@ def cidade_pg(c):
     a=m.index('<section id="como-ler">'); b=m.index('</section>',a)
     m=m[:a]+'<section id="como-ler"><a id="volta" hidden></a>\n<h2>Como ler</h2>\n<ul>\n<li>Entram os equipamentos de uso público que estão em funcionamento. O que está marcado como privado ou sem acesso não aparece nem é contabilizado. O que está fora de uso aparece em cinza no mapa e não entra na contagem.</li>\n<li>O que está fora do horário de funcionamento também aparece em cinza, com o aviso Fechado agora, e continua na contagem.</li>\n<li>Bebedouro é tratado como fonte de água potável, mas a água em si não foi analisada. Torneiras e fontes naturais ficam fora da presunção de potabilidade.</li>\n<li>Os números mudam conforme o mapa é atualizado. A data no alto da página mostra a última atualização dos dados.</li>\n<li>Fonte dos dados: © colaboradores do OpenStreetMap, licença ODbL. Limites de bairros: IBGE, Censo 2022.</li>\n</ul>\n'+m[b:]
     b=m.index('</section>',m.index('<section id="como-ler">'))+len('</section>')
-    m=m[:b]+'\n<h2>Outras cidades</h2>\n'+lista_cid(c['slug'])+m[b:]
+    m=m[:b]+'\n<h2>Como citar esta página (ABNT)</h2>\n<p class="ref" translate="no">@@CITC@@</p>\n<h2>Outras cidades</h2>\n'+lista_cid(c['slug'])+m[b:]
     return m
 for c in CIDADES: guarda(f'mapa/cidades/{c["slug"]}.html',(page(f'Banheiros e bebedouros públicos {c_em(c)} · Relaxe na Bica',f'Onde ficam os banheiros, bebedouros e outros equipamentos públicos de água e saneamento {c_de(c)}, no mapa e por bairro.',f'mapa/cidades/{c["slug"]}.html','<main id="conteudo" class="doc mapa-pg"><div class="w">'+cidade_pg(c)+'</div></main>'),None,None))
 # biblioteca de mapas para imprimir: PDFs gerados pelo aplicativo, um por bairro (mapas/lista.json)
@@ -274,6 +274,28 @@ def data_apa(iso,l):
     if l=='ja': return f'{y}年{m}月{d}日'
     n=MES[l].split()[m-1]
     return f'{y}, '+{'en':f'{n} {d}','es':f'{d} de {n}','de':f'{d}. {n}'}.get(l,f'{d} {n}')
+APA=json.load(open('apa.json',encoding='utf-8'))
+def data_hoje(iso,l):  # data de acesso por extenso, no idioma da página
+    y,m,d=map(int,iso.split('-'))
+    if l=='ja': return f'{y}年{m}月{d}日'
+    n=MES[l].split()[m-1]
+    return {'en':f'{n} {d}, {y}','es':f'{d} de {n} de {y}','de':f'{d}. {n} {y}'}.get(l,f'{d} {n} {y}')
+def lnk(u): return f'<a href="{u}" target="_blank" rel="noopener">{u}</a>'
+def apa_pesquisa(h,l):  # página Pesquisa: nos outros idiomas, as três citações saem em APA
+    q=APA[l]; e=lambda x:_html.escape(x,quote=False); G='https://drive.google.com/file/d/1Gwn81-8K4nWpYJaAbJA_zg-XZs-PHlFA'
+    ac=e(q['ac']).replace('{d}',f'<span class="hoje">{data_hoje("2026-12-25",l)}</span>').replace('{u}',lnk('https://www.openstreetmap.org'))
+    R=[f'Carvalho, D. da S. (2026). <em>Banheiros públicos em Salvador: acessibilidade e direitos à água e ao saneamento</em> [{e(q["tt"])}] [{e(q["tp"])}, Universidade Federal da Bahia]. Google Drive. {lnk(G)}',
+       f'{e(q["osm"])}. (<span class="ano">2026</span>). <em>{e(q["dt"].replace("{c}",q["lo"]))}</em> [{e(q["ds"])}]. OpenStreetMap Foundation. {ac}',
+       f'Santana, W. L. A. M. de. (2026). <em>{e(q["at"])}</em> ({e(q["v"])} 1.0) [{e(q["mb"])}]. GitHub. {lnk("https://github.com/willianlazaro/relaxe-na-bica")}']
+    it=iter(R); h,n=re.subn(r'(<p class="ref"[^>]*>).*?(</p>)',lambda m:m.group(1)+next(it)+m.group(2),h,flags=re.S); assert n==3
+    return h
+def cita_cidade(h,l,slug,titulo,ender):
+    iso=CNUM[slug]['data']; y,m,d=iso.split('-'); a=f'<a href="{ender}">{ender}</a>'; t=_html.escape(titulo,quote=False)
+    if l=='pt':
+        ab=f'{int(d)} '+'jan. fev. mar. abr. maio jun. jul. ago. set. out. nov. dez.'.split()[int(m)-1]+f' {y}'
+        r=f'SANTANA, Willian Lázaro Alves Muniz de. {t}. <strong>Relaxe na Bica</strong>, Salvador, <span data-cit="ano">{y}</span>. Dados de <span data-cit="dados">{ab}</span>. Disponível em: {a}. Acesso em: <span data-cit="hoje">{ab}</span>.'
+    else: r=f'Santana, W. L. A. M. de. (<span data-cit="dados">{data_apa(iso,l)}</span>). <em>{t}</em>. Relaxe na Bica. '+_html.escape(APA[l]['ac'],quote=False).replace('{d}',f'<span data-cit="hoje">{data_hoje(iso,l)}</span>').replace('{u}',a)
+    return h.replace('@@CITC@@',r)
 faltas={}; FALHOU=False
 for l in LANGS:
     T=json.load(open(f'i18n/{l}.json',encoding='utf-8')) if l!='pt' else None
@@ -287,6 +309,9 @@ for l in LANGS:
                 miolo=miolo.replace('aria-label="Tabela ',f'aria-label="{T["Tabela"]} ') if 'Tabela' in T else miolo
                 if l=='fr': miolo=nb(miolo,l)
         h=h.replace('@@IDI@@',idi(u,l,T['Idioma'] if T else 'Idioma')).replace('@@MIOLO@@',miolo or '')
+        if u=='pesquisa.html' and l!='pt': h=apa_pesquisa(h,l)
+        if '@@CITC@@' in h:
+            _k=re.search(r'<h1>([^<]*)',PT[u][0]).group(1); _k=_html.unescape(_k); h=cita_cidade(h,l,u[13:-5],_k if l=='pt' else T[_k],'https://relaxenabica.com.br/'+('' if l=='pt' else l+'/')+CSLUG[l]+'/'+u[13:-5])
         if '@@CITA@@' in h:
             _a=_ART[u[5:-5]]; _t=(T or {}).get(_a['titulo'],_a['titulo']); _c='https://relaxenabica.com.br/'+url(l,nome(l,u[:-5]))
             if l=='pt': _r=f'SANTANA, Willian Lázaro Alves Muniz de. {_html.escape(_t)}. <strong>Relaxe na Bica</strong>, Salvador, {_a["dabnt"]}. Disponível em: <a href="{_c}">{_c}</a>. Acesso em: <span class="hoje">{_a["dabnt"]}</span>.'

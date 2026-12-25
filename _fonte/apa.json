@@ -1,0 +1,74 @@
+{
+ "en": {
+  "tt": "Public toilets in Salvador: Accessibility and rights to water and sanitation",
+  "tp": "Undergraduate thesis",
+  "dt": "Geographic data: {c}",
+  "ds": "Data set, ODbL license",
+  "lo": "[study location]",
+  "at": "Relaxe na Bica: Collaborative mapping of toilets, drinking fountains and other public water and sanitation facilities",
+  "v": "Version",
+  "mb": "Mobile app",
+  "osm": "OpenStreetMap contributors",
+  "ac": "Retrieved {d}, from {u}"
+ },
+ "es": {
+  "tt": "Baños públicos en Salvador: accesibilidad y derechos al agua y al saneamiento",
+  "tp": "Trabajo de fin de grado",
+  "dt": "Datos geográficos: {c}",
+  "ds": "Conjunto de datos, licencia ODbL",
+  "lo": "[lugar del estudio]",
+  "at": "Relaxe na Bica: mapeo colaborativo de baños, bebederos y otras instalaciones públicas de agua y saneamiento",
+  "v": "Versión",
+  "mb": "Aplicación móvil",
+  "osm": "Colaboradores de OpenStreetMap",
+  "ac": "Recuperado el {d}, de {u}"
+ },
+ "fr": {
+  "tt": "Toilettes publiques à Salvador : accessibilité et droits à l'eau et à l'assainissement",
+  "tp": "Mémoire de fin d'études",
+  "dt": "Données géographiques : {c}",
+  "ds": "Jeu de données, licence ODbL",
+  "lo": "[lieu de l'étude]",
+  "at": "Relaxe na Bica : cartographie collaborative des toilettes, des fontaines d'eau potable et des autres équipements publics d'eau et d'assainissement",
+  "v": "Version",
+  "mb": "Application mobile",
+  "osm": "Contributeurs d'OpenStreetMap",
+  "ac": "Consulté le {d}, à l'adresse {u}"
+ },
+ "de": {
+  "tt": "Öffentliche Toiletten in Salvador: Barrierefreiheit und Rechte auf Wasser und Sanitärversorgung",
+  "tp": "Abschlussarbeit",
+  "dt": "Geodaten: {c}",
+  "ds": "Datensatz, ODbL-Lizenz",
+  "lo": "[Untersuchungsort]",
+  "at": "Relaxe na Bica: gemeinschaftliche Kartierung von Toiletten, Trinkwasserbrunnen und anderen öffentlichen Wasser- und Sanitäreinrichtungen",
+  "v": "Version",
+  "mb": "Mobile App",
+  "osm": "OpenStreetMap-Mitwirkende",
+  "ac": "Abgerufen am {d}, von {u}"
+ },
+ "it": {
+  "tt": "Bagni pubblici a Salvador: accessibilità e diritti all'acqua e ai servizi igienici",
+  "tp": "Tesi di laurea",
+  "dt": "Dati geografici: {c}",
+  "ds": "Set di dati, licenza ODbL",
+  "lo": "[luogo dello studio]",
+  "at": "Relaxe na Bica: mappatura collaborativa di bagni, fontanelle e altre attrezzature pubbliche per l'acqua e l'igiene",
+  "v": "Versione",
+  "mb": "App per dispositivi mobili",
+  "osm": "Collaboratori di OpenStreetMap",
+  "ac": "Consultato il {d}, da {u}"
+ },
+ "ja": {
+  "tt": "サルヴァドールの公衆トイレ：バリアフリーと、水と衛生への権利",
+  "tp": "卒業論文",
+  "dt": "地理データ：{c}",
+  "ds": "データセット、ODbL ライセンス",
+  "lo": "[調査の対象地]",
+  "at": "Relaxe na Bica：公衆トイレ、水飲み場、そのほかの水と衛生の公共設備の共同マッピング",
+  "v": "バージョン",
+  "mb": "モバイルアプリ",
+  "osm": "OpenStreetMap 協力者",
+  "ac": "{d}取得、{u}"
+ }
+}

@@ -248,7 +248,16 @@
   map.on('moveend', rotulos);
 
   /* Página de cidade (/mapa/cidades/...): o resumo do alto usa os mesmos pontos do mapa. Sem dados, não mostra número nenhum. */
+  /* "Como citar" da página de cidade: a data dos dados e a de hoje, em ABNT no português e por extenso (APA) nos outros idiomas */
+  function citaDatas(dia) {
+    var p = String(dia).split('/').map(Number), D = LANG === 'ja' ? new Date(p[0], p[1] - 1, p[2]) : new Date(p[2], p[1] - 1, p[0]), H = new Date(), L = LANG === 'en' ? 'en-US' : LANG, PT = LANG.slice(0, 2) === 'pt'; 
+    var ab = function (d) { return d.getDate() + ' ' + ['jan.', 'fev.', 'mar.', 'abr.', 'maio', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.'][d.getMonth()] + ' ' + d.getFullYear(); }, ext = function (d) { return d.toLocaleDateString(L, { day: 'numeric', month: 'long', year: 'numeric' }); };
+    var tem = !isNaN(D), v = { hoje: PT ? ab(H) : ext(H) }; if (tem) { v.ano = String(D.getFullYear()); v.dados = PT ? ab(D) : LANG === 'ja' ? ext(D) : D.getFullYear() + ', ' + D.toLocaleDateString(L, { day: 'numeric', month: 'long' }); }
+    [].forEach.call(document.querySelectorAll('[data-cit]'), function (e) { var t = v[e.getAttribute('data-cit')]; if (t) e.textContent = t; });
+  }
+  citaDatas(''); /* a data de acesso vale mesmo antes de os dados chegarem */
   function cidadePg(dia) {
+    citaDatas(dia);
     var ul = $('cid-cartoes'); if (!ul) return; var c = {}, n = 0;
     pts.forEach(function (p) { if (fora(p.tags)) return; c[p.t] = (c[p.t] || 0) + 1; n++; });
     [].forEach.call(ul.children, function (li) { var q = c[li.getAttribute('data-t')] || 0; li.hidden = !q; li.querySelector('b').textContent = num(q); });
