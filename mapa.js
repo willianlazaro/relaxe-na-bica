@@ -279,7 +279,7 @@
     try {
       var r = await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&polygon_geojson=1&polygon_threshold=0.0001&limit=5&featuretype=city&accept-language=' + encodeURIComponent(LANG) + '&q=' + encodeURIComponent(q)); var list = (await r.json()).map(nomToCity).filter(Boolean); if (minha !== busca) return; /* a pessoa já pediu outra cidade */
       var seen = {}; list = list.filter(function (c) { if (seen[c.name]) return false; seen[c.name] = 1; return true; });
-      if (alvo) { var certo = list.filter(function (c) { return c.id === alvo; })[0]; if (certo) { pend = cb; return abrir(certo); } }
+      if (alvo) { var certo = list.filter(function (c) { return c.id === alvo; })[0] || list.filter(function (c) { return c.br && c.uf === alvo.split('-')[0]; })[0]; /* em japonês o nome vem em outra escrita: vale o estado */ if (certo) { certo.id = alvo; pend = cb; return abrir(certo); } }
       if (!list.length) { estado.textContent = T.nada; fim(cb, 'sem_correspondencia'); return; }
       if (list.length === 1) { pend = cb; return abrir(list[0]); }
       estado.textContent = ''; list.forEach(function (c) { var li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.textContent = c.name; b.setAttribute('translate', 'no'); b.onclick = function () { ul.hidden = true; if (cb === op) pend = cb; else orig = 'busca'; abrir(c); }; li.appendChild(b); ul.appendChild(li); }); ul.hidden = false; ul.querySelector('button').focus();
