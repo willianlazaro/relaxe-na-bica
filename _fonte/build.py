@@ -91,7 +91,15 @@ FOOT=FOOT.replace('@@PREF@@',PREF)
 def url(l,u): return ('' if l=='pt' else l+'/')+u
 # Páginas de cidade: /mapa/cidades/salvador-ba e, em cada idioma, o caminho traduzido (/en/map/cities/salvador-ba).
 CSLUG={'pt':'mapa/cidades','en':'map/cities','es':'mapa/ciudades','fr':'carte/villes','de':'karte/staedte','it':'mappa/citta','ja':'map/cities'}
-CIDADES=[dict(slug='salvador-ba',nome='Salvador',uf='Bahia',rot='Salvador, BA',bairros=170)]
+CIDADES=[dict(slug='salvador-ba',nome='Salvador',art='',uf='Bahia',rot='Salvador, BA',bairros=170,pdf=True,obs='A divisão oficial da prefeitura tem alguns bairros a mais.'),
+ dict(slug='rio-de-janeiro-rj',nome='Rio de Janeiro',art='o',uf='',rot='Rio de Janeiro, RJ',bairros=162,pdf=False,obs='A divisão oficial da prefeitura tem alguns bairros a mais, criados depois do Censo.'),
+ dict(slug='recife-pe',nome='Recife',art='o',uf='Pernambuco',rot='Recife, PE',bairros=94,pdf=False,obs='É o mesmo número de bairros da divisão oficial da prefeitura.'),
+ dict(slug='fortaleza-ce',nome='Fortaleza',art='',uf='Ceará',rot='Fortaleza, CE',bairros=121,pdf=False,obs='É o mesmo número de bairros da divisão oficial da prefeitura.')]
+# português pede artigo em algumas cidades (no Rio de Janeiro, do Recife); o estado some quando tem o mesmo nome da cidade
+def c_em(c): return ('no ' if c['art'] else 'em ')+c['nome']
+def c_de(c): return ('do ' if c['art'] else 'de ')+c['nome']+(', '+c['uf'] if c['uf'] else '')
+def c_suj(c): return ('O ' if c['art'] else '')+c['nome']+(', '+c['uf']+',' if c['uf'] else '')
+def c_obj(c): return ('o ' if c['art'] else '')+c['nome']
 # hreflang: "pt" vale para quem lê português em qualquer país; quem não tem idioma na lista (x-default) recebe a versão em inglês
 def alts(u): return ''.join(f'<link rel="alternate" hreflang="{l}" href="https://relaxenabica.com.br/{url(l,u)}">' for l in LANGS)+f'<link rel="alternate" hreflang="x-default" href="https://relaxenabica.com.br/{url("en",u)}">'
 def idi(u,cur='pt',rot='Idioma'):  # seletor de idioma: menu suspenso ao lado do botão de acessibilidade
@@ -131,13 +139,13 @@ guarda('mapa.html',(page('Mapa de banheiros públicos e bebedouros · Relaxe na 
 # Os números são preenchidos pelo mesmo script e pelos mesmos dados do mapa; sem os dados, a página não mostra número nenhum.
 def cidade_pg(c):
     m=open('paginas/mapa.html',encoding='utf-8').read()
-    topo=(f'<p class="migalha"><a href="/mapa.html">Mapa</a> › <span translate="no">{c["rot"]}</span></p>\n<h1>Banheiros e bebedouros públicos em {c["nome"]}</h1>\n'
-     f'<p class="intro" id="cid-intro">Banheiros, bebedouros, chuveiros, torneiras e outros equipamentos públicos de água e saneamento de {c["nome"]}, {c["uf"]}, mapeados no OpenStreetMap.</p>\n'
-     f'<template id="cid-tx"><span data-k="intro">{c["nome"]}, {c["uf"]}, tem {{n}} pontos públicos mapeados no OpenStreetMap. Eles se dividem em banheiros, bebedouros, chuveiros, torneiras e outros equipamentos públicos de água e saneamento. Dados de {{d}}.</span></template>\n'
-     f'<div class="acoes2"><a class="botao" href="/mapa.html?cidade={c["slug"]}">Abrir {c["nome"]} no mapa</a><a class="botao sec" href="/mapas.html">Mapas dos bairros para imprimir</a></div>\n'
+    topo=(f'<p class="migalha"><a href="/mapa.html">Mapa</a> › <span translate="no">{c["rot"]}</span></p>\n<h1>Banheiros e bebedouros públicos {c_em(c)}</h1>\n'
+     f'<p class="intro" id="cid-intro">Banheiros, bebedouros, chuveiros, torneiras e outros equipamentos públicos de água e saneamento {c_de(c)}, mapeados no OpenStreetMap.</p>\n'
+     f'<template id="cid-tx"><span data-k="intro">{c_suj(c)} tem {{n}} pontos públicos mapeados no OpenStreetMap. Eles se dividem em banheiros, bebedouros, chuveiros, torneiras e outros equipamentos públicos de água e saneamento. Dados de {{d}}.</span></template>\n'
+     f'<div class="acoes2"><a class="botao" href="/mapa.html?cidade={c["slug"]}">Abrir {c_obj(c)} no mapa</a>{'<a class="botao sec" href="/mapas.html">Mapas dos bairros para imprimir</a>' if c["pdf"] else '<a class="botao sec" href="/participe.html">Seja um mapeador</a>'}</div>\n'
      '<ul class="cartoes" id="cid-cartoes" hidden><li data-t="wc"><b></b><span>Banheiros</span></li><li data-t="dw"><b></b><span>Bebedouros</span></li><li data-t="sh"><b></b><span>Chuveiros</span></li><li data-t="tp"><b></b><span>Torneiras</span></li><li data-t="an"><b></b><span>Bebedouros para animais</span></li><li data-t="ft"><b></b><span>Fontes naturais</span></li></ul>\n'
      '<p class="aviso">Um ponto ausente não prova que o equipamento não existe: pode ser que ninguém o tenha mapeado ainda. As informações são preenchidas por mapeadores e podem estar desatualizadas, então confira sempre no local. Cada ponto adicionado ou conferido melhora o mapa para quem passa depois. <a href="/participe.html">Veja como participar</a>.</p>\n'
-     f'<h2>{c["nome"]} no mapa</h2>\n<p>A área em azul tem pelo menos um equipamento mapeado e a área em laranja não tem nenhum. Ao aproximar, o mapa mostra os pontos. A contagem usa os {c["bairros"]} bairros da base do IBGE (Censo 2022), que é de uso livre com citação da fonte. A divisão oficial da prefeitura tem alguns bairros a mais.</p>\n')
+     f'<h2>{c["nome"]} no mapa</h2>\n<p>A área em azul tem pelo menos um equipamento mapeado e a área em laranja não tem nenhum. Ao aproximar, o mapa mostra os pontos. A contagem usa os {c["bairros"]} bairros da base do IBGE (Censo 2022), que é de uso livre com citação da fonte. {c["obs"]}</p>\n')
     i=m.index('<h1>'); j=m.index('</p>',m.index('<p class="intro">'))+4
     m=m[:i]+topo+m[j:]
     m=m.replace('<form id="busca"','<form id="busca" hidden',1).replace('<p class="dica">','<p class="dica" hidden>',1)
@@ -146,7 +154,7 @@ def cidade_pg(c):
     a=m.index('<section id="como-ler">'); b=m.index('</section>',a)
     m=m[:a]+'<section id="como-ler"><a id="volta" hidden></a>\n<h2>Como ler</h2>\n<ul>\n<li>Entram os equipamentos de uso público que estão em funcionamento. O que está marcado como privado, sem acesso ou fora de uso não aparece nem é contabilizado.</li>\n<li>Bebedouro é tratado como fonte de água potável, mas a água em si não foi analisada. Torneiras e fontes naturais ficam fora da presunção de potabilidade.</li>\n<li>Os números mudam conforme o mapa é atualizado. A data no alto da página mostra a última atualização dos dados.</li>\n<li>Fonte dos dados: © colaboradores do OpenStreetMap, licença ODbL. Limites de bairros: IBGE, Censo 2022.</li>\n</ul>\n'+m[b:]
     return m
-for c in CIDADES: guarda(f'mapa/cidades/{c["slug"]}.html',(page(f'Banheiros e bebedouros públicos em {c["nome"]} · Relaxe na Bica',f'Onde ficam os banheiros, bebedouros e outros equipamentos públicos de água e saneamento de {c["nome"]}, {c["uf"]}, no mapa e por bairro.',f'mapa/cidades/{c["slug"]}.html','<main id="conteudo" class="doc mapa-pg"><div class="w">'+cidade_pg(c)+'</div></main>'),None,None))
+for c in CIDADES: guarda(f'mapa/cidades/{c["slug"]}.html',(page(f'Banheiros e bebedouros públicos {c_em(c)} · Relaxe na Bica',f'Onde ficam os banheiros, bebedouros e outros equipamentos públicos de água e saneamento {c_de(c)}, no mapa e por bairro.',f'mapa/cidades/{c["slug"]}.html','<main id="conteudo" class="doc mapa-pg"><div class="w">'+cidade_pg(c)+'</div></main>'),None,None))
 # biblioteca de mapas para imprimir: PDFs gerados pelo aplicativo, um por bairro (mapas/lista.json)
 MAPAS=json.load(open('mapas/lista.json',encoding='utf-8'))
 def _lin(m):
