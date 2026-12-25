@@ -4,7 +4,15 @@
 "2026-12-25"
 ],
 "blog.html": [
-"1cd38365a417",
+"7ce0f185f2a1",
+"2026-12-25"
+],
+"blog/banheiro-perto-de-mim.html": [
+"6f0cfaa27c6b",
+"2026-12-25"
+],
+"blog/banheiros-chuveiros-praias-salvador.html": [
+"bb7818b23561",
 "2026-12-25"
 ],
 "blog/cadastrar-banheiro-publico-openstreetmap.html": [
@@ -24,7 +32,11 @@
 "2026-12-25"
 ],
 "de/blog.html": [
-"f5600b8df64d",
+"7d08c98ab26e",
+"2026-12-25"
+],
+"de/blog/oeffentliche-toilette-in-der-naehe.html": [
+"59152ab315f2",
 "2026-12-25"
 ],
 "de/blog/oeffentliche-toilette-openstreetmap-eintragen.html": [
@@ -35,12 +47,16 @@
 "0649559376f1",
 "2026-12-25"
 ],
+"de/blog/toiletten-duschen-straende-salvador.html": [
+"675917020412",
+"2026-12-25"
+],
 "de/daten.html": [
 "ea601a954c56",
 "2026-12-25"
 ],
 "de/datenschutz.html": [
-"40408fd2c76e",
+"874bbc892991",
 "2026-12-25"
 ],
 "de/forschung.html": [
@@ -104,7 +120,7 @@
 "2026-12-25"
 ],
 "de/neuigkeiten.html": [
-"02ae4cd549c8",
+"ef02032984f3",
 "2026-12-25"
 ],
 "de/nutzungsbedingungen.html": [
@@ -124,11 +140,19 @@
 "2026-12-25"
 ],
 "en/blog.html": [
-"144b765052cb",
+"ed10959f9814",
 "2026-12-25"
 ],
 "en/blog/how-to-add-public-toilet-openstreetmap.html": [
 "3a747ca162e4",
+"2026-12-25"
+],
+"en/blog/public-toilet-near-me.html": [
+"f9ff6ead634a",
+"2026-12-25"
+],
+"en/blog/toilets-showers-salvador-beaches.html": [
+"bfc724f824a0",
 "2026-12-25"
 ],
 "en/blog/where-to-find-public-toilets-drinking-fountains-salvador.html": [
@@ -192,7 +216,7 @@
 "2026-12-25"
 ],
 "en/news.html": [
-"44d71b884368",
+"e2d78095e59f",
 "2026-12-25"
 ],
 "en/participate.html": [
@@ -200,7 +224,7 @@
 "2026-12-25"
 ],
 "en/privacy.html": [
-"5b83275e5798",
+"5251e5dbc748",
 "2026-12-25"
 ],
 "en/research.html": [
@@ -220,7 +244,15 @@
 "2026-12-25"
 ],
 "es/blog.html": [
-"990a704499a1",
+"358256715638",
+"2026-12-25"
+],
+"es/blog/bano-publico-cerca-de-mi.html": [
+"fff6308fc52e",
+"2026-12-25"
+],
+"es/blog/banos-duchas-playas-salvador.html": [
+"8486a7cfd4db",
 "2026-12-25"
 ],
 "es/blog/como-agregar-bano-publico-openstreetmap.html": [
@@ -292,7 +324,7 @@
 "2026-12-25"
 ],
 "es/novedades.html": [
-"9795128fa886",
+"ccfe2c1968c7",
 "2026-12-25"
 ],
 "es/participa.html": [
@@ -300,7 +332,7 @@
 "2026-12-25"
 ],
 "es/privacidad.html": [
-"172c20fad0a8",
+"0fdf731c14e0",
 "2026-12-25"
 ],
 "es/terminos.html": [
@@ -316,7 +348,7 @@
 "2026-12-25"
 ],
 "fr/blog.html": [
-"71c7574753ab",
+"f4513fd40a1a",
 "2026-12-25"
 ],
 "fr/blog/ajouter-toilettes-publiques-openstreetmap.html": [
@@ -325,6 +357,14 @@
 ],
 "fr/blog/ou-trouver-toilettes-fontaines-publiques-salvador.html": [
 "ef87eb43fc82",
+"2026-12-25"
+],
+"fr/blog/toilettes-douches-plages-salvador.html": [
+"65075a519abd",
+"2026-12-25"
+],
+"fr/blog/toilettes-publiques-pres-de-moi.html": [
+"a55d5a41f5c1",
 "2026-12-25"
 ],
 "fr/carte.html": [
@@ -380,7 +420,7 @@
 "2026-12-25"
 ],
 "fr/confidentialite.html": [
-"aa230254adec",
+"9ef62a70e566",
 "2026-12-25"
 ],
 "fr/donnees.html": [
@@ -392,7 +432,7 @@
 "2026-12-25"
 ],
 "fr/nouveautes.html": [
-"11506b869d24",
+"c7972fc91517",
 "2026-12-25"
 ],
 "fr/participer.html": [
@@ -412,11 +452,19 @@
 "2026-12-25"
 ],
 "it/blog.html": [
-"8fdd4928cdcc",
+"c58a7e6027e8",
 "2026-12-25"
 ],
 "it/blog/aggiungere-bagno-pubblico-openstreetmap.html": [
 "dc333db19b8d",
+"2026-12-25"
+],
+"it/blog/bagni-docce-spiagge-salvador.html": [
+"0bf1dce97210",
+"2026-12-25"
+],
+"it/blog/bagno-pubblico-vicino-a-me.html": [
+"50e94cadcf61",
 "2026-12-25"
 ],
 "it/blog/dove-trovare-bagni-fontanelle-pubbliche-salvador.html": [
@@ -480,7 +528,7 @@
 "2026-12-25"
 ],
 "it/novita.html": [
-"562fde29ffb0",
+"f83d395b71b2",
 "2026-12-25"
 ],
 "it/partecipa.html": [
@@ -488,7 +536,7 @@
 "2026-12-25"
 ],
 "it/privacy.html": [
-"8651a1ec8fb7",
+"d0aa4dd4bff7",
 "2026-12-25"
 ],
 "it/progetto.html": [
@@ -512,11 +560,19 @@
 "2026-12-25"
 ],
 "ja/blog.html": [
-"5bab52ffa615",
+"84b9f5121ff7",
 "2026-12-25"
 ],
 "ja/blog/how-to-add-public-toilet-openstreetmap.html": [
 "2e635cbf5da6",
+"2026-12-25"
+],
+"ja/blog/public-toilet-near-me.html": [
+"313bfb916afe",
+"2026-12-25"
+],
+"ja/blog/toilets-showers-salvador-beaches.html": [
+"a97bbcbd2f1d",
 "2026-12-25"
 ],
 "ja/blog/where-to-find-public-toilets-drinking-fountains-salvador.html": [
@@ -580,7 +636,7 @@
 "2026-12-25"
 ],
 "ja/news.html": [
-"9c3e1f8f67e9",
+"6dde04eda368",
 "2026-12-25"
 ],
 "ja/participate.html": [
@@ -588,7 +644,7 @@
 "2026-12-25"
 ],
 "ja/privacy.html": [
-"b6e839b14495",
+"b78757ac0088",
 "2026-12-25"
 ],
 "ja/research.html": [
@@ -648,7 +704,7 @@
 "2026-12-25"
 ],
 "novidades.html": [
-"45518eab6759",
+"69b4018a9f64",
 "2026-12-25"
 ],
 "participe.html": [
@@ -660,7 +716,7 @@
 "2026-12-25"
 ],
 "privacidade.html": [
-"929152812ebc",
+"3adca367aba5",
 "2026-12-25"
 ],
 "sobre.html": [

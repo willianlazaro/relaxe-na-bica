@@ -39,7 +39,15 @@ ARTIGOS=[dict(slug='cadastrar-banheiro-publico-openstreetmap',data='2026-12-24',
  dict(slug='onde-encontrar-banheiros-bebedouros-publicos-salvador',data='2026-12-25',dabnt='25 dez. 2026',
   titulo='Onde encontrar banheiros e bebedouros públicos em Salvador',
   desc='Como localizar banheiros, bebedouros e outros equipamentos públicos de água e saneamento em Salvador, Bahia, com o mapa interativo e os mapas por bairro para imprimir.',
-  loc={'en':'where-to-find-public-toilets-drinking-fountains-salvador','es':'donde-encontrar-banos-bebederos-publicos-salvador','fr':'ou-trouver-toilettes-fontaines-publiques-salvador','de':'oeffentliche-toiletten-trinkbrunnen-salvador-finden','it':'dove-trovare-bagni-fontanelle-pubbliche-salvador','ja':'where-to-find-public-toilets-drinking-fountains-salvador'})]
+  loc={'en':'where-to-find-public-toilets-drinking-fountains-salvador','es':'donde-encontrar-banos-bebederos-publicos-salvador','fr':'ou-trouver-toilettes-fontaines-publiques-salvador','de':'oeffentliche-toiletten-trinkbrunnen-salvador-finden','it':'dove-trovare-bagni-fontanelle-pubbliche-salvador','ja':'where-to-find-public-toilets-drinking-fountains-salvador'}),
+ dict(slug='banheiro-perto-de-mim',data='2026-12-25',dabnt='25 dez. 2026',
+  titulo='Banheiro perto de mim: como consultar o mapa pelo celular',
+  desc='Como encontrar o banheiro público mais próximo pelo celular, com o botão Perto de mim ou a busca por cidade, sem instalar nada e sem criar conta.',
+  loc={'en':'public-toilet-near-me','es':'bano-publico-cerca-de-mi','fr':'toilettes-publiques-pres-de-moi','de':'oeffentliche-toilette-in-der-naehe','it':'bagno-pubblico-vicino-a-me','ja':'public-toilet-near-me'}),
+ dict(slug='banheiros-chuveiros-praias-salvador',data='2026-12-25',dabnt='25 dez. 2026',
+  titulo='Banheiros e chuveiros nas praias de Salvador: o que já está no mapa',
+  desc='Os banheiros e chuveiros já mapeados junto às praias de Salvador, Bahia, praia por praia, com base nos dados do OpenStreetMap de 24 de dezembro de 2026.',
+  loc={'en':'toilets-showers-salvador-beaches','es':'banos-duchas-playas-salvador','fr':'toilettes-douches-plages-salvador','de':'toiletten-duschen-straende-salvador','it':'bagni-docce-spiagge-salvador','ja':'toilets-showers-salvador-beaches'})]
 _ART={a['slug']:a for a in ARTIGOS}
 def nome(l,s):
     if s.startswith('mapa/cidades/'): return CSLUG[l]+s[len('mapa/cidades'):]
