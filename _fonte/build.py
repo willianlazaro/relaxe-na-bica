@@ -180,6 +180,7 @@ def traduz(h,l,u,T):
     falt=[]
     def tx(m):
         raw=m.group(2); k=re.sub(r'\s+',' ',_html.unescape(raw)).strip()
+        if u.startswith('blog/') and k+' [blog]' in T: k=k+' [blog]'  # tradução própria para os artigos do blog
         if k in T: return m.group(1)+(' ' if raw[:1].isspace() else '')+_html.escape(T[k],quote=False)+(' ' if raw[-1:].isspace() else '')+m.group(3)
         if re.search(r'[A-Za-zÀ-ú]{3}',k) and k not in NAOTRAD and '@@' not in k and not k.startswith(('document.','/*')): falt.append(k)
         return m.group(0)
