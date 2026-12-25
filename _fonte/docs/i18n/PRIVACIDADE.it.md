@@ -244,7 +244,7 @@ L'app non verifica l'età di chi la usa. Se veniamo a sapere di aver ricevuto un
 - La comunicazione con i servizi avviene con connessione cifrata (HTTPS).
 - L'accesso usa lo standard OAuth 2.0 con PKCE.
 - La chiave di accesso consegnata da OpenStreetMap è conservata solo sul tuo dispositivo, in un'area che le altre app non possono leggere.
-- Il codice è aperto e può essere verificato su <https://github.com/willianlazaro/relaxe-na-bica>.
+- Il codice è aperto, con licenza GNU GPL versione 3. Il codice del sito è già su <https://github.com/willianlazaro/relaxe-na-bica>. Quello dell'app sarà pubblicato allo stesso indirizzo al momento del lancio, in modo che chiunque possa verificarlo.
 
 Nessun sistema è del tutto sicuro. Se veniamo a sapere di un incidente che possa causare un rischio o un danno rilevante, avviseremo tramite i canali del progetto e l'ANPD, quando la legge lo richiede.
 
