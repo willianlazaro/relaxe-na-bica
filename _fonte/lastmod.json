@@ -56,35 +56,43 @@
 "2026-12-25"
 ],
 "de/karte/staedte/belem-pa.html": [
-"9ba661066edb",
+"51933d6f4f21",
 "2026-12-25"
 ],
 "de/karte/staedte/belo-horizonte-mg.html": [
-"63d54bba1d41",
+"10a2a7f79ce6",
 "2026-12-25"
 ],
 "de/karte/staedte/curitiba-pr.html": [
-"e3b0047875d0",
+"c81dc147c812",
+"2026-12-25"
+],
+"de/karte/staedte/florianopolis-sc.html": [
+"51714a3cb19d",
 "2026-12-25"
 ],
 "de/karte/staedte/fortaleza-ce.html": [
-"01fae897f1ca",
+"9b54f8740e37",
 "2026-12-25"
 ],
 "de/karte/staedte/porto-alegre-rs.html": [
-"9be9a6fc9335",
+"4f723c8a7611",
 "2026-12-25"
 ],
 "de/karte/staedte/recife-pe.html": [
-"32ae2de2c228",
+"2bece962edf3",
 "2026-12-25"
 ],
 "de/karte/staedte/rio-de-janeiro-rj.html": [
-"1cb6e8dd8c5a",
+"14bb604fdfa9",
 "2026-12-25"
 ],
 "de/karte/staedte/salvador-ba.html": [
-"444bb80cd283",
+"d132d13ef420",
+"2026-12-25"
+],
+"de/karte/staedte/sao-paulo-sp.html": [
+"f558d2751831",
 "2026-12-25"
 ],
 "de/karten.html": [
@@ -96,7 +104,7 @@
 "2026-12-25"
 ],
 "de/neuigkeiten.html": [
-"46a583684fa0",
+"6d17a861724c",
 "2026-12-25"
 ],
 "de/nutzungsbedingungen.html": [
@@ -140,35 +148,43 @@
 "2026-12-25"
 ],
 "en/map/cities/belem-pa.html": [
-"4e7b15919faa",
+"9af706b89fe8",
 "2026-12-25"
 ],
 "en/map/cities/belo-horizonte-mg.html": [
-"13c661f5cad2",
+"76845ddb56f7",
 "2026-12-25"
 ],
 "en/map/cities/curitiba-pr.html": [
-"b8ba28376c58",
+"0f57745c00e8",
+"2026-12-25"
+],
+"en/map/cities/florianopolis-sc.html": [
+"efe4961eb486",
 "2026-12-25"
 ],
 "en/map/cities/fortaleza-ce.html": [
-"ba18ab8a4690",
+"39c28727d753",
 "2026-12-25"
 ],
 "en/map/cities/porto-alegre-rs.html": [
-"fd12f7fb8e24",
+"9eb635eecee6",
 "2026-12-25"
 ],
 "en/map/cities/recife-pe.html": [
-"993519e0f76b",
+"6ec9532b2768",
 "2026-12-25"
 ],
 "en/map/cities/rio-de-janeiro-rj.html": [
-"9aebdcb9e94e",
+"ccdb22a3dda7",
 "2026-12-25"
 ],
 "en/map/cities/salvador-ba.html": [
-"d20e8d84c5ab",
+"a634ac33623a",
+"2026-12-25"
+],
+"en/map/cities/sao-paulo-sp.html": [
+"2f29f023d644",
 "2026-12-25"
 ],
 "en/maps.html": [
@@ -176,7 +192,7 @@
 "2026-12-25"
 ],
 "en/news.html": [
-"42e337421ce7",
+"b50fbf3e3f43",
 "2026-12-25"
 ],
 "en/participate.html": [
@@ -232,35 +248,43 @@
 "2026-12-25"
 ],
 "es/mapa/ciudades/belem-pa.html": [
-"689413f0918e",
+"bdf33ccaac12",
 "2026-12-25"
 ],
 "es/mapa/ciudades/belo-horizonte-mg.html": [
-"324fdd457a72",
+"9dcce4224fbf",
 "2026-12-25"
 ],
 "es/mapa/ciudades/curitiba-pr.html": [
-"209beee4f922",
+"6ff1dbee0a9f",
+"2026-12-25"
+],
+"es/mapa/ciudades/florianopolis-sc.html": [
+"a0ff9090a04f",
 "2026-12-25"
 ],
 "es/mapa/ciudades/fortaleza-ce.html": [
-"07890e8670c4",
+"b0567dab1b11",
 "2026-12-25"
 ],
 "es/mapa/ciudades/porto-alegre-rs.html": [
-"82cd49ef1369",
+"4daa777f499f",
 "2026-12-25"
 ],
 "es/mapa/ciudades/recife-pe.html": [
-"23ec93751d18",
+"ac0db2f66410",
 "2026-12-25"
 ],
 "es/mapa/ciudades/rio-de-janeiro-rj.html": [
-"b3714d4dfe38",
+"524514d20dfb",
 "2026-12-25"
 ],
 "es/mapa/ciudades/salvador-ba.html": [
-"1c8f1514014c",
+"79e8312c7c7d",
+"2026-12-25"
+],
+"es/mapa/ciudades/sao-paulo-sp.html": [
+"a4dabb65086b",
 "2026-12-25"
 ],
 "es/mapas.html": [
@@ -268,7 +292,7 @@
 "2026-12-25"
 ],
 "es/novedades.html": [
-"79b154cac8aa",
+"65a4a6fe8b33",
 "2026-12-25"
 ],
 "es/participa.html": [
@@ -308,35 +332,43 @@
 "2026-12-25"
 ],
 "fr/carte/villes/belem-pa.html": [
-"56498b2ee7b3",
+"f5074c1bd30c",
 "2026-12-25"
 ],
 "fr/carte/villes/belo-horizonte-mg.html": [
-"cff787af1573",
+"28969da56ab4",
 "2026-12-25"
 ],
 "fr/carte/villes/curitiba-pr.html": [
-"8a1116936787",
+"e1231afd687c",
+"2026-12-25"
+],
+"fr/carte/villes/florianopolis-sc.html": [
+"cf970f8d9b7c",
 "2026-12-25"
 ],
 "fr/carte/villes/fortaleza-ce.html": [
-"c93edf74f901",
+"0bcf4b9f29b7",
 "2026-12-25"
 ],
 "fr/carte/villes/porto-alegre-rs.html": [
-"e213357125c7",
+"2f0aa7420939",
 "2026-12-25"
 ],
 "fr/carte/villes/recife-pe.html": [
-"c3cd7538f54d",
+"153e598be642",
 "2026-12-25"
 ],
 "fr/carte/villes/rio-de-janeiro-rj.html": [
-"96a84491042d",
+"dfa0561492b8",
 "2026-12-25"
 ],
 "fr/carte/villes/salvador-ba.html": [
-"dbdcf37931bc",
+"fb15d844cfbe",
+"2026-12-25"
+],
+"fr/carte/villes/sao-paulo-sp.html": [
+"7668f6646549",
 "2026-12-25"
 ],
 "fr/cartes.html": [
@@ -360,7 +392,7 @@
 "2026-12-25"
 ],
 "fr/nouveautes.html": [
-"842651eacdab",
+"b9e8a4de6c4d",
 "2026-12-25"
 ],
 "fr/participer.html": [
@@ -404,35 +436,43 @@
 "2026-12-25"
 ],
 "it/mappa/citta/belem-pa.html": [
-"0e979bcb8519",
+"ba9fe91dcf94",
 "2026-12-25"
 ],
 "it/mappa/citta/belo-horizonte-mg.html": [
-"a9a96596516d",
+"54143914139f",
 "2026-12-25"
 ],
 "it/mappa/citta/curitiba-pr.html": [
-"ab1fac9d977f",
+"84719f278171",
+"2026-12-25"
+],
+"it/mappa/citta/florianopolis-sc.html": [
+"88da5572cf04",
 "2026-12-25"
 ],
 "it/mappa/citta/fortaleza-ce.html": [
-"fe91f2c696a5",
+"e2711f99d0f9",
 "2026-12-25"
 ],
 "it/mappa/citta/porto-alegre-rs.html": [
-"39a406e8009b",
+"454dbe476220",
 "2026-12-25"
 ],
 "it/mappa/citta/recife-pe.html": [
-"9906929e44cc",
+"f09d2a81cdb4",
 "2026-12-25"
 ],
 "it/mappa/citta/rio-de-janeiro-rj.html": [
-"2724e25c4fdb",
+"017d3938bcfb",
 "2026-12-25"
 ],
 "it/mappa/citta/salvador-ba.html": [
-"cb66344688f8",
+"f4bbbb2c2f09",
+"2026-12-25"
+],
+"it/mappa/citta/sao-paulo-sp.html": [
+"131ec263862e",
 "2026-12-25"
 ],
 "it/mappe.html": [
@@ -440,7 +480,7 @@
 "2026-12-25"
 ],
 "it/novita.html": [
-"5e2c73a09643",
+"4a5da78e09d4",
 "2026-12-25"
 ],
 "it/partecipa.html": [
@@ -496,35 +536,43 @@
 "2026-12-25"
 ],
 "ja/map/cities/belem-pa.html": [
-"f20fe1eef764",
+"c76ca6e77c92",
 "2026-12-25"
 ],
 "ja/map/cities/belo-horizonte-mg.html": [
-"c02c000c3f06",
+"79675d22d10a",
 "2026-12-25"
 ],
 "ja/map/cities/curitiba-pr.html": [
-"eb16476c6f00",
+"1e2d5d353b72",
+"2026-12-25"
+],
+"ja/map/cities/florianopolis-sc.html": [
+"6f6bc031e53a",
 "2026-12-25"
 ],
 "ja/map/cities/fortaleza-ce.html": [
-"fbc153166452",
+"78d1fa0cb7ea",
 "2026-12-25"
 ],
 "ja/map/cities/porto-alegre-rs.html": [
-"507ac6c0c28f",
+"fb48a87e2c41",
 "2026-12-25"
 ],
 "ja/map/cities/recife-pe.html": [
-"a13c6c4144ee",
+"492bf0f22707",
 "2026-12-25"
 ],
 "ja/map/cities/rio-de-janeiro-rj.html": [
-"fa2b6ba27539",
+"d9ed51f62ae1",
 "2026-12-25"
 ],
 "ja/map/cities/salvador-ba.html": [
-"2da5c409093d",
+"7b2af7157105",
+"2026-12-25"
+],
+"ja/map/cities/sao-paulo-sp.html": [
+"f007fac63ebf",
 "2026-12-25"
 ],
 "ja/maps.html": [
@@ -532,7 +580,7 @@
 "2026-12-25"
 ],
 "ja/news.html": [
-"16477aa42751",
+"aacdc57d5a32",
 "2026-12-25"
 ],
 "ja/participate.html": [
@@ -556,35 +604,43 @@
 "2026-12-25"
 ],
 "mapa/cidades/belem-pa.html": [
-"a6fce22bf809",
+"b6e8ec9eac36",
 "2026-12-25"
 ],
 "mapa/cidades/belo-horizonte-mg.html": [
-"3db4f52aa2b1",
+"4d5ac0fb4735",
 "2026-12-25"
 ],
 "mapa/cidades/curitiba-pr.html": [
-"6c4c629dbaf8",
+"d06758c8cbb1",
+"2026-12-25"
+],
+"mapa/cidades/florianopolis-sc.html": [
+"d64dec10b425",
 "2026-12-25"
 ],
 "mapa/cidades/fortaleza-ce.html": [
-"ed0a8f7ffb38",
+"71865a47bf0b",
 "2026-12-25"
 ],
 "mapa/cidades/porto-alegre-rs.html": [
-"79d777666d1f",
+"b188f88a1ca3",
 "2026-12-25"
 ],
 "mapa/cidades/recife-pe.html": [
-"bf32314b4134",
+"b8d5ab789fd0",
 "2026-12-25"
 ],
 "mapa/cidades/rio-de-janeiro-rj.html": [
-"31ea8c90c8c2",
+"03c82ded277a",
 "2026-12-25"
 ],
 "mapa/cidades/salvador-ba.html": [
-"99ff3b9b9a7f",
+"f4ece0e8a989",
+"2026-12-25"
+],
+"mapa/cidades/sao-paulo-sp.html": [
+"ef330bdd4553",
 "2026-12-25"
 ],
 "mapas.html": [
@@ -592,7 +648,7 @@
 "2026-12-25"
 ],
 "novidades.html": [
-"980916f174b3",
+"13f869e1be44",
 "2026-12-25"
 ],
 "participe.html": [
