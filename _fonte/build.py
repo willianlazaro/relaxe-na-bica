@@ -88,10 +88,12 @@ def tabelas(h):  # tabela larga rola para o lado, também pelo teclado
     return re.sub('<table>',f,h).replace('</table>','</table></div>')
 def nb(v,l): return re.sub(r' ([?!:;»])','\u00a0\\1',v).replace('« ','«\u00a0') if l=='fr' else v
 
-# lista em texto do exemplo de Ondina (mesmo conteúdo do PDF de 22/12/2026); os nomes vêm do OpenStreetMap e não são traduzidos
-ONDINA=[('Bebedouro','Ondina',1),('Bebedouro','Ondina',0),('Bebedouro','Ondina',0),('Torneira','Ondina',0),('Bebedouro','Ondina',1),('Bebedouro','Ondina',1),('Torneira','Ondina',0),('Bebedouro','Ondina',0),
-        ('*Salto 15','Rua Professor Sabino Silva, 836',0),('Banheiro público','Ondina',1),('Banheiro público','Ondina',1),('Banheiro público','Ondina',1),('Banheiro público','Ondina',1),('*Banjo e tosa','Ondina',0),
-        ('Banheiro público','Ondina',1),('*Fonte do Chega Nego','Ondina',0),('*Douche de plage','Ondina',1)]
+# lista em texto do exemplo de Ondina (mesmo conteúdo do PDF de 24/12/2026); os nomes e os endereços vêm do OpenStreetMap e não são traduzidos
+ONDINA=[('Bebedouro','A 60 m da Rua Barão de Jeremoabo',1),('Bebedouro','Rua Barão de Jeremoabo',0),('Bebedouro','Rua Barão de Geremoabo',0),('Torneira','Rua Barão de Geremoabo',0),
+        ('Bebedouro','A 80 m da Rua Barão de Geremoabo',1),('Bebedouro','A 60 m da Rua Barão de Jeremoabo',1),('Torneira','A 60 m da Rua Barão de Jeremoabo',0),('Bebedouro','A 50 m da Rua Barão de Jeremoabo',0),
+        ('*Salto 15','Rua Professor Sabino Silva, 836',0),('Banheiro público','A 40 m da Rua Jardim Botânico',1),('Banheiro público','A 190 m do Primeira Travessa Corte Grande',1),('Banheiro público','A 130 m do Primeira Travessa Corte Grande',1),
+        ('Banheiro público','A 180 m da Rua Raymundo Pereira de Magalhães',1),('*Banjo e tosa','Rua do Corte Grande',0),('Banheiro público','A 90 m da Ladeira do Jardim Zoológico',1),('*Fonte do Chega Nego','Avenida Oceânica',0),
+        ('Banheiro público','Ciclovia Orla Ondina',0),('*Douche de plage','Ciclovia Orla Ondina',1)]
 def lista(T=None):
     t=(lambda s: T[s]) if T else (lambda s: s)
     return '<ol>'+''.join('<li>'+(f'<span translate="no">{n[1:]}</span>' if n.startswith('*') else t(n))+f' · <span translate="no">{loc}</span>'+(' · '+t('Gratuito') if g else '')+' · '+t('Horário não informado')+'</li>' for n,loc,g in ONDINA)+'</ol>'
@@ -128,7 +130,7 @@ for c in CIDADES: guarda(f'mapa/cidades/{c["slug"]}.html',(page(f'Banheiros e be
 # biblioteca de mapas para imprimir: PDFs gerados pelo aplicativo, um por bairro (mapas/lista.json)
 MAPAS=json.load(open('mapas/lista.json',encoding='utf-8'))
 def _lin(m):
-    q=dict(m['leg']); url='/exemplo-ondina.pdf' if m['slug']=='ondina' else f"/mapas/{m['slug']}.pdf"
+    q=dict(m['leg']); url=f"/mapas/{m['slug']}.pdf"  # o de Ondina desta lista é o de 22/12; o exemplo da página inicial é mais novo
     return f'<tr><th scope="row" translate="no">{m["bairro"]}</th><td><a href="{url}" download aria-label="{m["bairro"]} · PDF" translate="no">PDF</a></td><td>{m["tot"]}</td>'+''.join(f'<td class="so-pc">{q.get(k,0)}</td>' for k in ['Banheiro','Bebedouro','Chuveiro','Torneira','Fonte pública'])+'</tr>'
 _mp=('<h1>Mapas de Salvador para imprimir</h1>\n<p class="intro">Mapas de 26 bairros de Salvador, Bahia, gerados pelo aplicativo em 22 de dezembro de 2026, com os dados que estavam no OpenStreetMap naquele dia. Por retratarem aquele momento, os números podem ser diferentes dos que o mapa do site mostra hoje.</p>\n'
  '<p>Cada arquivo traz o mapa do bairro, a legenda e a lista de pontos, em folha A4. Quase todos têm uma página; o de Ondina tem três. Os arquivos estão em português.</p>\n'
