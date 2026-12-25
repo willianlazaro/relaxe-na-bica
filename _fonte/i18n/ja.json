@@ -755,7 +755,7 @@
  "Mapa do Relaxe na Bica depois do toque em Perto de mim, com o ponto azul no Farol da Barra, em Salvador, e os banheiros, bebedouros e fontes naturais em volta": "「現在地の近く」をタップしたあとのRelaxe na Bicaの地図。サルヴァドールのファロル・ダ・バーラに青い点があり、周辺のトイレ、水飲み場、自然の湧き水が表示されている",
  "Tela do mapa no celular, com o campo Cidade ou município, o botão Buscar e o botão Perto de mim": "スマートフォンでの地図の画面。都市の入力欄、検索ボタン、「現在地の近く」のボタンがある",
  "Tela do mapa no celular, com o bairro de Ondina, em Salvador, contornado em azul e os pontos dele": "スマートフォンでの地図の画面。サルヴァドールのオンジーナ地区が青い線で囲まれ、その地点が表示されている",
- "Tela do mapa no celular, com a ficha de um banheiro no Chame-Chame, em Salvador: gratuito, todo dia, das 8h às 17h": "スマートフォンでの地図の画面。サルヴァドールのシャミ・シャミにあるトイレの詳細：無料、毎日8時から17時まで",
+ "Tela do mapa no celular, com a ficha de um banheiro no Chame-Chame, em Salvador: gratuito, todo dia, das 8h às 17h": "スマートフォンでの地図の画面。サルヴァドールのシャメ・シャメにあるトイレの詳細：無料、毎日8時から17時まで",
  "Banheiros e chuveiros nas praias de Salvador: o que já está no mapa · Relaxe na Bica": "サルヴァドールの海岸のトイレとシャワー：地図にすでに載っているもの · Relaxe na Bica",
  "Quem passa o dia na praia precisa, em algum momento, de um banheiro, de um chuveiro ou de água para beber. Este artigo mostra o que já está mapeado junto às praias de Salvador, Bahia, com base nos dados do OpenStreetMap de 24 de dezembro de 2026. Foram considerados os pontos a até 50 metros da faixa de praia desenhada no mapa, e o resultado são 8 banheiros, 7 chuveiros e nenhum bebedouro.": "海岸で一日を過ごす人には、トイレ、シャワー、飲み水が必要になる時があります。この記事では、2026年12月24日のOpenStreetMapのデータをもとに、バイーア州サルヴァドールの海岸のそばですでに登録されている設備を紹介します。地図に描かれた砂浜から50メートル以内の地点を対象とし、結果はトイレ8か所、シャワー7か所、水飲み場0か所でした。",
  "O Farol da Barra, em Salvador. Fonte: Willian Lázaro (2026).": "サルヴァドールのファロル・ダ・バーラ（バーラ灯台）。出典：Willian Lázaro（2026）。",
@@ -798,5 +798,6 @@
  "Pôr do sol na Praia do Porto da Barra, em Salvador, com sombreiros na areia, pessoas em silhueta e barcos no mar": "サルヴァドールのPraia do Porto da Barraの夕日。砂浜のパラソル、人々のシルエット、海に浮かぶ船が見える",
  "Mapa da orla de Salvador entre Ondina e o Rio Vermelho, com os pontos mapeados": "オンジーナからヒオ・ヴェルメーリョまでのサルヴァドールの海岸沿いの地図と、登録された地点",
  "Como encontrar o banheiro público mais próximo pelo celular, com o botão Perto de mim ou a busca por cidade, sem instalar nada e sem criar conta.": "何もインストールせず、アカウントも作らずに、「現在地の近く」のボタンか都市の検索を使って、スマートフォンからいちばん近い公衆トイレを見つける方法。",
- "Os banheiros e chuveiros já mapeados junto às praias de Salvador, Bahia, praia por praia, com base nos dados do OpenStreetMap de 24 de dezembro de 2026.": "2026年12月24日のOpenStreetMapのデータをもとに、バイーア州サルヴァドールの海岸のそばですでに登録されているトイレとシャワーを、海岸ごとに紹介します。"
+ "Os banheiros e chuveiros já mapeados junto às praias de Salvador, Bahia, praia por praia, com base nos dados do OpenStreetMap de 24 de dezembro de 2026.": "2026年12月24日のOpenStreetMapのデータをもとに、バイーア州サルヴァドールの海岸のそばですでに登録されているトイレとシャワーを、海岸ごとに紹介します。",
+ "Como citar esta página (ABNT)": "このページの引用方法（APA）"
 }

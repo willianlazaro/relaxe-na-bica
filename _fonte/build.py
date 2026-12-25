@@ -268,6 +268,12 @@ def dados_est(h,destino,l,inicio):
     d={'@context':'https://schema.org','@type':'WebSite' if inicio else 'WebPage','name':'Relaxe na Bica' if inicio else g(r'<title>(.*?)</title>'),'description':g(r'name="description" content="(.*?)"'),'url':g(r'rel="canonical" href="(.*?)"'),'inLanguage':LOC[l][0] if l!='pt' else 'pt-BR','dateModified':lastmod(destino,h),'author':{'@type':'Person','name':'Willian Lázaro'}}
     if not inicio: d['isPartOf']={'@type':'WebSite','name':'Relaxe na Bica','url':'https://relaxenabica.com.br/'+('' if l=='pt' else l+'/')}
     return h.replace('</head>','<script type="application/ld+json">'+json.dumps(d,ensure_ascii=False).replace('</','<\\/')+'</script>\n</head>',1)
+MES={'en':'January February March April May June July August September October November December','es':'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre','fr':'janvier février mars avril mai juin juillet août septembre octobre novembre décembre','de':'Januar Februar März April Mai Juni Juli August September Oktober November Dezember','it':'gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre'}
+def data_apa(iso,l):
+    y,m,d=map(int,iso.split('-'))
+    if l=='ja': return f'{y}年{m}月{d}日'
+    n=MES[l].split()[m-1]
+    return f'{y}, '+{'en':f'{n} {d}','es':f'{d} de {n}','de':f'{d}. {n}'}.get(l,f'{d} {n}')
 faltas={}; FALHOU=False
 for l in LANGS:
     T=json.load(open(f'i18n/{l}.json',encoding='utf-8')) if l!='pt' else None
@@ -283,7 +289,11 @@ for l in LANGS:
         h=h.replace('@@IDI@@',idi(u,l,T['Idioma'] if T else 'Idioma')).replace('@@MIOLO@@',miolo or '')
         if '@@CITA@@' in h:
             _a=_ART[u[5:-5]]; _t=(T or {}).get(_a['titulo'],_a['titulo']); _c='https://relaxenabica.com.br/'+url(l,nome(l,u[:-5]))
-            h=h.replace('@@CITA@@',f'SANTANA, Willian Lázaro Alves Muniz de. {_html.escape(_t)}. <strong>Relaxe na Bica</strong>, Salvador, {_a["dabnt"]}. Disponível em: <a href="{_c}">{_c}</a>. Acesso em: <span class="hoje">{_a["dabnt"]}</span>.')
+            if l=='pt': _r=f'SANTANA, Willian Lázaro Alves Muniz de. {_html.escape(_t)}. <strong>Relaxe na Bica</strong>, Salvador, {_a["dabnt"]}. Disponível em: <a href="{_c}">{_c}</a>. Acesso em: <span class="hoje">{_a["dabnt"]}</span>.'
+            else:  # nos outros idiomas, a citação sai em APA (7ª edição), com a data por extenso no idioma da página
+                if l=='en': _t=re.sub(r': ([a-z])',lambda m:': '+m.group(1).upper(),_t)
+                _r=f'Santana, W. L. A. M. de. ({data_apa(_a["data"],l)}). <em>{_html.escape(_t,quote=False)}</em>. Relaxe na Bica. <a href="{_c}">{_c}</a>'
+            h=h.replace('@@CITA@@',_r)
         if '@@LISTA@@' in h: h=h.replace('@@LISTA@@',lista(T) if (not T or all(k in T for k in ['Bebedouro','Torneira','Banheiro público','Gratuito','Horário não informado'])) else lista())
         destino=url(l,(nome(l,u[:-5])+'.html') if u else 'index.html')
         os.makedirs(os.path.dirname(destino) or '.',exist_ok=True)
