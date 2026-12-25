@@ -857,5 +857,9 @@
  "Na cidade": "In città",
  "Mapa para imprimir": "Mappa da stampare",
  "Em pé": "Verticale",
- "Contornos simplificados dos países: Natural Earth. Totais: OpenStreetMap, pela Geofabrik.": "Contorni semplificati dei paesi: Natural Earth. Totali: OpenStreetMap, tramite Geofabrik."
+ "Contornos simplificados dos países: Natural Earth. Totais: OpenStreetMap, pela Geofabrik.": "Contorni semplificati dei paesi: Natural Earth. Totali: OpenStreetMap, tramite Geofabrik.",
+ ": o novo botão Imprimir ou salvar em PDF monta a folha de um bairro, de uma cidade inteira ou de um país.": ": il nuovo pulsante Stampa o salva in PDF prepara il foglio di un quartiere, di un'intera città o di un paese.",
+ "Para outro bairro, outra cidade ou um país,": "Per un altro quartiere, un'altra città o un paese,",
+ "abra o mapa": "apri la mappa",
+ "e use o botão Imprimir ou salvar em PDF.": "e usa il pulsante Stampa o salva in PDF."
 }

@@ -858,5 +858,9 @@
  "Na cidade": "市全体",
  "Mapa para imprimir": "印刷用の地図",
  "Em pé": "縦向き",
- "Contornos simplificados dos países: Natural Earth. Totais: OpenStreetMap, pela Geofabrik.": "国の輪郭（簡略化）：Natural Earth。合計：OpenStreetMap（Geofabrik 経由）。"
+ "Contornos simplificados dos países: Natural Earth. Totais: OpenStreetMap, pela Geofabrik.": "国の輪郭（簡略化）：Natural Earth。合計：OpenStreetMap（Geofabrik 経由）。",
+ ": o novo botão Imprimir ou salvar em PDF monta a folha de um bairro, de uma cidade inteira ou de um país.": "：新しい「印刷または PDF に保存」ボタンで、地区、市全体、国の用紙を作成できます。",
+ "Para outro bairro, outra cidade ou um país,": "ほかの地区、ほかの市、または国については、",
+ "abra o mapa": "地図を開いて",
+ "e use o botão Imprimir ou salvar em PDF.": "「印刷または PDF に保存」ボタンをお使いください。"
 }
