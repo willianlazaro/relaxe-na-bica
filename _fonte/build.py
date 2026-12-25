@@ -67,7 +67,7 @@ HEAD='''<!DOCTYPE html>
 <link rel="icon" href="/icone.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/site.css">
 </head>
-<body>
+<body data-pg="{pg}">
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 {ck}<header class="topo"><div class="w"><a class="marca" href="/"><img src="/icone.svg" width="32" height="32" alt="Ícone do aplicativo Relaxe na Bica">Relaxe na Bica</a>
 <nav class="larga" aria-label="Principal">'''+NAV+'''</nav>
@@ -96,7 +96,9 @@ CIDADES=[dict(slug='salvador-ba',nome='Salvador',uf='Bahia',rot='Salvador, BA',b
 def alts(u): return ''.join(f'<link rel="alternate" hreflang="{l}" href="https://relaxenabica.com.br/{url(l,u)}">' for l in LANGS)+f'<link rel="alternate" hreflang="x-default" href="https://relaxenabica.com.br/{url("en",u)}">'
 def idi(u,cur='pt',rot='Idioma'):  # seletor de idioma: menu suspenso ao lado do botão de acessibilidade
     return f'<details class="lg notranslate" translate="no"><summary>{ICO_GLOBO}<span class="lgr">{rot}: </span><span class="lgn" lang="{cur}">{NOMES[cur]}</span><span class="lgc" aria-hidden="true">{cur.upper()}</span>{ICO_SETA}</summary><div class="idiomas" role="group" aria-label="{rot}">'+''.join(f'<a href="/{url(l,u)}" lang="{l}" hreflang="{l}"'+(' aria-current="true"' if l==cur else '')+f'>{NOMES[l]}</a>' for l in LANGS)+'</div></details>'
-def page(t,d,u,body,multi=True): return HEAD.format(t=t,d=d,u=u,alt=alts(u) if multi else '',idi='@@IDI@@' if multi else '',ck=CK)+body+FOOT  # a página de erro também traz o aviso e as preferências de cookies
+# Código da página para a medição: o mesmo em todos os idiomas (mapa, participe, cidade-salvador-ba, artigo-<endereço em português>).
+def _pg(u): u=u[:-5] if u.endswith('.html') else u; return 'inicio' if u in ('','index') else 'erro404' if u=='404' else 'cidade-'+u.split('/')[-1] if u.startswith('mapa/cidades/') else 'artigo-'+u[5:] if u.startswith('blog/') else u
+def page(t,d,u,body,multi=True): return HEAD.format(t=t,d=d,u=u,pg=_pg(u),alt=alts(u) if multi else '',idi='@@IDI@@' if multi else '',ck=CK)+body+FOOT  # a página de erro também traz o aviso e as preferências de cookies
 def tabelas(h):  # tabela larga rola para o lado, também pelo teclado
     n=[0]
     def f(m): n[0]+=1; return f'<div class="rolagem" tabindex="0" role="region" aria-label="Tabela {n[0]}"><table>'
@@ -170,7 +172,19 @@ _RE_CID=re.compile(r'((?:href|content)=")((?:https://relaxenabica\.com\.br)?/)(?
 def cid(h): return _RE_CID.sub(lambda m: m.group(1)+m.group(2)+((m.group(3)+'/') if m.group(3) else '')+CSLUG[m.group(3) or 'pt']+'/'+m.group(4),h)
 _RE_ART=re.compile(r'((?:href|content)=")((?:https://relaxenabica\.com\.br)?/)(?:('+_LG+r')/)?blog/([a-z0-9-]+)\.html')
 def art(h): return _RE_ART.sub(lambda m: m.group(1)+m.group(2)+((m.group(3)+'/') if m.group(3) else '')+'blog/'+_ART[m.group(4)]['loc'].get(m.group(3) or 'pt',m.group(4)),h)
-def versao(h): return art(cid(loc(limpa(h)))).replace('href="/site.css"','href="/site.css?v='+_v('site.css')+'"').replace('src="/mapa.js"','src="/mapa.js?v='+_v('mapa.js')+'"').replace('src="/medicao.js"','src="/medicao.js?v='+_v('medicao.js')+'"')
+# Destino dos links que a medição acompanha (mapa, impressos, participe, blog, artigo, página de cidade), com o mesmo código em todos os idiomas.
+_DEST={}
+for _l in LANGS:
+    for _k,_d in (('mapa','mapa'),('mapas','impressos'),('participe','participe'),('blog','blog')): _DEST['/'+('' if _l=='pt' else _l+'/')+(_k if _l=='pt' else TSLUG[_l].get(_k,_k))]=_d
+_RE_A=re.compile(r'<a (?![^>]*(?:hreflang|data-d)=)([^>]*?)href="(/[^"#?]*)(\?cidade=[a-z0-9-]+)?(#[^"]*)?"')
+def _dest(m):
+    p=m.group(2).rstrip('/') ; d=_DEST.get(p)
+    if d=='mapa' and m.group(3): d='mapa_cidade'
+    if not d and re.search(r'/blog/[a-z0-9-]+$',p): d='artigo'
+    if not d and any(p==('/' if l=='pt' else '/'+l+'/')+CSLUG[l]+'/'+c['slug'] for l in LANGS for c in CIDADES): d='cidade'
+    return m.group(0) if not d else '<a data-d="'+d+'" '+m.group(0)[3:]
+def marca(h): return _RE_A.sub(_dest,h)
+def versao(h): return marca(art(cid(loc(limpa(h))))).replace('href="/site.css"','href="/site.css?v='+_v('site.css')+'"').replace('src="/mapa.js"','src="/mapa.js?v='+_v('mapa.js')+'"').replace('src="/medicao.js"','src="/medicao.js?v='+_v('medicao.js')+'"')
 NAOTRAD={'SANTANA, Willian Lázaro Alves Muniz de.',': mapeamento colaborativo de banheiros, bebedouros e outros equipamentos públicos de água e saneamento. Versão 1.0. Salvador, 2026. Aplicativo para Android. Disponível em: https://github.com/willianlazaro/relaxe-na-bica. Acesso em: 22 dez. 2026.','Dados © colaboradores do OpenStreetMap, sob licença ODbL. Extraídos em 22/12/2026.','CARVALHO, Daniela da Silva.','Banheiros públicos em Salvador',': acessibilidade e direitos à água e ao saneamento. 2026. Trabalho de Conclusão de Curso (Bacharelado em Engenharia Sanitária e Ambiental), Escola Politécnica, Universidade Federal da Bahia, Salvador, 2026. Disponível em:','drive.google.com/file/d/1Gwn81-8K4nWpYJaAbJA_zg-XZs-PHlFA','Relaxe na Bica','OpenStreetMap','Google Play','App Store',E,'GitHub','#RelaxeNaBica','404'}
 NAOTRAD|={'https://drive.google.com/file/d/1Gwn81-8K4nWpYJaAbJA_zg-XZs-PHlFA','. Acesso em: 22 dez. 2026.','OPENSTREETMAP.','Dados geográficos de Salvador, BA','. © colaboradores do OpenStreetMap, sob licença ODbL. [S. l.]: OpenStreetMap Foundation, 2026. Disponível em:','https://www.openstreetmap.org',': mapeamento colaborativo de banheiros, bebedouros e outros equipamentos públicos de água e saneamento. Versão 1.0. Salvador, 2026. Aplicativo para Android. Disponível em:','https://github.com/willianlazaro/relaxe-na-bica'} # referências ABNT ficam em português
 NAOTRAD|={'. Acesso em:','22 dez. 2026','OPENSTREETMAP (OSM).','Dados geográficos de [local do estudo]','. © colaboradores do OpenStreetMap, sob licença ODbL. [S. l.]: OpenStreetMap Foundation,','. Disponível em:'}
