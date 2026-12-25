@@ -1,6 +1,6 @@
 # Informativa sulla privacy di Relaxe na Bica
 
-**Ultimo aggiornamento: 24 dicembre 2026**
+**Ultimo aggiornamento: 25 dicembre 2026**
 
 *Questa è una traduzione. In caso di divergenza prevale la versione in portoghese.*
 
@@ -144,7 +144,7 @@ La pagina Mappa del sito è l'eccezione: per funzionare, cerca la mappa di base 
 
 **Misurazione delle visite, solo con il tuo consenso.** Per sapere quante persone visitano il sito e quali pagine sono più usate, il sito usa Google Analytics. Alla prima visita, un avviso chiede se accetti. Se rifiuti, Google Analytics non viene caricato e non viene salvato nessun cookie. Il sito funziona allo stesso modo.
 
-Se accetti, Google Analytics salva cookie di misurazione nel tuo browser e riceve: le pagine viste, i clic sui link in uscita e sui file scaricati, lo scorrimento della pagina, la città cercata sulla mappa, il tipo del punto di cui è stata aperta la scheda, la provenienza della visita, la lingua, il tipo di dispositivo e di browser, e il paese e la città approssimativi, stimati dall'indirizzo IP. Google dichiara di non conservare l'indirizzo IP. Non colleghiamo questi dati al tuo nome né a un account, e non sono usati per la pubblicità.
+Se accetti, Google Analytics salva cookie di misurazione nel tuo browser e riceve: le pagine viste, i clic sui link in uscita e sui file scaricati e lo scorrimento della pagina. Dall'uso della mappa, riceve la città, lo stato, la regione o il paese consultato, se la consultazione ha trovato punti, non ne ha trovati o non è riuscita, quanto tempo ha richiesto, il quartiere scelto nell'elenco dei quartieri della città, il tipo del punto di cui è stata aperta la scheda e se quella scheda indica orario, costo e accessibilità. Dal resto del sito, riceve la mappa di quartiere richiesta in PDF, le domande e gli elenchi aperti, il cambio di lingua, i clic sui link principali e sui link di contatto (senza l'indirizzo, l'oggetto o il testo del messaggio), la lettura di un articolo fino alla fine e l'arrivo a un indirizzo che non esiste. Riceve anche la provenienza della visita, la lingua, il tipo di dispositivo e di browser, e il paese e la città approssimativi, stimati dall'indirizzo IP. Ciò che viene inviato è il luogo riconosciuto dalla mappa, mai il testo che hai digitato nella ricerca, né la tua posizione, né l'identificativo del punto. Google dichiara di non conservare l'indirizzo IP. Non colleghiamo questi dati al tuo nome né a un account, e non sono usati per la pubblicità.
 
 Puoi cambiare idea in qualsiasi momento in **Preferenze sui cookie**, nel piè di pagina del sito. Se rifiuti, il sito cancella i cookie di misurazione.
 
@@ -170,7 +170,7 @@ Cloudflare agisce per conto del progetto. Non usiamo i dati di accesso per ident
 | OpenStreetMap | Accesso, modifiche, segnalazioni e consultazione delle modifiche | Chiave di accesso, modifiche, segnalazioni e IP |
 | Overpass | Cercare i punti e le strade della città | L'area consultata (città o quartiere) e l'IP |
 | Nominatim | Cercare una città per nome | Il testo digitato nella ricerca e l'IP |
-| Google Analytics, solo sul sito e solo se accetti | Contare le visite al sito | Pagine viste, città cercata sulla mappa, tipo del punto aperto, provenienza della visita, dispositivo, browser, lingua, cookie di misurazione e IP |
+| Google Analytics, solo sul sito e solo se accetti | Contare le visite e capire l'uso del sito | Pagine viste, luogo consultato sulla mappa e risultato della consultazione, quartiere scelto, tipo del punto aperto, PDF richiesto, clic su link e contatti, cambio di lingua, lettura di un articolo, provenienza della visita, dispositivo, browser, lingua, cookie di misurazione e IP |
 | La tua app di mappe | "Vai al punto", se lo scegli | La posizione della destinazione |
 
 **Ogni servizio ha la propria informativa sulla privacy:**
@@ -204,7 +204,7 @@ I servizi del punto 4 usano server fuori dal Brasile, soprattutto in Europa e ne
 - **Sul cellulare:** finché non cancelli i dati dell'app o la disinstalli. Uscire dall'account cancella la chiave di accesso e i dati dell'account. Il backup di Android è disattivato per questa app: i dati non vanno nel cloud.
 - **Su OpenStreetMap:** modifiche e segnalazioni restano nella cronologia pubblica, in modo permanente, secondo le regole di quel progetto.
 - **E-mail di contatto:** fino a 12 mesi dopo l'ultimo contatto.
-- **Misurazione delle visite al sito:** i dati di ogni visita restano in Google Analytics per 14 mesi. Poi restano solo i totali, senza identificazione. I cookie di misurazione durano fino a 2 anni nel tuo browser, o finché non rifiuti o non li cancelli.
+- **Misurazione delle visite al sito:** le registrazioni di ogni visita restano in Google Analytics per 14 mesi, collegate al cookie di misurazione del browser. Questo periodo permette di confrontare un periodo con lo stesso periodo dell'anno precedente. Poi Google Analytics cancella queste registrazioni e conserva solo le cifre sommate dei rapporti, come il numero di visite e di volte in cui ogni pagina è stata vista. I cookie di misurazione durano fino a 2 anni nel tuo browser, o finché non rifiuti o non li cancelli.
 
 ## 8. I tuoi diritti (LGPD, art. 18)
 

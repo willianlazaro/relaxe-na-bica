@@ -1,6 +1,6 @@
 # Datenschutzerklärung von Relaxe na Bica
 
-**Letzte Aktualisierung: 24. Dezember 2026**
+**Letzte Aktualisierung: 25. Dezember 2026**
 
 *Dies ist eine Übersetzung. Bei Abweichungen gilt die portugiesische Fassung.*
 
@@ -144,7 +144,7 @@ Die Seite Karte der Website ist die Ausnahme: Damit sie funktioniert, lädt sie 
 
 **Besuchsmessung, nur mit deiner Zustimmung.** Um zu wissen, wie viele Personen die Website besuchen und welche Seiten am meisten genutzt werden, verwendet die Website Google Analytics. Beim ersten Besuch fragt ein Hinweis, ob du zustimmst. Wenn du ablehnst, wird Google Analytics nicht geladen und kein Cookie gespeichert. Die Website funktioniert genauso.
 
-Wenn du zustimmst, speichert Google Analytics Mess-Cookies in deinem Browser und erhält: die aufgerufenen Seiten, Klicks auf ausgehende Links und auf heruntergeladene Dateien, das Scrollen der Seite, die auf der Karte gesuchte Stadt, die Art des Punkts, dessen Details geöffnet wurden, die Herkunft des Besuchs, die Sprache, die Art des Geräts und des Browsers sowie das ungefähre Land und die ungefähre Stadt, geschätzt anhand der IP-Adresse. Google gibt an, die IP-Adresse nicht zu speichern. Wir verknüpfen diese Daten nicht mit deinem Namen oder einem Konto, und sie werden nicht für Werbung verwendet.
+Wenn du zustimmst, speichert Google Analytics Mess-Cookies in deinem Browser und erhält: die aufgerufenen Seiten, Klicks auf ausgehende Links und auf heruntergeladene Dateien sowie das Scrollen der Seite. Aus der Nutzung der Karte erhält es die abgefragte Stadt, den Bundesstaat, die Region oder das Land, ob die Abfrage Punkte gefunden hat, keine gefunden hat oder fehlgeschlagen ist, wie lange sie gedauert hat, den in der Liste der Stadtteile gewählten Stadtteil, die Art des Punkts, dessen Details geöffnet wurden, und ob diese Details Öffnungszeiten, Kosten und Barrierefreiheit angeben. Vom Rest der Website erhält es die als PDF angeforderte Stadtteilkarte, die geöffneten Fragen und Listen, den Sprachwechsel, Klicks auf die wichtigsten Links und auf Kontaktlinks (ohne Adresse, Betreff oder Text der Nachricht), das Lesen eines Artikels bis zum Ende und den Aufruf einer Adresse, die es nicht gibt. Es erhält außerdem die Herkunft des Besuchs, die Sprache, die Art des Geräts und des Browsers sowie das ungefähre Land und die ungefähre Stadt, geschätzt anhand der IP-Adresse. Gesendet wird der von der Karte erkannte Ort, niemals der Text, den du in die Suche eingegeben hast, auch nicht dein Standort oder die Kennung des Punkts. Google gibt an, die IP-Adresse nicht zu speichern. Wir verknüpfen diese Daten nicht mit deinem Namen oder einem Konto, und sie werden nicht für Werbung verwendet.
 
 Du kannst deine Entscheidung jederzeit unter **Cookie-Einstellungen** im Fußbereich der Website ändern. Wenn du ablehnst, löscht die Website die Mess-Cookies.
 
@@ -170,7 +170,7 @@ Cloudflare handelt im Auftrag des Projekts. Wir verwenden die Zugriffsdaten nich
 | OpenStreetMap | Login, Bearbeitungen, Meldungen und Abfrage von Bearbeitungen | Zugangsschlüssel, Bearbeitungen, Meldungen und IP |
 | Overpass | Abrufen der Punkte und Straßen der Stadt | Das abgefragte Gebiet (Stadt oder Stadtteil) und IP |
 | Nominatim | Suche einer Stadt nach Namen | Den in die Suche eingegebenen Text und IP |
-| Google Analytics, nur auf der Website und nur mit deiner Zustimmung | Besuche der Website zählen | Aufgerufene Seiten, auf der Karte gesuchte Stadt, Art des geöffneten Punkts, Herkunft des Besuchs, Gerät, Browser, Sprache, Mess-Cookies und IP |
+| Google Analytics, nur auf der Website und nur mit deiner Zustimmung | Besuche zählen und die Nutzung der Website verstehen | Aufgerufene Seiten, auf der Karte abgefragter Ort und Ergebnis der Abfrage, gewählter Stadtteil, Art des geöffneten Punkts, angefordertes PDF, Klicks auf Links und Kontakte, Sprachwechsel, Lesen eines Artikels, Herkunft des Besuchs, Gerät, Browser, Sprache, Mess-Cookies und IP |
 | Deine Karten-App | „Zum Punkt gehen“, wenn du das auswählst | Die Position des Ziels |
 
 **Jeder Dienst hat seine eigene Datenschutzerklärung:**
@@ -204,7 +204,7 @@ Die Dienste aus Abschnitt 4 nutzen Server außerhalb Brasiliens, vor allem in Eu
 - **Auf dem Handy:** bis du die Daten der App löschst oder sie deinstallierst. Abmelden löscht den Zugangsschlüssel und die Kontodaten. Die Android-Sicherung ist für diese App ausgeschaltet: Die Daten gehen nicht in die Cloud.
 - **Auf OpenStreetMap:** Bearbeitungen und Meldungen bleiben dauerhaft im öffentlichen Verlauf, nach den Regeln dieses Projekts.
 - **Kontakt-E-Mails:** bis zu 12 Monate nach dem letzten Kontakt.
-- **Messung der Website-Besuche:** Die Daten jedes Besuchs bleiben 14 Monate in Google Analytics. Danach bleiben nur Summen ohne Identifizierung. Mess-Cookies bleiben bis zu 2 Jahre in deinem Browser oder bis du ablehnst oder sie löschst.
+- **Messung der Website-Besuche:** Die Aufzeichnungen jedes Besuchs bleiben 14 Monate in Google Analytics, verknüpft mit dem Mess-Cookie des Browsers. Dieser Zeitraum erlaubt es, einen Zeitraum mit demselben Zeitraum des Vorjahres zu vergleichen. Danach löscht Google Analytics diese Aufzeichnungen und behält nur die summierten Zahlen der Berichte, etwa die Zahl der Besuche und wie oft jede Seite aufgerufen wurde. Mess-Cookies bleiben bis zu 2 Jahre in deinem Browser oder bis du ablehnst oder sie löschst.
 
 ## 8. Deine Rechte (LGPD, Art. 18)
 

@@ -1,6 +1,6 @@
 # Relaxe na Bica Privacy Policy
 
-**Last updated: December 24, 2026**
+**Last updated: December 25, 2026**
 
 *This is a translation. In case of any divergence, the Portuguese version prevails.*
 
@@ -144,7 +144,7 @@ The Map page of the website is the exception: to work, it fetches the background
 
 **Visit measurement, only with your acceptance.** To know how many people visit the website and which pages are used the most, the website uses Google Analytics. On your first visit, a notice asks whether you accept. If you decline, Google Analytics is not loaded and no cookie is stored. The website works the same way.
 
-If you accept, Google Analytics stores measurement cookies in your browser and receives: the pages viewed, clicks on outbound links and on downloaded files, page scrolling, the city searched on the map, the type of the point whose details were opened, where the visit came from, the language, the type of device and browser, and the approximate country and city, estimated from the IP address. Google states that it does not keep the IP address. We do not link this data to your name or to an account, and it is not used for ads.
+If you accept, Google Analytics stores measurement cookies in your browser and receives: the pages viewed, clicks on outbound links and on downloaded files, and page scrolling. From your use of the map, it receives the city, state, region or country consulted, whether the query found points, found none or failed, how long it took, the neighborhood chosen in the city's list of neighborhoods, the type of the point whose details were opened and whether those details state opening hours, cost and accessibility. From the rest of the website, it receives the neighborhood map requested as a PDF, the questions and lists opened, the change of language, clicks on the main links and on contact links (without the address, the subject or the text of the message), the reading of an article to the end and the arrival at an address that does not exist. It also receives where the visit came from, the language, the type of device and browser, and the approximate country and city, estimated from the IP address. What is sent is the place recognized by the map, never the text you typed in the search, nor your location, nor the identifier of the point. Google states that it does not keep the IP address. We do not link this data to your name or to an account, and it is not used for ads.
 
 You can change your mind at any time in **Cookie preferences**, in the website footer. When you decline, the website deletes the measurement cookies.
 
@@ -170,7 +170,7 @@ Cloudflare acts on behalf of the project. We do not use access data to identify 
 | OpenStreetMap | Sign-in, edits, reports and lookup of edits | Access key, edits, reports and IP |
 | Overpass | Fetching the points and streets of the city | The area queried (city or neighborhood) and IP |
 | Nominatim | Searching for a city by name | The text typed in the search and IP |
-| Google Analytics, only on the website and only if you accept | Counting visits to the website | Pages viewed, city searched on the map, type of point opened, source of the visit, device, browser, language, measurement cookies and IP |
+| Google Analytics, only on the website and only if you accept | Counting visits and understanding how the website is used | Pages viewed, place consulted on the map and result of the query, neighborhood chosen, type of point opened, PDF requested, clicks on links and contacts, change of language, article reading, source of the visit, device, browser, language, measurement cookies and IP |
 | Your maps app | "Go to the point", if you choose | The destination's position |
 
 **Each service has its own privacy policy:**
@@ -204,7 +204,7 @@ The services in section 4 use servers outside Brazil, mainly in Europe and the U
 - **On the phone:** until you clear the app's data or uninstall it. Signing out deletes the access key and the account data. Android backup is turned off for this app: the data does not go to the cloud.
 - **On OpenStreetMap:** edits and reports stay in the public history, permanently, under that project's rules.
 - **Contact emails:** up to 12 months after the last contact.
-- **Measurement of visits to the website:** the data for each visit stays in Google Analytics for 14 months. After that, only totals remain, with no identification. Measurement cookies last up to 2 years in your browser, or until you decline or delete them.
+- **Measurement of visits to the website:** the records of each visit stay in Google Analytics for 14 months, linked to the browser's measurement cookie. This period makes it possible to compare a period with the same period of the previous year. After that, Google Analytics deletes these records and keeps only the summed figures of the reports, such as the number of visits and of times each page was viewed. Measurement cookies last up to 2 years in your browser, or until you decline or delete them.
 
 ## 8. Your rights (LGPD, art. 18)
 

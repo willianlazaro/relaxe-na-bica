@@ -1,6 +1,6 @@
 # Politique de confidentialité de Relaxe na Bica
 
-**Dernière mise à jour : 24 décembre 2026**
+**Dernière mise à jour : 25 décembre 2026**
 
 *Ceci est une traduction. En cas de divergence, la version en portugais prévaut.*
 
@@ -144,7 +144,7 @@ La page Carte du site est l'exception : pour fonctionner, elle récupère le fon
 
 **Mesure des visites, seulement avec votre accord.** Pour savoir combien de personnes visitent le site et quelles pages sont les plus utilisées, le site utilise Google Analytics. Lors de la première visite, un avis vous demande si vous acceptez. Si vous refusez, Google Analytics n'est pas chargé et aucun cookie n'est enregistré. Le site fonctionne de la même façon.
 
-Si vous acceptez, Google Analytics enregistre des cookies de mesure dans votre navigateur et reçoit : les pages vues, les clics sur les liens sortants et sur les fichiers téléchargés, le défilement de la page, la ville recherchée sur la carte, le type du point dont la fiche a été ouverte, la provenance de la visite, la langue, le type d'appareil et de navigateur, ainsi que le pays et la ville approximatifs, estimés à partir de l'adresse IP. Google indique ne pas conserver l'adresse IP. Nous ne relions pas ces données à votre nom ni à un compte, et elles ne servent pas à la publicité.
+Si vous acceptez, Google Analytics enregistre des cookies de mesure dans votre navigateur et reçoit : les pages vues, les clics sur les liens sortants et sur les fichiers téléchargés et le défilement de la page. De l'utilisation de la carte, il reçoit la ville, l'État, la région ou le pays consulté, si la consultation a trouvé des points, n'en a pas trouvé ou a échoué, le temps qu'elle a pris, le quartier choisi dans la liste des quartiers de la ville, le type du point dont la fiche a été ouverte et si cette fiche indique les horaires, le coût et l'accessibilité. Du reste du site, il reçoit la carte de quartier demandée en PDF, les questions et les listes ouvertes, le changement de langue, les clics sur les principaux liens et sur les liens de contact (sans l'adresse, l'objet ni le texte du message), la lecture d'un article jusqu'à la fin et l'arrivée à une adresse qui n'existe pas. Il reçoit aussi la provenance de la visite, la langue, le type d'appareil et de navigateur, ainsi que le pays et la ville approximatifs, estimés à partir de l'adresse IP. Ce qui est envoyé est le lieu reconnu par la carte, jamais le texte que vous avez saisi dans la recherche, ni votre position, ni l'identifiant du point. Google indique ne pas conserver l'adresse IP. Nous ne relions pas ces données à votre nom ni à un compte, et elles ne servent pas à la publicité.
 
 Vous pouvez changer d'avis à tout moment dans **Préférences de cookies**, en bas du site. Quand vous refusez, le site efface les cookies de mesure.
 
@@ -170,7 +170,7 @@ Cloudflare agit pour le compte du projet. Nous n'utilisons pas les données d'ac
 | OpenStreetMap | Connexion, modifications, signalements et consultation des modifications | Clé d'accès, modifications, signalements et IP |
 | Overpass | Récupérer les points et les rues de la ville | La zone consultée (ville ou quartier) et l'IP |
 | Nominatim | Chercher une ville par son nom | Le texte saisi dans la recherche et l'IP |
-| Google Analytics, seulement sur le site et seulement si vous acceptez | Compter les visites du site | Pages vues, ville recherchée sur la carte, type du point ouvert, provenance de la visite, appareil, navigateur, langue, cookies de mesure et IP |
+| Google Analytics, seulement sur le site et seulement si vous acceptez | Compter les visites et comprendre l'utilisation du site | Pages vues, lieu consulté sur la carte et résultat de la consultation, quartier choisi, type du point ouvert, PDF demandé, clics sur les liens et les contacts, changement de langue, lecture d'article, provenance de la visite, appareil, navigateur, langue, cookies de mesure et IP |
 | Votre application de cartes | « Aller jusqu'au point », si vous le choisissez | La position de la destination |
 
 **Chaque service a sa propre politique de confidentialité :**
@@ -204,7 +204,7 @@ Les services du point 4 utilisent des serveurs situés hors du Brésil, principa
 - **Sur le téléphone :** jusqu'à ce que vous effaciez les données de l'application ou que vous la désinstalliez. Se déconnecter efface la clé d'accès et les données du compte. La sauvegarde Android est désactivée pour cette application : les données ne vont pas dans le cloud.
 - **Sur OpenStreetMap :** les modifications et les signalements restent dans l'historique public, de façon permanente, selon les règles de ce projet.
 - **E-mails de contact :** jusqu'à 12 mois après le dernier contact.
-- **Mesure des visites du site :** les données de chaque visite restent dans Google Analytics pendant 14 mois. Ensuite, il ne reste que des totaux, sans identification. Les cookies de mesure durent jusqu'à 2 ans dans votre navigateur, ou jusqu'à ce que vous refusiez ou les effaciez.
+- **Mesure des visites du site :** les enregistrements de chaque visite restent dans Google Analytics pendant 14 mois, liés au cookie de mesure du navigateur. Ce délai permet de comparer une période avec la même période de l'année précédente. Ensuite, Google Analytics efface ces enregistrements et ne conserve que les chiffres cumulés des rapports, comme le nombre de visites et de fois où chaque page a été vue. Les cookies de mesure durent jusqu'à 2 ans dans votre navigateur, ou jusqu'à ce que vous refusiez ou les effaciez.
 
 ## 8. Vos droits (LGPD, art. 18)
 
