@@ -141,9 +141,25 @@ for s,t,d in PAG:
 for A in ARTIGOS:
     b=open(f'paginas/blog-{A["slug"]}.html',encoding='utf-8').read()
     guarda(f'blog/{A["slug"]}.html',(page(A['titulo']+' · Relaxe na Bica',A['desc'],f'blog/{A["slug"]}.html',f'<main id="conteudo" class="doc blog"><div class="w estreito">{b}</div></main>'),None,None))
-guarda('mapa.html',(page('Mapa de banheiros públicos e bebedouros · Relaxe na Bica','Mapa de banheiros, bebedouros e outros equipamentos públicos de água e saneamento em qualquer cidade do mundo, com a contagem por bairro nas cidades brasileiras.','mapa.html','<main id="conteudo" class="doc mapa-pg"><div class="w">'+open('paginas/mapa.html',encoding='utf-8').read()+'</div></main>'),None,None))
+def lista_cid(fora=None): return '<ul>'+''.join(f'<li><a href="/mapa/cidades/{x["slug"]}.html">{x["rot"]}</a></li>' for x in sorted(CIDADES,key=lambda x:__import__('unicodedata').normalize('NFD',x['nome']).encode('ascii','ignore')) if x['slug']!=fora)+'</ul>'
+guarda('mapa.html',(page('Mapa de banheiros públicos e bebedouros · Relaxe na Bica','Mapa de banheiros, bebedouros e outros equipamentos públicos de água e saneamento em qualquer cidade do mundo, com a contagem por bairro nas cidades brasileiras.','mapa.html','<main id="conteudo" class="doc mapa-pg"><div class="w">'+open('paginas/mapa.html',encoding='utf-8').read().replace('<section id="como-ler">','<h2 id="lista-cidades">Cidades</h2>\n<p>Estas cidades têm página própria, com o total de pontos, os bairros onde eles se concentram e o mapa.</p>\n'+lista_cid()+'\n<section id="como-ler">',1)+'</div></main>'),None,None))
 # Página de cidade: a mesma página do mapa, com a cidade fixa, um resumo no alto e a busca escondida.
 # Os números são preenchidos pelo mesmo script e pelos mesmos dados do mapa; sem os dados, a página não mostra número nenhum.
+# Números escritos no HTML da página de cidade (cidades_num.json, feito por cidades_num.py), sempre com a data. Ao abrir, mapa.js troca tudo pelos dados do dia.
+CNUM=json.load(open('cidades_num.json',encoding='utf-8'))
+def numeros(h,l,slug):
+    d=CNUM[slug]; ks=['wc','dw','sh','tp','an','ft']; n=sum(d['tot']); a=d['data'].split('-'); dia='/'.join(a if l=='ja' else a[::-1])
+    k=lambda x: re.search(r'data-k="'+x+r'">([^<]*)',h).group(1)
+    h=re.sub(r'(id="cid-intro">)[^<]*',lambda m:m.group(1)+k('intro').replace('{n}',str(n)).replace('{d}',dia),h,count=1)
+    h=h.replace('<ul class="cartoes" id="cid-cartoes" hidden>','<ul class="cartoes" id="cid-cartoes">',1)
+    for t,q in zip(ks,d['tot']): h=h.replace(f'<li data-t="{t}"><b></b>',f'<li data-t="{t}"'+('' if q else ' hidden')+f'><b>{q}</b>',1)
+    if d['bairros']:
+        rot=re.search(r'class="migalha">.*?<span translate="no">([^<]*)',h).group(1); e=lambda x:_html.escape(x,quote=False)
+        h=h.replace('<section id="painel" hidden>','<section id="painel">',1)
+        h=h.replace('<p id="resumo"></p>',f'<p id="resumo">{rot} · {len(d["bairros"])} {k("bairros")} · {sum(b[1] for b in d["bairros"])} {k("banheiros")} · {sum(b[2] for b in d["bairros"])} {k("bebedouros")}</p>',1)
+        so=lambda x:__import__('unicodedata').normalize('NFD',x).encode('ascii','ignore').decode().lower()
+        h=h.replace('<tbody></tbody>','<tbody>'+''.join(f'<tr><th scope="row" translate="no">{e(b[0])}</th><td>{sum(b[1:])}</td>'+''.join(f'<td class="so-pc">{q}</td>' for q in b[1:])+'</tr>' for b in sorted(d['bairros'],key=lambda b:so(b[0])))+'</tbody>',1)
+    return h
 def cidade_pg(c):
     m=open('paginas/mapa.html',encoding='utf-8').read()
     topo=(f'<p class="migalha"><a href="/mapa.html">Mapa</a> › <span translate="no">{c["rot"]}</span></p>\n<h1>Banheiros e bebedouros públicos {c_em(c)}</h1>\n'
@@ -161,6 +177,8 @@ def cidade_pg(c):
     k=m.index('</section>',m.index('<details class="bairros">')); m=m[:k]+'</details>'+m[k:]
     a=m.index('<section id="como-ler">'); b=m.index('</section>',a)
     m=m[:a]+'<section id="como-ler"><a id="volta" hidden></a>\n<h2>Como ler</h2>\n<ul>\n<li>Entram os equipamentos de uso público que estão em funcionamento. O que está marcado como privado ou sem acesso não aparece nem é contabilizado. O que está fora de uso aparece em cinza no mapa e não entra na contagem.</li>\n<li>Bebedouro é tratado como fonte de água potável, mas a água em si não foi analisada. Torneiras e fontes naturais ficam fora da presunção de potabilidade.</li>\n<li>Os números mudam conforme o mapa é atualizado. A data no alto da página mostra a última atualização dos dados.</li>\n<li>Fonte dos dados: © colaboradores do OpenStreetMap, licença ODbL. Limites de bairros: IBGE, Censo 2022.</li>\n</ul>\n'+m[b:]
+    b=m.index('</section>',m.index('<section id="como-ler">'))+len('</section>')
+    m=m[:b]+'\n<h2>Outras cidades</h2>\n'+lista_cid(c['slug'])+m[b:]
     return m
 for c in CIDADES: guarda(f'mapa/cidades/{c["slug"]}.html',(page(f'Banheiros e bebedouros públicos {c_em(c)} · Relaxe na Bica',f'Onde ficam os banheiros, bebedouros e outros equipamentos públicos de água e saneamento {c_de(c)}, no mapa e por bairro.',f'mapa/cidades/{c["slug"]}.html','<main id="conteudo" class="doc mapa-pg"><div class="w">'+cidade_pg(c)+'</div></main>'),None,None))
 # biblioteca de mapas para imprimir: PDFs gerados pelo aplicativo, um por bairro (mapas/lista.json)
@@ -261,6 +279,7 @@ for l in LANGS:
         if '@@LISTA@@' in h: h=h.replace('@@LISTA@@',lista(T) if (not T or all(k in T for k in ['Bebedouro','Torneira','Banheiro público','Gratuito','Horário não informado'])) else lista())
         destino=url(l,(nome(l,u[:-5])+'.html') if u else 'index.html')
         os.makedirs(os.path.dirname(destino) or '.',exist_ok=True)
+        if u.startswith('mapa/cidades/'): h=numeros(h,l,u[13:-5])
         open(destino,'w',encoding='utf-8').write(dados_est(versao(h),destino,l,not u))
         if u and destino!=url(l,u) and l not in ('it','ja') and '/' not in u and u not in ('sobre.html','blog.html'):  # páginas novas não têm endereço antigo  # endereço antigo: leva ao novo e mantém o que vem depois de # (o link de um ponto do mapa)
             novo='/'+destino[:-5]
