@@ -94,7 +94,11 @@ CSLUG={'pt':'mapa/cidades','en':'map/cities','es':'mapa/ciudades','fr':'carte/vi
 CIDADES=[dict(slug='salvador-ba',nome='Salvador',art='',uf='Bahia',rot='Salvador, BA',bairros=170,pdf=True,obs='A divisão oficial da prefeitura tem alguns bairros a mais.'),
  dict(slug='rio-de-janeiro-rj',nome='Rio de Janeiro',art='o',uf='',rot='Rio de Janeiro, RJ',bairros=162,pdf=False,obs='A divisão oficial da prefeitura tem alguns bairros a mais, criados depois do Censo.'),
  dict(slug='recife-pe',nome='Recife',art='o',uf='Pernambuco',rot='Recife, PE',bairros=94,pdf=False,obs='É o mesmo número de bairros da divisão oficial da prefeitura.'),
- dict(slug='fortaleza-ce',nome='Fortaleza',art='',uf='Ceará',rot='Fortaleza, CE',bairros=121,pdf=False,obs='É o mesmo número de bairros da divisão oficial da prefeitura.')]
+ dict(slug='fortaleza-ce',nome='Fortaleza',art='',uf='Ceará',rot='Fortaleza, CE',bairros=121,pdf=False,obs='É o mesmo número de bairros da divisão oficial da prefeitura.'),
+ dict(slug='porto-alegre-rs',nome='Porto Alegre',art='',uf='Rio Grande do Sul',rot='Porto Alegre, RS',bairros=94,pdf=False,obs=''),
+ dict(slug='curitiba-pr',nome='Curitiba',art='',uf='Paraná',rot='Curitiba, PR',bairros=75,pdf=False,obs='É o mesmo número de bairros da divisão oficial da prefeitura.'),
+ dict(slug='belem-pa',nome='Belém',art='',uf='Pará',rot='Belém, PA',bairros=71,pdf=False,obs=''),
+ dict(slug='belo-horizonte-mg',nome='Belo Horizonte',art='',uf='Minas Gerais',rot='Belo Horizonte, MG',bairros=476,pdf=False,obs='A divisão oficial da prefeitura tem alguns bairros a mais.')]
 # português pede artigo em algumas cidades (no Rio de Janeiro, do Recife); o estado some quando tem o mesmo nome da cidade
 def c_em(c): return ('no ' if c['art'] else 'em ')+c['nome']
 def c_de(c): return ('do ' if c['art'] else 'de ')+c['nome']+(', '+c['uf'] if c['uf'] else '')
@@ -145,7 +149,7 @@ def cidade_pg(c):
      f'<div class="acoes2"><a class="botao" href="/mapa.html?cidade={c["slug"]}">Abrir {c_obj(c)} no mapa</a>{'<a class="botao sec" href="/mapas.html">Mapas dos bairros para imprimir</a>' if c["pdf"] else '<a class="botao sec" href="/participe.html">Seja um mapeador</a>'}</div>\n'
      '<ul class="cartoes" id="cid-cartoes" hidden><li data-t="wc"><b></b><span>Banheiros</span></li><li data-t="dw"><b></b><span>Bebedouros</span></li><li data-t="sh"><b></b><span>Chuveiros</span></li><li data-t="tp"><b></b><span>Torneiras</span></li><li data-t="an"><b></b><span>Bebedouros para animais</span></li><li data-t="ft"><b></b><span>Fontes naturais</span></li></ul>\n'
      '<p class="aviso">Um ponto ausente não prova que o equipamento não existe: pode ser que ninguém o tenha mapeado ainda. As informações são preenchidas por mapeadores e podem estar desatualizadas, então confira sempre no local. Cada ponto adicionado ou conferido melhora o mapa para quem passa depois. <a href="/participe.html">Veja como participar</a>.</p>\n'
-     f'<h2>{c["nome"]} no mapa</h2>\n<p>A área em azul tem pelo menos um equipamento mapeado e a área em laranja não tem nenhum. Ao aproximar, o mapa mostra os pontos. A contagem usa os {c["bairros"]} bairros da base do IBGE (Censo 2022), que é de uso livre com citação da fonte. {c["obs"]}</p>\n')
+     f'<h2>{c["nome"]} no mapa</h2>\n<p>A área em azul tem pelo menos um equipamento mapeado e a área em laranja não tem nenhum. Ao aproximar, o mapa mostra os pontos. A contagem usa os {c["bairros"]} bairros da base do IBGE (Censo 2022), que é de uso livre com citação da fonte.{" "+c["obs"] if c["obs"] else ""}</p>\n')
     i=m.index('<h1>'); j=m.index('</p>',m.index('<p class="intro">'))+4
     m=m[:i]+topo+m[j:]
     m=m.replace('<form id="busca"','<form id="busca" hidden',1).replace('<p class="dica">','<p class="dica" hidden>',1)
