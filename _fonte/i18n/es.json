@@ -703,5 +703,20 @@
  "A base do IBGE não traz bairros para São Paulo, por isso a página mostra os pontos no mapa, sem a contagem por bairro.": "La base del IBGE no incluye barrios para São Paulo, por eso la página muestra los puntos en el mapa, sin el conteo por barrio.",
  "Cidades": "Ciudades",
  "Outras cidades": "Otras ciudades",
- "Estas cidades têm página própria, com o total de pontos, os bairros onde eles se concentram e o mapa.": "Estas ciudades tienen página propia, con el total de puntos, los barrios donde se concentran y el mapa."
+ "Estas cidades têm página própria, com o total de pontos, os bairros onde eles se concentram e o mapa.": "Estas ciudades tienen página propia, con el total de puntos, los barrios donde se concentran y el mapa.",
+ "Área com equipamento mapeado": "Área con instalaciones mapeadas",
+ "Área sem equipamento mapeado": "Área sin instalaciones mapeadas",
+ "Área ainda sem dados": "Área todavía sin datos",
+ "Ver todos os bairros": "Ver todos los barrios",
+ "A tabela abre só com os bairros que têm pontos. O botão Ver todos os bairros mostra os demais.": "La tabla se abre solo con los barrios que tienen puntos. El botón Ver todos los barrios muestra los demás.",
+ "Toque em um bairro, no mapa ou na tabela, para aproximar até ele e ver os pontos.": "Toca un barrio, en el mapa o en la tabla, para acercarte a él y ver los puntos.",
+ "Aproximar o mapa": "Acercar el mapa",
+ "Afastar o mapa": "Alejar el mapa",
+ "Ver só os bairros com pontos": "Ver solo los barrios con puntos",
+ "O contorno da cidade ainda não carregou, por isso o total não aparece. Toque em Atualizar pontos para carregar de novo.": "El contorno de la ciudad todavía no se cargó, por eso el total no aparece. Toca Actualizar puntos para cargarlo de nuevo.",
+ "Este lugar não tem contorno no OpenStreetMap, por isso o total não aparece. O mapa mostra os pontos da região.": "Este lugar no tiene contorno en OpenStreetMap, por eso el total no aparece. El mapa muestra los puntos de la zona.",
+ "Cores das áreas": "Colores de las áreas",
+ "Não. Para consultar, basta abrir o mapa no navegador. Para adicionar e conferir pontos, quando o aplicativo chegar às lojas, você vai precisar entrar com uma conta gratuita do OpenStreetMap.": "No. Para consultar, basta con abrir el mapa en el navegador. Para agregar y verificar puntos, cuando la aplicación llegue a las tiendas, vas a necesitar iniciar sesión con una cuenta gratuita de OpenStreetMap.",
+ "Fechar a ficha": "Cerrar la ficha",
+ "Mapa do site: ao tocar em um bairro, o mapa se aproxima e mostra os pontos dele. A legenda explica as cores das áreas, e a tabela abre só com os bairros que têm pontos.": "Mapa del sitio: al tocar un barrio, el mapa se acerca y muestra sus puntos. La leyenda explica los colores de las áreas, y la tabla se abre solo con los barrios que tienen puntos."
 }

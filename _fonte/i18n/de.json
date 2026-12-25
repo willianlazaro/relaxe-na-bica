@@ -704,5 +704,20 @@
  "A base do IBGE não traz bairros para São Paulo, por isso a página mostra os pontos no mapa, sem a contagem por bairro.": "Die IBGE-Datenbasis enthält keine Stadtteile für São Paulo; die Seite zeigt die Punkte daher auf der Karte, ohne die Zählung nach Stadtteil.",
  "Cidades": "Städte",
  "Outras cidades": "Weitere Städte",
- "Estas cidades têm página própria, com o total de pontos, os bairros onde eles se concentram e o mapa.": "Diese Städte haben eine eigene Seite mit der Gesamtzahl der Punkte, den Stadtteilen, in denen sie sich konzentrieren, und der Karte."
+ "Estas cidades têm página própria, com o total de pontos, os bairros onde eles se concentram e o mapa.": "Diese Städte haben eine eigene Seite mit der Gesamtzahl der Punkte, den Stadtteilen, in denen sie sich konzentrieren, und der Karte.",
+ "Área com equipamento mapeado": "Fläche mit kartierten Einrichtungen",
+ "Área sem equipamento mapeado": "Fläche ohne kartierte Einrichtungen",
+ "Área ainda sem dados": "Fläche noch ohne Daten",
+ "Ver todos os bairros": "Alle Stadtteile anzeigen",
+ "A tabela abre só com os bairros que têm pontos. O botão Ver todos os bairros mostra os demais.": "Die Tabelle zeigt zuerst nur die Stadtteile mit Punkten. Die Schaltfläche Alle Stadtteile anzeigen zeigt die übrigen.",
+ "Toque em um bairro, no mapa ou na tabela, para aproximar até ele e ver os pontos.": "Tippe auf einen Stadtteil, auf der Karte oder in der Tabelle, um ihn heranzuzoomen und seine Punkte zu sehen.",
+ "Aproximar o mapa": "Karte vergrößern",
+ "Afastar o mapa": "Karte verkleinern",
+ "Ver só os bairros com pontos": "Nur Stadtteile mit Punkten anzeigen",
+ "O contorno da cidade ainda não carregou, por isso o total não aparece. Toque em Atualizar pontos para carregar de novo.": "Der Umriss der Stadt ist noch nicht geladen, deshalb fehlt die Gesamtzahl. Tippe auf Punkte aktualisieren, um ihn neu zu laden.",
+ "Este lugar não tem contorno no OpenStreetMap, por isso o total não aparece. O mapa mostra os pontos da região.": "Dieser Ort hat in OpenStreetMap keinen Umriss, deshalb fehlt die Gesamtzahl. Die Karte zeigt die Punkte der Umgebung.",
+ "Cores das áreas": "Farben der Flächen",
+ "Não. Para consultar, basta abrir o mapa no navegador. Para adicionar e conferir pontos, quando o aplicativo chegar às lojas, você vai precisar entrar com uma conta gratuita do OpenStreetMap.": "Nein. Zum Ansehen reicht es, die Karte im Browser zu öffnen. Um Punkte hinzuzufügen und zu überprüfen, musst du dich, sobald die App in den Stores ist, mit einem kostenlosen OpenStreetMap-Konto anmelden.",
+ "Fechar a ficha": "Details schließen",
+ "Mapa do site: ao tocar em um bairro, o mapa se aproxima e mostra os pontos dele. A legenda explica as cores das áreas, e a tabela abre só com os bairros que têm pontos.": "Karte der Website: Wenn du auf einen Stadtteil tippst, zoomt die Karte heran und zeigt seine Punkte. Die Legende erklärt die Farben der Flächen, und die Tabelle zeigt zuerst nur die Stadtteile mit Punkten."
 }

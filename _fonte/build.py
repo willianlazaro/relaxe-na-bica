@@ -76,7 +76,7 @@ HEAD='''<!DOCTYPE html>
 '''
 CK='''<div id="ck" class="ck" role="region" aria-label="Aviso de cookies" tabindex="-1" hidden><div class="w"><p>Este site usa cookies do Google Analytics para contar os acessos, só se você aceitar. <a href="/privacidade.html">Política de Privacidade</a></p><div class="ck-b"><button type="button" id="ck-nao">Recusar</button><button type="button" id="ck-sim">Aceitar</button></div></div></div>
 '''
-def _fl(href,txt): return f'<a href="{href}" target="_blank" rel="noopener">{txt}</a>'
+def _fl(href,txt): return f'<a href="{href}">{txt}</a>' if href.startswith('/') else f'<a href="{href}" target="_blank" rel="noopener">{txt}</a>'  # página do próprio site abre na mesma aba
 PREF='<p><button type="button" id="ck-pref" class="ck-pref">Preferências de cookies</button></p>\n'
 FOOT='''<footer><div class="w">
 <nav aria-label="Rodapé">'''+_fl('/mapa.html','Mapa')+_fl('/mapas.html','Mapas para imprimir')+''.join(_fl(f'/{s}.html',t) for s,t,_ in PAG)+_fl('/privacidade.html','Política de Privacidade')+_fl('/termos.html','Termos de Uso')+_fl(R,'Código-fonte')+_fl('mailto:'+E,E)+'''</nav>
@@ -158,7 +158,7 @@ def numeros(h,l,slug):
         h=h.replace('<section id="painel" hidden>','<section id="painel">',1)
         h=h.replace('<p id="resumo"></p>',f'<p id="resumo">{rot} · {len(d["bairros"])} {k("bairros")} · {sum(b[1] for b in d["bairros"])} {k("banheiros")} · {sum(b[2] for b in d["bairros"])} {k("bebedouros")}</p>',1)
         so=lambda x:__import__('unicodedata').normalize('NFD',x).encode('ascii','ignore').decode().lower()
-        h=h.replace('<tbody></tbody>','<tbody>'+''.join(f'<tr><th scope="row" translate="no">{e(b[0])}</th><td>{sum(b[1:])}</td>'+''.join(f'<td class="so-pc">{q}</td>' for q in b[1:])+'</tr>' for b in sorted(d['bairros'],key=lambda b:so(b[0])))+'</tbody>',1)
+        h=h.replace('<tbody></tbody>','<tbody>'+''.join(f'<tr><th scope="row" translate="no">{e(b[0])}</th><td>{sum(b[1:])}</td>'+''.join(f'<td class="so-pc">{q}</td>' for q in b[1:])+'</tr>' for b in sorted((x for x in d['bairros'] if sum(x[1:])),key=lambda b:so(b[0])))+'</tbody>',1)
     return h
 def cidade_pg(c):
     m=open('paginas/mapa.html',encoding='utf-8').read()

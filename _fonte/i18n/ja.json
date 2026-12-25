@@ -679,5 +679,20 @@
  "A base do IBGE não traz bairros para São Paulo, por isso a página mostra os pontos no mapa, sem a contagem por bairro.": "IBGE のデータにはサンパウロの地区がないため、このページは地区別の集計なしで、地図に地点を表示します。",
  "Cidades": "都市",
  "Outras cidades": "ほかの都市",
- "Estas cidades têm página própria, com o total de pontos, os bairros onde eles se concentram e o mapa.": "次の都市には専用のページがあり、地点の合計、地点が集まっている地区、地図を見られます。"
+ "Estas cidades têm página própria, com o total de pontos, os bairros onde eles se concentram e o mapa.": "次の都市には専用のページがあり、地点の合計、地点が集まっている地区、地図を見られます。",
+ "Área com equipamento mapeado": "設備が登録されている区域",
+ "Área sem equipamento mapeado": "設備が登録されていない区域",
+ "Área ainda sem dados": "まだデータがない区域",
+ "Ver todos os bairros": "すべての地区を表示",
+ "A tabela abre só com os bairros que têm pontos. O botão Ver todos os bairros mostra os demais.": "表には、最初は地点のある地区だけが表示されます。「すべての地区を表示」ボタンで残りも表示されます。",
+ "Toque em um bairro, no mapa ou na tabela, para aproximar até ele e ver os pontos.": "地図または表で地区をタップすると、その地区が拡大され、地点が表示されます。",
+ "Aproximar o mapa": "地図を拡大",
+ "Afastar o mapa": "地図を縮小",
+ "Ver só os bairros com pontos": "地点のある地区だけを表示",
+ "O contorno da cidade ainda não carregou, por isso o total não aparece. Toque em Atualizar pontos para carregar de novo.": "市の輪郭がまだ読み込まれていないため、合計は表示されません。「地点を更新」をタップして、もう一度読み込んでください。",
+ "Este lugar não tem contorno no OpenStreetMap, por isso o total não aparece. O mapa mostra os pontos da região.": "この場所の輪郭は OpenStreetMap にないため、合計は表示されません。地図には周辺の地点が表示されます。",
+ "Cores das áreas": "区域の色",
+ "Não. Para consultar, basta abrir o mapa no navegador. Para adicionar e conferir pontos, quando o aplicativo chegar às lojas, você vai precisar entrar com uma conta gratuita do OpenStreetMap.": "いいえ。見るだけなら、ブラウザで地図を開くだけです。地点を追加したり確認したりするには、アプリがストアで公開された後、無料の OpenStreetMap アカウントでログインする必要があります。",
+ "Fechar a ficha": "詳細を閉じる",
+ "Mapa do site: ao tocar em um bairro, o mapa se aproxima e mostra os pontos dele. A legenda explica as cores das áreas, e a tabela abre só com os bairros que têm pontos.": "サイトの地図：地区をタップすると、地図が拡大され、その地区の地点が表示されます。凡例で区域の色を説明し、表には最初は地点のある地区だけが表示されます。"
 }

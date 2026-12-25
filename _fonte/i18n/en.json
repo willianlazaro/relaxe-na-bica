@@ -703,5 +703,20 @@
  "A base do IBGE não traz bairros para São Paulo, por isso a página mostra os pontos no mapa, sem a contagem por bairro.": "The IBGE base has no neighborhoods for São Paulo, so the page shows the points on the map, without the count by neighborhood.",
  "Cidades": "Cities",
  "Outras cidades": "Other cities",
- "Estas cidades têm página própria, com o total de pontos, os bairros onde eles se concentram e o mapa.": "These cities have their own page, with the total number of points, the neighborhoods where they are concentrated and the map."
+ "Estas cidades têm página própria, com o total de pontos, os bairros onde eles se concentram e o mapa.": "These cities have their own page, with the total number of points, the neighborhoods where they are concentrated and the map.",
+ "Área com equipamento mapeado": "Area with mapped facilities",
+ "Área sem equipamento mapeado": "Area with no mapped facilities",
+ "Área ainda sem dados": "Area with no data yet",
+ "Ver todos os bairros": "See all neighborhoods",
+ "A tabela abre só com os bairros que têm pontos. O botão Ver todos os bairros mostra os demais.": "The table opens with only the neighborhoods that have points. The See all neighborhoods button shows the rest.",
+ "Toque em um bairro, no mapa ou na tabela, para aproximar até ele e ver os pontos.": "Tap a neighborhood, on the map or in the table, to zoom to it and see its points.",
+ "Aproximar o mapa": "Zoom in on the map",
+ "Afastar o mapa": "Zoom out on the map",
+ "Ver só os bairros com pontos": "See only neighborhoods with points",
+ "O contorno da cidade ainda não carregou, por isso o total não aparece. Toque em Atualizar pontos para carregar de novo.": "The city outline has not loaded yet, so the total is not shown. Tap Refresh points to load it again.",
+ "Este lugar não tem contorno no OpenStreetMap, por isso o total não aparece. O mapa mostra os pontos da região.": "This place has no outline on OpenStreetMap, so the total is not shown. The map shows the points in the area.",
+ "Cores das áreas": "Area colors",
+ "Não. Para consultar, basta abrir o mapa no navegador. Para adicionar e conferir pontos, quando o aplicativo chegar às lojas, você vai precisar entrar com uma conta gratuita do OpenStreetMap.": "No. To view, just open the map in your browser. To add and verify points, once the app reaches the stores, you will need to sign in with a free OpenStreetMap account.",
+ "Fechar a ficha": "Close the details",
+ "Mapa do site: ao tocar em um bairro, o mapa se aproxima e mostra os pontos dele. A legenda explica as cores das áreas, e a tabela abre só com os bairros que têm pontos.": "Site map: when you tap a neighborhood, the map zooms in and shows its points. The legend explains the area colors, and the table opens with only the neighborhoods that have points."
 }

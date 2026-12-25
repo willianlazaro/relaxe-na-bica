@@ -5,7 +5,7 @@
 import json, os, re, sys, time, unicodedata, urllib.parse, urllib.request, datetime
 
 UFS = 'ac al am ap ba ce df es go ma mg ms mt pa pb pe pi pr rj rn ro rr rs sc se sp to'.split()
-SERVIDORES = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter']
+SERVIDORES = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass.kumi.systems/api/interpreter']
 CHAVES = ['name', 'amenity', 'man_made', 'natural', 'disused:amenity', 'disused:man_made', 'disused:natural', 'fee', 'opening_hours', 'wheelchair', 'access', 'toilets', 'shop', 'public_transport', 'railway', 'aeroway']
 AGENTE = {'User-Agent': 'RelaxeNaBica-espelho/1.0 (https://relaxenabica.com.br; contato@relaxenabica.com.br)'}
 
@@ -104,6 +104,28 @@ def hospeda(t):
     # lugar que tem banheiro confirmado dentro dele; a marcação de acesso é do lugar, não do banheiro
     return t.get('toilets') == 'yes' and (t.get('shop') == 'mall' or t.get('amenity') == 'bus_station' or t.get('public_transport') == 'station' or t.get('railway') == 'station' or t.get('aeroway') == 'terminal')
 
+def contornos():
+    # contorno das cidades com página própria, para o total delas no mapa do site não depender do Nominatim na hora da visita.
+    # Um pedido por cidade, com intervalo, uma vez por semana ou quando o arquivo falta; se a resposta não servir, fica o arquivo anterior.
+    os.makedirs('pontos/contornos', exist_ok=True); n = 0
+    cid = {'ba-salvador': 'Salvador, Bahia', 'rj-riodejaneiro': 'Rio de Janeiro, Rio de Janeiro', 'pe-recife': 'Recife, Pernambuco', 'ce-fortaleza': 'Fortaleza, Ceará', 'rs-portoalegre': 'Porto Alegre, Rio Grande do Sul',
+           'pr-curitiba': 'Curitiba, Paraná', 'pa-belem': 'Belém, Pará', 'mg-belohorizonte': 'Belo Horizonte, Minas Gerais', 'sc-florianopolis': 'Florianópolis, Santa Catarina', 'sp-saopaulo': 'São Paulo, São Paulo'}
+    for k, q in cid.items():
+        arq = 'pontos/contornos/%s.json' % k
+        if os.path.exists(arq) and datetime.date.today().weekday() != 0: continue
+        try:
+            u = 'https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&polygon_geojson=1&polygon_threshold=0.0001&limit=5&featuretype=city&accept-language=pt-BR&q=' + urllib.parse.quote(q + ', Brasil')
+            with urllib.request.urlopen(urllib.request.Request(u, headers=AGENTE), timeout=60) as r: lista = json.loads(r.read().decode('utf-8'))
+            norm = lambda s: re.sub(r'[^a-z0-9]', '', unicodedata.normalize('NFD', s.lower()))
+            for x in lista:
+                a = x.get('address') or {}; nome = a.get('city') or a.get('town') or a.get('municipality') or x.get('name') or ''; g = x.get('geojson') or {}
+                if (a.get('ISO3166-2-lvl4') or '').lower()[3:] == k[:2] and norm(nome) == k[3:] and g.get('type') in ('Polygon', 'MultiPolygon'):
+                    json.dump(g, open(arq + '.novo', 'w', encoding='utf-8'), separators=(',', ':')); os.replace(arq + '.novo', arq); n += 1; break
+            else: print('contorno', k, 'sem resposta que sirva')
+        except Exception as e: print('contorno', k, 'FALHOU', e)
+        time.sleep(2)
+    return n
+
 def totais():
     # total de cada estado por tipo, com as mesmas regras do mapa do site: só o que está em uso e não é privado nem sem acesso.
     # O site usa este arquivo nas telas de estado, região e Brasil, sem precisar abrir os arquivos de pontos.
@@ -125,6 +147,8 @@ def totais():
 if __name__ == '__main__':
     try: print('nomes', nomes())
     except Exception as e: print('nomes FALHOU', e)
+    try: print('contornos', contornos())
+    except Exception as e: print('contornos FALHOU', e)
     feitos, falhas = pontos()
     print('estados', len(feitos), 'pontos', sum(feitos.values()), 'falhas', falhas)
     try: print('totais', totais())
