@@ -100,7 +100,7 @@
   /* largura da ficha: 400 no computador; no celular, o que couber no mapa */
   function popOpt() { var m = map.getContainer(); var w = Math.max(220, Math.min(400, ((m && m.clientWidth) || 400) - 64)); var largo = ((m && m.clientWidth) || 400) >= 520; return { maxWidth: w, minWidth: w, autoPanPaddingTopLeft: [largo ? 60 : 10, 10], autoPanPaddingBottomRight: [10, 10] }; }
   /* no mapa estreito (celular) a ficha ocupa a largura toda: os botões de zoom saem da frente enquanto ela está aberta */
-  map.on('popupopen', function (e) { var c = map.getContainer(); if (c.clientWidth < 520) c.classList.add('com-ficha'); var s = e.popup && e.popup._source; if (s && s.rnbT && s.rnbI !== ultFicha) { ultFicha = s.rnbI; mede('abrir_ficha', { tipo: s.rnbT }); } });
+  map.on('popupopen', function (e) { var c = map.getContainer(); if (c.clientWidth < 520) c.classList.add('com-ficha'); var s = e.popup && e.popup._source; if (s && s.rnbT && !autoF) { var tg = s.rnbG || {}, sn = function (v) { return v ? 'sim' : 'nao'; }; mede('abrir_ficha', { tipo: s.rnbT, tem_horario: sn(tg.opening_hours), tem_custo: sn(tg.fee), tem_acessibilidade: sn(tg.wheelchair || tg['toilets:wheelchair']) }); } }); /* conta cada abertura feita pela pessoa, inclusive reabrir o mesmo ponto; a ficha que abre sozinha pelo link do ponto não entra aqui */
   map.on('popupclose', function () { map.getContainer().classList.remove('com-ficha'); });
   /* Ficha do ponto no mapa, em duas colunas: à esquerda o essencial, sempre; à direita o que mais estiver informado no mapa. */
   function popup(p) {
@@ -137,13 +137,13 @@
       var g = groups[k], p = g[0], one = g.length === 1 || z >= 19;
       (one ? g : [p]).forEach(function (x) {
         var mk = L.marker([x.lat, x.lon], { icon: L.divIcon({ className: '', html: pin(x, one ? 1 : g.length), iconSize: [34, 42], iconAnchor: [17, 40], popupAnchor: [0, -36] }), title: one ? T[x.t] : g.length + ' ' + T.npts, alt: one ? T[x.t] : g.length + ' ' + T.npts, keyboard: true }).addTo(lyP);
-        if (one) { mk.bindPopup(function () { return popup(x); }, popOpt()); x.mk = mk; mk.rnbT = x.t; mk.rnbI = x.id; }
+        if (one) { mk.bindPopup(function () { return popup(x); }, popOpt()); x.mk = mk; mk.rnbT = x.t; mk.rnbI = x.id; mk.rnbG = x.tags; }
         else { var abre = function () { map.fitBounds(L.latLngBounds(g.map(function (y) { return [y.lat, y.lon]; })).pad(0.3), { maxZoom: 19 }); }; mk.on('click', abre); var el = mk.getElement(); if (el) { el.setAttribute('role', 'button'); el.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); abre(); } }); } }
       });
     });
-    if (focoId) { var f = pts.filter(function (x) { return x.id === focoId; })[0]; if (f && f.mk) f.mk.openPopup(); }
+    if (focoId) { var f = pts.filter(function (x) { return x.id === focoId; })[0]; if (f && f.mk) { autoF = true; try { f.mk.openPopup(); } finally { autoF = false; } } }
   }
-  var focoId = null; // ponto aberto por link: o balão fica aberto até a pessoa mexer no mapa
+  var focoId = null, autoF = false; // ponto aberto por link: o balão fica aberto até a pessoa mexer no mapa
   map.on('zoomend', function () { draw(); if (bairros) pinta(); });
   $('mapa').addEventListener('pointerdown', function () { focoId = null; });
 
@@ -183,7 +183,7 @@
     var tb = $('tab').tBodies[0]; tb.textContent = '';
     var rows = bairros.slice().sort(function (a, b) { return sortK === 'n' ? sortD * a.n.localeCompare(b.n, LANG) : sortD * (a[sortK] - b[sortK]) || a.n.localeCompare(b.n, LANG); });
     rows.forEach(function (b) {
-      var tr = tb.insertRow(); var th = document.createElement('th'); th.scope = 'row'; var bt = document.createElement('button'); bt.textContent = b.n; bt.setAttribute('translate', 'no'); bt.onclick = function () { map.fitBounds([[b.bb[1], b.bb[0]], [b.bb[3], b.bb[2]]]); $('mapa').scrollIntoView({ block: 'center' }); }; th.appendChild(bt); tr.appendChild(th);
+      var tr = tb.insertRow(); var th = document.createElement('th'); th.scope = 'row'; var bt = document.createElement('button'); bt.textContent = b.n; bt.setAttribute('translate', 'no'); bt.onclick = function () { mede('selecionar_bairro', { bairro: b.n, faixa_pontos: faixa(b.tot) }); map.fitBounds([[b.bb[1], b.bb[0]], [b.bb[3], b.bb[2]]]); $('mapa').scrollIntoView({ block: 'center' }); }; th.appendChild(bt); tr.appendChild(th);
       tr.insertCell().textContent = num(b.tot); ['wc', 'dw', 'sh', 'tp', 'an', 'ft'].forEach(function (k) { var c = tr.insertCell(); c.textContent = num(b[k]); c.className = 'so-pc'; }); /* no celular aparece só o total; no computador, cada tipo */
     });
     document.querySelectorAll('#tab thead th').forEach(function (th) { var k = th.querySelector('button').getAttribute('data-s'); if (k === sortK) th.setAttribute('aria-sort', sortD > 0 ? 'ascending' : 'descending'); else th.removeAttribute('aria-sort'); });
@@ -216,7 +216,7 @@
     ul.hidden = !n; var tx = $('cid-tx'), s = tx && tx.content.querySelector('[data-k=intro]');
     if (n && s) $('cid-intro').textContent = s.textContent.replace('{n}', num(n)).replace('{d}', dia);
   }
-  var atual = null, daBusca = false, ultFicha = null, poeCidade = false, doEndereco = false;
+  var atual = null, poeCidade = false, doEndereco = false;
   /* Endereço próprio da busca por cidade: /mapa?cidade=salvador-ba. Quem recebe o link abre a mesma cidade.
      Sem o parâmetro, a página abre como sempre. O endereço canônico continua sendo o da página do mapa. */
   function slugC(n) { return String(n).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
@@ -224,6 +224,12 @@
   function endCidade(s, nova) { try { var q = s ? '?cidade=' + s : ''; if (q === location.search) return; history[nova ? 'pushState' : 'replaceState'](null, '', location.pathname + q + location.hash); idi.forEach(function (a) { a.setAttribute('data-q', q); }); idiomas(location.hash); } catch (e) {} }
   /* medição: só registra se a pessoa aceitou no aviso de cookies (ver medicao.js) */
   function mede(n, d) { try { if (window.rnbEv) window.rnbEv(n, d); } catch (e) {} }
+  /* Cada consulta ao mapa tem um começo e um único desfecho (resultado_mapa). "orig" diz de onde veio o pedido; quem não disser nada é a abertura padrão.
+     Uma consulta trocada por outra antes de terminar não gera desfecho. O que vai é a cidade reconhecida pelo mapa, nunca o texto digitado. */
+  var op = null, pend = null, orig = null;
+  function ini(o, e) { op = { o: o, e: e, t0: Date.now(), f: false }; return op; }
+  function fim(c, res, d) { if (!c || c.f || c !== op) return; c.f = true; var x = { resultado: res, escala: c.e, origem: c.o, tempo_ms: Date.now() - c.t0 }, k; for (k in (d || {})) if (d[k] != null) x[k] = d[k]; mede('resultado_mapa', x); }
+  function faixa(n) { return !n ? 'zero' : n <= 5 ? '1_5' : n <= 20 ? '6_20' : '21_mais'; }
   /* O município vale pelo contorno dele, não pelo retângulo em volta: ponto do município vizinho não entra no mapa nem na contagem.
      O contorno vem do OpenStreetMap (Nominatim) e fica guardado no navegador, para não ser pedido de novo a cada visita.
      Se não der para obter (sem resposta, ou lugar que não tem contorno no mapa), vale o retângulo, como antes. */
@@ -238,7 +244,7 @@
     } catch (e) { return null; }
   }
   function soDentro(lista, g) { if (!poligono(g)) return lista; var rg = rings(g); return lista.filter(function (p) { return inGeom(p.lon, p.lat, rg); }); }
-  async function abrir(city, foco, manter, vivo) { if (daBusca) { daBusca = false; mede('busca_cidade', { cidade: city.name }); } if (poeCidade) { poeCidade = false; endCidade(slugC(city.name), true); } var extra = city.extra, gp = contorno(city);
+  async function abrir(city, foco, manter, vivo) { var viz = orig === 'vizinhanca', ctx = viz ? null : (pend || ini(orig || 'padrao', 'municipio')); pend = null; orig = null; if (poeCidade) { poeCidade = false; endCidade(slugC(city.name), true); } var extra = city.extra, gp = contorno(city);
     atual = city; $('atualizar').hidden = true;
     $('painel2').hidden = true; $('falhag').hidden = true; rotG = null; LEG.hidden = false;
     var my = ++seq; estado.textContent = T.carregando; $('falhab').hidden = true;
@@ -249,15 +255,15 @@
     if (esp) { novos = esp.pts; dia = ' · ' + T.dadosde + ' ' + esp.dia; }
     else {
       try { novos = parse(await overpass(queryBBox(city.bbox))); }
-      catch (e) { if (my !== seq) return; estado.textContent = T.falhou; $('atualizar').hidden = false; if (!manter) { pts = []; bairros = null; draw(); lyB.clearLayers(); lyL.clearLayers(); $('painel').hidden = true; } /* falhou ao trocar de cidade: não deixa na tela os pontos da cidade anterior */ return; }
+      catch (e) { if (my !== seq) return; if (viz) mede('erro_componente', { componente: 'vizinhanca', escala: 'ponto' }); else fim(ctx, 'erro', { etapa_erro: 'pontos', cidade: city.name }); estado.textContent = T.falhou; $('atualizar').hidden = false; if (!manter) { pts = []; bairros = null; draw(); lyB.clearLayers(); lyL.clearLayers(); $('painel').hidden = true; } /* falhou ao trocar de cidade: não deixa na tela os pontos da cidade anterior */ return; }
     }
     var geoC = await gp; if (my !== seq) return; /* chegou depois de outra busca: não mexe em nada */
     pts = soDentro(novos, geoC); if (extra && !pts.some(function (x) { return x.id === extra.id; })) pts.push(extra); /* ponto do link que a busca da área não traz */ bairros = null; lyB.clearLayers(); lyL.clearLayers(); $('painel').hidden = true;
-    draw(); $('atualizar').hidden = false; estado.textContent = city.name + ' · ' + num(pts.length) + ' ' + T.pontos + dia; cidadePg(esp ? esp.dia : dataBr(new Date().toISOString().slice(0, 10)));
+    draw(); $('atualizar').hidden = false; estado.textContent = city.name + ' · ' + num(pts.length) + ' ' + T.pontos + dia; cidadePg(esp ? esp.dia : dataBr(new Date().toISOString().slice(0, 10))); fim(ctx, pts.length ? 'com_pontos' : 'sem_pontos', { cidade: city.name, faixa_pontos: faixa(pts.length), fonte: esp ? 'espelho' : 'overpass' });
     if (foco && !manter) { var p = pts.filter(function (x) { return x.id === foco; })[0]; if (p) { focoId = p.id; map.setView([p.lat, p.lon], 19, { animate: false }); draw(); } } /* com o ponto do link já na tela, o mapa não volta para ele se a pessoa já saiu dali */
     if (!city.id) return;
     var bs = await loadBairros(city.id); if (my !== seq) return;
-    if (bs === 'erro') { $('falhab').hidden = false; return; } /* falha de leitura não é falta de cobertura */
+    if (bs === 'erro') { $('falhab').hidden = false; mede('erro_componente', { componente: 'bairros', escala: 'municipio' }); return; } /* falha de leitura não é falta de cobertura */
     if (!bs) { var cont = false; if (city.geo && /Polygon/.test(city.geo.type)) { try { var rg = rings(city.geo), tem = pts.some(function (p) { return !fora(p.tags) && inGeom(p.lon, p.lat, rg); }); L.geoJSON(city.geo, { style: { color: tem ? '#2563EB' : '#C2410C', weight: 1.5, fillOpacity: tem ? 0.06 : 0.16, fillColor: tem ? '#2563EB' : '#F97316' }, interactive: false, pane: 'bairros' }).addTo(lyB); cont = true; } catch (e) {} } /* sem bairros no IBGE: o município inteiro vale como área, com a mesma regra de cor dos bairros */ if (city.br) estado.textContent += ' · ' + (cont ? T.semp : T.semp2); /* a observação vai na linha de estado, junto da data */ return; }
     bairros = bs; $('painel').hidden = false;
     indicadores(); var tw = 0, td = 0; bairros.forEach(function (b) { tw += b.wc; td += b.dw; }); $('resumo').textContent = city.name + ' · ' + num(bairros.length) + ' ' + T.bairros + ' · ' + num(tw) + ' ' + T.banheiros + ' · ' + num(td) + ' ' + T.bebedouros; tabela(); pinta(); draw(); /* com os bairros carregados, vale a regra de zoom: de longe, os pinos saem */
@@ -268,20 +274,20 @@
   var nomes = [], busca = 0;
   var nomesProntos = fetch('/bairros/nomes.json').then(function (r) { return r.ok ? r.json() : []; }).then(function (l) { nomes = l; var d = $('cidades'); l.forEach(function (n) { var o = document.createElement('option'); o.value = n; d.appendChild(o); }); }).catch(function () {});
   $('busca').addEventListener('submit', async function (ev) {
-    ev.preventDefault(); var q = $('q').value.trim(); var veioEnd = doEndereco; doEndereco = false; daBusca = !!q && !veioEnd; poeCidade = !!q && !veioEnd; if (!q) { endCidade(null, true); soltaPonto(); if ($('se').value) return verEstado($('se').value); if ($('sr').value) return verRegiao($('sr').value); var pa = $('sp').value; return !pa ? verMundo() : pa === 'BR' ? verBrasil() : verPais(pa); } /* sem município: vale o estado, depois a região, depois o país */ $('se').value = ''; $('sr').value = ''; $('sp').value = ''; var minha = ++busca; ++seq; soltaPonto(); var daLista = nomes.indexOf(q) >= 0, alvo = daLista ? q.replace(/^(.*), ([A-Z]{2})$/, function (m, n, u) { return (u + '-' + n).toLowerCase().normalize('NFD').replace(/[^a-z0-9-]/g, ''); }) : null; if (daLista) q += ', Brasil'; var ul = $('res'); ul.hidden = true; ul.textContent = ''; estado.textContent = T.buscando;
+    ev.preventDefault(); var q = $('q').value.trim(); var veioEnd = doEndereco; doEndereco = false; poeCidade = !!q && !veioEnd; if (!q) { endCidade(null, true); soltaPonto(); if ($('se').value) return verEstado($('se').value); if ($('sr').value) return verRegiao($('sr').value); var pa = $('sp').value; return !pa ? verMundo() : pa === 'BR' ? verBrasil() : verPais(pa); } /* sem município: vale o estado, depois a região, depois o país */ $('se').value = ''; $('sr').value = ''; $('sp').value = ''; var minha = ++busca; ++seq; soltaPonto(); var daLista = nomes.indexOf(q) >= 0, alvo = daLista ? q.replace(/^(.*), ([A-Z]{2})$/, function (m, n, u) { return (u + '-' + n).toLowerCase().normalize('NFD').replace(/[^a-z0-9-]/g, ''); }) : null; if (daLista) q += ', Brasil'; var ul = $('res'); ul.hidden = true; ul.textContent = ''; estado.textContent = T.buscando; var cb = ini(veioEnd ? (orig || 'url_cidade') : 'busca', 'municipio'); orig = null; if (!veioEnd) mede('busca_cidade', { entrada: daLista ? 'nome_da_lista' : 'outro_nome' }); /* a busca feita pela pessoa conta no envio, ache ou não a cidade */
     try {
       var r = await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&polygon_geojson=1&polygon_threshold=0.0001&limit=5&featuretype=city&accept-language=' + encodeURIComponent(LANG) + '&q=' + encodeURIComponent(q)); var list = (await r.json()).map(nomToCity).filter(Boolean); if (minha !== busca) return; /* a pessoa já pediu outra cidade */
       var seen = {}; list = list.filter(function (c) { if (seen[c.name]) return false; seen[c.name] = 1; return true; });
-      if (alvo) { var certo = list.filter(function (c) { return c.id === alvo; })[0]; if (certo) return abrir(certo); }
-      if (!list.length) { estado.textContent = T.nada; return; }
-      if (list.length === 1) return abrir(list[0]);
-      estado.textContent = ''; list.forEach(function (c) { var li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.textContent = c.name; b.setAttribute('translate', 'no'); b.onclick = function () { ul.hidden = true; abrir(c); }; li.appendChild(b); ul.appendChild(li); }); ul.hidden = false; ul.querySelector('button').focus();
-    } catch (e) { if (minha === busca) estado.textContent = T.falhou; }
+      if (alvo) { var certo = list.filter(function (c) { return c.id === alvo; })[0]; if (certo) { pend = cb; return abrir(certo); } }
+      if (!list.length) { estado.textContent = T.nada; fim(cb, 'sem_correspondencia'); return; }
+      if (list.length === 1) { pend = cb; return abrir(list[0]); }
+      estado.textContent = ''; list.forEach(function (c) { var li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.textContent = c.name; b.setAttribute('translate', 'no'); b.onclick = function () { ul.hidden = true; if (cb === op) pend = cb; else orig = 'busca'; abrir(c); }; li.appendChild(b); ul.appendChild(li); }); ul.hidden = false; ul.querySelector('button').focus();
+    } catch (e) { if (minha === busca) { estado.textContent = T.falhou; fim(cb, 'erro', { etapa_erro: 'nome' }); } }
   });
   document.querySelectorAll('#tab thead button').forEach(function (b) { b.addEventListener('click', function () { var k = b.getAttribute('data-s'); if (k === sortK) sortD = -sortD; else { sortK = k; sortD = k === 'n' ? 1 : -1; } if (bairros) tabela(); }); });
 
   $('volta').addEventListener('click', function () { setTimeout(function () { $('q').focus(); }, 0); }); /* o link de volta deixa o campo pronto para digitar */
-  $('atualizar').addEventListener('click', function () { if (atual) abrir(atual, null, true, true); });
+  $('atualizar').addEventListener('click', function () { if (atual) { orig = 'atualizar'; abrir(atual, null, true, true); } });
 
   /* ----- estado, região, Brasil e mundo -----
      Estado: contorno do IBGE e os pontos do espelho diário. Região e Brasil: os estados pintados, com o total de cada um.
@@ -323,33 +329,36 @@
   async function base() { var u = await pega('ufs', '/geo/ufs.json'), t = {}; try { t = await pega('tot', '/pontos/totais.json'); } catch (e) {} if (!espIdx) { try { espIdx = await (await fetch('/pontos/idx.json')).json(); } catch (e) { espIdx = {}; } } return u.ufs.map(function (x) { var c = t[x.s.toLowerCase()]; return { s: x.s, n: x.n, r: x.r, a: x.a, g: x.g, c: c ? c.tot : null, t: c || null }; }); }
   function ultima() { var d = ''; Object.keys(espIdx || {}).forEach(function (k) { if (espIdx[k] > d) d = espIdx[k]; }); return d; }
   async function verEstado(sig) {
-    var my = limpa();
+    var my = limpa(); var cg = ini(orig || 'seletor', 'estado'); orig = null;
     try { var ufs = await base(); if (my !== seq) return; var u = ufs.filter(function (x) { return x.s === sig; })[0]; if (!u) throw new Error('uf');
       var g = areas([{ n: u.n, c: u.c, g: u.g }]); rotG = null; LEG.hidden = false; cabe(g.getBounds(), 12);
       var dia = espIdx[sig.toLowerCase()];
       if (dia) { var r = await fetch('/pontos/' + sig.toLowerCase() + '.json'); if (my !== seq) return; if (r.ok) { var TP = { n: 'node', w: 'way', r: 'relation' }; var lidos = (await r.json()).map(function (e) { return { id: e[0], type: TP[e[0][0]], n: e[0].slice(1), lat: e[1], lon: e[2], tags: e[3] || {} }; }).filter(function (p) { p.t = typeOf(p.tags); return p.t && !semAcesso(p.tags); }); if (my !== seq) return; /* só agora, com a certeza de que a tela ainda é esta, os pontos lidos passam a valer */ pts = lidos; draw(); } }
       estado.textContent = u.n + ' · ' + (u.c == null ? T.semd : num(u.c) + ' ' + T.kpontos + ' · ' + num(u.a) + ' km² · ' + dens(u.c, u.a)[0] + ' ' + T.pormil + ' · ' + T.dadosde + ' ' + dataBr(dia));
       if (u.t) { var nm = nomesTipo(); tabela2(T.ptipo, u.n + ' · ' + num(u.c) + ' ' + T.kpontos, [T.ctipo, T.cequip], TIPOS.map(function (k) { return [nm[k], [num(u.t[k]), u.t[k]]]; })); }
-    } catch (e) { if (my === seq) { estado.textContent = ''; $('falhag').hidden = false; } }
+      fim(cg, u.c == null ? 'sem_dados' : 'com_totais', { local: sig });
+    } catch (e) { if (my === seq) { estado.textContent = ''; $('falhag').hidden = false; fim(cg, 'erro', { etapa_erro: 'totais', local: sig }); } }
   }
   function resumoEst(nome, lista) { var tot = 0, com = 0; lista.forEach(function (u) { if (u.c != null) { tot += u.c; com++; } }); return nome + ' · ' + num(tot) + ' ' + T.kpontos + ' ' + T.em + ' ' + com + ' ' + T.de + ' ' + lista.length + ' ' + T.estcom + ' · ' + T.dadosde + ' ' + dataBr(ultima()); }
   async function verRegiao(reg) {
-    var my = limpa();
+    var my = limpa(); var cg = ini(orig || 'seletor', 'regiao'); orig = null;
     try { var ufs = (await base()).filter(function (u) { return u.r === reg; }); if (my !== seq) return; var g = areas(ufs.map(function (u) { return { n: u.n, c: u.c, g: u.g }; })); cabe(g.getBounds(), 12); rotulosG();
       estado.textContent = resumoEst(T.regiao + ' ' + reg, ufs);
       tabela2(T.pest, T.regiao + ' ' + reg + ' · ' + ufs.length + ' ' + T.estados, [T.cest, T.cequip, T.carea, T.pormil], ufs.map(function (u) { return [u.n, u.c == null ? [T.semd, null] : [num(u.c), u.c], [num(u.a), u.a], dens(u.c, u.a)]; }), 0, 1);
-    } catch (e) { if (my === seq) { estado.textContent = ''; $('falhag').hidden = false; } }
+      fim(cg, 'com_totais', { local: reg });
+    } catch (e) { if (my === seq) { estado.textContent = ''; $('falhag').hidden = false; fim(cg, 'erro', { etapa_erro: 'totais', local: reg }); } }
   }
   async function verBrasil() {
-    var my = limpa();
+    var my = limpa(); var cg = ini(orig || 'seletor', 'brasil'); orig = null;
     try { var ufs = await base(); if (my !== seq) return; var g = areas(ufs.map(function (u) { return { n: u.s, c: u.c, g: u.g }; })); cabe(g.getBounds(), 12); rotulosG();
       estado.textContent = resumoEst(T.brasil, ufs); var R = {};
       ufs.forEach(function (u) { var r = R[u.r] = R[u.r] || { c: 0, a: 0, n: 0, t: 0 }; r.a += u.a; r.t++; if (u.c != null) { r.c += u.c; r.n++; } });
       tabela2(T.preg, T.brasil + ' · ' + Object.keys(R).length + ' ' + T.regioes + ' · ' + ufs.length + ' ' + T.estados, [T.creg, T.cequip, T.carea, T.pormil, T.estcom], Object.keys(R).map(function (k) { return [k, R[k].n ? [num(R[k].c), R[k].c] : [T.semd, null], [num(R[k].a), R[k].a], R[k].n ? dens(R[k].c, R[k].a) : [T.semd, null], [R[k].n + ' ' + T.de + ' ' + R[k].t, R[k].n]]; }), 0, 1);
-    } catch (e) { if (my === seq) { estado.textContent = ''; $('falhag').hidden = false; } }
+      fim(cg, 'com_totais', { local: 'BR' });
+    } catch (e) { if (my === seq) { estado.textContent = ''; $('falhag').hidden = false; fim(cg, 'erro', { etapa_erro: 'totais', local: 'BR' }); } }
   }
   async function verMundo() {
-    var my = limpa();
+    var my = limpa(); var cg = ini(orig || 'seletor', 'mundo'); orig = null;
     try { var m = await pega('mundo', '/geo/mundo.json'), P = { paises: {}, data: '' }; try { P = await pega('paises', '/geo/paises.json'); } catch (e) {} if (my !== seq) return;
       var lg = LANG.slice(0, 2), porIso = {}; Object.keys(P.paises).forEach(function (k) { k.split('+').forEach(function (i) { porIso[i] = { c: P.paises[k].tot, k: k }; }); });
       var lista = m.paises.map(function (p) { var d = p.i && porIso[p.i]; return { n: p.i ? nomePais(p.i) : (p.n[lg] || p.n.en), c: d ? d.c : null, g: p.g, i: p.i, k: d ? d.k : null }; });
@@ -359,7 +368,8 @@
       var tot = linhas.reduce(function (s, l) { return s + l[1]; }, 0);
       estado.textContent = T.mundo + ' · ' + (linhas.length ? num(tot) + ' ' + T.kpontos + ' · ' + T.totpais + ' · ' + T.dadosde + ' ' + dataBr(P.data) : T.semd);
       if (linhas.length) tabela2(T.ppais, T.mundo + ' · ' + linhas.length + ' ' + T.paises, [T.cpais, T.cequip], linhas.map(function (l) { return [l[0], [num(l[1]), l[1]]]; }), 1, -1);
-    } catch (e) { if (my === seq) { estado.textContent = ''; $('falhag').hidden = false; } }
+      fim(cg, linhas.length ? 'com_totais' : 'sem_dados', { local: 'mundo' });
+    } catch (e) { if (my === seq) { estado.textContent = ''; $('falhag').hidden = false; fim(cg, 'erro', { etapa_erro: 'totais', local: 'mundo' }); } }
   }
   function cabeGeo(gs) { // ajusta o zoom a um país pelo seu maior pedaço e pelos pedaços próximos: território distante (Guiana Francesa) não encolhe o país na tela; quem cruza a linha de data (Rússia, Fiji) é medido sem dar a volta no mundo
     var ps = [], x0 = 180, x1 = -180; gs.forEach(function (g) { rings(g).forEach(function (p) { ps.push(p[0]); p[0].forEach(function (c) { if (c[0] < x0) x0 = c[0]; if (c[0] > x1) x1 = c[0]; }); }); }); var vira = false; if (x1 - x0 > 180) { var a0 = 540, a1 = -180; ps.forEach(function (r) { r.forEach(function (c) { var x = c[0] < 0 ? c[0] + 360 : c[0]; if (x < a0) a0 = x; if (x > a1) a1 = x; }); }); vira = a1 - a0 < x1 - x0 - 5; /* só vira se assim o país ficar mais estreito; a Antártida dá a volta inteira e fica como está */ }
@@ -369,14 +379,15 @@
     cabe([[f[1], f[0]], [f[3], f[2]]], 12);
   }
   async function verPais(iso) { // um país: contorno pintado e o total por tipo, sem pinos
-    var my = limpa();
+    var my = limpa(); var cg = ini(orig || 'seletor', 'pais'); orig = null;
     try { var m = await pega('mundo', '/geo/mundo.json'), P = await pega('paises', '/geo/paises.json'); if (my !== seq) return;
       var k = Object.keys(P.paises).filter(function (x) { return x.split('+').indexOf(iso) >= 0; })[0], d = k ? P.paises[k] : null, isos = k ? k.split('+') : [iso];
       var nome = isos.map(nomePais).sort(function (a, b) { return a.localeCompare(b, LANG); }).join(', '), gs = m.paises.filter(function (p) { return isos.indexOf(p.i) >= 0; });
       if (gs.length) { areas(gs.map(function (p) { return { n: nomePais(p.i), c: d ? d.tot : null, g: p.g }; })); if (gs.length < 2) rotG = null; cabeGeo(gs.map(function (p) { return p.g; })); rotulosG(); } else cabe([[-56, -168], [78, 178]], 0); // país pequeno demais para ter contorno neste mapa
       estado.textContent = nome + ' · ' + (d ? num(d.tot) + ' ' + T.kpontos + ' · ' + T.dadosde + ' ' + dataBr(P.data) : T.semd);
       if (d) { var nm = nomesTipo(); tabela2(T.ptipo, nome + ' · ' + num(d.tot) + ' ' + T.kpontos, [T.ctipo, T.cequip], TIPOS.map(function (t) { return [nm[t], [num(d[t]), d[t]]]; })); }
-    } catch (e) { if (my === seq) { estado.textContent = ''; $('falhag').hidden = false; } }
+      fim(cg, d ? 'com_totais' : 'sem_dados', { local: iso });
+    } catch (e) { if (my === seq) { estado.textContent = ''; $('falhag').hidden = false; fim(cg, 'erro', { etapa_erro: 'totais', local: iso }); } }
   }
   /* a lista de estados vem do arquivo de contornos; escolher num seletor limpa os de cima, para não ficar dúvida sobre o que vale */
   pega('ufs', '/geo/ufs.json').then(function (u) { var se = $('se'); u.ufs.slice().sort(function (a, b) { return a.n.localeCompare(b.n, LANG); }).forEach(function (x) { var o = document.createElement('option'); o.value = x.s; o.textContent = x.n; o.setAttribute('translate', 'no'); se.appendChild(o); }); }).catch(function () {});
@@ -394,17 +405,17 @@
   var idi = [].slice.call(document.querySelectorAll('.idiomas a')); idi.forEach(function (a) { a.setAttribute('data-h', a.getAttribute('href')); });
   function idiomas(h) { idi.forEach(function (a) { a.href = a.getAttribute('data-h') + (a.getAttribute('data-q') || '') + (h || ''); }); } /* trocar de idioma mantém o ponto, enquanto ele estiver aberto */
   function soltaPonto() { focoId = null; idiomas(''); if (location.hash) try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} } /* a pessoa foi para outra cidade: o link do ponto deixa de valer */
-  function ponto() { var m = /^#p=([nwr])(\d+)$/.exec(location.hash); if (!m) return false; idiomas(location.hash); var my = ++seq; ++busca; $('res').hidden = true;
+  function ponto() { var m = /^#p=([nwr])(\d+)$/.exec(location.hash); if (!m) return false; idiomas(location.hash); var my = ++seq; ++busca; $('res').hidden = true; var cp = ini('link_ponto', 'ponto');
     (async function () {
       estado.textContent = T.carregando;
       try {
         var tipo = { n: 'node', w: 'way', r: 'relation' }[m[1]]; var j = await overpass('[out:json][timeout:25];' + tipo + '(' + m[2] + ');out center;'), one = parse(j)[0], hosp = null;
         if (!one && j.elements[0] && (j.elements[0].tags || {}).toilets === 'yes') { var e = j.elements[0], la = e.lat != null ? e.lat : e.center && e.center.lat, lo = e.lon != null ? e.lon : e.center && e.center.lon; if (la != null) one = hosp = { id: e.type[0] + e.id, type: e.type, n: e.id, lat: la, lon: lo, tags: e.tags, t: 'wc' }; } /* banheiro dentro de outro local (shopping, bar): o aplicativo compartilha o local, então o link precisa abrir */
         if (my !== seq) return; /* a pessoa já pediu outra coisa */
-        if (!one) { await abrir(SALVADOR); if (seq === my + 1) estado.textContent = T.pnao + ' ' + estado.textContent; return; } /* o aviso fica; o mapa abre na cidade padrão */
-        var d = 0.012; pts = [one]; bairros = null; lyB.clearLayers(); lyL.clearLayers(); $('painel').hidden = true; focoId = one.id; map.setView([one.lat, one.lon], 19, { animate: false }); draw(); /* o ponto do link aparece na hora, com a ficha aberta; os vizinhos chegam depois */
-        abrir({ id: null, name: one.tags.name || T[one.t], bbox: [one.lon - d, one.lat - d, one.lon + d, one.lat + d], extra: one }, one.id, true); /* o ponto do link fica guardado com a área, para continuar no mapa em "Atualizar pontos" */
-      } catch (e) { if (my === seq) estado.textContent = T.falhou; }
+        if (!one) { fim(cp, 'ponto_ausente'); orig = 'retorno_padrao'; await abrir(SALVADOR); if (seq === my + 1) estado.textContent = T.pnao + ' ' + estado.textContent; return; } /* o aviso fica; o mapa abre na cidade padrão */
+        var d = 0.012; pts = [one]; bairros = null; lyB.clearLayers(); lyL.clearLayers(); $('painel').hidden = true; focoId = one.id; map.setView([one.lat, one.lon], 19, { animate: false }); draw(); fim(cp, 'ponto_exibido', { tipo: one.t }); /* o ponto do link aparece na hora, com a ficha aberta; os vizinhos chegam depois */
+        orig = 'vizinhanca'; abrir({ id: null, name: one.tags.name || T[one.t], bbox: [one.lon - d, one.lat - d, one.lon + d, one.lat + d], extra: one }, one.id, true); /* o ponto do link fica guardado com a área, para continuar no mapa em "Atualizar pontos" */
+      } catch (e) { if (my === seq) { estado.textContent = T.falhou; fim(cp, 'erro', { etapa_erro: 'ponto_link' }); } }
     })(); return true; }
   window.addEventListener('hashchange', ponto);
   function abreDoEndereco() {
@@ -413,6 +424,6 @@
     $('q').value = achou || c.replace(/-/g, ' '); doEndereco = true;
     $('busca').dispatchEvent(new Event('submit', { cancelable: true })); return true;
   }
-  window.addEventListener('popstate', function () { if (ponto()) return; idi.forEach(function (a) { a.setAttribute('data-q', location.search); }); idiomas(''); if (!abreDoEndereco()) { $('q').value = ''; ++busca; abrir(SALVADOR); } });
+  window.addEventListener('popstate', function () { if (ponto()) return; orig = 'historico'; idi.forEach(function (a) { a.setAttribute('data-q', location.search); }); idiomas(''); if (!abreDoEndereco()) { $('q').value = ''; ++busca; abrir(SALVADOR); } });
   if (!ponto()) { if (cidadeDoEndereco()) { idi.forEach(function (a) { a.setAttribute('data-q', location.search); }); idiomas(''); nomesProntos.then(function () { if (!abreDoEndereco()) abrir(SALVADOR); }); } else abrir(SALVADOR); }
 })();

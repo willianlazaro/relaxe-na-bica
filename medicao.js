@@ -15,7 +15,61 @@
   function recusouAqui() { try { return sessionStorage.getItem(K) === 'nao'; } catch (e) { return false; } }
   function marcaRecusa(sim) { try { if (sim) sessionStorage.setItem(K, 'nao'); else sessionStorage.removeItem(K); } catch (e) {} }
   /* Eventos do mapa (cidade buscada, ficha aberta): só saem com a medição aceita. Sem aceite, a função não faz nada. */
-  window.rnbEv = function (nome, dados) { if (ligado && window.gtag && aceito()) window.gtag('event', nome, dados || {}); };
+  /* Todo evento leva o código da página (igual nos sete idiomas), o idioma do site e a versão do plano de medição.
+     A versão muda quando o critério de algum evento muda, para separar o antes e o depois nos relatórios. */
+  var PLANO = '1';
+  function pg() { return (document.body && document.body.getAttribute('data-pg')) || 'outra'; }
+  window.rnbEv = function (nome, dados) {
+    if (!(ligado && window.gtag && aceito())) return;
+    var d = { pagina_id: pg(), idioma_site: document.documentElement.lang || 'pt-BR', versao_plano: PLANO }, k;
+    for (k in (dados || {})) d[k] = dados[k];
+    window.gtag('event', nome, d);
+  };
+  var mede = window.rnbEv;
+  /* Onde o link está na página, sem depender do texto (que muda com o idioma). */
+  function posicao(a) { return a.closest('.leaflet-popup') ? 'ficha' : a.closest('footer') ? 'rodape' : a.closest('header') ? 'menu' : a.closest('.acoes-hero') ? 'destaque' : 'corpo'; }
+  /* Saídas que interessam: o ponto no OpenStreetMap, o histórico da conta, o Every Door, o código e o trabalho de referência. O crédito do mapa fica de fora. */
+  function externo(a) {
+    var h = a.hostname, p = a.pathname;
+    if (/(^|\.)openstreetmap\.org$/.test(h)) return /^\/(node|way|relation)\//.test(p) ? 'osm_ponto' : /^\/user\//.test(p) ? 'osm_historico' : null;
+    if (h === 'every-door.app') return 'every_door';
+    if (h === 'github.com') return 'github';
+    if (h === 'drive.google.com') return 'tcc';
+    return null;
+  }
+  document.addEventListener('click', function (ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null; if (!a) return;
+    var href = a.getAttribute('href') || '';
+    if (/^mailto:/i.test(href)) { /* nunca vai o endereço, o assunto nem o texto: só de onde partiu o contato */
+      var fim = /subject=Quero/i.test(href) ? 'teste' : a.closest('.ia') ? 'traducao' : (pg() === 'acessibilidade' && a.closest('main')) ? 'acessibilidade' : 'geral';
+      mede('contato', { finalidade: fim, posicao: posicao(a) }); return;
+    }
+    var pdf = /^\/mapas\/([a-z0-9-]+)\.pdf$/.exec(a.pathname || '');
+    if (pdf && a.hostname === location.hostname) { mede('solicitar_pdf_bairro', { bairro: pdf[1] }); return; }
+    if (a.hasAttribute('hreflang') && a.closest('.lg')) { if (!a.hasAttribute('aria-current')) mede('trocar_idioma', { idioma_destino: a.getAttribute('hreflang') }); return; }
+    var d = a.getAttribute('data-d') || (a.hostname && a.hostname !== location.hostname ? externo(a) : null);
+    if (d) mede('acionar_link', { destino: d, posicao: posicao(a) });
+  }, true);
+  /* Blocos que abrem: as sete perguntas, a lista de pontos em texto e a contagem por bairro. Só a abertura conta. */
+  var FAQ = ['nome', 'conta', 'confiabilidade', 'cobertura', 'localizacao', 'fotos', 'idade'];
+  document.addEventListener('toggle', function (ev) {
+    var t = ev.target; if (!t || t.tagName !== 'DETAILS' || !t.open) return;
+    var d = null;
+    if (t.getAttribute('name') === 'perguntas') { var i = Array.prototype.indexOf.call(document.querySelectorAll('details[name="perguntas"]'), t); d = 'faq_' + (FAQ[i] || i); }
+    else if (t.classList.contains('lista-texto')) d = 'lista_ondina';
+    else if (t.classList.contains('bairros')) d = 'contagem_bairros';
+    if (d) mede('abrir_detalhe', { detalhe: d });
+  }, true);
+  /* Leitura provável de um artigo: 45 segundos com a aba à vista e a chegada ao fim do texto, uma vez por página. */
+  (function () {
+    if (pg().indexOf('artigo-') !== 0) return;
+    var seg = 0, chegou = false, feito = false, alvo = document.querySelector('main .ref');
+    function tenta() { if (!feito && chegou && seg >= 45) { feito = true; mede('leitura_artigo', { artigo: pg().slice(7) }); } }
+    setInterval(function () { if (!document.hidden && !feito) { seg++; tenta(); } }, 1000);
+    if (alvo && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { chegou = true; tenta(); } }).observe(alvo);
+  })();
+  /* Endereço que não existe: ajuda a achar links quebrados. O endereço já vai na visualização da página. */
+  function erro404() { if (pg() === 'erro404') mede('pagina_nao_encontrada', {}); }
   function liga() {
     if (ligado) return; ligado = true;
     window.dataLayer = window.dataLayer || [];
@@ -53,7 +107,7 @@
     apagaCookies(); if (ligado || antes === 'sim') location.reload();
   }
   function aceito() { return le() === 'sim' && !recusouAqui(); }
-  if (aceito()) liga();
+  if (aceito()) { liga(); erro404(); }
   /* a escolha mudou em outra aba, ou a página voltou do histórico: se a medição está ligada aqui e o aceite acabou, recarrega sem ela */
   function confere() { if (ligado && !aceito()) { apagaCookies(); location.reload(); } }
   window.addEventListener('storage', function (e) { if (e.key === K || e.key === null) confere(); });
