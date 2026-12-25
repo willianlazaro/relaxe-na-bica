@@ -694,5 +694,20 @@
  "Cores das áreas": "区域の色",
  "Não. Para consultar, basta abrir o mapa no navegador. Para adicionar e conferir pontos, quando o aplicativo chegar às lojas, você vai precisar entrar com uma conta gratuita do OpenStreetMap.": "いいえ。見るだけなら、ブラウザで地図を開くだけです。地点を追加したり確認したりするには、アプリがストアで公開された後、無料の OpenStreetMap アカウントでログインする必要があります。",
  "Fechar a ficha": "詳細を閉じる",
- "Mapa do site: ao tocar em um bairro, o mapa se aproxima e mostra os pontos dele. A legenda explica as cores das áreas, e a tabela abre só com os bairros que têm pontos.": "サイトの地図：地区をタップすると、地図が拡大され、その地区の地点が表示されます。凡例で区域の色を説明し、表には最初は地点のある地区だけが表示されます。"
+ "Mapa do site: ao tocar em um bairro, o mapa se aproxima e mostra os pontos dele. A legenda explica as cores das áreas, e a tabela abre só com os bairros que têm pontos.": "サイトの地図：地区をタップすると、地図が拡大され、その地区の地点が表示されます。凡例で区域の色を説明し、表には最初は地点のある地区だけが表示されます。",
+ "Perto de mim": "現在地の近く",
+ "Mais filtros": "その他の絞り込み",
+ "Perto de você": "現在地の近く",
+ "Buscando a sua localização…": "現在地を取得しています…",
+ "Não deu para usar a localização. Confira a permissão do navegador ou busque pelo nome da cidade.": "現在地を利用できませんでした。ブラウザの許可を確認するか、市の名前で検索してください。",
+ "pontos a até 2 km": "か所（2 km 以内）",
+ "banheiro mais perto a cerca de": "最寄りのトイレまで約",
+ "Nenhum ponto mapeado a até 10 km.": "10 km 以内に登録された地点はありません。",
+ "Você está aqui": "現在地",
+ "Estados": "州",
+ "Regiões": "地方",
+ "Veja no navegador o que já está mapeado no OpenStreetMap.": "OpenStreetMap に登録済みの情報をブラウザで確認できます。",
+ "No Brasil, os pontos são atualizados uma vez por dia. No mundo, os totais de cada país são atualizados uma vez por mês. O botão Atualizar pontos busca os dados do momento.": "ブラジルの地点は1日1回更新されます。世界の国別の合計は月1回更新されます。「地点を更新」ボタンで、その時点のデータを取得します。",
+ "O botão Perto de mim só pede a localização depois do toque. Ele mostra os pontos em volta e a distância, em linha reta, até o banheiro mais perto.": "「現在地の近く」ボタンは、タップした後にだけ位置情報の許可を求めます。周辺の地点と、最寄りのトイレまでの直線距離を表示します。",
+ "Mapa do site: o botão Perto de mim mostra os pontos em volta de você, e os filtros de estado, região e país ficam em Mais filtros. A Política de Privacidade foi atualizada para explicar o uso da localização.": "サイトの地図：「現在地の近く」ボタンで周辺の地点を表示します。州、地方、国の絞り込みは「その他の絞り込み」にあります。位置情報の利用について説明するため、プライバシーポリシーを更新しました。"
 }

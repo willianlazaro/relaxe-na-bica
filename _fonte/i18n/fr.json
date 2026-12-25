@@ -718,5 +718,20 @@
  "Cores das áreas": "Couleurs des zones",
  "Não. Para consultar, basta abrir o mapa no navegador. Para adicionar e conferir pontos, quando o aplicativo chegar às lojas, você vai precisar entrar com uma conta gratuita do OpenStreetMap.": "Non. Pour consulter, il suffit d'ouvrir la carte dans le navigateur. Pour ajouter et vérifier des points, quand l'application arrivera dans les boutiques, vous devrez vous connecter avec un compte OpenStreetMap gratuit.",
  "Fechar a ficha": "Fermer la fiche",
- "Mapa do site: ao tocar em um bairro, o mapa se aproxima e mostra os pontos dele. A legenda explica as cores das áreas, e a tabela abre só com os bairros que têm pontos.": "Carte du site : quand vous touchez un quartier, la carte zoome et montre ses points. La légende explique les couleurs des zones, et le tableau s'ouvre avec les seuls quartiers qui ont des points."
+ "Mapa do site: ao tocar em um bairro, o mapa se aproxima e mostra os pontos dele. A legenda explica as cores das áreas, e a tabela abre só com os bairros que têm pontos.": "Carte du site : quand vous touchez un quartier, la carte zoome et montre ses points. La légende explique les couleurs des zones, et le tableau s'ouvre avec les seuls quartiers qui ont des points.",
+ "Perto de mim": "Près de moi",
+ "Mais filtros": "Plus de filtres",
+ "Perto de você": "Près de vous",
+ "Buscando a sua localização…": "Recherche de votre position…",
+ "Não deu para usar a localização. Confira a permissão do navegador ou busque pelo nome da cidade.": "Impossible d'utiliser votre position. Vérifiez l'autorisation du navigateur ou cherchez par nom de ville.",
+ "pontos a até 2 km": "points à moins de 2 km",
+ "banheiro mais perto a cerca de": "toilettes les plus proches à environ",
+ "Nenhum ponto mapeado a até 10 km.": "Aucun point cartographié à moins de 10 km.",
+ "Você está aqui": "Vous êtes ici",
+ "Estados": "États",
+ "Regiões": "Régions",
+ "Veja no navegador o que já está mapeado no OpenStreetMap.": "Voyez dans le navigateur ce qui est déjà cartographié dans OpenStreetMap.",
+ "No Brasil, os pontos são atualizados uma vez por dia. No mundo, os totais de cada país são atualizados uma vez por mês. O botão Atualizar pontos busca os dados do momento.": "Au Brésil, les points sont mis à jour une fois par jour. Dans le monde, les totaux de chaque pays sont mis à jour une fois par mois. Le bouton Actualiser les points récupère les données du moment.",
+ "O botão Perto de mim só pede a localização depois do toque. Ele mostra os pontos em volta e a distância, em linha reta, até o banheiro mais perto.": "Le bouton Près de moi ne demande la position qu'après que vous l'avez touché. Il montre les points autour de vous et la distance, à vol d'oiseau, jusqu'aux toilettes les plus proches.",
+ "Mapa do site: o botão Perto de mim mostra os pontos em volta de você, e os filtros de estado, região e país ficam em Mais filtros. A Política de Privacidade foi atualizada para explicar o uso da localização.": "Carte du site : le bouton Près de moi montre les points autour de vous, et les filtres par État, région et pays se trouvent dans Plus de filtres. La Politique de confidentialité a été mise à jour pour expliquer l'usage de la position."
 }

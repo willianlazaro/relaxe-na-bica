@@ -172,7 +172,7 @@ def cidade_pg(c):
      f'<h2>{c["nome"]} no mapa</h2>\n'+(f'<p>A área em azul tem pelo menos um equipamento mapeado e a área em laranja não tem nenhum. Ao aproximar, o mapa mostra os pontos. A contagem usa os {c["bairros"]} bairros da base do IBGE (Censo 2022).{" "+c["obs"] if c["obs"] else ""}</p>\n' if c["bairros"] else f'<p>A base do IBGE (Censo 2022) não traz bairros para {c["nome"]}. Por isso o mapa mostra os pontos dentro do contorno do município, sem a tabela por bairro.</p>\n'))
     i=m.index('<h1>'); j=m.index('</p>',m.index('<p class="intro">'))+4
     m=m[:i]+topo+m[j:]
-    m=m.replace('<form id="busca"','<form id="busca" hidden',1).replace('<p class="dica">','<p class="dica" hidden>',1)
+    m=m.replace('<form id="busca"','<form id="busca" hidden',1)
     m=m.replace('<h2>Equipamentos por bairro</h2>','<details class="bairros"><summary>Ver a contagem por bairro</summary>',1)
     k=m.index('</section>',m.index('<details class="bairros">')); m=m[:k]+'</details>'+m[k:]
     a=m.index('<section id="como-ler">'); b=m.index('</section>',a)

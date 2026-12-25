@@ -260,22 +260,54 @@
       city.geo = GEOS[city.id] = a.geo; try { localStorage.setItem('geo_' + city.id, JSON.stringify({ t: Date.now(), g: a.geo })); } catch (e) {} return a.geo;
     } catch (e) { return null; }
   }
+  /* Perto de mim: o navegador só pergunta pela localização depois do toque no botão. A posição fica nesta página, não vai para as estatísticas nem para o endereço.
+     No Brasil, os pontos vêm só dos arquivos do próprio site, sem o botão Atualizar pontos; fora do Brasil, o Overpass recebe só uma área de uns 10 km, com o centro arredondado. */
+  var eu = null, lyE = L.layerGroup().addTo(map);
+  function metros(p) { return map.distance([eu.lat, eu.lon], [p.lat, p.lon]); }
+  function dist(m) { return m < 950 ? num(Math.max(10, Math.round(m / 10) * 10)) + ' m' : num(m / 1000, 1) + ' km'; }
+  /* estados em volta da posição (até uns 11 km): perto da divisa entram os dois lados, e a praia que o contorno simplificado deixa de fora ainda vale. Dentro de outro país, nenhum. */
+  function distPoli(x, y, g) { var m = 9, k = Math.cos(y * Math.PI / 180); rings(g).forEach(function (p) { var r = p[0]; for (var i = 1; i < r.length; i++) { var x1 = (r[i - 1][0] - x) * k, y1 = r[i - 1][1] - y, dx = (r[i][0] - x) * k - x1, dy = r[i][1] - y - y1, t = Math.max(0, Math.min(1, -(x1 * dx + y1 * dy) / (dx * dx + dy * dy || 1))); m = Math.min(m, Math.hypot(x1 + t * dx, y1 + t * dy)); } }); return m; }
+  async function ufsPerto(lat, lon) {
+    var u = await pega('ufs', '/geo/ufs.json'), dentro = false, l = u.ufs.filter(function (x) { if (inGeom(lon, lat, rings(x.g))) { dentro = true; return true; } return distPoli(lon, lat, x.g) < 0.1; }).map(function (x) { return x.s.toLowerCase(); });
+    if (l.length && !dentro) { try { var w = await pega('mundo', '/geo/mundo.json'); if (w.paises.some(function (p) { return p.i && p.i !== 'BR' && inGeom(lon, lat, rings(p.g)); })) return []; } catch (e) {} } return l;
+  }
+  async function espelhoPerto(city) { var r = await Promise.all(city.ufs.map(function (f) { return espelho({ uf: f, bbox: city.bbox }); })); if (r.some(function (x) { return !x; })) return null; return { pts: [].concat.apply([], r.map(function (x) { return x.pts; })), dia: r[0].dia }; }
+  function marcaEu() { lyE.clearLayers(); if (!eu) return; if (eu.ac < 3000) L.circle([eu.lat, eu.lon], { radius: eu.ac, color: '#2563EB', weight: 1, fillOpacity: 0.1, interactive: false }).addTo(lyE); L.marker([eu.lat, eu.lon], { icon: L.divIcon({ className: '', html: '<div class="eu"></div>', iconSize: [22, 22], iconAnchor: [11, 11] }), title: T.voce, alt: T.voce, interactive: false, keyboard: false, zIndexOffset: 1000 }).addTo(lyE); }
+  function textoPerto(dia) {
+    var uso = pts.filter(function (p) { return !fora(p.tags); }).map(function (p) { return { p: p, d: metros(p) }; }).filter(function (x) { return x.d <= 10000; }).sort(function (a, b) { return a.d - b.d; });
+    if (!uso.length) { map.setView([eu.lat, eu.lon], 14, { animate: false }); return T.perto + ' · ' + T.pertonada; }
+    var wc = uso.filter(function (x) { return x.p.t === 'wc'; })[0], n2 = uso.filter(function (x) { return x.d <= 2000; }).length, alvo = wc || uso[0];
+    map.fitBounds(L.latLngBounds([[eu.lat, eu.lon], [alvo.p.lat, alvo.p.lon]]).pad(0.35), { maxZoom: 17, animate: false });
+    return T.perto + (n2 ? ' · ' + num(n2) + ' ' + T.pertoraio : '') + (wc ? ' · ' + T.pertowc + ' ' + dist(wc.d) : '') + dia;
+  }
+  function pedeLocal() {
+    if (!navigator.geolocation) { estado.textContent = T.semloc; return; }
+    var b = $('perto'); b.disabled = true; estado.textContent = T.localizando; var minha = ++busca; ++seq;
+    navigator.geolocation.getCurrentPosition(async function (g) {
+      b.disabled = false; if (minha !== busca) return; soltaPonto(); endCidade(null, true); $('q').value = ''; $('se').value = ''; $('sr').value = ''; $('sp').value = ''; $('res').hidden = true;
+      eu = { lat: g.coords.latitude, lon: g.coords.longitude, ac: g.coords.accuracy || 0 }; var ufs; try { ufs = await ufsPerto(eu.lat, eu.lon); } catch (e) { ufs = null; } if (minha !== busca) return; if (!ufs) { eu = null; estado.textContent = T.falhou; return; }
+      var c = Math.round(eu.lat * 100) / 100, d = Math.round(eu.lon * 100) / 100, dy = 0.1, dx = 0.1 / Math.max(0.2, Math.cos(eu.lat * Math.PI / 180));
+      orig = 'vizinhanca'; abrir({ id: null, perto: true, name: T.perto, ufs: ufs, br: ufs.length > 0, bbox: [d - dx, c - dy, d + dx, c + dy] });
+    }, function () { b.disabled = false; if (minha !== busca) return; estado.textContent = T.semloc; if (atual) $('atualizar').hidden = !!(atual.perto && atual.br); }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
+  }
+  $('perto').addEventListener('click', pedeLocal);
   function soDentro(lista, g) { if (!poligono(g)) return lista; var rg = rings(g); return lista.filter(function (p) { return inGeom(p.lon, p.lat, rg); }); }
   async function abrir(city, foco, manter, vivo) { var viz = orig === 'vizinhanca', ctx = viz ? null : (pend || ini(orig || 'padrao', 'municipio')); pend = null; orig = null; if (poeCidade) { poeCidade = false; endCidade(slugC(city.name), true); } var extra = city.extra, gp = contorno(city);
     atual = city; $('atualizar').hidden = true;
-    $('painel2').hidden = true; $('falhag').hidden = true; rotG = null; pinosNao = false; areaU = false; selB = null; legendas();
+    $('painel2').hidden = true; $('falhag').hidden = true; rotG = null; pinosNao = false; areaU = false; selB = null; legendas(); if (!city.perto) eu = null; marcaEu();
     var my = ++seq; estado.textContent = T.carregando; $('falhab').hidden = true;
     if (!manter) { pts = []; bairros = null; lyP.clearLayers(); lyB.clearLayers(); lyL.clearLayers(); $('painel').hidden = true; } /* trocou de cidade: a tabela e os pinos da anterior saem na hora */
-    if (!foco && !manter) map.fitBounds([[city.bbox[1], city.bbox[0]], [city.bbox[3], city.bbox[2]]]);
-    var esp = (!vivo && !foco && city.uf) ? await espelho(city) : null, dia = '', novos;
+    if (city.perto && !manter) map.setView([eu.lat, eu.lon], 15, { animate: false }); else if (!foco && !manter) map.fitBounds([[city.bbox[1], city.bbox[0]], [city.bbox[3], city.bbox[2]]]);
+    var esp = city.perto ? (city.br ? await espelhoPerto(city) : null) : (!vivo && !foco && city.uf) ? await espelho(city) : null, dia = '', novos;
     if (my !== seq) return;
     if (esp) { novos = esp.pts; dia = ' · ' + T.dadosde + ' ' + esp.dia; }
     else {
-      try { novos = parse(await overpass(queryBBox(city.bbox))); }
-      catch (e) { if (my !== seq) return; if (viz) mede('erro_componente', { componente: 'vizinhanca', escala: 'ponto' }); else fim(ctx, 'erro', { etapa_erro: 'pontos', cidade: city.name }); estado.textContent = T.falhou; $('atualizar').hidden = false; if (!manter) { pts = []; bairros = null; draw(); lyB.clearLayers(); lyL.clearLayers(); $('painel').hidden = true; } /* falhou ao trocar de cidade: não deixa na tela os pontos da cidade anterior */ return; }
+      try { if (city.perto && city.br) throw new Error('espelho'); /* no Brasil, a área em volta da pessoa não vai para o Overpass */ novos = parse(await overpass(queryBBox(city.bbox))); }
+      catch (e) { if (my !== seq) return; if (viz) mede('erro_componente', { componente: 'vizinhanca', escala: 'ponto' }); else fim(ctx, 'erro', { etapa_erro: 'pontos', cidade: city.name }); estado.textContent = T.falhou; $('atualizar').hidden = !!(city.perto && city.br); if (!manter) { pts = []; bairros = null; draw(); lyB.clearLayers(); lyL.clearLayers(); $('painel').hidden = true; } /* falhou ao trocar de cidade: não deixa na tela os pontos da cidade anterior */ return; }
     }
     var geoC = await gp; if (my !== seq) return; /* chegou depois de outra busca: não mexe em nada */
     pts = soDentro(novos, geoC); if (extra && !pts.some(function (x) { return x.id === extra.id; })) pts.push(extra); /* ponto do link que a busca da área não traz */ bairros = null; lyB.clearLayers(); lyL.clearLayers(); $('painel').hidden = true;
+    if (city.perto) { draw(); $('atualizar').hidden = city.br; estado.textContent = textoPerto(dia); return; }
     if (!viz && !poligono(geoC)) { draw(); $('atualizar').hidden = false; estado.textContent = city.name + ' · ' + (city.id ? T.semcont : T.semcont2); fim(ctx, 'com_pontos', { cidade: city.name, fonte: esp ? 'espelho' : 'overpass' }); return; } /* sem o contorno, entrariam pontos de municípios vizinhos: nenhum número aparece */
     draw(); $('atualizar').hidden = false; estado.textContent = city.name + ' · ' + num(pts.filter(function (p) { return !fora(p.tags); }).length) + ' ' + T.pontos + dia; /* fora de uso aparece em cinza no mapa, mas não entra na conta */ cidadePg(esp ? esp.dia : dataBr(new Date().toISOString().slice(0, 10))); fim(ctx, pts.length ? 'com_pontos' : 'sem_pontos', { cidade: city.name, faixa_pontos: faixa(pts.length), fonte: esp ? 'espelho' : 'overpass' });
     if (foco && !manter) { var p = pts.filter(function (x) { return x.id === foco; })[0]; if (p) { focoId = p.id; map.setView([p.lat, p.lon], 19, { animate: false }); draw(); } } /* com o ponto do link já na tela, o mapa não volta para ele se a pessoa já saiu dali */
@@ -317,7 +349,7 @@
   function cabe(b, pad) { map.options.zoomSnap = 0.25; map.fitBounds(b, { padding: [pad, pad], animate: false }); map.options.zoomSnap = 1; } // zoom fracionado só no ajuste, para a área caber inteira e ocupar a tela
   async function pega(k, url) { if (GEO[k]) return GEO[k]; var r = await fetch(url); if (!r.ok) throw new Error(url + ' ' + r.status); return (GEO[k] = await r.json()); }
   function corArea(c) { return c == null ? { color: '#475569', weight: 1, fillColor: '#94A3B8', fillOpacity: 0.28, dashArray: '4 3' } : c > 0 ? { color: '#2563EB', weight: 1, fillColor: '#2563EB', fillOpacity: 0.08 } : { color: '#C2410C', weight: 1, fillColor: '#F97316', fillOpacity: 0.2 }; }
-  function limpa() { ++seq; ++busca; pts = []; bairros = null; atual = null; rotG = null; lyP.clearLayers(); lyB.clearLayers(); lyL.clearLayers(); ['painel', 'painel2', 'falhab', 'falhag', 'res', 'atualizar'].forEach(function (i) { $(i).hidden = true; }); estado.textContent = T.carregandog; pinosNao = true; areaU = false; selB = null; legendas(); return seq; }
+  function limpa() { ++seq; ++busca; pts = []; bairros = null; atual = null; rotG = null; lyP.clearLayers(); lyB.clearLayers(); lyL.clearLayers(); ['painel', 'painel2', 'falhab', 'falhag', 'res', 'atualizar'].forEach(function (i) { $(i).hidden = true; }); estado.textContent = T.carregandog; eu = null; marcaEu(); pinosNao = true; areaU = false; selB = null; legendas(); return seq; }
   function rotulosG() { // total e nome de cada área; as maiores ganham o rótulo quando não cabe tudo
     lyL.clearLayers(); if (!rotG) return; var vb = map.getBounds(), sz = map.getSize(), boxes = [];
     rotG.forEach(function (a) { if (!a.lp || !vb.contains(a.lp)) return; var pt = map.latLngToContainerPoint(a.lp), w = Math.min(110, a.n.length * 6.2 + 14), h = 34, bx = [pt.x - w / 2 - 3, pt.y - h / 2 - 3, pt.x + w / 2 + 3, pt.y + h / 2 + 3];

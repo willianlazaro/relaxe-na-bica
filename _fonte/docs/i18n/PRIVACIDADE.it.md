@@ -140,6 +140,8 @@ Come in qualsiasi accesso a internet, GitHub riceve l'indirizzo IP di chi visita
 
 La pagina Mappa del sito è l'eccezione: per funzionare, cerca la mappa di base nell'archivio del progetto (Cloudflare R2, lo stesso dell'app), i punti sui server di Overpass e la città cercata su Nominatim, di OpenStreetMap. Questi servizi ricevono l'indirizzo IP di chi apre la pagina, l'area vista sulla mappa e il nome della città cercata.
 
+**Vicino a me.** La pagina Mappa ha un pulsante che mostra i punti vicino a te. Il browser chiede la tua posizione solo dopo che lo tocchi, e puoi rifiutare. La posizione viene usata sul momento, nel browser stesso, e non viene conservata né inviata a Relaxe na Bica o a Google Analytics. La zona vista sulla mappa viene richiesta al servizio della mappa di base. Fuori dal Brasile, Overpass riceve un'area approssimativa, di circa 10 km per lato. Base giuridica: consenso (LGPD, art. 7, I).
+
 **Link dei punti.** Il link che l'app genera quando condividi un punto apre la mappa del sito su quel punto. Sui cellulari Android con l'app installata, lo stesso link apre la scheda nell'app. Per questo, Android controlla sul sito un file pubblico che conferma che l'app è del progetto. Questo controllo è fatto dal sistema del cellulare e non invia tuoi dati a Relaxe na Bica.
 
 **Misurazione delle visite, solo con il tuo consenso.** Per sapere quante persone visitano il sito e quali pagine sono più usate, il sito usa Google Analytics. Alla prima visita, un avviso chiede se accetti. Se rifiuti, Google Analytics non viene caricato e non viene salvato nessun cookie. Il sito funziona allo stesso modo.
