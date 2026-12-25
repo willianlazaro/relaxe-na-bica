@@ -98,6 +98,31 @@
       }).join(' · ').replace(/^./, function (c) { return c.toUpperCase(); });
     } catch (e) { return o; }
   }
+  /* Aberto ou fechado agora: a mesma leitura do aplicativo. A hora é a do estado do ponto (o Brasil tem quatro fusos). Fora do Brasil só vale em Perto de mim,
+     quando a hora do aparelho é a do lugar; nas outras cidades do mundo o fuso não é conhecido e nada é dito. */
+  var FUSO = null, FUSOS = { ac: 'America/Rio_Branco', am: 'America/Manaus', ro: 'America/Porto_Velho', rr: 'America/Boa_Vista', mt: 'America/Cuiaba', ms: 'America/Campo_Grande' };
+  function fusoDe(uf) { return uf ? FUSOS[uf] || 'America/Sao_Paulo' : null; }
+  function agora() { if (!FUSO) return null; var d = new Date(); if (FUSO === 'aqui') return d; try { var p = {}; new Intl.DateTimeFormat('en-US', { timeZone: FUSO, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' }).formatToParts(d).forEach(function (x) { p[x.type] = +x.value; }); return new Date(p.year, p.month - 1, p.day, p.hour % 24, p.minute); } catch (e) { return null; } }
+  function abertoAgora(o, q) {
+    if (!o) return null; o = o.trim(); if (o === '24/7') return true;
+    var D = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'], dn = D[q.getDay()], ontem = D[(q.getDay() + 6) % 7], mins = q.getHours() * 60 + q.getMinutes(), res = null, sabe = false, M = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 };
+    var regras = o.split(';').map(function (x) { return x.trim(); }).filter(Boolean);
+    for (var i = 0; i < regras.length; i++) {
+      var dr = /^(\d{4}) (\w{3}) (\d{1,2})-(\d{4}) (\w{3}) (\d{1,2}) off$/.exec(regras[i]);
+      if (dr) { if (q >= new Date(+dr[1], M[dr[2]], +dr[3]) && q <= new Date(+dr[4], M[dr[5]], +dr[6], 23, 59)) return false; continue; }
+      var m = /^((?:Mo|Tu|We|Th|Fr|Sa|Su|PH)(?:[-,](?:Mo|Tu|We|Th|Fr|Sa|Su|PH))*)?\s*(.*)$/.exec(regras[i]); if (!m) continue;
+      var dias = m[1] ? m[1].split(',') : null, h = m[2], vale = function (dia) { if (!dias) return true; return dias.some(function (g) { var ab = g.split('-'), a = D.indexOf(ab[0]), b = ab[1] ? D.indexOf(ab[1]) : a, k = D.indexOf(dia); return a >= 0 && (a <= b ? k >= a && k <= b : k >= a || k <= b); }); };
+      if (dias && dias.every(function (g) { return g.split('-').every(function (x) { return x === 'PH'; }); })) continue; /* regra só de feriado: o mapa não sabe os feriados */
+      var hoje = vale(dn), vesp = vale(ontem);
+      if (h === 'off' || h === 'closed') { sabe = true; if (hoje) res = false; continue; }
+      if (h === '24/7' || h === '00:00-24:00') { sabe = true; if (hoje) res = true; continue; }
+      var ab = false, algum = false;
+      h.split(',').forEach(function (x) { var t = /(\d\d):(\d\d)-(\d\d):(\d\d)/.exec(x); if (!t) return; algum = true; var a = +t[1] * 60 + +t[2], b = +t[3] * 60 + +t[4]; if (b > a ? (hoje && mins >= a && mins < b) : ((hoje && mins >= a) || (vesp && mins < b))) ab = true; }); /* horário que vira a noite: a madrugada pertence ao dia anterior */
+      if (!algum) continue; sabe = true; if (ab) res = true; else if (hoje) res = false;
+    }
+    return res == null && sabe ? false : res;
+  }
+  function fechado(t) { if (fora(t) || !t.opening_hours) return false; var q = agora(); return !!q && abertoAgora(t.opening_hours, q) === false; }
   /* largura da ficha: 400 no computador; no celular, o que couber no mapa */
   function popOpt() { var m = map.getContainer(); var w = Math.max(220, Math.min(400, ((m && m.clientWidth) || 400) - 64)); var largo = ((m && m.clientWidth) || 400) >= 520; return { maxWidth: w, minWidth: w, autoPanPaddingTopLeft: [largo ? 60 : 10, 10], autoPanPaddingBottomRight: [10, 10] }; }
   /* no mapa estreito (celular) a ficha ocupa a largura toda: os botões de zoom saem da frente enquanto ela está aberta */
@@ -112,7 +137,7 @@
     var t = p.tags, sn = function (v) { return v === 'yes' ? T.sim : v === 'no' ? T.nao : null; };
     var fee = t.fee === 'no' ? T.gratis : t.fee === 'yes' ? T.pago : T.ni, wh = t.wheelchair === 'yes' ? T.sim : t.wheelchair === 'no' ? T.nao : t.wheelchair === 'limited' ? T.parcial : T.ni;
     var quem = (t.access === 'customers') ? T.clientes : (t.access === 'yes' || t.access === 'permissive' || t.access === 'public') ? T.todos : T.ni;
-    var esq = [[T.quem, quem], [T.custo, fee], [T.horario, ohTxt(t.opening_hours) || T.ni], [T.rodas, wh]];
+    var esq = [[T.quem, quem], [T.custo, fee], [T.horario, (ohTxt(t.opening_hours) || T.ni) + (fechado(t) ? ' · ' + T.fechado : '')], [T.rodas, wh]];
     var inop = fora(t), dir = [[T.status, inop ? T.inoperante : T.operante, inop ? 'fora' : '']];
     var lv = t.level != null && String(t.level).trim() !== '' ? (String(t.level).trim() === '0' ? T.terreo : String(t.level).trim()) : null; if (p.t !== 'an' && p.t !== 'ft') dir.push([T.andar, lv || T.ni]); /* a coluna da direita é fixa, como a da esquerda: o que falta aparece como não informado */
     if (p.t === 'wc') { var g = t.unisex === 'yes' ? T.unissex : (t.female === 'yes' && t.male === 'yes') ? T.femmasc : t.female === 'yes' ? T.fem : t.male === 'yes' ? T.masc : null; dir.push([T.paraquem, g || T.ni]); dir.push([T.fraldario, sn(t.changing_table) || T.ni]); }
@@ -129,7 +154,8 @@
   }
   /* pinos iguais aos do aplicativo; pontos muito próximos viram um pino só, com a quantidade */
   function pin(p, n) { if (n > 1) return '<div class="pinw grupo"><div class="b"></div><span class="qt"' + (n > 999 ? ' style="font-size:10px;top:8px"' : '') + '>' + (n > 999 ? num(n / 1000, n > 9999 ? 0 : 1) + 'k' : n) + '</span></div>'; /* grupo: símbolo neutro com a quantidade, porque pode ter tipos diferentes */
-    return '<div class="pinw"><div class="b" style="background:' + (fora(p.tags) ? '#9CA3AF' : COLOR[p.t]) + '"></div><svg class="ic"><use href="#' + p.t + '"/></svg></div>'; }
+    var fc = fechado(p.tags); /* cinza com rótulo: fechado agora; cinza sem rótulo: fora de uso */
+    return '<div class="pinw"><div class="b" style="background:' + (fora(p.tags) || fc ? '#9CA3AF' : COLOR[p.t]) + '"></div><svg class="ic"><use href="#' + p.t + '"/></svg>' + (fc ? '<span class="fech">' + esc(T.fechado) + '</span>' : '') + '</div>'; }
   /* A mesma regra de zoom do aplicativo: numa cidade com bairros, de longe (zoom abaixo de 15) o mapa mostra os bairros pintados, com nome e quantidade, e nenhum pino; de perto mostra só os pinos. Cidade sem bairros mostra os pinos sempre. */
   function deLonge() { return !!(bairros && bairros.length && !rotG && map.getZoom() < 15); }
   /* Bairro escolhido na tabela ou no mapa: o mapa se aproxima até ele caber na tela, com o contorno em destaque e os pinos dele à vista, mesmo que a escala ainda seja a dos bairros. */
@@ -143,7 +169,7 @@
     Object.keys(groups).forEach(function (k) {
       var g = groups[k], p = g[0], one = g.length === 1 || z >= 19;
       (one ? g : [p]).forEach(function (x) {
-        var mk = L.marker([x.lat, x.lon], { icon: L.divIcon({ className: '', html: pin(x, one ? 1 : g.length), iconSize: [34, 42], iconAnchor: [17, 40], popupAnchor: [0, -36] }), title: one ? T[x.t] : g.length + ' ' + T.npts, alt: one ? T[x.t] : g.length + ' ' + T.npts, keyboard: true }).addTo(lyP);
+        var mk = L.marker([x.lat, x.lon], { icon: L.divIcon({ className: '', html: pin(x, one ? 1 : g.length), iconSize: [34, 42], iconAnchor: [17, 40], popupAnchor: [0, -36] }), title: one ? T[x.t] + (fechado(x.tags) ? ', ' + T.fechado : '') : g.length + ' ' + T.npts, alt: one ? T[x.t] + (fechado(x.tags) ? ', ' + T.fechado : '') : g.length + ' ' + T.npts, keyboard: true }).addTo(lyP);
         if (one) { mk.bindPopup(function () { return popup(x); }, popOpt()); x.mk = mk; mk.rnbT = x.t; mk.rnbI = x.id; mk.rnbG = x.tags; }
         else { var abre = function () { map.fitBounds(L.latLngBounds(g.map(function (y) { return [y.lat, y.lon]; })).pad(0.3), { maxZoom: 19 }); }; mk.on('click', abre); var el = mk.getElement(); if (el) { el.setAttribute('role', 'button'); el.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); abre(); } }); } }
       });
@@ -272,13 +298,13 @@
     if (l.length && !dentro) { try { var w = await pega('mundo', '/geo/mundo.json'); if (w.paises.some(function (p) { return p.i && p.i !== 'BR' && inGeom(lon, lat, rings(p.g)); })) return []; } catch (e) {} } return l;
   }
   async function espelhoPerto(city) { var r = await Promise.all(city.ufs.map(function (f) { return espelho({ uf: f, bbox: city.bbox }); })); if (r.some(function (x) { return !x; })) return null; return { pts: [].concat.apply([], r.map(function (x) { return x.pts; })), dia: r[0].dia }; }
-  function marcaEu() { lyE.clearLayers(); if (!eu) return; if (eu.ac < 3000) L.circle([eu.lat, eu.lon], { radius: eu.ac, color: '#2563EB', weight: 1, fillOpacity: 0.1, interactive: false }).addTo(lyE); L.marker([eu.lat, eu.lon], { icon: L.divIcon({ className: '', html: '<div class="eu"></div>', iconSize: [22, 22], iconAnchor: [11, 11] }), title: T.voce, alt: T.voce, interactive: false, keyboard: false, zIndexOffset: 1000 }).addTo(lyE); }
+  function marcaEu() { lyE.clearLayers(); if (!eu) return; if (eu.ac < 6000) L.circle([eu.lat, eu.lon], { radius: eu.ac, color: '#2563EB', weight: 1, fillOpacity: 0.1, interactive: false }).addTo(lyE); L.marker([eu.lat, eu.lon], { icon: L.divIcon({ className: '', html: '<div class="eu"></div>', iconSize: [22, 22], iconAnchor: [11, 11] }), title: T.voce, alt: T.voce, interactive: false, keyboard: false, zIndexOffset: 1000 }).addTo(lyE); }
   function textoPerto(dia) {
     var uso = pts.filter(function (p) { return !fora(p.tags); }).map(function (p) { return { p: p, d: metros(p) }; }).filter(function (x) { return x.d <= 10000; }).sort(function (a, b) { return a.d - b.d; });
     if (!uso.length) { map.setView([eu.lat, eu.lon], 14, { animate: false }); return T.perto + ' · ' + T.pertonada; }
-    var wc = uso.filter(function (x) { return x.p.t === 'wc'; })[0], n2 = uso.filter(function (x) { return x.d <= 2000; }).length, alvo = wc || uso[0];
+    var wcs = uso.filter(function (x) { return x.p.t === 'wc'; }), wc = wcs.filter(function (x) { return !fechado(x.p.tags); })[0] || wcs[0], /* o fechado só vale se não houver outro */ n2 = uso.filter(function (x) { return x.d <= 2000; }).length, alvo = wc || uso[0];
     map.fitBounds(L.latLngBounds([[eu.lat, eu.lon], [alvo.p.lat, alvo.p.lon]]).pad(0.35), { maxZoom: 17, animate: false });
-    return T.perto + (n2 ? ' · ' + num(n2) + ' ' + T.pertoraio : '') + (wc ? ' · ' + T.pertowc + ' ' + dist(wc.d) : '') + dia;
+    return T.perto + (n2 ? ' · ' + num(n2) + ' ' + T.pertoraio : '') + (wc ? ' · ' + T.pertowc + ' ' + dist(wc.d) + (fechado(wc.p.tags) ? ' (' + T.fechado.toLowerCase() + ')' : '') : '') + (eu.ac > 500 ? ' · ' + T.aprox : '') + dia;
   }
   function pedeLocal() {
     if (!navigator.geolocation) { estado.textContent = T.semloc; return; }
@@ -294,7 +320,7 @@
   function soDentro(lista, g) { if (!poligono(g)) return lista; var rg = rings(g); return lista.filter(function (p) { return inGeom(p.lon, p.lat, rg); }); }
   async function abrir(city, foco, manter, vivo) { var viz = orig === 'vizinhanca', ctx = viz ? null : (pend || ini(orig || 'padrao', 'municipio')); pend = null; orig = null; if (poeCidade) { poeCidade = false; endCidade(slugC(city.name), true); } var extra = city.extra, gp = contorno(city);
     atual = city; $('atualizar').hidden = true;
-    $('painel2').hidden = true; $('falhag').hidden = true; rotG = null; pinosNao = false; areaU = false; selB = null; legendas(); if (!city.perto) eu = null; marcaEu();
+    $('painel2').hidden = true; $('falhag').hidden = true; rotG = null; pinosNao = false; areaU = false; selB = null; legendas(); if (!city.perto) eu = null; marcaEu(); FUSO = city.perto ? 'aqui' : city.uf ? fusoDe(city.uf) : viz ? FUSO : null;
     var my = ++seq; estado.textContent = T.carregando; $('falhab').hidden = true;
     if (!manter) { pts = []; bairros = null; lyP.clearLayers(); lyB.clearLayers(); lyL.clearLayers(); $('painel').hidden = true; } /* trocou de cidade: a tabela e os pinos da anterior saem na hora */
     if (city.perto && !manter) map.setView([eu.lat, eu.lon], 15, { animate: false }); else if (!foco && !manter) map.fitBounds([[city.bbox[1], city.bbox[0]], [city.bbox[3], city.bbox[2]]]);
@@ -349,7 +375,7 @@
   function cabe(b, pad) { map.options.zoomSnap = 0.25; map.fitBounds(b, { padding: [pad, pad], animate: false }); map.options.zoomSnap = 1; } // zoom fracionado só no ajuste, para a área caber inteira e ocupar a tela
   async function pega(k, url) { if (GEO[k]) return GEO[k]; var r = await fetch(url); if (!r.ok) throw new Error(url + ' ' + r.status); return (GEO[k] = await r.json()); }
   function corArea(c) { return c == null ? { color: '#475569', weight: 1, fillColor: '#94A3B8', fillOpacity: 0.28, dashArray: '4 3' } : c > 0 ? { color: '#2563EB', weight: 1, fillColor: '#2563EB', fillOpacity: 0.08 } : { color: '#C2410C', weight: 1, fillColor: '#F97316', fillOpacity: 0.2 }; }
-  function limpa() { ++seq; ++busca; pts = []; bairros = null; atual = null; rotG = null; lyP.clearLayers(); lyB.clearLayers(); lyL.clearLayers(); ['painel', 'painel2', 'falhab', 'falhag', 'res', 'atualizar'].forEach(function (i) { $(i).hidden = true; }); estado.textContent = T.carregandog; eu = null; marcaEu(); pinosNao = true; areaU = false; selB = null; legendas(); return seq; }
+  function limpa() { ++seq; ++busca; pts = []; bairros = null; atual = null; rotG = null; lyP.clearLayers(); lyB.clearLayers(); lyL.clearLayers(); ['painel', 'painel2', 'falhab', 'falhag', 'res', 'atualizar'].forEach(function (i) { $(i).hidden = true; }); estado.textContent = T.carregandog; eu = null; marcaEu(); FUSO = null; pinosNao = true; areaU = false; selB = null; legendas(); return seq; }
   function rotulosG() { // total e nome de cada área; as maiores ganham o rótulo quando não cabe tudo
     lyL.clearLayers(); if (!rotG) return; var vb = map.getBounds(), sz = map.getSize(), boxes = [];
     rotG.forEach(function (a) { if (!a.lp || !vb.contains(a.lp)) return; var pt = map.latLngToContainerPoint(a.lp), w = Math.min(110, a.n.length * 6.2 + 14), h = 34, bx = [pt.x - w / 2 - 3, pt.y - h / 2 - 3, pt.x + w / 2 + 3, pt.y + h / 2 + 3];
@@ -382,7 +408,7 @@
   async function verEstado(sig) {
     var my = limpa(); var cg = ini(orig || 'seletor', 'estado'); orig = null;
     try { var ufs = await base(); if (my !== seq) return; var u = ufs.filter(function (x) { return x.s === sig; })[0]; if (!u) throw new Error('uf');
-      var g = areas([{ n: u.n, c: u.c, g: u.g }]); rotG = null; pinosNao = false; areaU = true; legendas(); cabe(g.getBounds(), 12);
+      var g = areas([{ n: u.n, c: u.c, g: u.g }]); rotG = null; pinosNao = false; areaU = true; FUSO = fusoDe(sig.toLowerCase()); legendas(); cabe(g.getBounds(), 12);
       var dia = espIdx[sig.toLowerCase()];
       if (dia) { var r = await fetch('/pontos/' + sig.toLowerCase() + '.json'); if (my !== seq) return; if (r.ok) { var TP = { n: 'node', w: 'way', r: 'relation' }; var lidos = (await r.json()).map(function (e) { return { id: e[0], type: TP[e[0][0]], n: e[0].slice(1), lat: e[1], lon: e[2], tags: e[3] || {} }; }).filter(function (p) { p.t = typeOf(p.tags); return p.t && !semAcesso(p.tags); }); if (my !== seq) return; /* só agora, com a certeza de que a tela ainda é esta, os pontos lidos passam a valer */ pts = lidos; draw(); } }
       estado.textContent = u.n + ' · ' + (u.c == null ? T.semd : num(u.c) + ' ' + T.kpontos + ' · ' + num(u.a) + ' km² · ' + dens(u.c, u.a)[0] + ' ' + T.pormil + ' · ' + T.dadosde + ' ' + dataBr(dia));
@@ -464,6 +490,7 @@
         if (!one && j.elements[0] && (j.elements[0].tags || {}).toilets === 'yes') { var e = j.elements[0], la = e.lat != null ? e.lat : e.center && e.center.lat, lo = e.lon != null ? e.lon : e.center && e.center.lon; if (la != null) one = hosp = { id: e.type[0] + e.id, type: e.type, n: e.id, lat: la, lon: lo, tags: e.tags, t: 'wc' }; } /* banheiro dentro de outro local (shopping, bar): o aplicativo compartilha o local, então o link precisa abrir */
         if (my !== seq) return; /* a pessoa já pediu outra coisa */
         if (!one) { fim(cp, 'ponto_ausente'); orig = 'retorno_padrao'; await abrir(SALVADOR); if (seq === my + 1) estado.textContent = T.pnao + ' ' + estado.textContent; return; } /* o aviso fica; o mapa abre na cidade padrão */
+        try { FUSO = fusoDe((await ufsPerto(one.lat, one.lon))[0]); } catch (e) { FUSO = null; } if (my !== seq) return;
         var d = 0.012; pts = [one]; bairros = null; lyB.clearLayers(); lyL.clearLayers(); $('painel').hidden = true; focoId = one.id; map.setView([one.lat, one.lon], 19, { animate: false }); draw(); fim(cp, 'ponto_exibido', { tipo: one.t }); /* o ponto do link aparece na hora, com a ficha aberta; os vizinhos chegam depois */
         orig = 'vizinhanca'; abrir({ id: null, name: one.tags.name || T[one.t], bbox: [one.lon - d, one.lat - d, one.lon + d, one.lat + d], extra: one }, one.id, true); /* o ponto do link fica guardado com a área, para continuar no mapa em "Atualizar pontos" */
       } catch (e) { if (my === seq) { estado.textContent = T.falhou; fim(cp, 'erro', { etapa_erro: 'ponto_link' }); } }

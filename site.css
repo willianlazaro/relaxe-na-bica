@@ -269,3 +269,4 @@ details.bairros summary{cursor:pointer;font-weight:600;padding:12px 0;min-height
 .bus details.mais{border:0;padding:0}.bus .mais summary{padding:0;gap:8px;list-style:none}.bus .mais summary::-webkit-details-marker{display:none}.bus .mais summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}.bus .mais[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
 .mapa-pg .bus input[type=search]{flex:none}
 .mapa-pg .bus select{padding:12px 6px 12px 10px}.bus .l2{align-items:end}
+.pinw .fech{position:absolute;left:50%;bottom:calc(100% + 4px);transform:translateX(-50%);background:rgba(255,255,255,.95);color:#374151;border-radius:8px;padding:2px 7px;font:600 10px/1.35 Inter,system-ui,sans-serif;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.2)}
