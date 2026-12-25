@@ -35,7 +35,11 @@ assert all(set(TSLUG[l])==set(SLUGS) and len(set(TSLUG[l].values()))==len(SLUGS)
 ARTIGOS=[dict(slug='cadastrar-banheiro-publico-openstreetmap',data='2026-12-24',dabnt='24 dez. 2026',
   titulo='Como cadastrar um banheiro público no OpenStreetMap: um exemplo no Chame-Chame, em Salvador',
   desc='Tutorial prático: como cadastrar, completar e corrigir um banheiro público no OpenStreetMap, a partir de um teste em campo no Chame-Chame, em Salvador, Bahia.',
-  loc={'en':'how-to-add-public-toilet-openstreetmap','es':'como-agregar-bano-publico-openstreetmap','fr':'ajouter-toilettes-publiques-openstreetmap','de':'oeffentliche-toilette-openstreetmap-eintragen','it':'aggiungere-bagno-pubblico-openstreetmap','ja':'how-to-add-public-toilet-openstreetmap'})]
+  loc={'en':'how-to-add-public-toilet-openstreetmap','es':'como-agregar-bano-publico-openstreetmap','fr':'ajouter-toilettes-publiques-openstreetmap','de':'oeffentliche-toilette-openstreetmap-eintragen','it':'aggiungere-bagno-pubblico-openstreetmap','ja':'how-to-add-public-toilet-openstreetmap'}),
+ dict(slug='onde-encontrar-banheiros-bebedouros-publicos-salvador',data='2026-12-25',dabnt='25 dez. 2026',
+  titulo='Onde encontrar banheiros e bebedouros públicos em Salvador',
+  desc='Como localizar banheiros, bebedouros e outros equipamentos públicos de água e saneamento em Salvador, Bahia, com o mapa interativo e os mapas por bairro para imprimir.',
+  loc={'en':'where-to-find-public-toilets-drinking-fountains-salvador','es':'donde-encontrar-banos-bebederos-publicos-salvador','fr':'ou-trouver-toilettes-fontaines-publiques-salvador','de':'oeffentliche-toiletten-trinkbrunnen-salvador-finden','it':'dove-trovare-bagni-fontanelle-pubbliche-salvador','ja':'where-to-find-public-toilets-drinking-fountains-salvador'})]
 _ART={a['slug']:a for a in ARTIGOS}
 def nome(l,s):
     if s.startswith('mapa/cidades/'): return CSLUG[l]+s[len('mapa/cidades'):]
