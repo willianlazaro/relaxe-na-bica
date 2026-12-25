@@ -1,7 +1,7 @@
 # Gera o site do Relaxe na Bica: páginas em português a partir de corpo.html, paginas/*.html e dos documentos
 # legais, e as versões em inglês, espanhol, francês e alemão trocando os textos pelos de i18n/xx.json.
 import markdown, re, os, json, html as _html
-E='contato@relaxenabica.com.br'; R='https://github.com/willianlazaro/relaxe-na-bica'; D='23 de dezembro de 2026'
+E='contato@relaxenabica.com.br'; R='https://github.com/willianlazaro/relaxe-na-bica'; D='25 de dezembro de 2026'
 DOCS=os.environ.get('RNB_DOCS',os.path.join(os.path.dirname(os.path.abspath(__file__)),'docs'))
 LANGS=['pt','en','es','fr','de','it','ja']
 _LG='|'.join(LANGS[1:])  # para as expressões que reconhecem a pasta do idioma no endereço
