@@ -95,9 +95,9 @@ CIDADES=[dict(slug='salvador-ba',nome='Salvador',art='',uf='Bahia',rot='Salvador
  dict(slug='rio-de-janeiro-rj',nome='Rio de Janeiro',art='o',uf='',rot='Rio de Janeiro, RJ',bairros=162,pdf=False,obs='A divisão oficial da prefeitura tem alguns bairros a mais, criados depois do Censo.'),
  dict(slug='recife-pe',nome='Recife',art='o',uf='Pernambuco',rot='Recife, PE',bairros=94,pdf=False,obs='É o mesmo número de bairros da divisão oficial da prefeitura.'),
  dict(slug='fortaleza-ce',nome='Fortaleza',art='',uf='Ceará',rot='Fortaleza, CE',bairros=121,pdf=False,obs='É o mesmo número de bairros da divisão oficial da prefeitura.'),
- dict(slug='porto-alegre-rs',nome='Porto Alegre',art='',uf='Rio Grande do Sul',rot='Porto Alegre, RS',bairros=94,pdf=False,obs=''),
+ dict(slug='porto-alegre-rs',nome='Porto Alegre',art='',uf='Rio Grande do Sul',rot='Porto Alegre, RS',bairros=94,pdf=False,obs='É o mesmo número de bairros da divisão oficial da prefeitura.'),
  dict(slug='curitiba-pr',nome='Curitiba',art='',uf='Paraná',rot='Curitiba, PR',bairros=75,pdf=False,obs='É o mesmo número de bairros da divisão oficial da prefeitura.'),
- dict(slug='belem-pa',nome='Belém',art='',uf='Pará',rot='Belém, PA',bairros=71,pdf=False,obs=''),
+ dict(slug='belem-pa',nome='Belém',art='',uf='Pará',rot='Belém, PA',bairros=71,pdf=False,obs='A divisão oficial da prefeitura tem um bairro a mais.'),
  dict(slug='belo-horizonte-mg',nome='Belo Horizonte',art='',uf='Minas Gerais',rot='Belo Horizonte, MG',bairros=476,pdf=False,obs='A divisão oficial da prefeitura tem alguns bairros a mais.')]
 # português pede artigo em algumas cidades (no Rio de Janeiro, do Recife); o estado some quando tem o mesmo nome da cidade
 def c_em(c): return ('no ' if c['art'] else 'em ')+c['nome']
@@ -156,7 +156,7 @@ def cidade_pg(c):
     m=m.replace('<h2>Equipamentos por bairro</h2>','<details class="bairros"><summary>Ver a contagem por bairro</summary>',1)
     k=m.index('</section>',m.index('<details class="bairros">')); m=m[:k]+'</details>'+m[k:]
     a=m.index('<section id="como-ler">'); b=m.index('</section>',a)
-    m=m[:a]+'<section id="como-ler"><a id="volta" hidden></a>\n<h2>Como ler</h2>\n<ul>\n<li>Entram os equipamentos de uso público que estão em funcionamento. O que está marcado como privado, sem acesso ou fora de uso não aparece nem é contabilizado.</li>\n<li>Bebedouro é tratado como fonte de água potável, mas a água em si não foi analisada. Torneiras e fontes naturais ficam fora da presunção de potabilidade.</li>\n<li>Os números mudam conforme o mapa é atualizado. A data no alto da página mostra a última atualização dos dados.</li>\n<li>Fonte dos dados: © colaboradores do OpenStreetMap, licença ODbL. Limites de bairros: IBGE, Censo 2022.</li>\n</ul>\n'+m[b:]
+    m=m[:a]+'<section id="como-ler"><a id="volta" hidden></a>\n<h2>Como ler</h2>\n<ul>\n<li>Entram os equipamentos de uso público que estão em funcionamento. O que está marcado como privado ou sem acesso não aparece nem é contabilizado. O que está fora de uso aparece em cinza no mapa e não entra na contagem.</li>\n<li>Bebedouro é tratado como fonte de água potável, mas a água em si não foi analisada. Torneiras e fontes naturais ficam fora da presunção de potabilidade.</li>\n<li>Os números mudam conforme o mapa é atualizado. A data no alto da página mostra a última atualização dos dados.</li>\n<li>Fonte dos dados: © colaboradores do OpenStreetMap, licença ODbL. Limites de bairros: IBGE, Censo 2022.</li>\n</ul>\n'+m[b:]
     return m
 for c in CIDADES: guarda(f'mapa/cidades/{c["slug"]}.html',(page(f'Banheiros e bebedouros públicos {c_em(c)} · Relaxe na Bica',f'Onde ficam os banheiros, bebedouros e outros equipamentos públicos de água e saneamento {c_de(c)}, no mapa e por bairro.',f'mapa/cidades/{c["slug"]}.html','<main id="conteudo" class="doc mapa-pg"><div class="w">'+cidade_pg(c)+'</div></main>'),None,None))
 # biblioteca de mapas para imprimir: PDFs gerados pelo aplicativo, um por bairro (mapas/lista.json)
