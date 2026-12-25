@@ -198,7 +198,7 @@ _LM_ARQ=os.path.join(os.path.dirname(os.path.abspath(__file__)),'lastmod.json')
 try: _LM=json.load(open(_LM_ARQ,encoding='utf-8'))
 except Exception: _LM={}
 def lastmod(destino,h):
-    s=__import__('hashlib').sha1(h.encode('utf-8')).hexdigest()[:12]
+    s=__import__('hashlib').sha1(re.sub(r'\?v=[0-9a-f]+','',h).encode('utf-8')).hexdigest()[:12]  # a versão do CSS e dos scripts não conta como mudança de conteúdo
     if _LM.get(destino,[None])[0]!=s: _LM[destino]=[s,__import__('datetime').date.today().isoformat()]
     return _LM[destino][1]
 # Dados estruturados básicos (schema.org), para os buscadores: que página é, de que site, em que idioma e quando mudou.

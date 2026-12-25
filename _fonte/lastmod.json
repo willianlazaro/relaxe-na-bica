@@ -1,394 +1,394 @@
 {
 "acessibilidade.html": [
-"30300bc18089",
+"a00af36fcd5c",
 "2026-12-24"
 ],
 "blog.html": [
-"1bc294b109d2",
+"07c40a9bd7fa",
 "2026-12-24"
 ],
 "blog/cadastrar-banheiro-publico-openstreetmap.html": [
-"05d551e931fe",
+"09682feaee9d",
 "2026-12-25"
 ],
 "dados.html": [
-"d46ce4e9483c",
+"08f60bfb37ef",
 "2026-12-24"
 ],
 "de/barrierefreiheit.html": [
-"3fc2257858f8",
+"d546063d26ba",
 "2026-12-24"
 ],
 "de/blog.html": [
-"65f9e600f0d7",
+"7ae2ce342ef3",
 "2026-12-24"
 ],
 "de/blog/oeffentliche-toilette-openstreetmap-eintragen.html": [
-"58aac8fc9132",
+"bf87204ccd24",
 "2026-12-25"
 ],
 "de/daten.html": [
-"d2501408e6f6",
+"6c5024655e07",
 "2026-12-24"
 ],
 "de/datenschutz.html": [
-"2a0d2b7555b8",
+"ae2c125aa99e",
 "2026-12-24"
 ],
 "de/forschung.html": [
-"3ce2a8b7d457",
+"d8d15681ad88",
 "2026-12-24"
 ],
 "de/index.html": [
-"d22f7583b52c",
+"9010d94a0a37",
 "2026-12-24"
 ],
 "de/karte.html": [
-"90130403bef0",
+"7a1417b371ed",
 "2026-12-24"
 ],
 "de/karte/staedte/salvador-ba.html": [
-"9b569232fc61",
+"4740193d4ecd",
 "2026-12-24"
 ],
 "de/karten.html": [
-"5723a64af0fa",
+"d901dff1bb95",
 "2026-12-24"
 ],
 "de/mitmachen.html": [
-"75300a3e784c",
+"a11a44e51a50",
 "2026-12-24"
 ],
 "de/neuigkeiten.html": [
-"22882183baac",
+"3a2219189269",
 "2026-12-24"
 ],
 "de/nutzungsbedingungen.html": [
-"d65fac6ac04a",
+"9bcd9e2f8359",
 "2026-12-24"
 ],
 "de/ueber.html": [
-"025132e25c2f",
+"29b2b09ba2f8",
 "2026-12-24"
 ],
 "en/about.html": [
-"f664714570ff",
+"28e518106e3d",
 "2026-12-24"
 ],
 "en/accessibility.html": [
-"f7f3ca0d07d6",
+"4c32d75807e8",
 "2026-12-24"
 ],
 "en/blog.html": [
-"85525c8a8b25",
+"64415bb94941",
 "2026-12-24"
 ],
 "en/blog/how-to-add-public-toilet-openstreetmap.html": [
-"54ccdba10597",
+"2b49c427f74e",
 "2026-12-25"
 ],
 "en/data.html": [
-"56e415953dd8",
+"acaf312b0876",
 "2026-12-24"
 ],
 "en/index.html": [
-"2f04508cd486",
+"afa482f27712",
 "2026-12-24"
 ],
 "en/map.html": [
-"e83747da0ada",
+"166793bf7870",
 "2026-12-24"
 ],
 "en/map/cities/salvador-ba.html": [
-"d79f7e23a582",
+"f24e9470f1f5",
 "2026-12-24"
 ],
 "en/maps.html": [
-"2ec7290d3fdd",
+"59d9f8454656",
 "2026-12-24"
 ],
 "en/news.html": [
-"34521b048b37",
+"17ccd2f05d2d",
 "2026-12-24"
 ],
 "en/participate.html": [
-"2b82ea570b48",
+"bb1fd56693b0",
 "2026-12-24"
 ],
 "en/privacy.html": [
-"b76fab148a3a",
+"8499be241d8f",
 "2026-12-24"
 ],
 "en/research.html": [
-"22d6a80f97c5",
+"375983f25975",
 "2026-12-24"
 ],
 "en/terms.html": [
-"d3a91a6b8616",
+"cc2899829e25",
 "2026-12-24"
 ],
 "es/accesibilidad.html": [
-"5ff6767e246e",
+"0f69f3a25f05",
 "2026-12-24"
 ],
 "es/acerca.html": [
-"049b7450d095",
+"79ca41a37a07",
 "2026-12-24"
 ],
 "es/blog.html": [
-"4cf79e68d17e",
+"a56779df7c38",
 "2026-12-24"
 ],
 "es/blog/como-agregar-bano-publico-openstreetmap.html": [
-"0a4fcbb5dc8d",
+"bdf6fe3724b6",
 "2026-12-25"
 ],
 "es/datos.html": [
-"c2dc1807ea93",
+"ecc6c4fd057a",
 "2026-12-24"
 ],
 "es/index.html": [
-"c360043c7365",
+"09547a745e36",
 "2026-12-24"
 ],
 "es/investigacion.html": [
-"38115019d67b",
+"dc5b1cd5eef9",
 "2026-12-24"
 ],
 "es/mapa.html": [
-"3a3be18ab511",
+"589542377303",
 "2026-12-24"
 ],
 "es/mapa/ciudades/salvador-ba.html": [
-"02e1f2f23484",
+"d2dea0a93735",
 "2026-12-24"
 ],
 "es/mapas.html": [
-"a6014a63bbcf",
+"8f889e130b06",
 "2026-12-24"
 ],
 "es/novedades.html": [
-"3344e3121309",
+"efba0b56ffac",
 "2026-12-24"
 ],
 "es/participa.html": [
-"caf9034a2603",
+"ba444b176f64",
 "2026-12-24"
 ],
 "es/privacidad.html": [
-"e7674367e273",
+"39d084e3d2ef",
 "2026-12-24"
 ],
 "es/terminos.html": [
-"06e65b60c31e",
+"74f854445b51",
 "2026-12-24"
 ],
 "fr/a-propos.html": [
-"0db9bc2c431d",
+"4fc3ca9b5950",
 "2026-12-24"
 ],
 "fr/accessibilite.html": [
-"56e158863aa9",
+"57ad6048c383",
 "2026-12-24"
 ],
 "fr/blog.html": [
-"d42aad42115a",
+"0bc4de49f6b3",
 "2026-12-24"
 ],
 "fr/blog/ajouter-toilettes-publiques-openstreetmap.html": [
-"30738cbe97a0",
+"65b9f9889431",
 "2026-12-25"
 ],
 "fr/carte.html": [
-"873ba59dbd44",
+"d2bf7960171c",
 "2026-12-24"
 ],
 "fr/carte/villes/salvador-ba.html": [
-"b2f71c11b229",
+"d6371ea7878e",
 "2026-12-24"
 ],
 "fr/cartes.html": [
-"c4cedb6c8ddf",
+"0a5d97730b4b",
 "2026-12-24"
 ],
 "fr/conditions.html": [
-"d520944e48fa",
+"9525493864b0",
 "2026-12-24"
 ],
 "fr/confidentialite.html": [
-"0d1d63166d42",
+"da730a3fad33",
 "2026-12-24"
 ],
 "fr/donnees.html": [
-"a68474a623bb",
+"05fda1bdc9cb",
 "2026-12-24"
 ],
 "fr/index.html": [
-"2b3f999fbad6",
+"4ca281cf95fc",
 "2026-12-24"
 ],
 "fr/nouveautes.html": [
-"7a0ad9e12aff",
+"17bdace13362",
 "2026-12-24"
 ],
 "fr/participer.html": [
-"4fb456fc1fdc",
+"da2f4c791fb1",
 "2026-12-24"
 ],
 "fr/recherche.html": [
-"f8aa264717fa",
+"e745ae793e0d",
 "2026-12-24"
 ],
 "index.html": [
-"3d4023b643cd",
+"2402fb6448a0",
 "2026-12-24"
 ],
 "it/accessibilita.html": [
-"69cccf3215c2",
+"19bd37d3a78b",
 "2026-12-24"
 ],
 "it/blog.html": [
-"6cb5c997ef45",
+"94fec3068dc6",
 "2026-12-24"
 ],
 "it/blog/aggiungere-bagno-pubblico-openstreetmap.html": [
-"8fce4dc1bb73",
+"59b30f98d521",
 "2026-12-25"
 ],
 "it/dati.html": [
-"6727c27a1e91",
+"f641bdae4cff",
 "2026-12-24"
 ],
 "it/index.html": [
-"539e40f6ba68",
+"2a249b230568",
 "2026-12-24"
 ],
 "it/mappa.html": [
-"b1ca6e15c0f7",
+"49f3dbbea157",
 "2026-12-24"
 ],
 "it/mappa/citta/salvador-ba.html": [
-"541eac704e3a",
+"c3f7c02df483",
 "2026-12-24"
 ],
 "it/mappe.html": [
-"df57aadbf218",
+"54a78efa3301",
 "2026-12-24"
 ],
 "it/novita.html": [
-"95fce89256a3",
+"812db130f89b",
 "2026-12-24"
 ],
 "it/partecipa.html": [
-"6310fd4efca0",
+"e0a384b31436",
 "2026-12-24"
 ],
 "it/privacy.html": [
-"7ff035312941",
+"e3c314ef1849",
 "2026-12-24"
 ],
 "it/progetto.html": [
-"bb4f1d964810",
+"a305d3dab3cd",
 "2026-12-24"
 ],
 "it/ricerca.html": [
-"24f8524048f0",
+"8c83bceb31ed",
 "2026-12-24"
 ],
 "it/termini.html": [
-"44a7d729f95e",
+"557958cf1943",
 "2026-12-24"
 ],
 "ja/about.html": [
-"2dfc19adf1c8",
+"192ccf685a06",
 "2026-12-24"
 ],
 "ja/accessibility.html": [
-"a6ab7b15b576",
+"605e07d9efc5",
 "2026-12-24"
 ],
 "ja/blog.html": [
-"00bf2df6d860",
+"2df8925d3c09",
 "2026-12-24"
 ],
 "ja/blog/how-to-add-public-toilet-openstreetmap.html": [
-"d43f6d0d5bdd",
+"05f611aed615",
 "2026-12-25"
 ],
 "ja/data.html": [
-"0528a4d70280",
+"bdb7666a1533",
 "2026-12-24"
 ],
 "ja/index.html": [
-"33baefbd5949",
+"a46f36bc41cb",
 "2026-12-24"
 ],
 "ja/map.html": [
-"00116c41e5b3",
+"a14a84abf0ea",
 "2026-12-24"
 ],
 "ja/map/cities/salvador-ba.html": [
-"83c602ef3364",
+"49f386304e93",
 "2026-12-24"
 ],
 "ja/maps.html": [
-"b1e4beb4374a",
+"5d4666104d87",
 "2026-12-24"
 ],
 "ja/news.html": [
-"babdec89bbf3",
+"c79778469c71",
 "2026-12-24"
 ],
 "ja/participate.html": [
-"245d4f6542a7",
+"b044cb815e2d",
 "2026-12-24"
 ],
 "ja/privacy.html": [
-"919c084ac8f1",
+"b91bcdbec931",
 "2026-12-24"
 ],
 "ja/research.html": [
-"11a0fe3dcff2",
+"726fd55637b5",
 "2026-12-24"
 ],
 "ja/terms.html": [
-"a88655162736",
+"3f21f518c6f2",
 "2026-12-24"
 ],
 "mapa.html": [
-"805d62ac0b2b",
+"8356326e1f2c",
 "2026-12-24"
 ],
 "mapa/cidades/salvador-ba.html": [
-"d104129f21b8",
+"bec2e167cd3a",
 "2026-12-24"
 ],
 "mapas.html": [
-"74462ef5d4dd",
+"21a75d924693",
 "2026-12-24"
 ],
 "novidades.html": [
-"07ecd1a77bb5",
+"7b69958ebe91",
 "2026-12-24"
 ],
 "participe.html": [
-"38964209cc7f",
+"e27133f2610d",
 "2026-12-24"
 ],
 "pesquisa.html": [
-"935e79f2aaf2",
+"52affe05fd8b",
 "2026-12-24"
 ],
 "privacidade.html": [
-"be0b01a75c98",
+"ec1d6b207d89",
 "2026-12-24"
 ],
 "sobre.html": [
-"5cc40488ec64",
+"fac2aba8e1c3",
 "2026-12-24"
 ],
 "termos.html": [
-"f757e11a96b4",
+"830d7f5d436f",
 "2026-12-24"
 ]
 }
