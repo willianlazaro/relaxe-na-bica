@@ -3,7 +3,7 @@
 "bairro": "Aeroporto",
 "titulo": "Banheiros públicos",
 "slug": "aeroporto",
-"data": "25 de dezembro de 2026",
+"data": "26 de dezembro de 2026",
 "tot": 7,
 "leg": [
 [
@@ -12,13 +12,13 @@
 ]
 ],
 "pag": 1,
-"kb": 1422
+"kb": 2017
 },
 {
 "bairro": "Águas Claras",
 "titulo": "Banheiros públicos",
 "slug": "aguas-claras",
-"data": "25 de dezembro de 2026",
+"data": "26 de dezembro de 2026",
 "tot": 5,
 "leg": [
 [
@@ -27,13 +27,13 @@
 ]
 ],
 "pag": 1,
-"kb": 2555
+"kb": 2060
 },
 {
 "bairro": "Alto do Cabrito",
 "titulo": "Fontes",
 "slug": "alto-do-cabrito",
-"data": "25 de dezembro de 2026",
+"data": "26 de dezembro de 2026",
 "tot": 3,
 "leg": [
 [
@@ -42,13 +42,13 @@
 ]
 ],
 "pag": 1,
-"kb": 2041
+"kb": 1866
 },
 {
 "bairro": "Barra",
 "titulo": "Banheiros públicos",
 "slug": "barra",
-"data": "25 de dezembro de 2026",
+"data": "26 de dezembro de 2026",
 "tot": 4,
 "leg": [
 [
@@ -57,13 +57,13 @@
 ]
 ],
 "pag": 1,
-"kb": 1856
+"kb": 1496
 },
 {
 "bairro": "Boa Viagem",
 "titulo": "Banheiros e chuveiros",
 "slug": "boa-viagem",
-"data": "25 de dezembro de 2026",
+"data": "26 de dezembro de 2026",
 "tot": 6,
 "leg": [
 [
@@ -76,13 +76,13 @@
 ]
 ],
 "pag": 1,
-"kb": 1467
+"kb": 1300
 },
 {
 "bairro": "Boca do Rio",
 "titulo": "Banheiros públicos",
 "slug": "boca-do-rio",
-"data": "25 de dezembro de 2026",
+"data": "26 de dezembro de 2026",
 "tot": 2,
 "leg": [
 [
@@ -91,13 +91,13 @@
 ]
 ],
 "pag": 1,
-"kb": 1838
+"kb": 1659
 },
 {
 "bairro": "Bonfim",
 "titulo": "Banheiros públicos",
 "slug": "bonfim",
-"data": "25 de dezembro de 2026",
+"data": "26 de dezembro de 2026",
 "tot": 1,
 "leg": [
 [
@@ -106,13 +106,13 @@
 ]
 ],
 "pag": 1,
-"kb": 2186
+"kb": 1918
 },
 {
 "bairro": "Caminho das Árvores",
 "titulo": "Banheiros públicos",
 "slug": "caminho-das-arvores",
-"data": "25 de dezembro de 2026",
+"data": "26 de dezembro de 2026",
 "tot": 3,
 "leg": [
 [
@@ -121,13 +121,13 @@
 ]
 ],
 "pag": 1,
-"kb": 2585
+"kb": 2121
 },
 {
 "bairro": "Centro",
 "titulo": "Banheiros públicos",
 "slug": "centro",
-"data": "25 de dezembro de 2026",
+"data": "26 de dezembro de 2026",
 "tot": 4,
 "leg": [
 [
@@ -136,13 +136,13 @@
 ]
 ],
 "pag": 1,
-"kb": 1965
+"kb": 1794
 },
 {
 "bairro": "Centro Histórico",
 "titulo": "Banheiros públicos",
 "slug": "centro-historico",
-"data": "25 de dezembro de 2026",
+"data": "26 de dezembro de 2026",
 "tot": 1,
 "leg": [
 [
@@ -151,13 +151,13 @@
 ]
 ],
 "pag": 1,
-"kb": 2384
+"kb": 2161
 },
 {
 "bairro": "Chame-Chame",
 "titulo": "Banheiros públicos",
 "slug": "chame-chame",
-"data": "25 de dezembro de 2026",
+"data": "26 de dezembro de 2026",
 "tot": 2,
 "leg": [
 [
@@ -166,13 +166,13 @@
 ]
 ],
 "pag": 1,
-"kb": 1172
+"kb": 1573
 },
 {
 "bairro": "Comércio",
 "titulo": "Banheiros públicos",
 "slug": "comercio",
-"data": "25 de dezembro de 2026",
+"data": "26 de dezembro de 2026",
 "tot": 2,
 "leg": [
 [
@@ -181,13 +181,13 @@
 ]
 ],
 "pag": 1,
-"kb": 2545
+"kb": 1835
 },
 {
 "bairro": "Costa Azul",
 "titulo": "Banheiros públicos",
 "slug": "costa-azul",
-"data": "25 de dezembro de 2026",
+"data": "26 de dezembro de 2026",
 "tot": 2,
 "leg": [
 [
@@ -196,13 +196,13 @@
 ]
 ],
 "pag": 1,
-"kb": 2525
+"kb": 1826
 },
 {
 "bairro": "Dois de Julho",
 "titulo": "Torneiras",
 "slug": "dois-de-julho",
-"data": "25 de dezembro de 2026",
+"data": "26 de dezembro de 2026",
 "tot": 1,
 "leg": [
 [
@@ -211,13 +211,13 @@
 ]
 ],
 "pag": 1,
-"kb": 1232
+"kb": 982
 },
 {
 "bairro": "Federação",
 "titulo": "Banheiros e bebedouros públicos",
 "slug": "federacao",
-"data": "25 de dezembro de 2026",
+"data": "26 de dezembro de 2026",
 "tot": 2,
 "leg": [
 [
@@ -230,13 +230,13 @@
 ]
 ],
 "pag": 1,
-"kb": 2254
+"kb": 2983
 },
 {
 "bairro": "Graça",
 "titulo": "Fontes",
 "slug": "graca",
-"data": "25 de dezembro de 2026",
+"data": "26 de dezembro de 2026",
 "tot": 1,
 "leg": [
 [
@@ -245,13 +245,13 @@
 ]
 ],
 "pag": 1,
-"kb": 2123
+"kb": 2669
 },
 {
 "bairro": "Itaigara",
 "titulo": "Banheiros públicos",
 "slug": "itaigara",
-"data": "25 de dezembro de 2026",
+"data": "26 de dezembro de 2026",
 "tot": 3,
 "leg": [
 [
@@ -260,13 +260,13 @@
 ]
 ],
 "pag": 1,
-"kb": 1863
+"kb": 1795
 },
 {
 "bairro": "Jardim Armação",
 "titulo": "Banheiros públicos",
 "slug": "jardim-armacao",
-"data": "25 de dezembro de 2026",
+"data": "26 de dezembro de 2026",
 "tot": 1,
 "leg": [
 [
@@ -275,13 +275,13 @@
 ]
 ],
 "pag": 1,
-"kb": 1796
+"kb": 1614
 },
 {
 "bairro": "Monte Serrat",
 "titulo": "Chuveiros",
 "slug": "monte-serrat",
-"data": "25 de dezembro de 2026",
+"data": "26 de dezembro de 2026",
 "tot": 1,
 "leg": [
 [
@@ -290,14 +290,14 @@
 ]
 ],
 "pag": 1,
-"kb": 698
+"kb": 927
 },
 {
 "bairro": "Ondina",
 "titulo": "Equipamentos de água e saneamento",
 "slug": "ondina",
-"data": "25 de dezembro de 2026",
-"tot": 18,
+"data": "26 de dezembro de 2026",
+"tot": 17,
 "leg": [
 [
 "Banheiro",
@@ -309,7 +309,7 @@
 ],
 [
 "Chuveiro",
-"2"
+"1"
 ],
 [
 "Torneira",
@@ -321,13 +321,13 @@
 ]
 ],
 "pag": 3,
-"kb": 5083
+"kb": 7001
 },
 {
 "bairro": "Pernambués",
 "titulo": "Banheiros públicos",
 "slug": "pernambues",
-"data": "25 de dezembro de 2026",
+"data": "26 de dezembro de 2026",
 "tot": 2,
 "leg": [
 [
@@ -336,13 +336,13 @@
 ]
 ],
 "pag": 1,
-"kb": 2570
+"kb": 2899
 },
 {
 "bairro": "Pirajá",
 "titulo": "Fontes",
 "slug": "piraja",
-"data": "25 de dezembro de 2026",
+"data": "26 de dezembro de 2026",
 "tot": 3,
 "leg": [
 [
@@ -351,13 +351,13 @@
 ]
 ],
 "pag": 1,
-"kb": 3124
+"kb": 2148
 },
 {
 "bairro": "Pituaçu",
 "titulo": "Banheiros públicos",
 "slug": "pituacu",
-"data": "25 de dezembro de 2026",
+"data": "26 de dezembro de 2026",
 "tot": 1,
 "leg": [
 [
@@ -366,13 +366,13 @@
 ]
 ],
 "pag": 1,
-"kb": 2897
+"kb": 2150
 },
 {
 "bairro": "Pituba",
 "titulo": "Banheiros públicos",
 "slug": "pituba",
-"data": "25 de dezembro de 2026",
+"data": "26 de dezembro de 2026",
 "tot": 4,
 "leg": [
 [
@@ -381,13 +381,13 @@
 ]
 ],
 "pag": 1,
-"kb": 2649
+"kb": 2262
 },
 {
 "bairro": "Retiro",
 "titulo": "Banheiros públicos",
 "slug": "retiro",
-"data": "25 de dezembro de 2026",
+"data": "26 de dezembro de 2026",
 "tot": 1,
 "leg": [
 [
@@ -396,13 +396,13 @@
 ]
 ],
 "pag": 1,
-"kb": 2335
+"kb": 2072
 },
 {
 "bairro": "Rio Vermelho",
 "titulo": "Chuveiros e banheiros",
 "slug": "rio-vermelho",
-"data": "25 de dezembro de 2026",
+"data": "26 de dezembro de 2026",
 "tot": 2,
 "leg": [
 [
@@ -415,13 +415,13 @@
 ]
 ],
 "pag": 1,
-"kb": 1135
+"kb": 1644
 },
 {
 "bairro": "Stella Maris",
 "titulo": "Banheiros públicos",
 "slug": "stella-maris",
-"data": "25 de dezembro de 2026",
+"data": "26 de dezembro de 2026",
 "tot": 2,
 "leg": [
 [
@@ -430,13 +430,13 @@
 ]
 ],
 "pag": 1,
-"kb": 1004
+"kb": 1256
 },
 {
 "bairro": "STIEP",
 "titulo": "Banheiros públicos",
 "slug": "stiep",
-"data": "25 de dezembro de 2026",
+"data": "26 de dezembro de 2026",
 "tot": 1,
 "leg": [
 [
@@ -445,6 +445,6 @@
 ]
 ],
 "pag": 1,
-"kb": 1896
+"kb": 2028
 }
 ]

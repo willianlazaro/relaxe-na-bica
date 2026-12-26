@@ -17,7 +17,7 @@ Por enquanto, o site do projeto.
 | `en/`, `es/`, `fr/`, `de/`, `it/`, `ja/` | As mesmas páginas nos outros idiomas |
 | `_fonte/` | Arquivos que geram o site: textos, traduções e o programa `build.py` |
 | `mapa.js`, `vendor/`, `bairros/` | Página Mapa: programa, biblioteca Leaflet e limites de bairros do IBGE, Censo 2022 |
-| `exemplo-ondina.pdf`, `mapas/` | Mapas de bairros em PDF, gerados pelo aplicativo |
+| `exemplo-ondina.pdf`, `mapas/` | Mapas de bairros em PDF, gerados pelo site |
 
 O código do aplicativo será publicado aqui no lançamento.
 
