@@ -13,8 +13,8 @@
 <meta property="og:url" content="https://relaxenabica.com.br/ja/map/cities/fortaleza-ce"><meta property="og:image" content="https://relaxenabica.com.br/img/social.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/site.css?v=b0b906a8">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "フォルタレザの公衆トイレと水飲み場 · Relaxe na Bica", "description": "セアラー州フォルタレザの公衆トイレ、水飲み場、そのほかの水と衛生の公共設備がどこにあるかを、地図と地区別で見られます。", "url": "https://relaxenabica.com.br/ja/map/cities/fortaleza-ce", "inLanguage": "ja", "dateModified": "2026-12-25", "author": {"@type": "Person", "name": "Willian Lázaro"}, "isPartOf": {"@type": "WebSite", "name": "Relaxe na Bica", "url": "https://relaxenabica.com.br/ja/"}}</script>
+<link rel="stylesheet" href="/site.css?v=c8863c94">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "フォルタレザの公衆トイレと水飲み場 · Relaxe na Bica", "description": "セアラー州フォルタレザの公衆トイレ、水飲み場、そのほかの水と衛生の公共設備がどこにあるかを、地図と地区別で見られます。", "url": "https://relaxenabica.com.br/ja/map/cities/fortaleza-ce", "inLanguage": "ja", "dateModified": "2026-12-26", "author": {"@type": "Person", "name": "Willian Lázaro"}, "isPartOf": {"@type": "WebSite", "name": "Relaxe na Bica", "url": "https://relaxenabica.com.br/ja/"}}</script>
 </head>
 <body data-pg="cidade-fortaleza-ce">
 <a class="pular" href="#conteudo">本文へ移動</a>
@@ -36,8 +36,7 @@
 <h2>地図で見るフォルタレザ</h2>
 <p>青い区域には登録された設備が1つ以上あり、オレンジの区域には1つもありません。拡大すると、地図に地点が表示されます。集計には IBGE（2022年国勢調査）の121地区を使っています。これは市の公式の区分と同じ地区数です。</p>
 
-<form id="busca" hidden role="search" class="bus"><div class="l1"><div class="cx"><label for="q">都市・自治体</label><input id="q" type="search" autocomplete="off" list="cidades"><datalist id="cidades"></datalist></div><button class="botao" type="submit">検索</button><button type="button" id="perto" class="sec"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><path d="M12 2v3.5M12 18.5V22M2 12h3.5M18.5 12H22"/></svg><span>現在地の近く</span></button></div><details class="mais"><summary>その他の絞り込み</summary><div class="l2"><div class="cx"><label for="se">州（ブラジル）</label><select id="se"><option value="">州</option></select></div><div class="cx"><label for="sr">地方（ブラジル）</label><select id="sr"><option value="">地方</option><option translate="no">Centro-Oeste</option><option translate="no">Nordeste</option><option translate="no">Norte</option><option translate="no">Sudeste</option><option translate="no">Sul</option></select></div><div class="cx"><label for="sp">国</label><select id="sp"><option value="">世界</option><option value="BR">ブラジル</option></select></div></div><p class="dica">「都市・自治体」の欄では、世界中のどの都市でも検索できます。候補に出るのは、IBGE に地区があるブラジルの自治体です。州、地方、国を選ぶと、地図はすぐに切り替わります。</p></details></form>
-<ul id="res" class="res" hidden></ul>
+<form id="busca" hidden role="search" class="bus"><div class="l1"><div class="cx"><label for="q">都市・自治体</label><input id="q" type="search" autocomplete="off" list="cidades"><datalist id="cidades"></datalist><ul id="res" class="res" hidden></ul></div><button class="botao" type="submit">検索</button><button type="button" id="perto" class="sec"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><path d="M12 2v3.5M12 18.5V22M2 12h3.5M18.5 12H22"/></svg><span>現在地の近く</span></button></div><details class="mais"><summary>その他の絞り込み</summary><div class="l2"><div class="cx"><label for="se">州（ブラジル）</label><select id="se"><option value="">州</option></select></div><div class="cx"><label for="sr">地方（ブラジル）</label><select id="sr"><option value="">地方</option><option translate="no">Centro-Oeste</option><option translate="no">Nordeste</option><option translate="no">Norte</option><option translate="no">Sudeste</option><option translate="no">Sul</option></select></div><div class="cx"><label for="sp">国</label><select id="sp"><option value="">世界</option><option value="BR">ブラジル</option></select></div></div><p class="dica">「都市・自治体」の欄では、世界中のどの都市でも検索できます。候補に出るのは、IBGE に地区があるブラジルの自治体です。州、地方、国を選ぶと、地図はすぐに切り替わります。</p></details></form>
 <div class="barra"><p id="estado" class="estado" role="status" aria-live="polite">地図を読み込んでいます…</p><button type="button" id="atualizar" class="sec" hidden>地点を更新</button><button type="button" id="baixar" class="sec" hidden>データをダウンロード</button><button type="button" id="imprimir" class="sec" hidden>印刷または PDF に保存</button></div>
 <div id="mapa" role="region" aria-label="地点の地図"></div>
 <ul class="legenda classes" id="leg2" aria-label="区域の色" hidden><li><i style="background:#DBE6FD;border-color:#2563EB"></i><span>設備が登録されている区域</span></li><li><i style="background:#FBD9C0;border-color:#C2410C"></i><span>設備が登録されていない区域</span></li><li><i style="background:#CBD5E1;border-color:#475569"></i><span>まだデータがない区域</span></li></ul>
@@ -78,7 +77,7 @@
 <script src="/vendor/leaflet.js"></script>
 <script src="/vendor/protomaps/pmtiles.js"></script>
 <script src="/vendor/protomaps/protomaps-leaflet.js"></script>
-<script src="/mapa.js?v=ce3a57b7"></script>
+<script src="/mapa.js?v=33f6d905"></script>
 <script src="/impressao.js?v=485a3686"></script>
 <script src="/exportar.js?v=73c1b4f9"></script>
 </div></main><footer><div class="w">

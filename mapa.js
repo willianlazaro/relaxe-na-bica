@@ -365,6 +365,11 @@
   var APELIDO = { madri: 'Madrid, España' };
   var nomes = [], busca = 0;
   var nomesProntos = fetch('/bairros/nomes.json').then(function (r) { return r.ok ? r.json() : []; }).then(function (l) { nomes = l; var d = $('cidades'); l.forEach(function (n) { var o = document.createElement('option'); o.value = n; d.appendChild(o); }); }).catch(function () {});
+  /* a lista de cidades encontradas fica por cima da página: fecha com Esc, ao tocar fora dela e ao mudar o texto do campo */
+  function fechaRes(foco) { var u = $('res'); if (u.hidden) return; u.hidden = true; if (foco) $('q').focus(); }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fechaRes(true); });
+  document.addEventListener('click', function (e) { if (!$('res').contains(e.target)) fechaRes(); });
+  $('q').addEventListener('input', function () { fechaRes(); });
   $('busca').addEventListener('submit', async function (ev) {
     ev.preventDefault(); var q = $('q').value.trim(); var veioEnd = doEndereco; doEndereco = false; poeCidade = !!q && !veioEnd; if (!q) { endCidade(null, true); soltaPonto(); if ($('se').value) return verEstado($('se').value); if ($('sr').value) return verRegiao($('sr').value); var pa = $('sp').value; return !pa ? verMundo() : pa === 'BR' ? verBrasil() : verPais(pa); } /* sem município: vale o estado, depois a região, depois o país */ $('se').value = ''; $('sr').value = ''; $('sp').value = ''; var minha = ++busca; ++seq; soltaPonto(); var ap = APELIDO[q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')]; if (ap) q = ap; /* grafia brasileira que o Nominatim não reconhece */ var daLista = nomes.indexOf(q) >= 0, alvo = daLista ? q.replace(/^(.*), ([A-Z]{2})$/, function (m, n, u) { return (u + '-' + n).toLowerCase().normalize('NFD').replace(/[^a-z0-9-]/g, ''); }) : null; if (daLista) q += ', Brasil'; var ul = $('res'); ul.hidden = true; ul.textContent = ''; estado.textContent = T.buscando; var cb = ini(veioEnd ? (orig || 'url_cidade') : 'busca', 'municipio'); orig = null; if (!veioEnd) mede('busca_cidade', { entrada: daLista ? 'nome_da_lista' : 'outro_nome' }); /* a busca feita pela pessoa conta no envio, ache ou não a cidade */
     try {
