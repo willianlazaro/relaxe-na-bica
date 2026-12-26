@@ -929,5 +929,10 @@
  "Mapas de 29 bairros de Salvador em PDF, com banheiros, bebedouros e outros equipamentos públicos de água e saneamento, prontos para imprimir em A4.": "Karten von 29 Stadtteilen Salvadors als PDF, mit Toiletten, Trinkwasserbrunnen und anderen öffentlichen Wasser- und Sanitäreinrichtungen, fertig zum Drucken auf A4.",
  "mapas em PDF de 29 bairros": "PDF-Karten von 29 Stadtteilen",
  "dos bairros Boa Viagem, Monte Serrat, Bonfim, Barra, Ondina, Rio Vermelho, Pituba, Costa Azul, Jardim Armação, Boca do Rio, Pituaçu e Stella Maris.": "für die Stadtteile Boa Viagem, Monte Serrat, Bonfim, Barra, Ondina, Rio Vermelho, Pituba, Costa Azul, Jardim Armação, Boca do Rio, Pituaçu und Stella Maris.",
- ": agora são 29 bairros de Salvador, todos com os dados de 25 de dezembro de 2026.": ": jetzt 29 Stadtteile von Salvador, alle mit den Daten vom 25. Dezember 2026."
+ ": agora são 29 bairros de Salvador, todos com os dados de 25 de dezembro de 2026.": ": jetzt 29 Stadtteile von Salvador, alle mit den Daten vom 25. Dezember 2026.",
+ "Digite pelo menos 3 letras": "Mindestens 3 Buchstaben",
+ "O campo Cidade ou município busca qualquer cidade do mundo. As sugestões aparecem a partir da terceira letra, com os municípios brasileiros e as maiores cidades de outros países. Ao escolher estado, região ou país, o mapa muda na hora.": "Das Feld Stadt oder Gemeinde sucht jede Stadt der Welt. Die Vorschläge erscheinen ab dem dritten Buchstaben, mit den brasilianischen Gemeinden und den größten Städten anderer Länder. Wenn du Bundesstaat, Region oder Land wählst, ändert sich die Karte sofort.",
+ "Sugestões de cidades no campo de busca do mapa: IBGE, para os municípios brasileiros, e Natural Earth, para as cidades de outros países.": "Städtevorschläge im Suchfeld der Karte: IBGE für die brasilianischen Gemeinden und Natural Earth für die Städte anderer Länder.",
+ "26 de dezembro de 2026": "26. Dezember 2026",
+ ": o campo Cidade ou município agora mostra sugestões a partir da terceira letra, com todos os municípios brasileiros e as maiores cidades de outros países.": ": Das Feld Stadt oder Gemeinde zeigt jetzt ab dem dritten Buchstaben Vorschläge, mit allen brasilianischen Gemeinden und den größten Städten anderer Länder."
 }

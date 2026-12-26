@@ -903,5 +903,10 @@
  "Mapas de 29 bairros de Salvador em PDF, com banheiros, bebedouros e outros equipamentos públicos de água e saneamento, prontos para imprimir em A4.": "Mappe di 29 quartieri di Salvador in PDF, con bagni, fontanelle e altre attrezzature pubbliche per l'acqua e l'igiene, pronte da stampare in A4.",
  "mapas em PDF de 29 bairros": "mappe in PDF di 29 quartieri",
  "dos bairros Boa Viagem, Monte Serrat, Bonfim, Barra, Ondina, Rio Vermelho, Pituba, Costa Azul, Jardim Armação, Boca do Rio, Pituaçu e Stella Maris.": "dei quartieri Boa Viagem, Monte Serrat, Bonfim, Barra, Ondina, Rio Vermelho, Pituba, Costa Azul, Jardim Armação, Boca do Rio, Pituaçu e Stella Maris.",
- ": agora são 29 bairros de Salvador, todos com os dados de 25 de dezembro de 2026.": ": ora sono 29 quartieri di Salvador, tutti con i dati del 25 dicembre 2026."
+ ": agora são 29 bairros de Salvador, todos com os dados de 25 de dezembro de 2026.": ": ora sono 29 quartieri di Salvador, tutti con i dati del 25 dicembre 2026.",
+ "Digite pelo menos 3 letras": "Digita almeno 3 lettere",
+ "O campo Cidade ou município busca qualquer cidade do mundo. As sugestões aparecem a partir da terceira letra, com os municípios brasileiros e as maiores cidades de outros países. Ao escolher estado, região ou país, o mapa muda na hora.": "Il campo Città o comune cerca qualsiasi città del mondo. I suggerimenti appaiono dalla terza lettera, con i comuni brasiliani e le città più grandi di altri paesi. Scegliendo stato, regione o paese, la mappa cambia subito.",
+ "Sugestões de cidades no campo de busca do mapa: IBGE, para os municípios brasileiros, e Natural Earth, para as cidades de outros países.": "Suggerimenti di città nel campo di ricerca della mappa: IBGE, per i comuni brasiliani, e Natural Earth, per le città di altri paesi.",
+ "26 de dezembro de 2026": "26 dicembre 2026",
+ ": o campo Cidade ou município agora mostra sugestões a partir da terceira letra, com todos os municípios brasileiros e as maiores cidades de outros países.": ": il campo Città o comune ora mostra suggerimenti dalla terza lettera, con tutti i comuni brasiliani e le città più grandi di altri paesi."
 }

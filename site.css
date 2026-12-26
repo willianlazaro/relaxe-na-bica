@@ -320,3 +320,6 @@ html.imp-aberto{overflow:hidden}
 .mapa-pg .dd .botao{width:100%;margin:10px 0 0;font:inherit;font-weight:600;cursor:pointer}.mapa-pg .dd .botao[disabled]{opacity:.55}.dd .dica:empty{display:none}
 /* lista de cidades encontradas: abre colada ao campo, por cima do que vem depois */
 .bus .cx{position:relative}.bus .res{position:absolute;top:100%;left:0;z-index:15;width:max-content;min-width:100%;max-width:calc(100vw - 40px);margin:4px 0 0;padding:4px;background:var(--bg);border:1.5px solid var(--mut);box-shadow:0 8px 24px rgba(15,23,42,.18)}.bus .res[hidden]{display:none}.bus .res li{margin:0;padding:0}.bus .res button{border-radius:6px;font:inherit}.bus .res button:hover{background:var(--tint)}
+/* sugestões ao digitar */
+.bus input::placeholder{color:#64748B;opacity:1}@media (prefers-color-scheme:dark){.bus input::placeholder{color:#94A3B8}}.bus .res button[aria-selected=true]{background:var(--tint);outline:2px solid var(--ink)}
+@media (max-width:600px){.bus .l1{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}.bus .l1 .cx{grid-column:1/3}.bus .l1 .botao,.mapa-pg button#perto{grid-column:auto;padding-left:8px;padding-right:8px}.bus .res{width:100%;max-width:none}}

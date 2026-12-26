@@ -245,7 +245,7 @@ def traduz(h,l,u,T):
         k=_html.unescape(m.group(2))
         if k not in T and k not in NAOTRAD and re.search(r'[a-zà-ú]{3}',k): falt.append(k)
         return m.group(1)+_html.escape(T.get(k,k),quote=True)+m.group(3)
-    h=re.sub(r'((?:alt|aria-label|content)=")([^"]+)(")',lambda m: at(m) if (m.group(1).startswith(('alt','aria')) or _html.unescape(m.group(2)) in T) else m.group(0),h)
+    h=re.sub(r'((?:alt|aria-label|placeholder|content)=")([^"]+)(")',lambda m: at(m) if (m.group(1).startswith(('alt','aria','placeholder')) or _html.unescape(m.group(2)) in T) else m.group(0),h)
     h=re.sub(r'(<title>)([^<]+)(</title>)',lambda m: m.group(1)+_html.escape(T.get(_html.unescape(m.group(2)),m.group(2)),quote=False)+m.group(3),h)
     h=h.replace('<html lang="pt-BR">',f'<html lang="{LOC[l][0]}">').replace('content="pt_BR"',f'content="{LOC[l][1]}"')
     h=re.sub(r'href="/(#[a-z]+|(?:'+'|'.join(SLUGS)+r')\.html(?:\?cidade=[a-z0-9-]+)?|mapa/cidades/[a-z0-9-]+\.html|blog/[a-z0-9-]+\.html)?"',lambda m: f'href="/{l}/{m.group(1) or ""}"',h)

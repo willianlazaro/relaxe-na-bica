@@ -928,5 +928,10 @@
  "Mapas de 29 bairros de Salvador em PDF, com banheiros, bebedouros e outros equipamentos públicos de água e saneamento, prontos para imprimir em A4.": "Cartes de 29 quartiers de Salvador en PDF, avec toilettes, fontaines d'eau potable et autres équipements publics d'eau et d'assainissement, prêtes à imprimer en A4.",
  "mapas em PDF de 29 bairros": "cartes en PDF de 29 quartiers",
  "dos bairros Boa Viagem, Monte Serrat, Bonfim, Barra, Ondina, Rio Vermelho, Pituba, Costa Azul, Jardim Armação, Boca do Rio, Pituaçu e Stella Maris.": "des quartiers Boa Viagem, Monte Serrat, Bonfim, Barra, Ondina, Rio Vermelho, Pituba, Costa Azul, Jardim Armação, Boca do Rio, Pituaçu et Stella Maris.",
- ": agora são 29 bairros de Salvador, todos com os dados de 25 de dezembro de 2026.": " : 29 quartiers de Salvador désormais, tous avec les données du 25 décembre 2026."
+ ": agora são 29 bairros de Salvador, todos com os dados de 25 de dezembro de 2026.": " : 29 quartiers de Salvador désormais, tous avec les données du 25 décembre 2026.",
+ "Digite pelo menos 3 letras": "Saisissez au moins 3 lettres",
+ "O campo Cidade ou município busca qualquer cidade do mundo. As sugestões aparecem a partir da terceira letra, com os municípios brasileiros e as maiores cidades de outros países. Ao escolher estado, região ou país, o mapa muda na hora.": "Le champ Ville ou commune recherche n'importe quelle ville du monde. Les suggestions apparaissent à partir de la troisième lettre, avec les communes brésiliennes et les plus grandes villes des autres pays. Lorsque vous choisissez un État, une région ou un pays, la carte change aussitôt.",
+ "Sugestões de cidades no campo de busca do mapa: IBGE, para os municípios brasileiros, e Natural Earth, para as cidades de outros países.": "Suggestions de villes dans le champ de recherche de la carte : IBGE, pour les communes brésiliennes, et Natural Earth, pour les villes des autres pays.",
+ "26 de dezembro de 2026": "26 décembre 2026",
+ ": o campo Cidade ou município agora mostra sugestões a partir da terceira letra, com todos os municípios brasileiros e as maiores cidades de outros países.": " : le champ Ville ou commune affiche désormais des suggestions à partir de la troisième lettre, avec toutes les communes brésiliennes et les plus grandes villes des autres pays."
 }

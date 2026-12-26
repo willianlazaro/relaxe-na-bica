@@ -928,5 +928,10 @@
  "Mapas de 29 bairros de Salvador em PDF, com banheiros, bebedouros e outros equipamentos públicos de água e saneamento, prontos para imprimir em A4.": "Maps of 29 neighborhoods of Salvador in PDF, with toilets, drinking fountains and other public water and sanitation facilities, ready to print on A4.",
  "mapas em PDF de 29 bairros": "PDF maps of 29 neighborhoods",
  "dos bairros Boa Viagem, Monte Serrat, Bonfim, Barra, Ondina, Rio Vermelho, Pituba, Costa Azul, Jardim Armação, Boca do Rio, Pituaçu e Stella Maris.": "for the neighborhoods of Boa Viagem, Monte Serrat, Bonfim, Barra, Ondina, Rio Vermelho, Pituba, Costa Azul, Jardim Armação, Boca do Rio, Pituaçu and Stella Maris.",
- ": agora são 29 bairros de Salvador, todos com os dados de 25 de dezembro de 2026.": ": now 29 neighborhoods of Salvador, all with data from December 25, 2026."
+ ": agora são 29 bairros de Salvador, todos com os dados de 25 de dezembro de 2026.": ": now 29 neighborhoods of Salvador, all with data from December 25, 2026.",
+ "Digite pelo menos 3 letras": "Type at least 3 letters",
+ "O campo Cidade ou município busca qualquer cidade do mundo. As sugestões aparecem a partir da terceira letra, com os municípios brasileiros e as maiores cidades de outros países. Ao escolher estado, região ou país, o mapa muda na hora.": "The City or municipality field searches any city in the world. Suggestions appear from the third letter on, with Brazilian municipalities and the largest cities in other countries. When you choose a state, region or country, the map changes right away.",
+ "Sugestões de cidades no campo de busca do mapa: IBGE, para os municípios brasileiros, e Natural Earth, para as cidades de outros países.": "City suggestions in the map search field: IBGE, for Brazilian municipalities, and Natural Earth, for cities in other countries.",
+ "26 de dezembro de 2026": "26 December 2026",
+ ": o campo Cidade ou município agora mostra sugestões a partir da terceira letra, com todos os municípios brasileiros e as maiores cidades de outros países.": ": the City or municipality field now shows suggestions from the third letter on, with all Brazilian municipalities and the largest cities in other countries."
 }

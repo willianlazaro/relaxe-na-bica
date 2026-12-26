@@ -928,5 +928,10 @@
  "Mapas de 29 bairros de Salvador em PDF, com banheiros, bebedouros e outros equipamentos públicos de água e saneamento, prontos para imprimir em A4.": "Mapas de 29 barrios de Salvador en PDF, con baños, bebederos y otras instalaciones públicas de agua y saneamiento, listos para imprimir en A4.",
  "mapas em PDF de 29 bairros": "mapas en PDF de 29 barrios",
  "dos bairros Boa Viagem, Monte Serrat, Bonfim, Barra, Ondina, Rio Vermelho, Pituba, Costa Azul, Jardim Armação, Boca do Rio, Pituaçu e Stella Maris.": "de los barrios Boa Viagem, Monte Serrat, Bonfim, Barra, Ondina, Rio Vermelho, Pituba, Costa Azul, Jardim Armação, Boca do Rio, Pituaçu y Stella Maris.",
- ": agora são 29 bairros de Salvador, todos com os dados de 25 de dezembro de 2026.": ": ahora son 29 barrios de Salvador, todos con los datos del 25 de diciembre de 2026."
+ ": agora são 29 bairros de Salvador, todos com os dados de 25 de dezembro de 2026.": ": ahora son 29 barrios de Salvador, todos con los datos del 25 de diciembre de 2026.",
+ "Digite pelo menos 3 letras": "Escribe al menos 3 letras",
+ "O campo Cidade ou município busca qualquer cidade do mundo. As sugestões aparecem a partir da terceira letra, com os municípios brasileiros e as maiores cidades de outros países. Ao escolher estado, região ou país, o mapa muda na hora.": "El campo Ciudad o municipio busca cualquier ciudad del mundo. Las sugerencias aparecen a partir de la tercera letra, con los municipios brasileños y las ciudades más grandes de otros países. Al elegir estado, región o país, el mapa cambia al instante.",
+ "Sugestões de cidades no campo de busca do mapa: IBGE, para os municípios brasileiros, e Natural Earth, para as cidades de outros países.": "Sugerencias de ciudades en el campo de búsqueda del mapa: IBGE, para los municipios brasileños, y Natural Earth, para las ciudades de otros países.",
+ "26 de dezembro de 2026": "26 de diciembre de 2026",
+ ": o campo Cidade ou município agora mostra sugestões a partir da terceira letra, com todos os municípios brasileiros e as maiores cidades de outros países.": ": el campo Ciudad o municipio ahora muestra sugerencias a partir de la tercera letra, con todos los municipios brasileños y las ciudades más grandes de otros países."
 }
