@@ -1,6 +1,6 @@
 {
 "acessibilidade.html": [
-"1955c5482835",
+"4f75a6b5950e",
 "2026-12-26"
 ],
 "blog.html": [
@@ -28,11 +28,11 @@
 "2026-12-26"
 ],
 "dados.html": [
-"9b46915ca907",
+"d8bf45154d83",
 "2026-12-26"
 ],
 "de/barrierefreiheit.html": [
-"3c421667a2cf",
+"630fbd791832",
 "2026-12-26"
 ],
 "de/blog.html": [
@@ -60,7 +60,7 @@
 "2026-12-26"
 ],
 "de/daten.html": [
-"0934e85a4169",
+"3d60220031d9",
 "2026-12-26"
 ],
 "de/datenschutz.html": [
@@ -68,15 +68,15 @@
 "2026-12-26"
 ],
 "de/forschung.html": [
-"1b39152e7fd8",
+"9c796bce409d",
 "2026-12-26"
 ],
 "de/index.html": [
-"73f821d27c29",
+"29a9f97763e6",
 "2026-12-26"
 ],
 "de/karte.html": [
-"f14ff76076e1",
+"56a41be570b8",
 "2026-12-26"
 ],
 "de/karte/staedte/belem-pa.html": [
@@ -120,11 +120,11 @@
 "2026-12-26"
 ],
 "de/karten.html": [
-"3587484fe372",
+"d01b9797cf5d",
 "2026-12-26"
 ],
 "de/mitmachen.html": [
-"d1104a0677d1",
+"44b88431fff5",
 "2026-12-26"
 ],
 "de/neuigkeiten.html": [
@@ -136,15 +136,15 @@
 "2026-12-26"
 ],
 "de/ueber.html": [
-"383f23b5a66c",
+"5dfb2a86de88",
 "2026-12-26"
 ],
 "en/about.html": [
-"1dcf7fd09634",
+"935fafd21879",
 "2026-12-26"
 ],
 "en/accessibility.html": [
-"89e68dc2e4d0",
+"a51dbe514dab",
 "2026-12-26"
 ],
 "en/blog.html": [
@@ -172,15 +172,15 @@
 "2026-12-26"
 ],
 "en/data.html": [
-"432d9783c483",
+"c6fff8b2ae32",
 "2026-12-26"
 ],
 "en/index.html": [
-"4477721aae75",
+"d14def6758f7",
 "2026-12-26"
 ],
 "en/map.html": [
-"97bf5ae39e11",
+"4893b485891a",
 "2026-12-26"
 ],
 "en/map/cities/belem-pa.html": [
@@ -224,7 +224,7 @@
 "2026-12-26"
 ],
 "en/maps.html": [
-"1ea9eeb12958",
+"717b6c2faf79",
 "2026-12-26"
 ],
 "en/news.html": [
@@ -232,7 +232,7 @@
 "2026-12-26"
 ],
 "en/participate.html": [
-"3cc32aa944c3",
+"c85f421803b6",
 "2026-12-26"
 ],
 "en/privacy.html": [
@@ -240,7 +240,7 @@
 "2026-12-26"
 ],
 "en/research.html": [
-"747e43b2a17e",
+"732c2b793368",
 "2026-12-26"
 ],
 "en/terms.html": [
@@ -248,11 +248,11 @@
 "2026-12-26"
 ],
 "es/accesibilidad.html": [
-"6986b33d102c",
+"021697b0b56b",
 "2026-12-26"
 ],
 "es/acerca.html": [
-"2cd280325892",
+"9b6ac10602ad",
 "2026-12-26"
 ],
 "es/blog.html": [
@@ -280,19 +280,19 @@
 "2026-12-26"
 ],
 "es/datos.html": [
-"7949a415a87c",
+"673d9be463fc",
 "2026-12-26"
 ],
 "es/index.html": [
-"6c3fb905aa94",
+"60daf9f911a2",
 "2026-12-26"
 ],
 "es/investigacion.html": [
-"d72efdaba982",
+"cef9d284564c",
 "2026-12-26"
 ],
 "es/mapa.html": [
-"1813baf846e2",
+"64d49db8deda",
 "2026-12-26"
 ],
 "es/mapa/ciudades/belem-pa.html": [
@@ -336,7 +336,7 @@
 "2026-12-26"
 ],
 "es/mapas.html": [
-"1ae3949f8cc2",
+"7f5b6a92e771",
 "2026-12-26"
 ],
 "es/novedades.html": [
@@ -344,7 +344,7 @@
 "2026-12-26"
 ],
 "es/participa.html": [
-"7e193260336e",
+"7d6d264c76b6",
 "2026-12-26"
 ],
 "es/privacidad.html": [
@@ -356,11 +356,11 @@
 "2026-12-26"
 ],
 "fr/a-propos.html": [
-"1660fb9ec259",
+"61994238d728",
 "2026-12-26"
 ],
 "fr/accessibilite.html": [
-"e3b413946dfc",
+"a6ae1d88a41f",
 "2026-12-26"
 ],
 "fr/blog.html": [
@@ -388,7 +388,7 @@
 "2026-12-26"
 ],
 "fr/carte.html": [
-"0928ed6a14c2",
+"6e2a915d125e",
 "2026-12-26"
 ],
 "fr/carte/villes/belem-pa.html": [
@@ -432,7 +432,7 @@
 "2026-12-26"
 ],
 "fr/cartes.html": [
-"70e7bf3396be",
+"9e2c332b22d2",
 "2026-12-26"
 ],
 "fr/conditions.html": [
@@ -444,11 +444,11 @@
 "2026-12-26"
 ],
 "fr/donnees.html": [
-"c80914f3d3f6",
+"a42586ec599d",
 "2026-12-26"
 ],
 "fr/index.html": [
-"51c7c73ea1c1",
+"eb414934fb9a",
 "2026-12-26"
 ],
 "fr/nouveautes.html": [
@@ -456,19 +456,19 @@
 "2026-12-26"
 ],
 "fr/participer.html": [
-"44d4bfbe5d26",
+"d86ce73fdb70",
 "2026-12-26"
 ],
 "fr/recherche.html": [
-"5ae20369e5a6",
+"bb14bf34cc1a",
 "2026-12-26"
 ],
 "index.html": [
-"93db607beb46",
+"b3364f66f570",
 "2026-12-26"
 ],
 "it/accessibilita.html": [
-"d6d459c2e95f",
+"f2124156ed0f",
 "2026-12-26"
 ],
 "it/blog.html": [
@@ -496,15 +496,15 @@
 "2026-12-26"
 ],
 "it/dati.html": [
-"2de439ea3402",
+"eed969a5f4b2",
 "2026-12-26"
 ],
 "it/index.html": [
-"03d2dfb64162",
+"d0b443170e06",
 "2026-12-26"
 ],
 "it/mappa.html": [
-"7d2dad5c2a10",
+"e589ecb74a26",
 "2026-12-26"
 ],
 "it/mappa/citta/belem-pa.html": [
@@ -548,7 +548,7 @@
 "2026-12-26"
 ],
 "it/mappe.html": [
-"1c0eca062028",
+"de584a631f66",
 "2026-12-26"
 ],
 "it/novita.html": [
@@ -556,7 +556,7 @@
 "2026-12-26"
 ],
 "it/partecipa.html": [
-"f3638253d179",
+"95b3e80a0f62",
 "2026-12-26"
 ],
 "it/privacy.html": [
@@ -564,11 +564,11 @@
 "2026-12-26"
 ],
 "it/progetto.html": [
-"4c9a53febcb2",
+"30f26008cf8e",
 "2026-12-26"
 ],
 "it/ricerca.html": [
-"477c4e713972",
+"90971f6bc287",
 "2026-12-26"
 ],
 "it/termini.html": [
@@ -576,115 +576,115 @@
 "2026-12-26"
 ],
 "ja/about.html": [
-"3bb8fa2d62f6",
+"e109efe4ddd9",
 "2026-12-26"
 ],
 "ja/accessibility.html": [
-"b8efccd02489",
+"64b5a1895fd1",
 "2026-12-26"
 ],
 "ja/blog.html": [
-"88c9a08c3e16",
+"8f3504477b74",
 "2026-12-26"
 ],
 "ja/blog/fix-errors-openstreetmap.html": [
-"a041a6881248",
+"86819c2f2e6d",
 "2026-12-26"
 ],
 "ja/blog/how-to-add-public-toilet-openstreetmap.html": [
-"cda513949847",
+"684a5c37231e",
 "2026-12-26"
 ],
 "ja/blog/public-toilet-near-me.html": [
-"9846616f142a",
+"e38a77a158f6",
 "2026-12-26"
 ],
 "ja/blog/toilets-showers-salvador-beaches.html": [
-"f56a76f85261",
+"64e33b6bda9a",
 "2026-12-26"
 ],
 "ja/blog/where-to-find-public-toilets-drinking-fountains-salvador.html": [
-"6653e5a36875",
+"dc152b330125",
 "2026-12-26"
 ],
 "ja/data.html": [
-"9b731a84b3be",
+"3a68341bf45e",
 "2026-12-26"
 ],
 "ja/index.html": [
-"11c4af047cc7",
+"72338facc30c",
 "2026-12-26"
 ],
 "ja/map.html": [
-"a63456ed729c",
+"c9772cb825d8",
 "2026-12-26"
 ],
 "ja/map/cities/belem-pa.html": [
-"4f2fed3cf0aa",
+"66f7fb9d8f58",
 "2026-12-26"
 ],
 "ja/map/cities/belo-horizonte-mg.html": [
-"9e3e80f88850",
+"4ad03da229bb",
 "2026-12-26"
 ],
 "ja/map/cities/curitiba-pr.html": [
-"676d85417944",
+"f54b1a133f9c",
 "2026-12-26"
 ],
 "ja/map/cities/florianopolis-sc.html": [
-"ce26eb9f335a",
+"ec9d0cac06cd",
 "2026-12-26"
 ],
 "ja/map/cities/fortaleza-ce.html": [
-"67bd0c2cd1a3",
+"7c3ce30c0923",
 "2026-12-26"
 ],
 "ja/map/cities/porto-alegre-rs.html": [
-"193152b45f2f",
+"3f8af70233db",
 "2026-12-26"
 ],
 "ja/map/cities/recife-pe.html": [
-"9a4543257d90",
+"622251b4e590",
 "2026-12-26"
 ],
 "ja/map/cities/rio-de-janeiro-rj.html": [
-"832de70b21d2",
+"bb1eb4eb1081",
 "2026-12-26"
 ],
 "ja/map/cities/salvador-ba.html": [
-"9057c4b3243c",
+"9405da56f203",
 "2026-12-26"
 ],
 "ja/map/cities/sao-paulo-sp.html": [
-"0614c9e1c7c9",
+"f0d8e0dac64a",
 "2026-12-26"
 ],
 "ja/maps.html": [
-"41860e31b73a",
+"9486a41dcda1",
 "2026-12-26"
 ],
 "ja/news.html": [
-"b053a2cf899f",
+"3c2fc1d34a11",
 "2026-12-26"
 ],
 "ja/participate.html": [
-"544453922467",
+"293e83d04d76",
 "2026-12-26"
 ],
 "ja/privacy.html": [
-"9fbe2f6e5225",
+"7e370a4f56fb",
 "2026-12-26"
 ],
 "ja/research.html": [
-"508a8a47b847",
+"0afaa4d9468d",
 "2026-12-26"
 ],
 "ja/terms.html": [
-"3aae15bf6aee",
+"ec35195a0b45",
 "2026-12-26"
 ],
 "mapa.html": [
-"a36608715d77",
+"31e2559f2c02",
 "2026-12-26"
 ],
 "mapa/cidades/belem-pa.html": [
@@ -728,7 +728,7 @@
 "2026-12-26"
 ],
 "mapas.html": [
-"3d5b69f80191",
+"82ae0ade130e",
 "2026-12-26"
 ],
 "novidades.html": [
@@ -736,11 +736,11 @@
 "2026-12-26"
 ],
 "participe.html": [
-"84c5af3c87f3",
+"c6ee4b1be0e1",
 "2026-12-26"
 ],
 "pesquisa.html": [
-"0e190810585e",
+"a9cb509bea91",
 "2026-12-26"
 ],
 "privacidade.html": [
@@ -748,7 +748,7 @@
 "2026-12-26"
 ],
 "sobre.html": [
-"97b4ebc2a7da",
+"d4da3773cde5",
 "2026-12-26"
 ],
 "termos.html": [

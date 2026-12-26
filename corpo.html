@@ -48,12 +48,12 @@
   </div>
 
   <div class="rec inv">
-    <div class="txt"><h3>Imprime o mapa para quem não tem celular</h3><p>O aplicativo gera um PDF por bairro, com legenda, escala e a lista dos pontos. As folhas A4 podem ser distribuídas em ações nos bairros, para quem não tem celular ou internet. Os mapas em A1 são indicados para murais e ações públicas em grupo.</p></div>
+    <div class="txt"><h3>Imprime o mapa para quem não tem celular</h3><p>O aplicativo gera um PDF por bairro, com legenda, escala e a lista dos pontos. As folhas A4 podem ser distribuídas em ações nos bairros, para quem não tem celular ou internet. Os mapas em A1 são indicados para murais e ações públicas em grupo. <a href="/mapas.html">Os mapas de Salvador já estão prontos</a>.</p></div>
     <figure class="fone"><img loading="lazy" decoding="async" src="/img/imprimir.webp" width="540" height="1150" alt="Tela Mapa para imprimir do aplicativo Relaxe na Bica: prévia do mapa do bairro de Ondina em folha A4 deitada, com os botões Salvar PDF e Imprimir"></figure>
   </div>
 
   <div class="rec">
-    <div class="txt"><h3>Mantém os dados abertos, do começo ao fim</h3><p>O aplicativo não tem banco de dados próprio. Todas as edições vão para o OpenStreetMap e voltam para o mapa, onde todos podem consultar. Para quem vai usar os dados numa pesquisa, há exportação em GeoJSON, CSV e KMZ, com ficha de metadados.</p></div>
+    <div class="txt"><h3>Mantém os dados abertos, do começo ao fim</h3><p>O aplicativo não tem banco de dados próprio. Todas as edições vão para o OpenStreetMap e voltam para o mapa, onde todos podem consultar. Para quem vai usar os dados numa pesquisa, há exportação em GeoJSON, CSV e KMZ, com ficha de metadados. <a href="/dados.html">Veja como obter os dados</a>.</p></div>
     <figure>
       <svg class="esquema" viewBox="0 0 440 210" role="img" aria-label="Esquema do aplicativo Relaxe na Bica: o celular envia uma edição para o OpenStreetMap, que devolve os pontos para o mapa de todas as pessoas e para arquivos de pesquisa" fill="none" stroke="currentColor" stroke-width="1.5">
         <rect x="14" y="36" width="76" height="138" rx="10"/><path d="M40 46h24"/><circle cx="52" cy="104" r="14"/><path d="M52 96v16M44 104h16"/>
@@ -67,7 +67,7 @@
   </div>
 
   <div class="rec inv">
-    <div class="txt"><h3>Funciona sem internet e com acessibilidade</h3><p>O aplicativo funciona sem internet depois de baixar o mapa da cidade. Tem alto contraste, texto ajustável e modo para daltonismo. Também permite mapear em grupo, com campanhas criadas por coletivos, turmas universitárias ou grupos de pesquisa.</p></div>
+    <div class="txt"><h3>Funciona sem internet e com acessibilidade</h3><p>O aplicativo funciona sem internet depois de baixar o mapa da cidade. Tem alto contraste, texto ajustável e modo para daltonismo. Também permite mapear em grupo, com campanhas criadas por coletivos, turmas universitárias ou grupos de pesquisa. <a href="/acessibilidade.html">Conheça os recursos de acessibilidade</a>.</p></div>
     <figure class="fone"><img loading="lazy" decoding="async" src="/img/acessibilidade.webp" width="540" height="1150" alt="Tela Acessibilidade do aplicativo Relaxe na Bica, com as opções de tamanho do texto, alto contraste, modo para daltonismo, nome no marcador e reduzir animações"></figure>
   </div>
 </div></section>
@@ -78,7 +78,8 @@
   <p class="intro">Este é um exemplo de exportação do bairro de Ondina, gerado pelo site em 26 de dezembro de 2026, com os dados que estavam no OpenStreetMap naquele dia. O bairro tinha 17 pontos: 7 banheiros, 6 bebedouros e 4 chuveiros, torneiras e fontes. O arquivo tem 3 páginas A4, com o mapa, a legenda e a lista de pontos.</p>
   <figure class="folha"><img loading="lazy" decoding="async" src="/img/mapa-ondina.webp" width="1285" height="910" alt="Mapa gerado pelo site do Relaxe na Bica para o bairro de Ondina, em Salvador, com 17 pontos numerados, legenda por tipo, escala de 250 metros, seta do norte e lista dos pontos"></figure>
   <p class="centro"><a class="botao" href="/exemplo-ondina.pdf" download aria-label="Baixar o PDF de exemplo: mapa do bairro de Ondina gerado pelo Relaxe na Bica, com 3 páginas">Baixar o PDF de exemplo</a></p>
-  <details class="lista-texto"><summary>Ver a lista de pontos em texto</summary>@@LISTA@@</details>
+  <details class="lista-texto" id="lista"><summary>Ver a lista de pontos em texto</summary>@@LISTA@@</details>
+  <script>/* abre a lista quando o link aponta para ela */(function(){function f(){if(location.hash==="#lista"){var d=document.getElementById("lista");d.open=true;d.scrollIntoView()}}f();addEventListener("hashchange",f)})()</script>
 </div></section>
 
 <section id="sobre"><div class="w">
@@ -87,7 +88,7 @@
   <div class="quem">
     <div><h3>Para quem é</h3><p>Para quem anda, corre ou trabalha na rua e precisa de um banheiro ou de uma fonte de água. E também para coletivos, serviços de assistência e grupos de pesquisa que querem mapear o seu território e manter esse mapa atualizado.</p></div>
     <div><h3>Quem faz</h3><p>Willian Lázaro, estudante de Engenharia Sanitária e Ambiental na UFBA. O Relaxe na Bica é uma iniciativa independente, voluntária e sem fins lucrativos, sem vínculo com a universidade.</p></div>
-    <div><h3>Como contribuir</h3><p>O código é aberto, com licença GNU GPL versão 3, e qualquer pessoa pode contribuir com o mapa pelo próprio aplicativo, adicionando e conferindo pontos. Para dúvidas, erros e sugestões, escreva para <a href="mailto:contato@relaxenabica.com.br">contato@relaxenabica.com.br</a>.</p></div>
+    <div><h3>Como contribuir</h3><p>O código é aberto, com licença GNU GPL versão 3, e qualquer pessoa pode contribuir com o mapa. <a href="/participe.html">Veja como participar</a>. Para dúvidas, erros e sugestões, escreva para <a href="mailto:contato@relaxenabica.com.br">contato@relaxenabica.com.br</a>.</p></div>
   </div>
 </div></section>
 
@@ -96,8 +97,8 @@
   <h2>As dúvidas mais comuns.</h2>
   <details name="perguntas"><summary>De onde vem o nome?</summary><p>“Relaxe na bica” é uma expressão conhecida de quem vive em Salvador. Aqui, bica é aquele chuveiro de rua feito de um cano de onde a água cai livre, muito comum nas praias para tirar o sal do mar. É justamente disso que o projeto trata: saber onde há banheiros, bebedouros e outros equipamentos públicos de água e saneamento por perto, para circular pela cidade sabendo onde beber água, usar o banheiro ou tomar um banho de bica.</p><p>O nome foi escolhido por já fazer parte do linguajar da cidade. Um mapa colaborativo só existe por causa de quem o usa, alimenta e atualiza, e um nome com que as pessoas se identificam pode ajudar a trazer mais colaboradores.</p><p>O Relaxe na Bica é uma iniciativa independente, voluntária e sem fins lucrativos. O propósito é fomentar o mapeamento colaborativo e difundir esses mapas como informação pública e aberta, porque saber onde há água e banheiro faz parte do direito à água e ao saneamento. O projeto não tem vínculo com artistas ou obras artísticas.</p></details>
   <details name="perguntas"><summary>Preciso de conta para usar?</summary><p>Não. Para consultar, basta abrir o mapa no navegador. Para adicionar e conferir pontos, quando o aplicativo chegar às lojas, você vai precisar entrar com uma conta gratuita do OpenStreetMap.</p></details>
-  <details name="perguntas"><summary>As informações são confiáveis?</summary><p>Elas são preenchidas por mapeadores e podem estar desatualizadas. Confira sempre no local e, se puder, corrija no aplicativo.</p></details>
-  <details name="perguntas"><summary>Funciona na minha cidade?</summary><p>O aplicativo usa os dados do OpenStreetMap, que cobrem o mundo todo. Onde há poucos pontos mapeados, você pode ser a primeira pessoa a contribuir e colocar o seu bairro no mapa.</p></details>
+  <details name="perguntas"><summary>As informações são confiáveis?</summary><p>Elas são preenchidas por mapeadores e podem estar desatualizadas. Confira sempre no local e, se puder, corrija. <a href="/blog/corrigir-erros-openstreetmap.html">Aprenda a corrigir pelo computador</a>.</p></details>
+  <details name="perguntas"><summary>Funciona na minha cidade?</summary><p>O aplicativo usa os dados do OpenStreetMap, que cobrem o mundo todo. Onde há poucos pontos mapeados, você pode ser a primeira pessoa a contribuir e colocar o seu bairro no mapa. <a href="/mapa.html">Procure a sua cidade no mapa</a>.</p></details>
   <details name="perguntas"><summary>O aplicativo usa minha localização?</summary><p>Só com o aplicativo aberto, para mostrar o que está perto. O aplicativo não guarda os seus trajetos. Os detalhes de uso da localização estão na <a href="/privacidade.html">Política de Privacidade</a>.</p></details>
   <details name="perguntas"><summary>Por que não posso pôr foto?</summary><p>Para proteger a privacidade de quem aparece nas fotos. O aplicativo não usa fotos nem grava vídeos, em nenhum momento.</p></details>
   <details name="perguntas"><summary>Quem pode usar?</summary><p>O aplicativo é destinado a maiores de 18 anos. O mapa reúne pontos cadastrados de forma colaborativa, inclusive em estabelecimentos privados abertos ao público, e por isso foi adotada essa idade mínima como medida preventiva de segurança.</p></details>
