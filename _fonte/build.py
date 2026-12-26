@@ -90,8 +90,10 @@ CK='''<div id="ck" class="ck" role="region" aria-label="Aviso de cookies" tabind
 '''
 def _fl(href,txt): return f'<a href="{href}">{txt}</a>' if href.startswith('/') else f'<a href="{href}" target="_blank" rel="noopener">{txt}</a>'  # página do próprio site abre na mesma aba
 PREF='<p><button type="button" id="ck-pref" class="ck-pref">Preferências de cookies</button></p>\n'
+# Rodapé: Mapa, Sobre e Blog já estão no menu do topo. Primeira linha, conteúdo; segunda, informações do site.
+def _pg(*q): d={s:t for s,t,_ in PAG}; return ''.join(_fl(f'/{s}.html',d[s]) for s in q)
 FOOT='''<footer><div class="w">
-<nav aria-label="Rodapé">'''+_fl('/mapa.html','Mapa')+_fl('/mapas.html','Mapas para imprimir')+''.join(_fl(f'/{s}.html',t) for s,t,_ in PAG)+_fl('/privacidade.html','Política de Privacidade')+_fl('/termos.html','Termos de Uso')+_fl(R,'Código-fonte')+_fl('mailto:'+E,E)+'''</nav>
+<nav aria-label="Rodapé"><div>'''+_fl('/mapas.html','Mapas para imprimir')+_pg('pesquisa','dados','participe','novidades')+'</div><div>'+_pg('acessibilidade')+_fl('/privacidade.html','Política de Privacidade')+_fl('/termos.html','Termos de Uso')+_fl(R,'Código-fonte')+_fl('mailto:'+E,E)+'''</div></nav>
 <p>Dados do mapa © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores do OpenStreetMap</a>, licença ODbL. Limites de bairros: IBGE, Censo 2022.</p>
 <p>O Relaxe na Bica é uma iniciativa independente, mantida de forma voluntária pelo autor. Não tem vínculo com o OpenStreetMap, com o IBGE, com a UFBA nem com outros órgãos públicos.</p>
 @@PREF@@</div></footer>
