@@ -268,6 +268,12 @@ details.bairros summary{cursor:pointer;font-weight:600;padding:12px 0;min-height
 .eu{width:22px;height:22px;border-radius:50%;background:#2563EB;border:3px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.45);box-sizing:border-box}
 .bus .botao{height:52px;padding-top:0;padding-bottom:0}.mapa-pg .bus input[type=search]{height:52px}.bus button#perto{min-height:52px}
 .bus details.mais{border:0;padding:0}.bus .mais summary{padding:0;gap:8px;list-style:none}.bus .mais summary::-webkit-details-marker{display:none}.bus .mais summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}.bus .mais[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+/* margens: a busca, os filtros e os textos vão até a margem da página, no mesmo alinhamento do mapa e do menu */
+.intro,details p,.mapa-pg .dica{max-width:none}
+.bus .l1,.bus .l2{max-width:none}
+.bus .l2{margin-top:8px}
+.mapa-pg .botao.sec{border-color:var(--ink);padding:14px 28px}.bus .botao{font-weight:600}
+@media (min-width:821px){.aces{margin-right:-10px}.bus .l1{grid-template-columns:minmax(0,calc((100% - 20px)*2/3 + 10px)) minmax(max-content,2fr) minmax(max-content,3fr)}}
 /* Como ler: uma linha só, a do título */
 .mapa-pg #como-ler{padding:0;border:0}
 .mais.explica{border:0;padding:0}.mais.explica summary{cursor:pointer;display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--blue);padding:0;gap:8px;list-style:none}.mais.explica summary::-webkit-details-marker{display:none}.mais.explica summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}.mais.explica[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
