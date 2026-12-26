@@ -2,8 +2,8 @@
 # Chave = slug. 'pt' = dois parágrafos. As traduções ficam em TR[idioma][slug].
 PT = {
  'salvador-ba': [
-  'Em 24 de dezembro de 2026, 29 dos 170 bairros de Salvador tinham pelo menos um ponto mapeado. Ondina concentrava 18 deles e era o único bairro com todos os tipos de equipamento, de banheiro a fonte natural. Depois vinham Aeroporto, com sete banheiros, e Boa Viagem, com quatro dos nove chuveiros da cidade.',
-  'Os bebedouros eram poucos: sete em toda a cidade, seis deles em Ondina, quase todos dentro do campus da UFBA. Portanto, quem mapeia em Salvador ajuda mais quando registra bebedouros e quando cobre os 141 bairros que ainda aparecem sem nenhum ponto.'],
+  'Em 26 de dezembro de 2026, 28 dos 170 bairros de Salvador tinham pelo menos um ponto mapeado. Ondina concentrava 17 deles e era o único bairro com todos os tipos de equipamento, de banheiro a fonte natural. Depois vinham Aeroporto, com sete banheiros, e Boa Viagem, com quatro dos sete chuveiros da cidade.',
+  'Os bebedouros eram poucos: sete em toda a cidade, seis deles em Ondina, quase todos dentro do campus da UFBA. Portanto, quem mapeia em Salvador ajuda mais quando registra bebedouros e quando cobre os 142 bairros que ainda aparecem sem nenhum ponto.'],
  'rio-de-janeiro-rj': [
   'Em 24 de dezembro de 2026, o Rio de Janeiro tinha 337 pontos em 58 dos 162 bairros. A Barra da Tijuca reunia 59, seguida do Centro, com 33, de Copacabana, com 23, e do Galeão, com 22. Quase todos eram banheiros: 277 no total.',
   'Os bebedouros somavam 31, e oito deles estavam no Alto da Boa Vista. Mais de cem bairros seguiam sem ponto mapeado.'],
@@ -34,8 +34,8 @@ PT = {
 }
 TR = {
 'en': {
- 'salvador-ba': ['On December 24, 2026, 29 of Salvador\'s 170 neighborhoods had at least one mapped point. Ondina had 18 of them and was the only neighborhood with every type of facility, from toilets to a natural spring. Next came Aeroporto, with seven toilets, and Boa Viagem, with four of the city\'s nine showers.',
-  'Drinking fountains were few: seven in the whole city, six of them in Ondina, almost all inside the UFBA campus. So anyone mapping in Salvador helps most by recording drinking fountains and by covering the 141 neighborhoods that still show no points.'],
+ 'salvador-ba': ['On December 26, 2026, 28 of Salvador\'s 170 neighborhoods had at least one mapped point. Ondina had 17 of them and was the only neighborhood with every type of facility, from toilets to a natural spring. Next came Aeroporto, with seven toilets, and Boa Viagem, with four of the city\'s seven showers.',
+  'Drinking fountains were few: seven in the whole city, six of them in Ondina, almost all inside the UFBA campus. So anyone mapping in Salvador helps most by recording drinking fountains and by covering the 142 neighborhoods that still show no points.'],
  'rio-de-janeiro-rj': ['On December 24, 2026, Rio de Janeiro had 337 points in 58 of its 162 neighborhoods. Barra da Tijuca had 59, followed by Centro with 33, Copacabana with 23 and Galeão with 22. Almost all were toilets: 277 in total.',
   'There were 31 drinking fountains, eight of them in Alto da Boa Vista. More than a hundred neighborhoods still had no mapped point.'],
  'recife-pe': ['On December 24, 2026, Recife had 141 points in 28 of its 94 neighborhoods. Boa Viagem had 17 toilets, and Ibura had five of the city\'s six drinking fountains.',
@@ -56,8 +56,8 @@ TR = {
   'The IBGE base has no neighborhoods for São Paulo, so the page shows the points on the map, without the count by neighborhood.'],
 },
 'es': {
- 'salvador-ba': ['El 24 de diciembre de 2026, 29 de los 170 barrios de Salvador tenían al menos un punto mapeado. Ondina concentraba 18 de ellos y era el único barrio con todos los tipos de instalación, desde baños hasta un manantial. Después venían Aeroporto, con siete baños, y Boa Viagem, con cuatro de las nueve duchas de la ciudad.',
-  'Los bebederos eran pocos: siete en toda la ciudad, seis de ellos en Ondina, casi todos dentro del campus de la UFBA. Por lo tanto, quien mapea en Salvador ayuda más cuando registra bebederos y cuando cubre los 141 barrios que todavía aparecen sin ningún punto.'],
+ 'salvador-ba': ['El 26 de diciembre de 2026, 28 de los 170 barrios de Salvador tenían al menos un punto mapeado. Ondina concentraba 17 de ellos y era el único barrio con todos los tipos de instalación, desde baños hasta un manantial. Después venían Aeroporto, con siete baños, y Boa Viagem, con cuatro de las siete duchas de la ciudad.',
+  'Los bebederos eran pocos: siete en toda la ciudad, seis de ellos en Ondina, casi todos dentro del campus de la UFBA. Por lo tanto, quien mapea en Salvador ayuda más cuando registra bebederos y cuando cubre los 142 barrios que todavía aparecen sin ningún punto.'],
  'rio-de-janeiro-rj': ['El 24 de diciembre de 2026, Río de Janeiro tenía 337 puntos en 58 de sus 162 barrios. Barra da Tijuca reunía 59, seguida de Centro, con 33, de Copacabana, con 23, y de Galeão, con 22. Casi todos eran baños: 277 en total.',
   'Los bebederos sumaban 31, y ocho de ellos estaban en Alto da Boa Vista. Más de cien barrios seguían sin ningún punto mapeado.'],
  'recife-pe': ['El 24 de diciembre de 2026, Recife tenía 141 puntos en 28 de sus 94 barrios. Boa Viagem concentraba 17 baños, e Ibura reunía cinco de los seis bebederos de la ciudad.',
@@ -78,8 +78,8 @@ TR = {
   'La base del IBGE no incluye barrios para São Paulo, por eso la página muestra los puntos en el mapa, sin el conteo por barrio.'],
 },
 'fr': {
- 'salvador-ba': ["Au 24 décembre 2026, 29 des 170 quartiers de Salvador avaient au moins un point cartographié. Ondina en concentrait 18 et était le seul quartier avec tous les types d'équipement, des toilettes à la source. Venaient ensuite Aeroporto, avec sept toilettes, et Boa Viagem, avec quatre des neuf douches de la ville.",
-  "Les fontaines d'eau potable étaient rares : sept dans toute la ville, dont six à Ondina, presque toutes sur le campus de l'UFBA. Cartographier à Salvador aide donc davantage quand on enregistre des fontaines et quand on couvre les 141 quartiers qui n'ont encore aucun point."],
+ 'salvador-ba': ["Au 26 décembre 2026, 28 des 170 quartiers de Salvador avaient au moins un point cartographié. Ondina en concentrait 17 et était le seul quartier avec tous les types d'équipement, des toilettes à la source. Venaient ensuite Aeroporto, avec sept toilettes, et Boa Viagem, avec quatre des sept douches de la ville.",
+  "Les fontaines d'eau potable étaient rares : sept dans toute la ville, dont six à Ondina, presque toutes sur le campus de l'UFBA. Cartographier à Salvador aide donc davantage quand on enregistre des fontaines et quand on couvre les 142 quartiers qui n'ont encore aucun point."],
  'rio-de-janeiro-rj': ["Au 24 décembre 2026, Rio de Janeiro comptait 337 points dans 58 de ses 162 quartiers. Barra da Tijuca en réunissait 59, suivie de Centro, avec 33, de Copacabana, avec 23, et de Galeão, avec 22. Presque tous étaient des toilettes : 277 au total.",
   "Les fontaines d'eau potable étaient 31, dont huit à Alto da Boa Vista. Plus de cent quartiers n'avaient toujours aucun point cartographié."],
  'recife-pe': ["Au 24 décembre 2026, Recife comptait 141 points dans 28 de ses 94 quartiers. Boa Viagem concentrait 17 toilettes, et Ibura réunissait cinq des six fontaines d'eau potable de la ville.",
@@ -100,8 +100,8 @@ TR = {
   "La base de l'IBGE ne contient pas de quartiers pour São Paulo ; la page montre donc les points sur la carte, sans le décompte par quartier."],
 },
 'de': {
- 'salvador-ba': ['Am 24. Dezember 2026 hatten 29 der 170 Stadtteile von Salvador mindestens einen kartierten Punkt. Ondina hatte 18 davon und war der einzige Stadtteil mit allen Arten von Einrichtungen, von der Toilette bis zur Quelle. Danach kamen Aeroporto mit sieben Toiletten und Boa Viagem mit vier der neun Duschen der Stadt.',
-  'Trinkwasserbrunnen gab es wenige: sieben in der ganzen Stadt, sechs davon in Ondina, fast alle auf dem Campus der UFBA. Wer in Salvador kartiert, hilft daher am meisten, wenn er Trinkwasserbrunnen einträgt und die 141 Stadtteile abdeckt, die noch keinen Punkt haben.'],
+ 'salvador-ba': ['Am 26. Dezember 2026 hatten 28 der 170 Stadtteile von Salvador mindestens einen kartierten Punkt. Ondina hatte 17 davon und war der einzige Stadtteil mit allen Arten von Einrichtungen, von der Toilette bis zur Quelle. Danach kamen Aeroporto mit sieben Toiletten und Boa Viagem mit vier der sieben Duschen der Stadt.',
+  'Trinkwasserbrunnen gab es wenige: sieben in der ganzen Stadt, sechs davon in Ondina, fast alle auf dem Campus der UFBA. Wer in Salvador kartiert, hilft daher am meisten, wenn er Trinkwasserbrunnen einträgt und die 142 Stadtteile abdeckt, die noch keinen Punkt haben.'],
  'rio-de-janeiro-rj': ['Am 24. Dezember 2026 hatte Rio de Janeiro 337 Punkte in 58 seiner 162 Stadtteile. Barra da Tijuca hatte 59, gefolgt von Centro mit 33, Copacabana mit 23 und Galeão mit 22. Fast alle waren Toiletten: insgesamt 277.',
   'Es gab 31 Trinkwasserbrunnen, acht davon in Alto da Boa Vista. Mehr als hundert Stadtteile hatten noch keinen kartierten Punkt.'],
  'recife-pe': ['Am 24. Dezember 2026 hatte Recife 141 Punkte in 28 seiner 94 Stadtteile. Boa Viagem hatte 17 Toiletten, und Ibura hatte fünf der sechs Trinkwasserbrunnen der Stadt.',
@@ -122,8 +122,8 @@ TR = {
   'Die IBGE-Datenbasis enthält keine Stadtteile für São Paulo; die Seite zeigt die Punkte daher auf der Karte, ohne die Zählung nach Stadtteil.'],
 },
 'it': {
- 'salvador-ba': ["Al 24 dicembre 2026, 29 dei 170 quartieri di Salvador avevano almeno un punto mappato. Ondina ne concentrava 18 ed era l'unico quartiere con tutti i tipi di attrezzatura, dal bagno alla sorgente naturale. Seguivano Aeroporto, con sette bagni, e Boa Viagem, con quattro delle nove docce della città.",
-  "Le fontanelle erano poche: sette in tutta la città, sei delle quali a Ondina, quasi tutte dentro il campus dell'UFBA. Quindi chi mappa a Salvador aiuta di più quando registra fontanelle e quando copre i 141 quartieri che ancora non hanno nessun punto."],
+ 'salvador-ba': ["Al 26 dicembre 2026, 28 dei 170 quartieri di Salvador avevano almeno un punto mappato. Ondina ne concentrava 17 ed era l'unico quartiere con tutti i tipi di attrezzatura, dal bagno alla sorgente naturale. Seguivano Aeroporto, con sette bagni, e Boa Viagem, con quattro delle sette docce della città.",
+  "Le fontanelle erano poche: sette in tutta la città, sei delle quali a Ondina, quasi tutte dentro il campus dell'UFBA. Quindi chi mappa a Salvador aiuta di più quando registra fontanelle e quando copre i 142 quartieri che ancora non hanno nessun punto."],
  'rio-de-janeiro-rj': ['Al 24 dicembre 2026, Rio de Janeiro aveva 337 punti in 58 dei suoi 162 quartieri. Barra da Tijuca ne riuniva 59, seguita da Centro, con 33, da Copacabana, con 23, e da Galeão, con 22. Quasi tutti erano bagni: 277 in totale.',
   'Le fontanelle erano 31, otto delle quali ad Alto da Boa Vista. Più di cento quartieri restavano senza alcun punto mappato.'],
  'recife-pe': ['Al 24 dicembre 2026, Recife aveva 141 punti in 28 dei suoi 94 quartieri. Boa Viagem concentrava 17 bagni, e Ibura riuniva cinque delle sei fontanelle della città.',
@@ -144,8 +144,8 @@ TR = {
   "La base dell'IBGE non contiene quartieri per São Paulo, per questo la pagina mostra i punti sulla mappa, senza il conteggio per quartiere."],
 },
 'ja': {
- 'salvador-ba': ['2026年12月24日時点で、サルヴァドールの170地区のうち29地区に、登録された地点が1つ以上ありました。Ondina には18か所が集まり、公衆トイレから自然の湧き水まで、すべての種類の設備がある唯一の地区でした。次いで Aeroporto に公衆トイレが7か所、Boa Viagem に市内のシャワー9か所のうち4か所がありました。',
-  '水飲み場は少なく、市全体で7か所でした。そのうち6か所は Ondina にあり、ほとんどが UFBA のキャンパス内です。そのため、サルヴァドールでは、水飲み場を登録することと、まだ地点が1つもない141地区を埋めることが、いちばん役に立ちます。'],
+ 'salvador-ba': ['2026年12月26日時点で、サルヴァドールの170地区のうち28地区に、登録された地点が1つ以上ありました。Ondina には17か所が集まり、公衆トイレから自然の湧き水まで、すべての種類の設備がある唯一の地区でした。次いで Aeroporto に公衆トイレが7か所、Boa Viagem に市内のシャワー7か所のうち4か所がありました。',
+  '水飲み場は少なく、市全体で7か所でした。そのうち6か所は Ondina にあり、ほとんどが UFBA のキャンパス内です。そのため、サルヴァドールでは、水飲み場を登録することと、まだ地点が1つもない142地区を埋めることが、いちばん役に立ちます。'],
  'rio-de-janeiro-rj': ['2026年12月24日時点で、リオデジャネイロには162地区のうち58地区に337か所の地点がありました。Barra da Tijuca に59か所、Centro に33か所、Copacabana に23か所、Galeão に22か所です。ほとんどが公衆トイレで、合計277か所でした。',
   '水飲み場は31か所で、そのうち8か所は Alto da Boa Vista にありました。100を超える地区には、登録された地点がまだありませんでした。'],
  'recife-pe': ['2026年12月24日時点で、レシフェには94地区のうち28地区に141か所の地点がありました。Boa Viagem に公衆トイレが17か所、Ibura に市内の水飲み場6か所のうち5か所がありました。',

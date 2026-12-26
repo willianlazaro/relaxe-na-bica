@@ -4,8 +4,8 @@
 import json, gzip, sys, os
 R = sys.argv[1]
 K = ['wc', 'dw', 'sh', 'tp', 'an', 'ft']
-TOT = {  # lido nas páginas em 25/12/2026, dados de 24/12/2026
- 'salvador-ba': [58, 7, 9, 3, 0, 8], 'rio-de-janeiro-rj': [277, 31, 4, 22, 0, 3], 'recife-pe': [87, 6, 0, 0, 0, 48], 'fortaleza-ce': [94, 17, 3, 3, 0, 0],
+TOT = {  # lido nas páginas em 25/12/2026, dados de 24/12/2026 (Salvador: 26/12/2026)
+ 'salvador-ba': [59, 7, 7, 3, 0, 8], 'rio-de-janeiro-rj': [277, 31, 4, 22, 0, 3], 'recife-pe': [87, 6, 0, 0, 0, 48], 'fortaleza-ce': [94, 17, 3, 3, 0, 0],
  'porto-alegre-rs': [70, 21, 0, 15, 0, 3], 'curitiba-pr': [64, 23, 0, 20, 0, 2], 'belem-pa': [52, 23, 0, 0, 0, 3], 'belo-horizonte-mg': [36, 18, 0, 4, 0, 3],
  'florianopolis-sc': [46, 9, 7, 3, 0, 7], 'sao-paulo-sp': [330, 119, 4, 12, 3, 24]}
 def hosp(t): return t.get('toilets') == 'yes' and (t.get('shop') == 'mall' or t.get('amenity') == 'bus_station' or t.get('public_transport') == 'station' or t.get('railway') == 'station' or t.get('aeroway') == 'terminal')
