@@ -898,5 +898,11 @@
  "Para planilhas e outros programas. Acompanha o arquivo de simbologia do QGIS.": "表計算などのソフト向け。QGISのシンボロジーファイルが付いています。",
  "Para o Google Earth, o ArcGIS Pro e outros programas. A simbologia já vai embutida.": "Google Earth、ArcGIS Proなどのソフト向け。シンボロジーは埋め込み済みです。",
  "Dados © colaboradores do OpenStreetMap, licença ODbL. Ao utilizar os dados, cite a fonte.": "データ © OpenStreetMap 協力者、ODbL ライセンス。データを利用する際は、出典を明記してください。",
- "Dados © colaboradores do OpenStreetMap, licença ODbL 1.0. Ao utilizar os dados, cite a fonte.": "データ © OpenStreetMap 協力者、ODbL 1.0 ライセンス。データを利用する際は、出典を明記してください。"
+ "Dados © colaboradores do OpenStreetMap, licença ODbL 1.0. Ao utilizar os dados, cite a fonte.": "データ © OpenStreetMap 協力者、ODbL 1.0 ライセンス。データを利用する際は、出典を明記してください。",
+ "Mapas de 29 bairros de Salvador, Bahia, gerados pelo aplicativo em 25 de dezembro de 2026, com os dados que estavam no OpenStreetMap naquele dia.": "ブラジル・バイーア州サルヴァドールの29地区の地図です。2026年12月25日にアプリが、その日の OpenStreetMap のデータから作成しました。",
+ "Mapas de 29 bairros de Salvador, Bahia, gerados pelo aplicativo em 25 de dezembro de 2026, com os dados que estavam no OpenStreetMap naquele dia. Por retratarem aquele momento, os números podem ser diferentes dos que o mapa do site mostra hoje.": "ブラジル・バイーア州サルヴァドールの29地区の地図です。2026年12月25日にアプリが、その日の OpenStreetMap のデータから作成しました。その時点を写したものなので、数字は、サイトの地図が今日表示するものと異なる場合があります。",
+ "Mapas de 29 bairros de Salvador em PDF, com banheiros, bebedouros e outros equipamentos públicos de água e saneamento, prontos para imprimir em A4.": "サルヴァドールの29地区の地図（PDF）。公衆トイレ、水飲み場、そのほかの水と衛生の公共設備を掲載し、A4でそのまま印刷できます。",
+ "mapas em PDF de 29 bairros": "29地区のPDF地図",
+ "dos bairros Boa Viagem, Monte Serrat, Bonfim, Barra, Ondina, Rio Vermelho, Pituba, Costa Azul, Jardim Armação, Boca do Rio, Pituaçu e Stella Maris.": "があります。対象の地区は、Boa Viagem、Monte Serrat、Bonfim、Barra、Ondina、Rio Vermelho、Pituba、Costa Azul、Jardim Armação、Boca do Rio、Pituaçu、Stella Marisです。",
+ ": agora são 29 bairros de Salvador, todos com os dados de 25 de dezembro de 2026.": "：サルヴァドールの29地区になりました。すべて2026年12月25日のデータです。"
 }
