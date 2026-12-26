@@ -25,8 +25,8 @@ jobs:
           python3 _fonte/pontos.py && echo "parcial=0" >> "$GITHUB_OUTPUT" || { c=$?; if [ "$c" = "2" ]; then echo "parcial=1" >> "$GITHUB_OUTPUT"; else exit $c; fi; }
       - name: Gravar no repositório
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "Relaxe na Bica (tarefa automática)"
+          git config user.email "contato@relaxenabica.com.br"
           git add -A pontos bairros
           git diff --cached --quiet || git commit -m "Espelho diário dos pontos"
           git pull --rebase
