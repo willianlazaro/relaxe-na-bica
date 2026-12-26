@@ -977,5 +977,7 @@
  "Bebedouros e banheiros públicos": "水飲み場と公衆トイレ",
  "{0} e {1}": "{0}と{1}",
  "Fontes": "湧き水",
- ": agora são 28 bairros de Salvador. Mussurunga saiu da lista, porque o único ponto do bairro passou a constar como privado.": "：サルヴァドールの28地区になりました。Mussurunga は、地区内の唯一の地点が私有と登録されたため、一覧から外れました。"
+ ": agora são 28 bairros de Salvador. Mussurunga saiu da lista, porque o único ponto do bairro passou a constar como privado.": "：サルヴァドールの28地区になりました。Mussurunga は、地区内の唯一の地点が私有と登録されたため、一覧から外れました。",
+ "Consultando o OpenStreetMap…": "OpenStreetMap を確認しています…",
+ "Não foi possível consultar o OpenStreetMap agora. O mapa usa os dados de {0}.": "現在 OpenStreetMap を確認できません。地図は{0}のデータを使用しています。"
 }

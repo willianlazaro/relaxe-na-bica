@@ -1001,5 +1001,7 @@
  "Bebedouros e banheiros públicos": "Public drinking fountains and toilets",
  "{0} e {1}": "{0} and {1}",
  "Fontes": "Springs",
- ": agora são 28 bairros de Salvador. Mussurunga saiu da lista, porque o único ponto do bairro passou a constar como privado.": ": now 28 neighborhoods of Salvador. Mussurunga left the list because the neighborhood's only point is now marked as private."
+ ": agora são 28 bairros de Salvador. Mussurunga saiu da lista, porque o único ponto do bairro passou a constar como privado.": ": now 28 neighborhoods of Salvador. Mussurunga left the list because the neighborhood's only point is now marked as private.",
+ "Consultando o OpenStreetMap…": "Checking OpenStreetMap…",
+ "Não foi possível consultar o OpenStreetMap agora. O mapa usa os dados de {0}.": "OpenStreetMap could not be reached right now. The map uses the data from {0}."
 }

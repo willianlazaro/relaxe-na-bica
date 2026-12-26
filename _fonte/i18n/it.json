@@ -976,5 +976,7 @@
  "Bebedouros e banheiros públicos": "Fontanelle e bagni pubblici",
  "{0} e {1}": "{0} e {1}",
  "Fontes": "Sorgenti",
- ": agora são 28 bairros de Salvador. Mussurunga saiu da lista, porque o único ponto do bairro passou a constar como privado.": ": ora sono 28 quartieri di Salvador. Mussurunga è uscito dalla lista perché l'unico punto del quartiere ora risulta privato."
+ ": agora são 28 bairros de Salvador. Mussurunga saiu da lista, porque o único ponto do bairro passou a constar como privado.": ": ora sono 28 quartieri di Salvador. Mussurunga è uscito dalla lista perché l'unico punto del quartiere ora risulta privato.",
+ "Consultando o OpenStreetMap…": "Consultazione di OpenStreetMap…",
+ "Não foi possível consultar o OpenStreetMap agora. O mapa usa os dados de {0}.": "Non è stato possibile consultare OpenStreetMap in questo momento. La mappa usa i dati del {0}."
 }

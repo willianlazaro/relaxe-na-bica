@@ -349,9 +349,9 @@
     pts = soDentro(novos, geoC); if (extra && !pts.some(function (x) { return x.id === extra.id; })) pts.push(extra); /* ponto do link que a busca da área não traz */ bairros = null; lyB.clearLayers(); lyL.clearLayers(); $('painel').hidden = true;
     if (city.perto) { draw(); $('atualizar').hidden = city.br; estado.textContent = textoPerto(dia); return; }
     if (!viz && !poligono(geoC)) { draw(); $('atualizar').hidden = false; estado.textContent = city.name + ' · ' + (city.id ? T.semcont : T.semcont2); fim(ctx, 'com_pontos', { cidade: city.name, fonte: esp ? 'espelho' : 'overpass' }); return; } /* sem o contorno, entrariam pontos de municípios vizinhos: nenhum número aparece */
-    draw(); $('atualizar').hidden = false; estado.textContent = city.name + ' · ' + num(pts.filter(function (p) { return !fora(p.tags); }).length) + ' ' + T.pontos + dia; /* fora de uso aparece em cinza no mapa, mas não entra na conta */ cidadePg(esp ? esp.dia : dataBr(new Date().toISOString().slice(0, 10))); fim(ctx, pts.length ? 'com_pontos' : 'sem_pontos', { cidade: city.name, faixa_pontos: faixa(pts.length), fonte: esp ? 'espelho' : 'overpass' });
+    draw(); $('atualizar').hidden = false; estado.textContent = city.name + ' · ' + num(pts.filter(function (p) { return !fora(p.tags); }).length) + ' ' + T.pontos + dia; /* fora de uso aparece em cinza no mapa, mas não entra na conta */ cidadePg(esp ? esp.dia : hojeBr()); fim(ctx, pts.length ? 'com_pontos' : 'sem_pontos', { cidade: city.name, faixa_pontos: faixa(pts.length), fonte: esp ? 'espelho' : 'overpass' });
     if (foco && !manter) { var p = pts.filter(function (x) { return x.id === foco; })[0]; if (p) { focoId = p.id; map.setView([p.lat, p.lon], 19, { animate: false }); draw(); } } /* com o ponto do link já na tela, o mapa não volta para ele se a pessoa já saiu dali */
-    if (!viz) prt = { tipo: 'cidade', ufs: city.br && city.uf ? [city.uf.toUpperCase()] : [], nome: city.name, br: city.br, geo: geoC, dia: esp ? esp.dia : dataBr(new Date().toISOString().slice(0, 10)) };
+    if (!viz) prt = { tipo: 'cidade', ufs: city.br && city.uf ? [city.uf.toUpperCase()] : [], nome: city.name, br: city.br, geo: geoC, dia: esp ? esp.dia : hojeBr(), vivo: !esp };
     if (!city.id) { if (!viz) imp(prt); return; }
     var bs = await loadBairros(city.id); if (my !== seq) return;
     if (bs === 'erro') { $('falhab').hidden = false; mede('erro_componente', { componente: 'bairros', escala: 'municipio' }); return; } /* falha de leitura não é falta de cobertura */
@@ -427,8 +427,10 @@
   function imp(x) { prt = x; if (BI) BI.hidden = !x; if (BD) BD.hidden = !x || !baixavel(x); }
   function baixavel(x) { return x.tipo === 'pais' ? !!(x.br && x.total) : pts.some(function (p) { return !fora(p.tags); }); }
   async function lerUF(s) { var r = await fetch('/pontos/' + s.toLowerCase() + '.json'); if (r.status === 404) return []; if (!r.ok) throw new Error('uf ' + s); return (await r.json()).map(function (e) { return { id: e[0], lat: e[1], lon: e[2], tags: e[3] || {} }; }).filter(function (p) { p.t = typeOf(p.tags); return p.t && !semAcesso(p.tags) && !fora(p.tags); }); }
+  /* a impressão pede os pontos direto ao OpenStreetMap, como o botão Atualizar pontos; se não der, o mapa continua com o que tinha */
+  async function atualiza() { var c = atual, p = prt, sb = selB && selB.n; if (!c || !p) return false; orig = 'atualizar'; await abrir(c, null, true, true); if (atual !== c) return false; if (!prt) { imp(p); return false; } if (sb && bairros) { selB = bairros.filter(function (b) { return b.n === sb; })[0] || null; selZ = map.getZoom(); draw(); pinta(); } return true; }
   window.RNBMapa = function () {
-    if (!prt) return null; var c = prt.tipo === 'cidade', o = { tipo: prt.tipo, regiao: !!prt.regiao, nome: prt.nome, dia: prt.dia, br: !!prt.br, areas: prt.areas || [], total: prt.total, porTipo: prt.porTipo || null, caixa: prt.caixa || null, geo: c ? prt.geo : null, bairros: c && bairros && bairros.length ? bairros : null, escolhido: selB ? selB.n : '',
+    if (!prt) return null; var c = prt.tipo === 'cidade', o = { tipo: prt.tipo, regiao: !!prt.regiao, nome: prt.nome, dia: prt.dia, vivo: !!prt.vivo, atualiza: atualiza, br: !!prt.br, areas: prt.areas || [], total: prt.total, porTipo: prt.porTipo || null, caixa: prt.caixa || null, geo: c ? prt.geo : null, bairros: c && bairros && bairros.length ? bairros : null, escolhido: selB ? selB.n : '',
       pts: c || prt.tipo === 'estado' ? pts.filter(function (p) { return !fora(p.tags); }) : [], LANG: LANG, COLOR: COLOR, nomes: {}, plural: nomesTipo(), esc: esc, num: num, ohTxt: ohTxt, inGeom: inGeom, overpass: overpass, mede: mede, slug: slugC, baixa: baixavel(prt), ufs: prt.ufs || [], lerUF: lerUF,
       fundo: function (m, dpr) { var l = camadas('light', null, dpr); l.forEach(function (x) { x.addTo(m); }); if (l[1].setZIndex) l[1].setZIndex(2); return l; } };
     TIPOS.forEach(function (k) { o.nomes[k] = T[k]; }); return o;
@@ -459,6 +461,7 @@
   function d1(v) { return num(v, v > 0 && v < 0.1 ? 2 : 1); } // abaixo de 0,1 mostra duas casas, para não virar 0,0
   var NP = null; function nomePais(i) { try { NP = NP || new Intl.DisplayNames([LANG], { type: 'region' }); return NP.of(i) || i; } catch (e) { return i; } }
   function dens(c, a) { return c == null || !a ? [T.semd, null] : [d1(c / a * 1000), c / a]; }
+  function hojeBr() { var d = new Date(); return dataBr(d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2)); } /* o dia de quem está usando: depois das 21h no Brasil, a data em UTC já é a de amanhã */
   function dataBr(d) { return d ? (LANG === 'ja' ? d.split('-').join('/') : d.split('-').reverse().join('/')) : ''; }
   function nomesTipo() { var o = {}; document.querySelectorAll('#tab thead button').forEach(function (b) { o[b.getAttribute('data-s')] = b.textContent; }); return o; }
   async function base() { var u = await pega('ufs', '/geo/ufs.json'), t = {}; try { t = await pega('tot', '/pontos/totais.json'); } catch (e) {} if (!espIdx) { try { espIdx = await (await fetch('/pontos/idx.json')).json(); } catch (e) { espIdx = {}; } } return u.ufs.map(function (x) { var c = t[x.s.toLowerCase()]; return { s: x.s, n: x.n, r: x.r, a: x.a, g: x.g, c: c ? c.tot : null, t: c || null }; }); }
