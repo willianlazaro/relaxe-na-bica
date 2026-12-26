@@ -4,8 +4,8 @@
 "2026-12-25"
 ],
 "blog.html": [
-"7ce0f185f2a1",
-"2026-12-25"
+"802f330a44ac",
+"2026-12-26"
 ],
 "blog/banheiro-perto-de-mim.html": [
 "02c910256276",
@@ -18,6 +18,10 @@
 "blog/cadastrar-banheiro-publico-openstreetmap.html": [
 "db6da1fc552c",
 "2026-12-25"
+],
+"blog/corrigir-erros-openstreetmap.html": [
+"f36617cf5c43",
+"2026-12-26"
 ],
 "blog/onde-encontrar-banheiros-bebedouros-publicos-salvador.html": [
 "3a6b9800ed69",
@@ -32,8 +36,12 @@
 "2026-12-25"
 ],
 "de/blog.html": [
-"7d08c98ab26e",
-"2026-12-25"
+"1945daa670ab",
+"2026-12-26"
+],
+"de/blog/fehler-openstreetmap-korrigieren.html": [
+"8c1daca8e410",
+"2026-12-26"
 ],
 "de/blog/oeffentliche-toilette-in-der-naehe.html": [
 "5e4482ccc653",
@@ -120,7 +128,7 @@
 "2026-12-25"
 ],
 "de/neuigkeiten.html": [
-"f618240c96f5",
+"67b6cb846eba",
 "2026-12-26"
 ],
 "de/nutzungsbedingungen.html": [
@@ -140,8 +148,12 @@
 "2026-12-25"
 ],
 "en/blog.html": [
-"ed10959f9814",
-"2026-12-25"
+"3ba31d4c4f46",
+"2026-12-26"
+],
+"en/blog/fix-errors-openstreetmap.html": [
+"e124c34b38db",
+"2026-12-26"
 ],
 "en/blog/how-to-add-public-toilet-openstreetmap.html": [
 "0a03531b3094",
@@ -216,7 +228,7 @@
 "2026-12-25"
 ],
 "en/news.html": [
-"bbd0f532a499",
+"3a9f03e9ee0f",
 "2026-12-26"
 ],
 "en/participate.html": [
@@ -244,8 +256,8 @@
 "2026-12-25"
 ],
 "es/blog.html": [
-"358256715638",
-"2026-12-25"
+"81ab6ff8d40c",
+"2026-12-26"
 ],
 "es/blog/bano-publico-cerca-de-mi.html": [
 "2dc6f836814a",
@@ -258,6 +270,10 @@
 "es/blog/como-agregar-bano-publico-openstreetmap.html": [
 "ad2137c41551",
 "2026-12-25"
+],
+"es/blog/corregir-errores-openstreetmap.html": [
+"419e82b4a94c",
+"2026-12-26"
 ],
 "es/blog/donde-encontrar-banos-bebederos-publicos-salvador.html": [
 "a804d3860034",
@@ -324,7 +340,7 @@
 "2026-12-25"
 ],
 "es/novedades.html": [
-"4bcbec37f937",
+"7ad9ea6d4068",
 "2026-12-26"
 ],
 "es/participa.html": [
@@ -348,12 +364,16 @@
 "2026-12-25"
 ],
 "fr/blog.html": [
-"f4513fd40a1a",
-"2026-12-25"
+"5e42e7f15360",
+"2026-12-26"
 ],
 "fr/blog/ajouter-toilettes-publiques-openstreetmap.html": [
 "e60f71ecd392",
 "2026-12-25"
+],
+"fr/blog/corriger-erreurs-openstreetmap.html": [
+"aa275e66e6f4",
+"2026-12-26"
 ],
 "fr/blog/ou-trouver-toilettes-fontaines-publiques-salvador.html": [
 "0b8c11e890ba",
@@ -432,7 +452,7 @@
 "2026-12-25"
 ],
 "fr/nouveautes.html": [
-"6dced9c91c10",
+"1aa915aa5cea",
 "2026-12-26"
 ],
 "fr/participer.html": [
@@ -452,8 +472,8 @@
 "2026-12-25"
 ],
 "it/blog.html": [
-"c58a7e6027e8",
-"2026-12-25"
+"57bc7170f903",
+"2026-12-26"
 ],
 "it/blog/aggiungere-bagno-pubblico-openstreetmap.html": [
 "3750b7049271",
@@ -466,6 +486,10 @@
 "it/blog/bagno-pubblico-vicino-a-me.html": [
 "0d6d962fdb6c",
 "2026-12-25"
+],
+"it/blog/correggere-errori-openstreetmap.html": [
+"ec97fe446a9f",
+"2026-12-26"
 ],
 "it/blog/dove-trovare-bagni-fontanelle-pubbliche-salvador.html": [
 "c02ab66732ec",
@@ -528,7 +552,7 @@
 "2026-12-25"
 ],
 "it/novita.html": [
-"e881bf88d213",
+"1f3c4aa90332",
 "2026-12-26"
 ],
 "it/partecipa.html": [
@@ -560,8 +584,12 @@
 "2026-12-25"
 ],
 "ja/blog.html": [
-"84b9f5121ff7",
-"2026-12-25"
+"4b015538c2ac",
+"2026-12-26"
+],
+"ja/blog/fix-errors-openstreetmap.html": [
+"996d5e170f3e",
+"2026-12-26"
 ],
 "ja/blog/how-to-add-public-toilet-openstreetmap.html": [
 "5df2d8f8fa3f",
@@ -636,7 +664,7 @@
 "2026-12-25"
 ],
 "ja/news.html": [
-"42d1b8327ee4",
+"76c7de49faa1",
 "2026-12-26"
 ],
 "ja/participate.html": [
@@ -704,7 +732,7 @@
 "2026-12-25"
 ],
 "novidades.html": [
-"8afdbd49d5cd",
+"d52583e2b593",
 "2026-12-26"
 ],
 "participe.html": [

@@ -47,7 +47,11 @@ ARTIGOS=[dict(slug='cadastrar-banheiro-publico-openstreetmap',data='2026-12-24',
  dict(slug='banheiros-chuveiros-praias-salvador',data='2026-12-25',dabnt='25 dez. 2026',
   titulo='Banheiros e chuveiros nas praias de Salvador: o que já está no mapa',
   desc='Os banheiros e chuveiros já mapeados junto às praias de Salvador, Bahia, praia por praia, com base nos dados do OpenStreetMap de 24 de dezembro de 2026.',
-  loc={'en':'toilets-showers-salvador-beaches','es':'banos-duchas-playas-salvador','fr':'toilettes-douches-plages-salvador','de':'toiletten-duschen-straende-salvador','it':'bagni-docce-spiagge-salvador','ja':'toilets-showers-salvador-beaches'})]
+  loc={'en':'toilets-showers-salvador-beaches','es':'banos-duchas-playas-salvador','fr':'toilettes-douches-plages-salvador','de':'toiletten-duschen-straende-salvador','it':'bagni-docce-spiagge-salvador','ja':'toilets-showers-salvador-beaches'}),
+ dict(slug='corrigir-erros-openstreetmap',data='2026-12-26',dabnt='26 dez. 2026',
+  titulo='Como corrigir erros no OpenStreetMap pelo computador: exemplos em Salvador',
+  desc='Tutorial prático: como corrigir nomes, tipos, acessos e contornos no OpenStreetMap pelo computador, com o editor iD, a partir de 17 correções feitas em Salvador.',
+  loc={'en':'fix-errors-openstreetmap','es':'corregir-errores-openstreetmap','fr':'corriger-erreurs-openstreetmap','de':'fehler-openstreetmap-korrigieren','it':'correggere-errori-openstreetmap','ja':'fix-errors-openstreetmap'})]
 _ART={a['slug']:a for a in ARTIGOS}
 def nome(l,s):
     if s.startswith('mapa/cidades/'): return CSLUG[l]+s[len('mapa/cidades'):]
