@@ -351,7 +351,7 @@
     if (!viz && !poligono(geoC)) { draw(); $('atualizar').hidden = false; estado.textContent = city.name + ' · ' + (city.id ? T.semcont : T.semcont2); fim(ctx, 'com_pontos', { cidade: city.name, fonte: esp ? 'espelho' : 'overpass' }); return; } /* sem o contorno, entrariam pontos de municípios vizinhos: nenhum número aparece */
     draw(); $('atualizar').hidden = false; estado.textContent = city.name + ' · ' + num(pts.filter(function (p) { return !fora(p.tags); }).length) + ' ' + T.pontos + dia; /* fora de uso aparece em cinza no mapa, mas não entra na conta */ cidadePg(esp ? esp.dia : dataBr(new Date().toISOString().slice(0, 10))); fim(ctx, pts.length ? 'com_pontos' : 'sem_pontos', { cidade: city.name, faixa_pontos: faixa(pts.length), fonte: esp ? 'espelho' : 'overpass' });
     if (foco && !manter) { var p = pts.filter(function (x) { return x.id === foco; })[0]; if (p) { focoId = p.id; map.setView([p.lat, p.lon], 19, { animate: false }); draw(); } } /* com o ponto do link já na tela, o mapa não volta para ele se a pessoa já saiu dali */
-    if (!viz) prt = { tipo: 'cidade', nome: city.name, br: city.br, geo: geoC, dia: esp ? esp.dia : dataBr(new Date().toISOString().slice(0, 10)) };
+    if (!viz) prt = { tipo: 'cidade', ufs: city.br && city.uf ? [city.uf.toUpperCase()] : [], nome: city.name, br: city.br, geo: geoC, dia: esp ? esp.dia : dataBr(new Date().toISOString().slice(0, 10)) };
     if (!city.id) { if (!viz) imp(prt); return; }
     var bs = await loadBairros(city.id); if (my !== seq) return;
     if (bs === 'erro') { $('falhab').hidden = false; mede('erro_componente', { componente: 'bairros', escala: 'municipio' }); return; } /* falha de leitura não é falta de cobertura */
@@ -391,11 +391,13 @@
   async function pega(k, url) { if (GEO[k]) return GEO[k]; var r = await fetch(url); if (!r.ok) throw new Error(url + ' ' + r.status); return (GEO[k] = await r.json()); }
   function corArea(c) { return c == null ? { color: '#475569', weight: 1, fillColor: '#94A3B8', fillOpacity: 0.28, dashArray: '4 3' } : c > 0 ? { color: '#2563EB', weight: 1, fillColor: '#2563EB', fillOpacity: 0.08 } : { color: '#C2410C', weight: 1, fillColor: '#F97316', fillOpacity: 0.2 }; }
   /* O que a folha de impressão (impressao.js) precisa saber da tela: a cidade ou o país que está no mapa, com os mesmos pontos e a mesma contagem. O botão só aparece quando há o que imprimir. */
-  var BI = $('imprimir'), prt = null;
-  function imp(x) { prt = x; if (BI) BI.hidden = !x; }
+  var BI = $('imprimir'), BD = $('baixar'), prt = null; /* BD: baixar os pontos (exportar.js); num país estrangeiro só há o total, então não aparece */
+  function imp(x) { prt = x; if (BI) BI.hidden = !x; if (BD) BD.hidden = !x || !baixavel(x); }
+  function baixavel(x) { return x.tipo === 'pais' ? !!(x.br && x.total) : pts.some(function (p) { return !fora(p.tags); }); }
+  async function lerUF(s) { var r = await fetch('/pontos/' + s.toLowerCase() + '.json'); if (r.status === 404) return []; if (!r.ok) throw new Error('uf ' + s); return (await r.json()).map(function (e) { return { id: e[0], lat: e[1], lon: e[2], tags: e[3] || {} }; }).filter(function (p) { p.t = typeOf(p.tags); return p.t && !semAcesso(p.tags) && !fora(p.tags); }); }
   window.RNBMapa = function () {
     if (!prt) return null; var c = prt.tipo === 'cidade', o = { tipo: prt.tipo, regiao: !!prt.regiao, nome: prt.nome, dia: prt.dia, br: !!prt.br, areas: prt.areas || [], total: prt.total, porTipo: prt.porTipo || null, caixa: prt.caixa || null, geo: c ? prt.geo : null, bairros: c && bairros && bairros.length ? bairros : null, escolhido: selB ? selB.n : '',
-      pts: c || prt.tipo === 'estado' ? pts.filter(function (p) { return !fora(p.tags); }) : [], LANG: LANG, COLOR: COLOR, nomes: {}, plural: nomesTipo(), esc: esc, num: num, ohTxt: ohTxt, inGeom: inGeom, overpass: overpass, mede: mede, slug: slugC,
+      pts: c || prt.tipo === 'estado' ? pts.filter(function (p) { return !fora(p.tags); }) : [], LANG: LANG, COLOR: COLOR, nomes: {}, plural: nomesTipo(), esc: esc, num: num, ohTxt: ohTxt, inGeom: inGeom, overpass: overpass, mede: mede, slug: slugC, baixa: baixavel(prt), ufs: prt.ufs || [], lerUF: lerUF,
       fundo: function (m, dpr) { var l = camadas('light', null, dpr); l.forEach(function (x) { x.addTo(m); }); if (l[1].setZIndex) l[1].setZIndex(2); return l; } };
     TIPOS.forEach(function (k) { o.nomes[k] = T[k]; }); return o;
   };
@@ -437,14 +439,14 @@
       if (dia) { var r = await fetch('/pontos/' + sig.toLowerCase() + '.json'); if (my !== seq) return; if (r.ok) { var TP = { n: 'node', w: 'way', r: 'relation' }; var lidos = (await r.json()).map(function (e) { return { id: e[0], type: TP[e[0][0]], n: e[0].slice(1), lat: e[1], lon: e[2], tags: e[3] || {} }; }).filter(function (p) { p.t = typeOf(p.tags); return p.t && !semAcesso(p.tags); }); if (my !== seq) return; /* só agora, com a certeza de que a tela ainda é esta, os pontos lidos passam a valer */ pts = lidos; draw(); } }
       estado.textContent = u.n + ' · ' + (u.c == null ? T.semd : num(u.c) + ' ' + T.kpontos + ' · ' + num(u.a) + ' km² · ' + dens(u.c, u.a)[0] + ' ' + T.pormil + ' · ' + T.dadosde + ' ' + dataBr(dia));
       if (u.t) { var nm = nomesTipo(); tabela2(T.ptipo, u.n + ' · ' + num(u.c) + ' ' + T.kpontos, [T.ctipo, T.cequip], TIPOS.map(function (k) { return [nm[k], [num(u.t[k]), u.t[k]]]; })); }
-      if (u.c != null && pts.length) { var ge = g.getBounds(); imp({ tipo: 'estado', nome: u.n, br: true, areas: [{ n: u.n, c: u.c, g: u.g }], total: u.c, porTipo: u.t, caixa: [ge.getWest(), ge.getSouth(), ge.getEast(), ge.getNorth()], dia: dataBr(dia) }); }
+      if (u.c != null && pts.length) { var ge = g.getBounds(); imp({ tipo: 'estado', ufs: [sig], nome: u.n, br: true, areas: [{ n: u.n, c: u.c, g: u.g }], total: u.c, porTipo: u.t, caixa: [ge.getWest(), ge.getSouth(), ge.getEast(), ge.getNorth()], dia: dataBr(dia) }); }
       fim(cg, u.c == null ? 'sem_dados' : 'com_totais', { local: sig });
     } catch (e) { if (my === seq) { estado.textContent = ''; $('falhag').hidden = false; fim(cg, 'erro', { etapa_erro: 'totais', local: sig }); } }
   }
   function resumoEst(nome, lista) { var tot = 0, com = 0; lista.forEach(function (u) { if (u.c != null) { tot += u.c; com++; } }); return nome + ' · ' + num(tot) + ' ' + T.kpontos + ' ' + T.em + ' ' + com + ' ' + T.de + ' ' + lista.length + ' ' + T.estcom + ' · ' + T.dadosde + ' ' + dataBr(ultima()); }
   async function verRegiao(reg) {
     var my = limpa(); var cg = ini(orig || 'seletor', 'regiao'); orig = null;
-    try { var ufs = (await base()).filter(function (u) { return u.r === reg; }); if (my !== seq) return; var la = ufs.map(function (u) { return { n: u.n, c: u.c, g: u.g }; }), g = areas(la); cabe(g.getBounds(), 12); rotulosG(); var gb = g.getBounds(), pt = {}, st = 0; ufs.forEach(function (u) { if (u.c != null) st += u.c; if (u.t) TIPOS.forEach(function (k) { pt[k] = (pt[k] || 0) + (u.t[k] || 0); }); }); imp({ tipo: 'pais', regiao: true, nome: T.regiao + ' ' + reg, br: true, areas: la, total: st, porTipo: pt, caixa: [gb.getWest(), gb.getSouth(), gb.getEast(), gb.getNorth()], dia: dataBr(ultima()) });
+    try { var ufs = (await base()).filter(function (u) { return u.r === reg; }); if (my !== seq) return; var la = ufs.map(function (u) { return { n: u.n, c: u.c, g: u.g }; }), g = areas(la); cabe(g.getBounds(), 12); rotulosG(); var gb = g.getBounds(), pt = {}, st = 0; ufs.forEach(function (u) { if (u.c != null) st += u.c; if (u.t) TIPOS.forEach(function (k) { pt[k] = (pt[k] || 0) + (u.t[k] || 0); }); }); imp({ tipo: 'pais', regiao: true, ufs: ufs.map(function (u) { return u.s; }), nome: T.regiao + ' ' + reg, br: true, areas: la, total: st, porTipo: pt, caixa: [gb.getWest(), gb.getSouth(), gb.getEast(), gb.getNorth()], dia: dataBr(ultima()) });
       estado.textContent = resumoEst(T.regiao + ' ' + reg, ufs);
       tabela2(T.pest, T.regiao + ' ' + reg + ' · ' + ufs.length + ' ' + T.estados, [T.cest, T.cequip, T.carea, T.pormil], ufs.map(function (u) { return [u.n, u.c == null ? [T.semd, null] : [num(u.c), u.c], [num(u.a), u.a], dens(u.c, u.a)]; }), 0, 1);
       fim(cg, 'com_totais', { local: reg });
@@ -452,7 +454,7 @@
   }
   async function verBrasil() {
     var my = limpa(); var cg = ini(orig || 'seletor', 'brasil'); orig = null;
-    try { var ufs = await base(); if (my !== seq) return; var la = ufs.map(function (u) { return { n: u.s, nome: u.n, c: u.c, g: u.g }; }), g = areas(la); cabe(g.getBounds(), 12); rotulosG(); var gb = g.getBounds(), pt = {}, st = 0; ufs.forEach(function (u) { if (u.c != null) st += u.c; if (u.t) TIPOS.forEach(function (k) { pt[k] = (pt[k] || 0) + (u.t[k] || 0); }); }); imp({ tipo: 'pais', nome: T.brasil, br: true, areas: la, total: st, porTipo: pt, caixa: [gb.getWest(), gb.getSouth(), gb.getEast(), gb.getNorth()], dia: dataBr(ultima()) });
+    try { var ufs = await base(); if (my !== seq) return; var la = ufs.map(function (u) { return { n: u.s, nome: u.n, c: u.c, g: u.g }; }), g = areas(la); cabe(g.getBounds(), 12); rotulosG(); var gb = g.getBounds(), pt = {}, st = 0; ufs.forEach(function (u) { if (u.c != null) st += u.c; if (u.t) TIPOS.forEach(function (k) { pt[k] = (pt[k] || 0) + (u.t[k] || 0); }); }); imp({ tipo: 'pais', ufs: ufs.map(function (u) { return u.s; }), nome: T.brasil, br: true, areas: la, total: st, porTipo: pt, caixa: [gb.getWest(), gb.getSouth(), gb.getEast(), gb.getNorth()], dia: dataBr(ultima()) });
       estado.textContent = resumoEst(T.brasil, ufs); var R = {};
       ufs.forEach(function (u) { var r = R[u.r] = R[u.r] || { c: 0, a: 0, n: 0, t: 0 }; r.a += u.a; r.t++; if (u.c != null) { r.c += u.c; r.n++; } });
       tabela2(T.preg, T.brasil + ' · ' + Object.keys(R).length + ' ' + T.regioes + ' · ' + ufs.length + ' ' + T.estados, [T.creg, T.cequip, T.carea, T.pormil, T.estcom], Object.keys(R).map(function (k) { return [k, R[k].n ? [num(R[k].c), R[k].c] : [T.semd, null], [num(R[k].a), R[k].a], R[k].n ? dens(R[k].c, R[k].a) : [T.semd, null], [R[k].n + ' ' + T.de + ' ' + R[k].t, R[k].n]]; }), 0, 1);
