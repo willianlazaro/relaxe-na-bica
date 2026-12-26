@@ -862,5 +862,12 @@
  ": o novo botão Imprimir ou salvar em PDF monta a folha de um bairro, de uma cidade inteira ou de um país.": "：新しい「印刷または PDF に保存」ボタンで、地区、市全体、国の用紙を作成できます。",
  "Para outro bairro, outra cidade ou um país,": "ほかの地区、ほかの市、または国については、",
  "abra o mapa": "地図を開いて",
- "e use o botão Imprimir ou salvar em PDF.": "「印刷または PDF に保存」ボタンをお使いください。"
+ "e use o botão Imprimir ou salvar em PDF.": "「印刷または PDF に保存」ボタンをお使いください。",
+ "Limite do estado": "州の境界",
+ "No estado": "州内",
+ "Na região": "地方内",
+ "Ver todas as explicações": "すべての説明を見る",
+ "O botão Imprimir ou salvar em PDF monta uma folha com o bairro, a cidade, o estado, a região ou o país que está no mapa, para imprimir ou guardar.": "「印刷または PDF に保存」ボタンで、地図に表示中の地区、市、州、地方、国の用紙を作成し、印刷または保存できます。",
+ ": o novo botão Imprimir ou salvar em PDF monta a folha de um bairro, de uma cidade inteira, de um estado, de uma região ou de um país.": "：新しい「印刷または PDF に保存」ボタンで、地区、市全体、州、地方、国の用紙を作成できます。",
+ "Para outro bairro, outra cidade, um estado, uma região ou um país,": "ほかの地区、ほかの市、州、地方、または国については、"
 }

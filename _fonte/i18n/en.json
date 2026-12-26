@@ -886,5 +886,12 @@
  ": o novo botão Imprimir ou salvar em PDF monta a folha de um bairro, de uma cidade inteira ou de um país.": ": the new Print or save as PDF button prepares the sheet for a neighborhood, a whole city or a country.",
  "Para outro bairro, outra cidade ou um país,": "For another neighborhood, another city or a country,",
  "abra o mapa": "open the map",
- "e use o botão Imprimir ou salvar em PDF.": "and use the Print or save as PDF button."
+ "e use o botão Imprimir ou salvar em PDF.": "and use the Print or save as PDF button.",
+ "Limite do estado": "State boundary",
+ "No estado": "In the state",
+ "Na região": "In the region",
+ "Ver todas as explicações": "See all explanations",
+ "O botão Imprimir ou salvar em PDF monta uma folha com o bairro, a cidade, o estado, a região ou o país que está no mapa, para imprimir ou guardar.": "The Print or save as PDF button prepares a sheet with the neighborhood, city, state, region or country shown on the map, to print or keep.",
+ ": o novo botão Imprimir ou salvar em PDF monta a folha de um bairro, de uma cidade inteira, de um estado, de uma região ou de um país.": ": the new Print or save as PDF button prepares the sheet for a neighborhood, a whole city, a state, a region or a country.",
+ "Para outro bairro, outra cidade, um estado, uma região ou um país,": "For another neighborhood, another city, a state, a region or a country,"
 }
