@@ -1024,5 +1024,11 @@
  "No Brasil, os pontos são atualizados duas vezes por dia. No mundo, os totais de cada país são atualizados uma vez por mês. O botão Atualizar pontos busca os dados do momento, e a folha para imprimir também.": "ブラジルの地点は1日2回更新されます。世界の国別の合計は月1回更新されます。「地点を更新」ボタンで、その時点のデータを取得します。印刷用の用紙も同じです。",
  ": os pontos do Brasil agora são atualizados duas vezes por dia.": "：ブラジルの地点は、1日2回更新されるようになりました。",
  "(Censo 2022, IBGE)": "（2022年国勢調査、IBGE）",
- ": a ficha do ponto e os dados baixados agora trazem também a data da última conferência, o andar, para quem é o banheiro, o fraldário, o espaço para encher garrafa e a água gelada ou quente, quando essas informações constam no OpenStreetMap.": "：地点の詳細とダウンロードしたデータに、最終確認日、階、トイレの対象者、おむつ交換台、ボトルへの給水、冷水やお湯の情報も表示されるようになりました（OpenStreetMapに情報がある場合）。"
+ ": a ficha do ponto e os dados baixados agora trazem também a data da última conferência, o andar, para quem é o banheiro, o fraldário, o espaço para encher garrafa e a água gelada ou quente, quando essas informações constam no OpenStreetMap.": "：地点の詳細とダウンロードしたデータに、最終確認日、階、トイレの対象者、おむつ交換台、ボトルへの給水、冷水やお湯の情報も表示されるようになりました（OpenStreetMapに情報がある場合）。",
+ "Para o QGIS, o Google Earth e outros programas. Acompanha um projeto do QGIS já montado, com as cores, os limites e o mapa de fundo.": "QGIS、Google Earthなどのソフト用。色、境界、背景地図が設定済みのQGISプロジェクトが付いています。",
+ "No QGIS, abra o arquivo .qgs: os pontos já vêm com as cores do mapa, os limites e o mapa de fundo. Deixe todos os arquivos na mesma pasta.": "QGISで.qgsファイルを開くと、地点が地図と同じ色で、境界と背景地図とともに表示されます。すべてのファイルを同じフォルダーに置いてください。",
+ "Pontos do Relaxe na Bica": "Relaxe na Bicaの地点",
+ "Limite": "境界",
+ "Bairros (Censo 2022, IBGE)": "地区（2022年国勢調査、IBGE）",
+ ": o arquivo GeoJSON agora vem com um projeto do QGIS já montado, com as cores, os limites e o mapa de fundo. Vale para cidades de qualquer país e, no Brasil, também para estados, regiões e o país inteiro.": "：GeoJSONファイルに、色、境界、背景地図が設定済みのQGISプロジェクトが付くようになりました。どの国の都市でも使えます。ブラジルでは、州、地域、国全体でも使えます。"
 }
