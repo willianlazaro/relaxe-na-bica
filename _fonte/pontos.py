@@ -73,7 +73,7 @@ def pontos():
     idx = {}
     try: idx = json.load(open('pontos/idx.json', encoding='utf-8'))
     except Exception: pass
-    hoje = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d')
+    hoje = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=3)).strftime('%Y-%m-%d')  # dia de Brasília: depois das 21h, em UTC já é amanhã
     for uf in feitos: idx[uf] = hoje
     json.dump(idx, open('pontos/idx.json', 'w', encoding='utf-8'), separators=(',', ':'), sort_keys=True)
     return feitos, falhas
