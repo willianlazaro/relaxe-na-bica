@@ -289,7 +289,7 @@
  "Alguns países vizinhos vêm juntos na fonte e aparecem numa linha só. Os territórios em cinza não têm total próprio.": "隣り合う一部の国は、出どころのデータでまとめられており、1行で表示されます。灰色の地域には独自の合計がありません。",
  "Nas tabelas, toque no título de uma coluna para ordenar por ela.": "表では、列の見出しをタップすると、その列で並べ替えられます。",
  "Ordenar por": "並べ替え：",
- "Veja no navegador o que já está mapeado no OpenStreetMap. No Brasil, os pontos são atualizados uma vez por dia. No mundo, os totais de cada país são atualizados uma vez por mês. O botão Atualizar pontos busca os dados do momento.": "OpenStreetMap にすでに登録されているものを、ブラウザーで確認できます。ブラジルでは、地点は1日1回更新されます。世界では、各国の合計は月に1回更新されます。「地点を更新」ボタンを押すと、今のデータを取得します。",
+ "Veja no navegador o que já está mapeado no OpenStreetMap. No Brasil, os pontos são atualizados duas vezes por dia. No mundo, os totais de cada país são atualizados uma vez por mês. O botão Atualizar pontos busca os dados do momento.": "OpenStreetMap にすでに登録されているものを、ブラウザーで確認できます。ブラジルでは、地点は1日2回更新されます。世界では、各国の合計は月に1回更新されます。「地点を更新」ボタンを押すと、今のデータを取得します。",
  "Voltar para a escolha da localidade": "場所の選択に戻る",
  "Na busca por município, o mapa e a contagem valem para o contorno do município no OpenStreetMap. Pontos dos municípios vizinhos não entram.": "自治体で検索した場合、地図と集計は OpenStreetMap 上の自治体の輪郭の内側が対象です。隣の自治体の地点は含まれません。",
  "Numa cidade com bairros, de longe o mapa mostra os bairros, com o nome e a quantidade de equipamentos. Ao aproximar, mostra os pontos.": "地区のある都市では、遠くから見ると、地図は地区を名前と設備の数とともに表示します。近づくと、地点を表示します。",
@@ -707,7 +707,7 @@
  "Estados": "州",
  "Regiões": "地方",
  "Veja no navegador o que já está mapeado no OpenStreetMap.": "OpenStreetMap に登録済みの情報をブラウザで確認できます。",
- "No Brasil, os pontos são atualizados uma vez por dia. No mundo, os totais de cada país são atualizados uma vez por mês. O botão Atualizar pontos busca os dados do momento.": "ブラジルの地点は1日1回更新されます。世界の国別の合計は月1回更新されます。「地点を更新」ボタンで、その時点のデータを取得します。",
+ "No Brasil, os pontos são atualizados duas vezes por dia. No mundo, os totais de cada país são atualizados uma vez por mês. O botão Atualizar pontos busca os dados do momento.": "ブラジルの地点は1日2回更新されます。世界の国別の合計は月1回更新されます。「地点を更新」ボタンで、その時点のデータを取得します。",
  "O botão Perto de mim só pede a localização depois do toque. Ele mostra os pontos em volta e a distância, em linha reta, até o banheiro mais perto.": "「現在地の近く」ボタンは、タップした後にだけ位置情報の許可を求めます。周辺の地点と、最寄りのトイレまでの直線距離を表示します。",
  "Mapa do site: o botão Perto de mim mostra os pontos em volta de você, e os filtros de estado, região e país ficam em Mais filtros. A Política de Privacidade foi atualizada para explicar o uso da localização.": "サイトの地図：「現在地の近く」ボタンで周辺の地点を表示します。州、地方、国の絞り込みは「その他の絞り込み」にあります。位置情報の利用について説明するため、プライバシーポリシーを更新しました。",
  "Fechado agora": "現在閉鎖中",
@@ -1021,5 +1021,6 @@
  "ninguém o tenha mapeado ainda": "まだだれも地図に載せていないだけかもしれません",
  "O PDF de exemplo não tem marcação para leitores de tela. A lista de pontos dele está": "サンプルPDFにはスクリーンリーダー用のタグがありません。その地点一覧は、",
  "em texto na página inicial": "トップページにテキストで掲載しています",
- "No Brasil, os pontos são atualizados uma vez por dia. No mundo, os totais de cada país são atualizados uma vez por mês. O botão Atualizar pontos busca os dados do momento, e a folha para imprimir também.": "ブラジルの地点は1日1回更新されます。世界の国別の合計は月1回更新されます。「地点を更新」ボタンで、その時点のデータを取得します。印刷用の用紙も同じです。"
+ "No Brasil, os pontos são atualizados duas vezes por dia. No mundo, os totais de cada país são atualizados uma vez por mês. O botão Atualizar pontos busca os dados do momento, e a folha para imprimir também.": "ブラジルの地点は1日2回更新されます。世界の国別の合計は月1回更新されます。「地点を更新」ボタンで、その時点のデータを取得します。印刷用の用紙も同じです。",
+ ": os pontos do Brasil agora são atualizados duas vezes por dia.": "：ブラジルの地点は、1日2回更新されるようになりました。"
 }

@@ -260,7 +260,7 @@
  "Um bairro que não aparece aqui pode não ter pontos mapeados ainda.": "A neighborhood that does not appear here may not have any points mapped yet.",
  "Os PDFs não têm marcação para leitores de tela.": "The PDFs are not tagged for screen readers.",
  "dados de": "data from",
- "Veja no navegador o que já está mapeado no OpenStreetMap. No Brasil, os pontos são atualizados uma vez por dia. O botão Atualizar pontos busca os dados do momento.": "See in your browser what is already mapped on OpenStreetMap. In Brazil, the points are updated once a day. The Refresh points button fetches the data of the moment.",
+ "Veja no navegador o que já está mapeado no OpenStreetMap. No Brasil, os pontos são atualizados duas vezes por dia. O botão Atualizar pontos busca os dados do momento.": "See in your browser what is already mapped on OpenStreetMap. In Brazil, the points are updated twice a day. The Refresh points button fetches the data of the moment.",
  "Não deu para carregar os bairros agora. Use Atualizar pontos para tentar de novo.": "The neighborhoods could not be loaded right now. Use Refresh points to try again.",
  "O mapa e a tabela mostram equipamentos de uso público. O que está marcado como privado ou sem acesso não aparece.": "The map and the table show facilities for public use. Whatever is tagged as private or with no access does not appear.",
  "Pontos fora dos limites de bairros do IBGE aparecem no mapa, mas não entram na tabela.": "Points outside the IBGE neighborhood boundaries appear on the map but are not counted in the table.",
@@ -322,7 +322,7 @@
  "Alguns países vizinhos vêm juntos na fonte e aparecem numa linha só. Os territórios em cinza não têm total próprio.": "Some neighboring countries come together in the source and appear in a single row. Territories in gray have no total of their own.",
  "Nas tabelas, toque no título de uma coluna para ordenar por ela.": "In the tables, tap a column title to sort by it.",
  "Ordenar por": "Sort by",
- "Veja no navegador o que já está mapeado no OpenStreetMap. No Brasil, os pontos são atualizados uma vez por dia. No mundo, os totais de cada país são atualizados uma vez por mês. O botão Atualizar pontos busca os dados do momento.": "See in your browser what is already mapped on OpenStreetMap. In Brazil, the points are updated once a day. Worldwide, each country's totals are updated once a month. The Refresh points button fetches the data of the moment.",
+ "Veja no navegador o que já está mapeado no OpenStreetMap. No Brasil, os pontos são atualizados duas vezes por dia. No mundo, os totais de cada país são atualizados uma vez por mês. O botão Atualizar pontos busca os dados do momento.": "See in your browser what is already mapped on OpenStreetMap. In Brazil, the points are updated twice a day. Worldwide, each country's totals are updated once a month. The Refresh points button fetches the data of the moment.",
  "Voltar para a escolha da localidade": "Back to choosing the place",
  "Na busca por município, o mapa e a contagem valem para o contorno do município no OpenStreetMap. Pontos dos municípios vizinhos não entram.": "When you search by municipality, the map and the count cover the municipality's outline in OpenStreetMap. Points in neighboring municipalities are not included.",
  "Numa cidade com bairros, de longe o mapa mostra os bairros, com o nome e a quantidade de equipamentos. Ao aproximar, mostra os pontos.": "In a city with neighborhoods, from afar the map shows the neighborhoods, with the name and the number of facilities. When you zoom in, it shows the points.",
@@ -731,7 +731,7 @@
  "Estados": "States",
  "Regiões": "Regions",
  "Veja no navegador o que já está mapeado no OpenStreetMap.": "See in your browser what is already mapped on OpenStreetMap.",
- "No Brasil, os pontos são atualizados uma vez por dia. No mundo, os totais de cada país são atualizados uma vez por mês. O botão Atualizar pontos busca os dados do momento.": "In Brazil, points are updated once a day. Worldwide, each country's totals are updated once a month. The Refresh points button fetches the current data.",
+ "No Brasil, os pontos são atualizados duas vezes por dia. No mundo, os totais de cada país são atualizados uma vez por mês. O botão Atualizar pontos busca os dados do momento.": "In Brazil, points are updated twice a day. Worldwide, each country's totals are updated once a month. The Refresh points button fetches the current data.",
  "O botão Perto de mim só pede a localização depois do toque. Ele mostra os pontos em volta e a distância, em linha reta, até o banheiro mais perto.": "The Near me button only asks for your location after you tap it. It shows the points around you and the straight-line distance to the nearest toilet.",
  "Mapa do site: o botão Perto de mim mostra os pontos em volta de você, e os filtros de estado, região e país ficam em Mais filtros. A Política de Privacidade foi atualizada para explicar o uso da localização.": "Site map: the Near me button shows the points around you, and the state, region and country filters are under More filters. The Privacy Policy was updated to explain the use of location.",
  "Fechado agora": "Closed now",
@@ -1045,5 +1045,6 @@
  "ninguém o tenha mapeado ainda": "nobody has mapped it yet",
  "O PDF de exemplo não tem marcação para leitores de tela. A lista de pontos dele está": "The example PDF is not tagged for screen readers. Its list of points is available",
  "em texto na página inicial": "as text on the home page",
- "No Brasil, os pontos são atualizados uma vez por dia. No mundo, os totais de cada país são atualizados uma vez por mês. O botão Atualizar pontos busca os dados do momento, e a folha para imprimir também.": "In Brazil, points are updated once a day. Worldwide, each country's totals are updated once a month. The Refresh points button fetches the current data, and so does the printable sheet."
+ "No Brasil, os pontos são atualizados duas vezes por dia. No mundo, os totais de cada país são atualizados uma vez por mês. O botão Atualizar pontos busca os dados do momento, e a folha para imprimir também.": "In Brazil, points are updated twice a day. Worldwide, each country's totals are updated once a month. The Refresh points button fetches the current data, and so does the printable sheet.",
+ ": os pontos do Brasil agora são atualizados duas vezes por dia.": ": points in Brazil are now updated twice a day."
 }

@@ -289,7 +289,7 @@
  "Alguns países vizinhos vêm juntos na fonte e aparecem numa linha só. Os territórios em cinza não têm total próprio.": "Alcuni paesi vicini arrivano insieme nella fonte e compaiono in una sola riga. I territori in grigio non hanno un totale proprio.",
  "Nas tabelas, toque no título de uma coluna para ordenar por ela.": "Nelle tabelle, tocca il titolo di una colonna per ordinare in base a essa.",
  "Ordenar por": "Ordina per",
- "Veja no navegador o que já está mapeado no OpenStreetMap. No Brasil, os pontos são atualizados uma vez por dia. No mundo, os totais de cada país são atualizados uma vez por mês. O botão Atualizar pontos busca os dados do momento.": "Guarda nel browser che cosa è già mappato su OpenStreetMap. In Brasile i punti sono aggiornati una volta al giorno. Nel mondo i totali di ogni paese sono aggiornati una volta al mese. Il pulsante Aggiorna i punti cerca i dati del momento.",
+ "Veja no navegador o que já está mapeado no OpenStreetMap. No Brasil, os pontos são atualizados duas vezes por dia. No mundo, os totais de cada país são atualizados uma vez por mês. O botão Atualizar pontos busca os dados do momento.": "Guarda nel browser che cosa è già mappato su OpenStreetMap. In Brasile i punti sono aggiornati due volte al giorno. Nel mondo i totali di ogni paese sono aggiornati una volta al mese. Il pulsante Aggiorna i punti cerca i dati del momento.",
  "Voltar para a escolha da localidade": "Torna alla scelta della località",
  "Na busca por município, o mapa e a contagem valem para o contorno do município no OpenStreetMap. Pontos dos municípios vizinhos não entram.": "Nella ricerca per comune, la mappa e il conteggio valgono per il contorno del comune su OpenStreetMap. I punti dei comuni vicini non entrano.",
  "Numa cidade com bairros, de longe o mapa mostra os bairros, com o nome e a quantidade de equipamentos. Ao aproximar, mostra os pontos.": "In una città con quartieri, da lontano la mappa mostra i quartieri, con il nome e la quantità di attrezzature. Avvicinandosi, mostra i punti.",
@@ -706,7 +706,7 @@
  "Estados": "Stati",
  "Regiões": "Regioni",
  "Veja no navegador o que já está mapeado no OpenStreetMap.": "Guarda nel browser ciò che è già mappato in OpenStreetMap.",
- "No Brasil, os pontos são atualizados uma vez por dia. No mundo, os totais de cada país são atualizados uma vez por mês. O botão Atualizar pontos busca os dados do momento.": "In Brasile i punti si aggiornano una volta al giorno. Nel mondo i totali di ogni paese si aggiornano una volta al mese. Il pulsante Aggiorna i punti cerca i dati del momento.",
+ "No Brasil, os pontos são atualizados duas vezes por dia. No mundo, os totais de cada país são atualizados uma vez por mês. O botão Atualizar pontos busca os dados do momento.": "In Brasile i punti si aggiornano due volte al giorno. Nel mondo i totali di ogni paese si aggiornano una volta al mese. Il pulsante Aggiorna i punti cerca i dati del momento.",
  "O botão Perto de mim só pede a localização depois do toque. Ele mostra os pontos em volta e a distância, em linha reta, até o banheiro mais perto.": "Il pulsante Vicino a me chiede la posizione solo dopo il tocco. Mostra i punti intorno a te e la distanza, in linea d'aria, fino al bagno più vicino.",
  "Mapa do site: o botão Perto de mim mostra os pontos em volta de você, e os filtros de estado, região e país ficam em Mais filtros. A Política de Privacidade foi atualizada para explicar o uso da localização.": "Mappa del sito: il pulsante Vicino a me mostra i punti intorno a te, e i filtri per stato, regione e paese sono in Altri filtri. L'Informativa sulla privacy è stata aggiornata per spiegare l'uso della posizione.",
  "Fechado agora": "Chiuso ora",
@@ -1020,5 +1020,6 @@
  "ninguém o tenha mapeado ainda": "nessuno l'abbia ancora mappata",
  "O PDF de exemplo não tem marcação para leitores de tela. A lista de pontos dele está": "Il PDF di esempio non ha la marcatura per i lettori di schermo. Il suo elenco dei punti è",
  "em texto na página inicial": "in formato testo nella pagina iniziale",
- "No Brasil, os pontos são atualizados uma vez por dia. No mundo, os totais de cada país são atualizados uma vez por mês. O botão Atualizar pontos busca os dados do momento, e a folha para imprimir também.": "In Brasile i punti si aggiornano una volta al giorno. Nel mondo i totali di ogni paese si aggiornano una volta al mese. Il pulsante Aggiorna i punti cerca i dati del momento, e anche il foglio da stampare."
+ "No Brasil, os pontos são atualizados duas vezes por dia. No mundo, os totais de cada país são atualizados uma vez por mês. O botão Atualizar pontos busca os dados do momento, e a folha para imprimir também.": "In Brasile i punti si aggiornano due volte al giorno. Nel mondo i totali di ogni paese si aggiornano una volta al mese. Il pulsante Aggiorna i punti cerca i dati del momento, e anche il foglio da stampare.",
+ ": os pontos do Brasil agora são atualizados duas vezes por dia.": ": i punti del Brasile ora si aggiornano due volte al giorno."
 }

@@ -1,8 +1,8 @@
-# Uma vez por dia, grava o espelho dos pontos do Brasil (pasta pontos/) e a lista de nomes das cidades.
-name: Espelho diário dos pontos
+# Duas vezes por dia, grava o espelho dos pontos do Brasil (pasta pontos/) e a lista de nomes das cidades.
+name: Espelho dos pontos do Brasil
 on:
   schedule:
-    - cron: '17 7 * * *'   # 04:17 no horário de Brasília
+    - cron: '17 7,19 * * *'   # 04:17 e 16:17 no horário de Brasília (o GitHub costuma atrasar algumas horas)
   workflow_dispatch:
 permissions:
   contents: write
@@ -28,7 +28,7 @@ jobs:
           git config user.name "Relaxe na Bica (tarefa automática)"
           git config user.email "contato@relaxenabica.com.br"
           git add -A pontos bairros
-          git diff --cached --quiet || git commit -m "Espelho diário dos pontos"
+          git diff --cached --quiet || git commit -m "Espelho dos pontos"
           git pull --rebase
           git push
       - name: Pedir a publicação do site
