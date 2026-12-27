@@ -1089,5 +1089,6 @@
  "Equipamentos públicos de água e saneamento": "Équipements publics d'eau et d'assainissement",
  "OpenStreetMap, levantamento em campo por mapeadores.": "OpenStreetMap, relevé de terrain par des cartographes.",
  ": os três formatos agora vêm com a ficha de metadados, e dá para escolher o padrão. O KMZ passou a trazer os limites da cidade e dos bairros.": " : les trois formats sont désormais accompagnés de la fiche de métadonnées, dont on peut choisir la norme. Le KMZ comprend maintenant les limites de la ville et des quartiers.",
- ", escolha o lugar e use o botão Baixar os dados. Também sai em GeoJSON, CSV e KMZ, com ficha de metadados.": ", choisissez le lieu et utilisez le bouton Télécharger les données. Les formats sont aussi GeoJSON, CSV et KMZ, avec une fiche de métadonnées."
+ ", escolha o lugar e use o botão Baixar os dados. Também sai em GeoJSON, CSV e KMZ, com ficha de metadados.": ", choisissez le lieu et utilisez le bouton Télécharger les données. Les formats sont aussi GeoJSON, CSV et KMZ, avec une fiche de métadonnées.",
+ "Ver só os primeiros bairros": "Voir seulement les premiers quartiers"
 }

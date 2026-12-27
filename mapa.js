@@ -224,8 +224,9 @@
   var todosB = false; /* a tabela abre só com os bairros que têm pontos; o botão mostra os demais */
   function tabela() {
     var tb = $('tab').tBodies[0]; tb.textContent = ''; var com = bairros.filter(function (b) { return b.tot; }), vt = $('vt');
-    vt.hidden = !com.length || com.length === bairros.length; vt.textContent = todosB ? T.vcom : T.vtodos;
+    vt.hidden = com.length === bairros.length || (!com.length && bairros.length <= 5); vt.textContent = !todosB ? T.vtodos : com.length ? T.vcom : T.vprim;
     var rows = (todosB || !com.length ? bairros : com).slice().sort(function (a, b) { return sortK === 'n' ? sortD * a.n.localeCompare(b.n, LANG) : sortD * (a[sortK] - b[sortK]) || a.n.localeCompare(b.n, LANG); });
+    if (!todosB && !com.length) rows = rows.slice(0, 5); /* cidade sem nenhum ponto: só os primeiros, para não abrir uma tabela comprida de zeros */
     rows.forEach(function (b) {
       var tr = tb.insertRow(); var th = document.createElement('th'); th.scope = 'row'; var bt = document.createElement('button'); bt.textContent = b.n; bt.setAttribute('translate', 'no'); bt.onclick = function () { foca(b); $('mapa').scrollIntoView({ block: 'center' }); }; th.appendChild(bt); tr.appendChild(th);
       tr.insertCell().textContent = num(b.tot); ['wc', 'dw', 'sh', 'tp', 'an', 'ft'].forEach(function (k) { var c = tr.insertCell(); c.textContent = num(b[k]); c.className = 'so-pc'; }); /* no celular aparece só o total; no computador, cada tipo */

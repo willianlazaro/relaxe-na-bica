@@ -1065,5 +1065,6 @@
  "Equipamentos públicos de água e saneamento": "水と衛生の公共設備",
  "OpenStreetMap, levantamento em campo por mapeadores.": "OpenStreetMap、マッパーによる現地調査。",
  ": os três formatos agora vêm com a ficha de metadados, e dá para escolher o padrão. O KMZ passou a trazer os limites da cidade e dos bairros.": "：3つの形式すべてにメタデータ票が付き、標準を選べるようになりました。KMZには市と地区の境界も含まれます。",
- ", escolha o lugar e use o botão Baixar os dados. Também sai em GeoJSON, CSV e KMZ, com ficha de metadados.": "を開いて場所を選び、「データをダウンロード」ボタンを使います。こちらもGeoJSON、CSV、KMZに対応しています。メタデータ票も付きます。"
+ ", escolha o lugar e use o botão Baixar os dados. Também sai em GeoJSON, CSV e KMZ, com ficha de metadados.": "を開いて場所を選び、「データをダウンロード」ボタンを使います。こちらもGeoJSON、CSV、KMZに対応しています。メタデータ票も付きます。",
+ "Ver só os primeiros bairros": "最初の地区だけを表示"
 }
