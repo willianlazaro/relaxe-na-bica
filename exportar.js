@@ -5,7 +5,7 @@
   var $ = function (i) { return document.getElementById(i); }, bt = $('baixar'), td = $('td'), dg = $('dlg-dados'); if (!bt || !td || !dg || !dg.showModal) return;
   var I = {}; (td.content || td).querySelectorAll('[data-k]').forEach(function (s) { I[s.getAttribute('data-k')] = s.textContent; });
   var ORD = ['wc', 'dw', 'sh', 'tp', 'an', 'ft'], TIPO = { wc: 'Banheiro', dw: 'Bebedouro', sh: 'Chuveiro', tp: 'Torneira', an: 'Para animais', ft: 'Fonte natural' }; /* valor do campo tipo: igual ao do aplicativo e igual em todos os idiomas */
-  var COLS = ['osm_id', 'tipo', 'lat', 'lon', 'bairro', 'uf', 'name', 'access', 'fee', 'wheelchair', 'opening_hours'], M = null, enc = new TextEncoder();
+  var COLS = ['osm_id', 'tipo', 'lat', 'lon', 'bairro', 'uf', 'name', 'access', 'fee', 'charge', 'wheelchair', 'opening_hours', 'level', 'female', 'male', 'unisex', 'changing_table', 'bottle', 'cold_water', 'hot_water', 'drinking_water', 'conferido'], M = null, enc = new TextEncoder();
   function fmt(s) { var a = arguments; return s.replace(/\{(\d)\}/g, function (m, i) { return a[+i + 1]; }); }
   function quantos(n) { return n === 1 ? I.qtd1 : fmt(I.qtd, M.num(n)); }
 
@@ -30,10 +30,10 @@
     if (!l.length) throw new Error('vazio');
     return l.map(function (x) { var p = x.p, b = M.bairros && M.bairros.filter(function (b) { return p.lon >= b.bb[0] && p.lon <= b.bb[2] && p.lat >= b.bb[1] && p.lat <= b.bb[3] && M.inGeom(p.lon, p.lat, b.polys); })[0]; return { id: p.id, t: p.t, lat: p.lat, lon: p.lon, tags: p.tags, bairro: b ? b.n : null, uf: x.uf || null }; });
   }
-  function linha(p) { return [p.id, TIPO[p.t], p.lat.toFixed(7), p.lon.toFixed(7), p.bairro, p.uf, p.tags.name, p.tags.access, p.tags.fee, p.tags.wheelchair, p.tags.opening_hours]; }
+  function linha(p) { return [p.id, TIPO[p.t], p.lat.toFixed(7), p.lon.toFixed(7), p.bairro, p.uf].concat(COLS.slice(6, -1).map(function (k) { return p.tags[k]; }), M.conferido(p.tags) || null); }
 
   /* ----- formatos ----- */
-  function geojson(l) { return JSON.stringify({ type: 'FeatureCollection', features: l.map(function (p) { return { type: 'Feature', id: p.id, geometry: { type: 'Point', coordinates: [+p.lon.toFixed(7), +p.lat.toFixed(7)] }, properties: Object.assign({ osm_id: p.id, tipo: TIPO[p.t], bairro: p.bairro, uf: p.uf }, p.tags) }; }) }); }
+  function geojson(l) { return JSON.stringify({ type: 'FeatureCollection', features: l.map(function (p) { return { type: 'Feature', id: p.id, geometry: { type: 'Point', coordinates: [+p.lon.toFixed(7), +p.lat.toFixed(7)] }, properties: Object.assign({ osm_id: p.id, tipo: TIPO[p.t], bairro: p.bairro, uf: p.uf, conferido: M.conferido(p.tags) || null }, p.tags) }; }) }); }
   function csv(l) { var q = function (v, i) { if (v == null) return ''; v = String(v); if (i !== 2 && i !== 3 && /^\s*[=+@-]|^[\t\r\n]/.test(v)) v = "'" + v; /* texto que planilhas leriam como fórmula */ return /[",\n\r;]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }; return '\ufeff' + COLS.join(',') + '\n' + l.map(function (p) { return linha(p).map(q).join(','); }).join('\n'); }
   function X(v) { return M.esc(String(v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '')); }
   function qml() { /* estilo do QGIS: com o mesmo nome dos dados e na mesma pasta, é aplicado sozinho */

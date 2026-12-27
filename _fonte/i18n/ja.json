@@ -1022,5 +1022,7 @@
  "O PDF de exemplo não tem marcação para leitores de tela. A lista de pontos dele está": "サンプルPDFにはスクリーンリーダー用のタグがありません。その地点一覧は、",
  "em texto na página inicial": "トップページにテキストで掲載しています",
  "No Brasil, os pontos são atualizados duas vezes por dia. No mundo, os totais de cada país são atualizados uma vez por mês. O botão Atualizar pontos busca os dados do momento, e a folha para imprimir também.": "ブラジルの地点は1日2回更新されます。世界の国別の合計は月1回更新されます。「地点を更新」ボタンで、その時点のデータを取得します。印刷用の用紙も同じです。",
- ": os pontos do Brasil agora são atualizados duas vezes por dia.": "：ブラジルの地点は、1日2回更新されるようになりました。"
+ ": os pontos do Brasil agora são atualizados duas vezes por dia.": "：ブラジルの地点は、1日2回更新されるようになりました。",
+ "(Censo 2022, IBGE)": "（2022年国勢調査、IBGE）",
+ ": a ficha do ponto e os dados baixados agora trazem também a data da última conferência, o andar, para quem é o banheiro, o fraldário, o espaço para encher garrafa e a água gelada ou quente, quando essas informações constam no OpenStreetMap.": "：地点の詳細とダウンロードしたデータに、最終確認日、階、トイレの対象者、おむつ交換台、ボトルへの給水、冷水やお湯の情報も表示されるようになりました（OpenStreetMapに情報がある場合）。"
 }

@@ -1046,5 +1046,7 @@
  "O PDF de exemplo não tem marcação para leitores de tela. A lista de pontos dele está": "El PDF de ejemplo no tiene marcado para lectores de pantalla. Su lista de puntos está",
  "em texto na página inicial": "en texto en la página de inicio",
  "No Brasil, os pontos são atualizados duas vezes por dia. No mundo, os totais de cada país são atualizados uma vez por mês. O botão Atualizar pontos busca os dados do momento, e a folha para imprimir também.": "En Brasil, los puntos se actualizan dos veces al día. En el mundo, los totales de cada país se actualizan una vez al mes. El botón Actualizar puntos busca los datos del momento, y la hoja para imprimir también.",
- ": os pontos do Brasil agora são atualizados duas vezes por dia.": ": los puntos de Brasil ahora se actualizan dos veces al día."
+ ": os pontos do Brasil agora são atualizados duas vezes por dia.": ": los puntos de Brasil ahora se actualizan dos veces al día.",
+ "(Censo 2022, IBGE)": "(Censo 2022, IBGE)",
+ ": a ficha do ponto e os dados baixados agora trazem também a data da última conferência, o andar, para quem é o banheiro, o fraldário, o espaço para encher garrafa e a água gelada ou quente, quando essas informações constam no OpenStreetMap.": ": la ficha del punto y los datos descargados ahora incluyen también la fecha de la última verificación, la planta, para quién es el baño, el cambiador, el espacio para llenar botellas y el agua fría o caliente, cuando esa información está en OpenStreetMap."
 }

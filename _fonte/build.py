@@ -175,14 +175,14 @@ guarda('mapa.html',(page('Mapa de banheiros públicos e bebedouros · Relaxe na 
 CNUM=json.load(open('cidades_num.json',encoding='utf-8'))
 def numeros(h,l,slug):
     d=CNUM[slug]; ks=['wc','dw','sh','tp','an','ft']; n=sum(d['tot']); a=d['data'].split('-'); dia='/'.join(a if l=='ja' else a[::-1])
-    k=lambda x: re.search(r'data-k="'+x+r'">([^<]*)',h).group(1)
+    k=lambda x: re.search(r'data-k="'+x+r'">([^<]*)',h[h.index('<template id="tx"'):] if x=='bairros' else h).group(1)
     h=re.sub(r'(id="cid-intro">)[^<]*',lambda m:m.group(1)+k('intro').replace('{n}',str(n)).replace('{d}',dia),h,count=1)
     h=h.replace('<ul class="cartoes" id="cid-cartoes" hidden>','<ul class="cartoes" id="cid-cartoes">',1)
     for t,q in zip(ks,d['tot']): h=h.replace(f'<li data-t="{t}"><b></b>',f'<li data-t="{t}"'+('' if q else ' hidden')+f'><b>{q}</b>',1)
     if d['bairros']:
         rot=re.search(r'class="migalha">.*?<span translate="no">([^<]*)',h).group(1); e=lambda x:_html.escape(x,quote=False)
         h=h.replace('<section id="painel" hidden>','<section id="painel">',1)
-        h=h.replace('<p id="resumo"></p>',f'<p id="resumo">{rot} · {len(d["bairros"])} {k("bairros")} · {sum(b[1] for b in d["bairros"])} {k("banheiros")} · {sum(b[2] for b in d["bairros"])} {k("bebedouros")}</p>',1)
+        h=h.replace('<p id="resumo"></p>',f'<p id="resumo">{rot} · {len(d["bairros"])} {k("bairros")} {k("censo")} · {sum(b[1] for b in d["bairros"])} {k("banheiros")} · {sum(b[2] for b in d["bairros"])} {k("bebedouros")}</p>',1)
         so=lambda x:__import__('unicodedata').normalize('NFD',x).encode('ascii','ignore').decode().lower()
         h=h.replace('<tbody></tbody>','<tbody>'+''.join(f'<tr><th scope="row" translate="no">{e(b[0])}</th><td>{sum(b[1:])}</td>'+''.join(f'<td class="so-pc">{q}</td>' for q in b[1:])+'</tr>' for b in sorted((x for x in d['bairros'] if sum(x[1:])),key=lambda b:so(b[0])))+'</tbody>',1)
     return h
