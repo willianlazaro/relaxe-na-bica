@@ -13,7 +13,7 @@
 
   var map = L.map('mapa', { preferCanvas: true, scrollWheelZoom: false, zoomControl: false }).setView([-13.008, -38.51], 15);
   L.control.zoom({ zoomInTitle: T.mais, zoomOutTitle: T.menos }).addTo(map); /* os nomes dos botões seguem o idioma da página */
-  map.on('focus', function () { map.scrollWheelZoom.enable(); }); map.on('blur', function () { map.scrollWheelZoom.disable(); });
+  (function () { var c = map.getContainer(), at = function (v) { map.scrollWheelZoom[v ? 'enable' : 'disable'](); c.classList.toggle('ativo', v); }; c.addEventListener('focusin', function () { at(true); }); c.addEventListener('focusout', function (e) { if (e.relatedTarget && !c.contains(e.relatedTarget)) at(false); }); document.addEventListener('pointerdown', function (e) { at(c.contains(e.target)); }, true); })(); /* clicou dentro (no mapa, em um pino ou em um botão dele): a rolagem mexe no zoom e o contorno fica azul; clicou fora: a rolagem volta a ser da página */
   /* mapa de fundo igual ao do aplicativo: Protomaps, nos mesmos arquivos (armazenamento do projeto no Cloudflare R2) */
   var MAP_BASE = 'https://mapas.relaxenabica.com.br', FILES = { brasil: 'brasil-20261208.pmtiles', mundo: 'mundo-z8-20261208.pmtiles' };
   var BR = { south: -33.8, west: -74.0, north: 5.3, east: -34.7 }, WORLD_MAX_Z = 8;
