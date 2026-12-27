@@ -1,6 +1,6 @@
 # Política de Privacidad de Relaxe na Bica
 
-**Última actualización: 25 de diciembre de 2026**
+**Última actualización: 27 de diciembre de 2026**
 
 *Esta es una traducción. En caso de divergencia, prevalece la versión en portugués.*
 

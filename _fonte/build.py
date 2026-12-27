@@ -1,7 +1,7 @@
 # Gera o site do Relaxe na Bica: páginas em português a partir de corpo.html, paginas/*.html e dos documentos
 # legais, e as versões em inglês, espanhol, francês e alemão trocando os textos pelos de i18n/xx.json.
 import markdown, re, os, json, html as _html
-E='contato@relaxenabica.com.br'; R='https://github.com/willianlazaro/relaxe-na-bica'; D='25 de dezembro de 2026'
+E='contato@relaxenabica.com.br'; R='https://github.com/willianlazaro/relaxe-na-bica'; D='27 de dezembro de 2026'
 DOCS=os.environ.get('RNB_DOCS',os.path.join(os.path.dirname(os.path.abspath(__file__)),'docs'))
 LANGS=['pt','en','es','fr','de','it','ja']
 _LG='|'.join(LANGS[1:])  # para as expressões que reconhecem a pasta do idioma no endereço
@@ -333,7 +333,7 @@ for l in LANGS:
                 miolo=miolo.replace('aria-label="Tabela ',f'aria-label="{T["Tabela"]} ') if 'Tabela' in T else miolo
                 if l=='fr': miolo=nb(miolo,l)
         h=h.replace('@@IDI@@',idi(u,l,T['Idioma'] if T else 'Idioma')).replace('@@MIOLO@@',miolo or '')
-        if u=='pesquisa.html' and l!='pt': h=apa_pesquisa(h,l).replace('SINNOTT, R. W. Virtues of the haversine. <strong>Sky and Telescope</strong>, v. 68, n. 2, p. 159, 1984.','Sinnott, R. W. (1984). Virtues of the haversine. <em>Sky and Telescope</em>, <em>68</em>(2), 159.')
+        if u=='pesquisa.html' and l!='pt': h=apa_pesquisa(h,l).replace('SINNOTT, R. W. Virtues of the haversine. <strong>Sky and Telescope</strong>, v. 68, n. 2, p. 159, 1984.','Sinnott, R. W. (1984). Virtues of the haversine. <em>Sky and Telescope</em>, <em>68</em>(2), 159.').replace('SHYLAJA, B. S. From navigation to star hopping: forgotten formulae. <strong>Resonance</strong>, v. 20, n. 4, p. 352-359, 2015. Disponível em: ','Shylaja, B. S. (2015). From navigation to star hopping: Forgotten formulae. <em>Resonance</em>, <em>20</em>(4), 352-359. ').replace('0352-0359</a>. Acesso em: <span class="hoje">27 dez. 2026</span>.','0352-0359</a>')
         if '@@CITC@@' in h:
             _k=re.search(r'<h1>([^<]*)',PT[u][0]).group(1); _k=_html.unescape(_k); h=cita_cidade(h,l,u[13:-5],_k if l=='pt' else T[_k],'https://relaxenabica.com.br/'+('' if l=='pt' else l+'/')+CSLUG[l]+'/'+u[13:-5])
         if '@@CITA@@' in h:

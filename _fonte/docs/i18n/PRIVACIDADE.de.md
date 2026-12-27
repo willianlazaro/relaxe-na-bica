@@ -1,6 +1,6 @@
 # Datenschutzerklärung von Relaxe na Bica
 
-**Letzte Aktualisierung: 25. Dezember 2026**
+**Letzte Aktualisierung: 27. Dezember 2026**
 
 *Dies ist eine Übersetzung. Bei Abweichungen gilt die portugiesische Fassung.*
 

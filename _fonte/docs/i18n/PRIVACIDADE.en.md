@@ -1,6 +1,6 @@
 # Relaxe na Bica Privacy Policy
 
-**Last updated: December 25, 2026**
+**Last updated: December 27, 2026**
 
 *This is a translation. In case of any divergence, the Portuguese version prevails.*
 

@@ -1,6 +1,6 @@
 # Política de Privacidade do Relaxe na Bica
 
-**Última atualização: 25 de dezembro de 2026**
+**Última atualização: 27 de dezembro de 2026**
 
 O Relaxe na Bica é um aplicativo gratuito, sem anúncios, sem fins lucrativos e de código aberto. Ele mostra e ajuda a mapear banheiros, bebedouros e outros equipamentos públicos de água e saneamento, usando o OpenStreetMap.
 
