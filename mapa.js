@@ -30,7 +30,7 @@
     var c = camadas(flavor, cred), world = c[0], brazil = c[1];
     world.addTo(map); brazil.addTo(map); brazil.setZIndex && brazil.setZIndex(2);
   }
-  fetch(MAP_BASE + '/mapas.json').then(function (r) { return r.json(); }).then(function (f) { if (f && f.brasil && f.mundo) FILES = f; }).catch(function () { MAP_BASE = 'https://pub-e1287d32ce73489b85d453bbfa124e50.r2.dev'; /* reserva do mesmo armazenamento */ }).then(fundo);
+  fetch(MAP_BASE + '/mapas.json').then(function (r) { return r.json(); }).then(function (f) { if (f && f.brasil && f.mundo) FILES = f; }).catch(function () {}).then(fundo); /* sem a lista, valem os nomes de arquivo acima */
   map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a> | <a href="https://protomaps.com" target="_blank" rel="noopener">Protomaps</a>');
   map.createPane('bairros').style.zIndex = 350; var rB = L.canvas({ pane: 'bairros' });
   /* botão de tela cheia, logo abaixo do zoom: o mapa ocupa a janela inteira; Esc ou o mesmo botão voltam */
