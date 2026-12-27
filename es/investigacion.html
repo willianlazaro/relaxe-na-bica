@@ -13,8 +13,8 @@
 <meta property="og:url" content="https://relaxenabica.com.br/es/investigacion"><meta property="og:image" content="https://relaxenabica.com.br/img/social.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/site.css?v=fa8a93bc">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Protocolo DHAS: evaluación de baños públicos · Relaxe na Bica", "description": "Recursos para quien investiga: protocolo DHAS de evaluación de baños públicos, campañas de mapeo y exportación de datos.", "url": "https://relaxenabica.com.br/es/investigacion", "inLanguage": "es", "dateModified": "2026-12-26", "author": {"@type": "Person", "name": "Willian Lázaro"}, "isPartOf": {"@type": "WebSite", "name": "Relaxe na Bica", "url": "https://relaxenabica.com.br/es/"}}</script>
+<link rel="stylesheet" href="/site.css?v=0cb1ddc0">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Protocolo DHAS: evaluación de baños públicos · Relaxe na Bica", "description": "Recursos para quien investiga: protocolo DHAS de evaluación de baños públicos, campañas de mapeo y exportación de datos.", "url": "https://relaxenabica.com.br/es/investigacion", "inLanguage": "es", "dateModified": "2026-12-27", "author": {"@type": "Person", "name": "Willian Lázaro"}, "isPartOf": {"@type": "WebSite", "name": "Relaxe na Bica", "url": "https://relaxenabica.com.br/es/"}}</script>
 </head>
 <body data-pg="pesquisa">
 <a class="pular" href="#conteudo">Saltar al contenido</a>
@@ -36,6 +36,18 @@
 <p>El guion de evaluación viene del trabajo de fin de grado de Daniela da Silva Carvalho, que estudió los baños públicos de Salvador a la luz de los derechos humanos al agua y al saneamiento y de la norma brasileña de accesibilidad ABNT NBR 9050.</p>
 <p><a href="https://drive.google.com/file/d/1Gwn81-8K4nWpYJaAbJA_zg-XZs-PHlFA" target="_blank" rel="noopener">Leer el trabajo de Daniela da Silva Carvalho (en portugués)</a></p>
 <p>La descripción completa de la metodología está en revisión y se publicará en esta página.</p>
+<h2 id="distancia">Cómo se calcula la distancia</h2>
+<p>La distancia que aparece en Cerca de mí, en el sitio, y en las pantallas de la aplicación se mide en línea recta, desde tu posición hasta el punto. Se calcula con la fórmula de haversine, que considera la curvatura de la Tierra (Sinnott, 1984):</p>
+<p class="formula" translate="no">a = sen²(Δφ / 2) + cos φ₁ · cos φ₂ · sen²(Δλ / 2)<br>d = 2R · arctan2(√a, √(1 − a))</p>
+<p>En la fórmula, d es la distancia, φ₁ y φ₂ son las latitudes de los dos lugares, Δφ es la diferencia entre ellas y Δλ, la diferencia entre las longitudes, con los ángulos en radianes. R es el radio medio de la Tierra, de 6371 km. Las coordenadas están en el sistema WGS 84: las de la persona vienen del navegador o del celular, y las del punto, de OpenStreetMap.</p>
+<ul>
+<li>La fórmula trata la Tierra como una esfera. Por eso, el resultado puede tener una diferencia de hasta cerca del 0,5 %, lo que equivale a unos 5 metros en 1 km.</li>
+<li>La precisión de la ubicación del dispositivo suele pesar más que esa diferencia.</li>
+<li>El camino a pie es más largo que la línea recta, porque el cálculo no sigue las calles.</li>
+<li>Por debajo de 1 km, el valor se redondea de 10 en 10 metros. Por encima, aparece con un decimal.</li>
+</ul>
+<p>Para citar la fórmula:</p>
+<p class="ref fixa" translate="no">Sinnott, R. W. (1984). Virtues of the haversine. <em>Sky and Telescope</em>, <em>68</em>(2), 159.</p>
 <h2>Precauciones al usar los datos</h2>
 <ul>
 <li>Un punto ausente del mapa no prueba que la instalación no exista: puede que <a data-d="participe" href="/es/participa">nadie la haya mapeado todavía</a>.</li>

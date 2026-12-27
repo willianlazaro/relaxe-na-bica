@@ -13,8 +13,8 @@
 <meta property="og:url" content="https://relaxenabica.com.br/de/forschung"><meta property="og:image" content="https://relaxenabica.com.br/img/social.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/site.css?v=fa8a93bc">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "HRWS-Protokoll (DHAS): Bewertung öffentlicher Toiletten · Relaxe na Bica", "description": "Funktionen für Forschende: HRWS-Protokoll (DHAS) zur Bewertung öffentlicher Toiletten, Kartierungskampagnen und Datenexport.", "url": "https://relaxenabica.com.br/de/forschung", "inLanguage": "de", "dateModified": "2026-12-26", "author": {"@type": "Person", "name": "Willian Lázaro"}, "isPartOf": {"@type": "WebSite", "name": "Relaxe na Bica", "url": "https://relaxenabica.com.br/de/"}}</script>
+<link rel="stylesheet" href="/site.css?v=0cb1ddc0">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "HRWS-Protokoll (DHAS): Bewertung öffentlicher Toiletten · Relaxe na Bica", "description": "Funktionen für Forschende: HRWS-Protokoll (DHAS) zur Bewertung öffentlicher Toiletten, Kartierungskampagnen und Datenexport.", "url": "https://relaxenabica.com.br/de/forschung", "inLanguage": "de", "dateModified": "2026-12-27", "author": {"@type": "Person", "name": "Willian Lázaro"}, "isPartOf": {"@type": "WebSite", "name": "Relaxe na Bica", "url": "https://relaxenabica.com.br/de/"}}</script>
 </head>
 <body data-pg="pesquisa">
 <a class="pular" href="#conteudo">Zum Inhalt springen</a>
@@ -36,6 +36,18 @@
 <p>Der Bewertungsleitfaden stammt aus der Abschlussarbeit von Daniela da Silva Carvalho, die die öffentlichen Toiletten von Salvador im Licht der Menschenrechte auf Wasser und Sanitärversorgung und der brasilianischen Norm für Barrierefreiheit ABNT NBR 9050 untersucht hat.</p>
 <p><a href="https://drive.google.com/file/d/1Gwn81-8K4nWpYJaAbJA_zg-XZs-PHlFA" target="_blank" rel="noopener">Die Arbeit von Daniela da Silva Carvalho lesen (auf Portugiesisch)</a></p>
 <p>Die vollständige Beschreibung der Methodik wird derzeit überarbeitet und auf dieser Seite veröffentlicht.</p>
+<h2 id="distancia">So wird die Entfernung berechnet</h2>
+<p>Die Entfernung, die bei In meiner Nähe auf der Website und in den Ansichten der App erscheint, wird in Luftlinie gemessen, von deinem Standort bis zum Punkt. Berechnet wird sie mit der Haversine-Formel, die die Erdkrümmung berücksichtigt (Sinnott, 1984):</p>
+<p class="formula" translate="no">a = sin²(Δφ / 2) + cos φ₁ · cos φ₂ · sin²(Δλ / 2)<br>d = 2R · arctan2(√a, √(1 − a))</p>
+<p>In der Formel ist d die Entfernung, φ₁ und φ₂ sind die Breitengrade der beiden Orte, Δφ ist die Differenz zwischen ihnen und Δλ die Differenz zwischen den Längengraden, mit den Winkeln im Bogenmaß. R ist der mittlere Erdradius von 6.371 km. Die Koordinaten liegen im System WGS 84 vor: Die der Person kommen vom Browser oder vom Handy, die des Punkts von OpenStreetMap.</p>
+<ul>
+<li>Die Formel behandelt die Erde als Kugel. Deshalb kann das Ergebnis um bis zu etwa 0,5 % abweichen, das sind rund 5 Meter auf 1 km.</li>
+<li>Die Genauigkeit der Standortbestimmung des Geräts fällt meist stärker ins Gewicht als diese Abweichung.</li>
+<li>Der Fußweg ist länger als die Luftlinie, weil die Berechnung nicht den Straßen folgt.</li>
+<li>Unter 1 km wird der Wert auf 10 Meter gerundet. Darüber erscheint er mit einer Nachkommastelle.</li>
+</ul>
+<p>So zitierst du die Formel:</p>
+<p class="ref fixa" translate="no">Sinnott, R. W. (1984). Virtues of the haversine. <em>Sky and Telescope</em>, <em>68</em>(2), 159.</p>
 <h2>Was bei der Nutzung der Daten zu beachten ist</h2>
 <ul>
 <li>Ein Punkt, der auf der Karte fehlt, beweist nicht, dass es die Einrichtung nicht gibt: Vielleicht <a data-d="participe" href="/de/mitmachen">hat sie nur noch niemand kartiert</a>.</li>

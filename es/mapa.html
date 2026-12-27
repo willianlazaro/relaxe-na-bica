@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://relaxenabica.com.br/es/mapa"><meta property="og:image" content="https://relaxenabica.com.br/img/social.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/site.css?v=fa8a93bc">
+<link rel="stylesheet" href="/site.css?v=0cb1ddc0">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Mapa de baños públicos y fuentes de agua potable · Relaxe na Bica", "description": "Mapa de baños, fuentes de agua potable (bebederos) y otras instalaciones públicas de agua y saneamiento en cualquier ciudad del mundo, con el recuento por barrio en las ciudades brasileñas.", "url": "https://relaxenabica.com.br/es/mapa", "inLanguage": "es", "dateModified": "2026-12-27", "author": {"@type": "Person", "name": "Willian Lázaro"}, "isPartOf": {"@type": "WebSite", "name": "Relaxe na Bica", "url": "https://relaxenabica.com.br/es/"}}</script>
 </head>
 <body data-pg="mapa">
@@ -46,24 +46,26 @@
 <section id="como-ler">
 <h2>Cómo leerlo</h2>
 <ul>
-<li>En una ciudad con barrios, de lejos el mapa muestra los barrios, con el nombre y la cantidad de instalaciones. Al acercar, muestra los puntos.</li>
 <li>En el mapa, el área en azul tiene al menos una instalación mapeada y el área en naranja no tiene ninguna. El área es el barrio o, cuando el municipio no tiene barrios en el IBGE, el municipio entero.</li>
-<li>Toca un barrio, en el mapa o en la tabla, para acercarte a él y ver los puntos.</li>
 <li>En Brasil, un punto en gris está fuera de uso o, cuando muestra el aviso Cerrado ahora, fuera del horario de funcionamiento. Lo que está cerrado ahora sigue en el conteo.</li>
 <li>La tabla muestra cuántos puntos en uso están mapeados en OpenStreetMap en cada barrio. Un barrio sin puntos puede ser un barrio sin instalaciones o un barrio que nadie ha mapeado todavía. <a data-d="participe" href="/es/participa">Mira cómo mapear</a>.</li>
-<li>El botón Imprimir o guardar en PDF prepara una hoja con el barrio, la ciudad, el estado, la región o el país que está en el mapa, para imprimir o guardar. <a data-d="impressos" href="/es/mapas">Los mapas de Salvador ya están listos</a>.</li>
-<li>El botón Descargar los datos trae los puntos de la ciudad, del estado, de la región o de Brasil en GeoJSON, CSV o KMZ. Fuera de Brasil, vale para la ciudad. <a href="/es/datos">Mira la licencia de los datos</a>.</li>
+<li>En Brasil, los puntos se actualizan dos veces al día. En el mundo, los totales de cada país se actualizan una vez al mes. El botón Actualizar puntos busca los datos del momento, y la hoja para imprimir también.</li>
 </ul>
+<p>Para entender cada elemento de la pantalla, con imágenes, mira el artículo <a data-d="artigo" href="/es/blog/como-leer-mapa-banos-bebederos-publicos">Cómo leer el mapa de baños y bebederos públicos</a>.</p>
 <details class="mais explica"><summary>Ver todas las explicaciones</summary>
 <ul>
-<li>En Brasil, los puntos se actualizan dos veces al día. En el mundo, los totales de cada país se actualizan una vez al mes. El botón Actualizar puntos busca los datos del momento, y la hoja para imprimir también.</li>
+<li>En una ciudad con barrios, de lejos el mapa muestra los barrios, con el nombre y la cantidad de instalaciones. Al acercar, muestra los puntos.</li>
+<li>Toca un barrio, en el mapa o en la tabla, para acercarte a él y ver los puntos.</li>
+<li>El botón Imprimir o guardar en PDF prepara una hoja con el barrio, la ciudad, el estado, la región o el país que está en el mapa, para imprimir o guardar. <a data-d="impressos" href="/es/mapas">Los mapas de Salvador ya están listos</a>.</li>
+<li>El botón Descargar los datos trae los puntos de la ciudad, del estado, de la región o de Brasil en GeoJSON, CSV o KMZ. Fuera de Brasil, vale para la ciudad. <a href="/es/datos">Mira la licencia de los datos</a>.</li>
 <li>En las vistas de estado, región, Brasil y mundo, el área en gris todavía no tiene datos. El zoom se ajusta para que el área elegida quepa entera en la pantalla.</li>
 <li>El número de instalaciones por 1.000 km² mide cuánto se ha mapeado, no cuánto existe. Un lugar puede parecer mejor atendido solo porque hay más gente mapeando.</li>
 <li>En el mundo, el mapa muestra solo el total de cada país, contado en OpenStreetMap una vez al mes. Ese total incluye puntos fuera de uso y de acceso restringido.</li>
 <li>En el celular, la tabla muestra el total de instalaciones de cada barrio. En la computadora, muestra también cada tipo.</li>
 <li>La tabla se abre solo con los barrios que tienen puntos. El botón Ver todos los barrios muestra los demás.</li>
 <li>El mapa y la tabla muestran instalaciones de uso público. Lo que está marcado como privado o sin acceso no aparece.</li>
-<li>El botón Cerca de mí solo pide la ubicación después de que lo tocas. Muestra los puntos a tu alrededor y la distancia, en línea recta, hasta el baño más cercano. <a data-d="artigo" href="/es/blog/bano-publico-cerca-de-mi">Mira el paso a paso</a>.</li>
+<li>El botón Cerca de mí solo pide la ubicación después del toque. En Brasil, abre el municipio en el que estás. En otros países, muestra los puntos alrededor. <a data-d="artigo" href="/es/blog/bano-publico-cerca-de-mi">Mira el paso a paso</a>.</li>
+<li>La distancia hasta el baño más cercano se calcula en línea recta, con la fórmula de haversine. <a href="/es/investigacion#distancia">Mira cómo se calcula la distancia</a>.</li>
 <li>En la búsqueda por municipio, el mapa y el conteo valen para el contorno del municipio en OpenStreetMap. Los puntos de los municipios vecinos no entran.</li>
 <li>Los puntos fuera de los límites de barrios del IBGE aparecen en el mapa, pero no entran en la tabla.</li>
 <li>Límites de barrios: IBGE, Censo 2022. La tabla existe para los municipios brasileños que tienen barrios en el IBGE.</li>
@@ -87,7 +89,7 @@
 <script src="/vendor/leaflet.js"></script>
 <script src="/vendor/protomaps/pmtiles.js"></script>
 <script src="/vendor/protomaps/protomaps-leaflet.js"></script>
-<script src="/mapa.js?v=101a6460"></script>
+<script src="/mapa.js?v=fcff62c1"></script>
 <script src="/impressao.js?v=372c23d2"></script>
 <script src="/exportar.js?v=4f366c8f"></script>
 </div></main><footer><div class="w">

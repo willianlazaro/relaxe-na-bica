@@ -1,6 +1,7 @@
 # Arquivos de geografia e totais usados nas telas de estado, região, Brasil e mundo do mapa do site.
 # Roda numa tarefa automática do GitHub (.github/workflows/geo.yml), uma vez por mês e quando acionada à mão.
 #   geo/ufs.json     contornos, nomes, regiões e áreas oficiais dos estados brasileiros (IBGE)
+#   geo/mun/uf.json  nome e contorno simplificado dos municípios de cada estado (IBGE), para o botão Perto de mim achar o município no próprio navegador
 #   geo/paises.json  total de equipamentos mapeados no OpenStreetMap em cada país (taginfo da Geofabrik)
 # O contorno dos países (geo/mundo.json, Natural Earth) é fixo e fica guardado no repositório.
 # Uso: python3 _fonte/geo.py   (na raiz do repositório)
@@ -37,6 +38,21 @@ def estados():
     grava('geo/ufs.json', {'fonte': 'IBGE, malha municipal digital e áreas territoriais', 'data': hoje(), 'ufs': out})
     return len(out)
 
+def municipios():
+    # contorno simplificado (qualidade mínima), com três casas decimais: só serve para saber em que município a pessoa está; a contagem usa o contorno completo
+    nomes = {str(m['municipio-id']): m['municipio-nome'] for m in baixa(IBGE + '/v1/localidades/municipios?view=nivelado')}
+    ufs = {}; total = 0
+    for e in baixa(IBGE + '/v1/localidades/estados'):
+        malha = baixa(IBGE + '/v3/malhas/estados/%s?intrarregiao=municipio&qualidade=minima&formato=application/vnd.geo%%2Bjson' % e['sigla']); l = []
+        for f in malha['features']:
+            g = f['geometry']; ps = [g['coordinates']] if g['type'] == 'Polygon' else g['coordinates']
+            l.append([nomes[str(f['properties']['codarea'])], [[[[round(c[0], 3), round(c[1], 3)] for c in r] for r in p] for p in ps]])
+        ufs[e['sigla'].lower()] = l; total += len(l); time.sleep(0.3)
+    if len(ufs) != 27 or total < 5500: raise RuntimeError('vieram %d estados e %d municípios' % (len(ufs), total))
+    os.makedirs('geo/mun', exist_ok=True)
+    for u, l in ufs.items(): grava('geo/mun/%s.json' % u, l)
+    return total
+
 def paises():
     # a Geofabrik publica, para cada país, a contagem de cada etiqueta do OpenStreetMap; aqui entram só os totais, sem os pontos
     regioes = [f['properties'] for f in baixa('https://download.geofabrik.de/index-v1-nogeom.json')['features']]
@@ -70,8 +86,10 @@ if __name__ == '__main__':
     ok = 0
     try: print('estados', estados()); ok += 1
     except Exception as e: print('estados FALHOU', e)
+    try: print('municipios', municipios())
+    except Exception as e: print('municipios FALHOU', e); ok -= 1  # os arquivos anteriores continuam valendo
     try:
         n, mantidos = paises(); print('paises', n, 'mantidos', len(mantidos))
         if not mantidos: ok += 1  # país que tinha total e falhou agora: a tarefa grava o que conseguiu e termina com aviso (código 2)
     except Exception as e: print('paises FALHOU', e)
-    sys.exit(0 if ok == 2 else (2 if ok else 1))  # 2: gravou só uma das partes
+    sys.exit(0 if ok == 2 else (2 if ok > 0 else 1))  # 2: gravou só uma das partes

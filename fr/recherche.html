@@ -13,8 +13,8 @@
 <meta property="og:url" content="https://relaxenabica.com.br/fr/recherche"><meta property="og:image" content="https://relaxenabica.com.br/img/social.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/site.css?v=fa8a93bc">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Protocole DHEA (DHAS) : évaluation des toilettes publiques · Relaxe na Bica", "description": "Ressources pour la recherche : protocole DHEA (DHAS) d'évaluation des toilettes publiques, campagnes de cartographie et export de données.", "url": "https://relaxenabica.com.br/fr/recherche", "inLanguage": "fr", "dateModified": "2026-12-26", "author": {"@type": "Person", "name": "Willian Lázaro"}, "isPartOf": {"@type": "WebSite", "name": "Relaxe na Bica", "url": "https://relaxenabica.com.br/fr/"}}</script>
+<link rel="stylesheet" href="/site.css?v=0cb1ddc0">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Protocole DHEA (DHAS) : évaluation des toilettes publiques · Relaxe na Bica", "description": "Ressources pour la recherche : protocole DHEA (DHAS) d'évaluation des toilettes publiques, campagnes de cartographie et export de données.", "url": "https://relaxenabica.com.br/fr/recherche", "inLanguage": "fr", "dateModified": "2026-12-27", "author": {"@type": "Person", "name": "Willian Lázaro"}, "isPartOf": {"@type": "WebSite", "name": "Relaxe na Bica", "url": "https://relaxenabica.com.br/fr/"}}</script>
 </head>
 <body data-pg="pesquisa">
 <a class="pular" href="#conteudo">Aller au contenu</a>
@@ -36,6 +36,18 @@
 <p>Le guide d'évaluation est issu du mémoire de fin d'études de Daniela da Silva Carvalho, qui a étudié les toilettes publiques de Salvador à la lumière des droits humains à l'eau et à l'assainissement et de la norme brésilienne d'accessibilité ABNT NBR 9050.</p>
 <p><a href="https://drive.google.com/file/d/1Gwn81-8K4nWpYJaAbJA_zg-XZs-PHlFA" target="_blank" rel="noopener">Lire le travail de Daniela da Silva Carvalho (en portugais)</a></p>
 <p>La description complète de la méthodologie est en cours de révision et sera publiée sur cette page.</p>
+<h2 id="distancia">Comment la distance est calculée</h2>
+<p>La distance qui apparaît dans Près de moi, sur le site, et sur les écrans de l'application est mesurée en ligne droite, de votre position jusqu'au point. Elle est calculée avec la formule de haversine, qui tient compte de la courbure de la Terre (Sinnott, 1984) :</p>
+<p class="formula" translate="no">a = sin²(Δφ / 2) + cos φ₁ · cos φ₂ · sin²(Δλ / 2)<br>d = 2R · arctan2(√a, √(1 − a))</p>
+<p>Dans la formule, d est la distance, φ₁ et φ₂ sont les latitudes des deux lieux, Δφ est la différence entre elles et Δλ, la différence entre les longitudes, avec les angles en radians. R est le rayon moyen de la Terre, soit 6 371 km. Les coordonnées sont dans le système WGS 84 : celles de la personne viennent du navigateur ou du téléphone, et celles du point, d'OpenStreetMap.</p>
+<ul>
+<li>La formule traite la Terre comme une sphère. Le résultat peut donc présenter un écart allant jusqu'à environ 0,5 %, soit à peu près 5 mètres sur 1 km.</li>
+<li>La précision de la position de l'appareil compte en général plus que cet écart.</li>
+<li>Le trajet à pied est plus long que la ligne droite, car le calcul ne suit pas les rues.</li>
+<li>En dessous de 1 km, la valeur est arrondie de 10 en 10 mètres. Au-delà, elle apparaît avec une décimale.</li>
+</ul>
+<p>Pour citer la formule :</p>
+<p class="ref fixa" translate="no">Sinnott, R. W. (1984). Virtues of the haversine. <em>Sky and Telescope</em>, <em>68</em>(2), 159.</p>
 <h2>Précautions pour l'utilisation des données</h2>
 <ul>
 <li>Un point absent de la carte ne prouve pas que l'équipement n'existe pas : il se peut que <a data-d="participe" href="/fr/participer">personne ne l'ait encore cartographié</a>.</li>

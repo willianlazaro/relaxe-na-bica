@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://relaxenabica.com.br/fr/carte"><meta property="og:image" content="https://relaxenabica.com.br/img/social.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/site.css?v=fa8a93bc">
+<link rel="stylesheet" href="/site.css?v=0cb1ddc0">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Carte des toilettes publiques et des fontaines d'eau potable · Relaxe na Bica", "description": "Carte des toilettes, fontaines d'eau potable et autres équipements publics d'eau et d'assainissement dans n'importe quelle ville du monde, avec le décompte par quartier dans les villes brésiliennes.", "url": "https://relaxenabica.com.br/fr/carte", "inLanguage": "fr", "dateModified": "2026-12-27", "author": {"@type": "Person", "name": "Willian Lázaro"}, "isPartOf": {"@type": "WebSite", "name": "Relaxe na Bica", "url": "https://relaxenabica.com.br/fr/"}}</script>
 </head>
 <body data-pg="mapa">
@@ -46,24 +46,26 @@
 <section id="como-ler">
 <h2>Comment lire</h2>
 <ul>
-<li>Dans une ville avec des quartiers, de loin la carte montre les quartiers, avec le nom et le nombre d'équipements. En zoomant, elle montre les points.</li>
 <li>Sur la carte, la zone en bleu compte au moins un équipement cartographié et la zone en orange n'en compte aucun. La zone est le quartier ou, lorsque la commune n'a pas de quartiers dans l'IBGE, la commune entière.</li>
-<li>Touchez un quartier, sur la carte ou dans le tableau, pour zoomer dessus et voir ses points.</li>
 <li>Au Brésil, un point en gris est hors d'usage ou, quand il porte la mention Fermé maintenant, en dehors des heures d'ouverture. Ce qui est fermé maintenant reste dans le décompte.</li>
 <li>Le tableau indique combien de points en service sont cartographiés dans OpenStreetMap dans chaque quartier. Un quartier sans points peut être un quartier sans équipements ou un quartier que personne n'a encore cartographié. <a data-d="participe" href="/fr/participer">Voir comment cartographier</a>.</li>
-<li>Le bouton Imprimer ou enregistrer en PDF prépare une feuille avec le quartier, la ville, l'État, la région ou le pays affiché sur la carte, à imprimer ou à conserver. <a data-d="impressos" href="/fr/cartes">Les cartes de Salvador sont déjà prêtes</a>.</li>
-<li>Le bouton Télécharger les données fournit les points de la ville, de l'État, de la région ou du Brésil en GeoJSON, CSV ou KMZ. Hors du Brésil, il fonctionne pour la ville. <a href="/fr/donnees">Voir la licence des données</a>.</li>
+<li>Au Brésil, les points sont mis à jour deux fois par jour. Dans le monde, les totaux de chaque pays sont mis à jour une fois par mois. Le bouton Actualiser les points récupère les données du moment, tout comme la feuille à imprimer.</li>
 </ul>
+<p>Pour comprendre chaque élément de l'écran, avec des images, voyez l'article <a data-d="artigo" href="/fr/blog/comment-lire-carte-toilettes-fontaines-publiques">Comment lire la carte des toilettes et des fontaines publiques</a>.</p>
 <details class="mais explica"><summary>Voir toutes les explications</summary>
 <ul>
-<li>Au Brésil, les points sont mis à jour deux fois par jour. Dans le monde, les totaux de chaque pays sont mis à jour une fois par mois. Le bouton Actualiser les points récupère les données du moment, tout comme la feuille à imprimer.</li>
+<li>Dans une ville avec des quartiers, de loin la carte montre les quartiers, avec le nom et le nombre d'équipements. En zoomant, elle montre les points.</li>
+<li>Touchez un quartier, sur la carte ou dans le tableau, pour zoomer dessus et voir ses points.</li>
+<li>Le bouton Imprimer ou enregistrer en PDF prépare une feuille avec le quartier, la ville, l'État, la région ou le pays affiché sur la carte, à imprimer ou à conserver. <a data-d="impressos" href="/fr/cartes">Les cartes de Salvador sont déjà prêtes</a>.</li>
+<li>Le bouton Télécharger les données fournit les points de la ville, de l'État, de la région ou du Brésil en GeoJSON, CSV ou KMZ. Hors du Brésil, il fonctionne pour la ville. <a href="/fr/donnees">Voir la licence des données</a>.</li>
 <li>Dans les vues État, région, Brésil et monde, la zone en gris n'a pas encore de données. Le zoom s'ajuste pour que la zone choisie tienne entièrement à l'écran.</li>
 <li>Le nombre d'équipements pour 1 000 km² mesure ce qui a été cartographié, pas ce qui existe. Un lieu peut sembler mieux desservi simplement parce que plus de personnes y cartographient.</li>
 <li>Pour le monde, la carte montre seulement le total de chaque pays, compté dans OpenStreetMap une fois par mois. Ce total inclut les points hors service et à accès restreint.</li>
 <li>Sur téléphone, le tableau indique le total des équipements de chaque quartier. Sur ordinateur, il indique aussi chaque type.</li>
 <li>Le tableau s'ouvre avec les seuls quartiers qui ont des points. Le bouton Voir tous les quartiers affiche les autres.</li>
 <li>La carte et le tableau montrent les équipements à usage public. Ce qui est indiqué comme privé ou sans accès n'apparaît pas.</li>
-<li>Le bouton Près de moi ne demande la position qu'après que vous l'avez touché. Il montre les points autour de vous et la distance, à vol d'oiseau, jusqu'aux toilettes les plus proches. <a data-d="artigo" href="/fr/blog/toilettes-publiques-pres-de-moi">Voir les étapes</a>.</li>
+<li>Le bouton Près de moi ne demande la position qu'une fois touché. Au Brésil, il ouvre la commune où vous êtes. Dans les autres pays, il montre les points autour de vous. <a data-d="artigo" href="/fr/blog/toilettes-publiques-pres-de-moi">Voir les étapes</a>.</li>
+<li>La distance jusqu'aux toilettes les plus proches est calculée en ligne droite, avec la formule de haversine. <a href="/fr/recherche#distancia">Voir comment la distance est calculée</a>.</li>
 <li>Dans la recherche par commune, la carte et le décompte portent sur le contour de la commune dans OpenStreetMap. Les points des communes voisines ne sont pas inclus.</li>
 <li>Les points situés hors des limites de quartiers de l'IBGE apparaissent sur la carte, mais ne sont pas comptés dans le tableau.</li>
 <li>Limites de quartiers : IBGE, Recensement 2022. Le tableau existe pour les communes brésiliennes qui ont des quartiers dans les données de l'IBGE.</li>
@@ -87,7 +89,7 @@
 <script src="/vendor/leaflet.js"></script>
 <script src="/vendor/protomaps/pmtiles.js"></script>
 <script src="/vendor/protomaps/protomaps-leaflet.js"></script>
-<script src="/mapa.js?v=101a6460"></script>
+<script src="/mapa.js?v=fcff62c1"></script>
 <script src="/impressao.js?v=372c23d2"></script>
 <script src="/exportar.js?v=4f366c8f"></script>
 </div></main><footer><div class="w">

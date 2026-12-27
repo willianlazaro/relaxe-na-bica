@@ -51,7 +51,11 @@ ARTIGOS=[dict(slug='cadastrar-banheiro-publico-openstreetmap',data='2026-12-24',
  dict(slug='corrigir-erros-openstreetmap',data='2026-12-26',dabnt='26 dez. 2026',
   titulo='Como corrigir erros no OpenStreetMap pelo computador: exemplos em Salvador',
   desc='Tutorial prático: como corrigir nomes, tipos, acessos e contornos no OpenStreetMap pelo computador, com o editor iD, a partir de 17 correções feitas em Salvador.',
-  loc={'en':'fix-errors-openstreetmap','es':'corregir-errores-openstreetmap','fr':'corriger-erreurs-openstreetmap','de':'fehler-openstreetmap-korrigieren','it':'correggere-errori-openstreetmap','ja':'fix-errors-openstreetmap'})]
+  loc={'en':'fix-errors-openstreetmap','es':'corregir-errores-openstreetmap','fr':'corriger-erreurs-openstreetmap','de':'fehler-openstreetmap-korrigieren','it':'correggere-errori-openstreetmap','ja':'fix-errors-openstreetmap'}),
+ dict(slug='como-ler-mapa-banheiros-bebedouros-publicos',data='2026-12-27',dabnt='27 dez. 2026',
+  titulo='Como ler o mapa de banheiros e bebedouros públicos',
+  desc='O que cada cor, número e botão do mapa quer dizer: bairros em azul e laranja, pinos, ficha, tabela, Perto de mim, impressão e os limites da informação.',
+  loc={'en':'how-to-read-map-public-toilets-drinking-fountains','es':'como-leer-mapa-banos-bebederos-publicos','fr':'comment-lire-carte-toilettes-fontaines-publiques','de':'karte-oeffentliche-toiletten-trinkbrunnen-lesen','it':'come-leggere-mappa-bagni-fontanelle-pubbliche','ja':'how-to-read-map-public-toilets-drinking-fountains'})]
 _ART={a['slug']:a for a in ARTIGOS}
 def nome(l,s):
     if s.startswith('mapa/cidades/'): return CSLUG[l]+s[len('mapa/cidades'):]
@@ -329,7 +333,7 @@ for l in LANGS:
                 miolo=miolo.replace('aria-label="Tabela ',f'aria-label="{T["Tabela"]} ') if 'Tabela' in T else miolo
                 if l=='fr': miolo=nb(miolo,l)
         h=h.replace('@@IDI@@',idi(u,l,T['Idioma'] if T else 'Idioma')).replace('@@MIOLO@@',miolo or '')
-        if u=='pesquisa.html' and l!='pt': h=apa_pesquisa(h,l)
+        if u=='pesquisa.html' and l!='pt': h=apa_pesquisa(h,l).replace('SINNOTT, R. W. Virtues of the haversine. <strong>Sky and Telescope</strong>, v. 68, n. 2, p. 159, 1984.','Sinnott, R. W. (1984). Virtues of the haversine. <em>Sky and Telescope</em>, <em>68</em>(2), 159.')
         if '@@CITC@@' in h:
             _k=re.search(r'<h1>([^<]*)',PT[u][0]).group(1); _k=_html.unescape(_k); h=cita_cidade(h,l,u[13:-5],_k if l=='pt' else T[_k],'https://relaxenabica.com.br/'+('' if l=='pt' else l+'/')+CSLUG[l]+'/'+u[13:-5])
         if '@@CITA@@' in h:
@@ -338,7 +342,7 @@ for l in LANGS:
             else:  # nos outros idiomas, a citação sai em APA (7ª edição), com a data por extenso no idioma da página
                 if l=='en': _t=re.sub(r': ([a-z])',lambda m:': '+m.group(1).upper(),_t)
                 _r=f'Santana, W. L. A. M. de. ({data_apa(_a["data"],l)}). <em>{_html.escape(_t,quote=False)}</em>. Relaxe na Bica. <a href="{_c}">{_c}</a>'
-            h=h.replace('@@CITA@@',_r)
+            h=h.replace('@@CITA@@',_r.replace('?. ','? '))
         if '@@LISTA@@' in h: h=h.replace('@@LISTA@@',lista(T) if (not T or all(k in T for k in ['Bebedouro','Torneira','Banheiro público','Gratuito','Horário não informado'])) else lista())
         destino=url(l,(nome(l,u[:-5])+'.html') if u else 'index.html')
         os.makedirs(os.path.dirname(destino) or '.',exist_ok=True)

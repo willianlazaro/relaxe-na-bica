@@ -140,7 +140,7 @@ As with any internet access, GitHub receives the IP address of whoever visits th
 
 The Map page of the website is the exception: to work, it fetches the background map from the project storage (Cloudflare R2, the same one the app uses), the points from the Overpass servers and the searched city from Nominatim, by OpenStreetMap. These services receive the IP address of whoever opens the page, the area viewed on the map and the name of the searched city.
 
-**Near me.** The Map page has a button that shows the points near you. The browser only asks for your location after you tap it, and you can refuse. When your device offers this option, you can choose between your precise and your approximate location. In both cases, the map shows the nearest points. Your position is used at that moment, in the browser itself, and is not stored or sent to Relaxe na Bica or to Google Analytics. The region viewed on the map is requested from the background map service. Outside Brazil, Overpass receives an approximate area, of about 10 km to each side. Legal basis: consent (LGPD, art. 7, I).
+**Near me.** The Map page has a button that shows the points near you. The browser only asks for your location after you tap it, and you can refuse. When your device offers this option, you can choose between your precise and your approximate location. In both cases, the map shows the nearest points. Your position is used at that moment, in the browser itself, and is not stored or sent to Relaxe na Bica or to Google Analytics. In Brazil, the browser also identifies which municipality you are in, and the map opens its points, as in a search by name. To do this, the name of the municipality may be sent to Nominatim, which returns the outline, and the area of the municipality to Overpass, when the current points need to be fetched. The region viewed on the map is requested from the background map service. Outside Brazil, Overpass receives an approximate area, of about 10 km to each side. Legal basis: consent (LGPD, art. 7, I).
 
 **Point links.** The link the app creates when you share a point opens the website map at that point. On Android phones with the app installed, the same link opens the point details in the app. For that, Android checks a public file on the website that confirms the app belongs to the project. This check is done by the phone system and sends none of your data to Relaxe na Bica.
 
@@ -171,7 +171,7 @@ Cloudflare acts on behalf of the project. We do not use access data to identify 
 |---|---|---|
 | OpenStreetMap | Sign-in, edits, reports and lookup of edits | Access key, edits, reports and IP |
 | Overpass | Fetching the points and streets of the city | The area queried (city or neighborhood) and IP |
-| Nominatim | Searching for a city by name | The text typed in the search and IP |
+| Nominatim | Searching for a city by name | The text typed in the search or, in Near me, the name of the municipality, and IP |
 | Google Analytics, only on the website and only if you accept | Counting visits and understanding how the website is used | Pages viewed, place consulted on the map and result of the query, neighborhood chosen, type of point opened, PDF requested, clicks on links and contacts, change of language, article reading, source of the visit, device, browser, language, measurement cookies and IP |
 | Your maps app | "Go to the point", if you choose | The destination's position |
 

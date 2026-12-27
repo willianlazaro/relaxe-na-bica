@@ -13,8 +13,8 @@
 <meta property="og:url" content="https://relaxenabica.com.br/ja/research"><meta property="og:image" content="https://relaxenabica.com.br/img/social.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/site.css?v=fa8a93bc">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "DHAS プロトコル：公衆トイレの評価 · Relaxe na Bica", "description": "研究者向けの機能：公衆トイレを評価する DHAS プロトコル、マッピングのキャンペーン、データの書き出し。", "url": "https://relaxenabica.com.br/ja/research", "inLanguage": "ja", "dateModified": "2026-12-26", "author": {"@type": "Person", "name": "Willian Lázaro"}, "isPartOf": {"@type": "WebSite", "name": "Relaxe na Bica", "url": "https://relaxenabica.com.br/ja/"}}</script>
+<link rel="stylesheet" href="/site.css?v=0cb1ddc0">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "DHAS プロトコル：公衆トイレの評価 · Relaxe na Bica", "description": "研究者向けの機能：公衆トイレを評価する DHAS プロトコル、マッピングのキャンペーン、データの書き出し。", "url": "https://relaxenabica.com.br/ja/research", "inLanguage": "ja", "dateModified": "2026-12-27", "author": {"@type": "Person", "name": "Willian Lázaro"}, "isPartOf": {"@type": "WebSite", "name": "Relaxe na Bica", "url": "https://relaxenabica.com.br/ja/"}}</script>
 </head>
 <body data-pg="pesquisa">
 <a class="pular" href="#conteudo">本文へ移動</a>
@@ -36,6 +36,18 @@
 <p>評価の手順は、ダニエラ・ダ・シルヴァ・カルヴァーリョ（Daniela da Silva Carvalho）の卒業論文に基づいています。この論文は、水と衛生に対する人権と、ブラジルのアクセシビリティ規格 ABNT NBR 9050 の観点から、サルヴァドールの公衆トイレを調査したものです。</p>
 <p><a href="https://drive.google.com/file/d/1Gwn81-8K4nWpYJaAbJA_zg-XZs-PHlFA" target="_blank" rel="noopener">Daniela da Silva Carvalho の論文を読む</a></p>
 <p>方法の詳しい説明は見直し中で、このページで公開する予定です。</p>
+<h2 id="distancia">距離の計算方法</h2>
+<p>サイトの「現在地の近く」とアプリの画面に表示される距離は、現在地から地点までの直線距離です。地球の丸みを考慮するハーバーサイン（haversine）の公式で計算しています（Sinnott, 1984）。</p>
+<p class="formula" translate="no">a = sin²(Δφ / 2) + cos φ₁ · cos φ₂ · sin²(Δλ / 2)<br>d = 2R · arctan2(√a, √(1 − a))</p>
+<p>この公式で、d は距離、φ₁ と φ₂ は2つの場所の緯度、Δφ は緯度の差、Δλ は経度の差で、角度の単位はラジアンです。R は地球の平均半径で、6,371 km です。座標は WGS 84 を使っています。利用者の座標はブラウザまたはスマートフォンから、地点の座標は OpenStreetMap から取得します。</p>
+<ul>
+<li>この公式は地球を球として扱います。そのため、結果には最大で約0.5%、1 km あたり約5メートルの差が出ることがあります。</li>
+<li>通常は、この差よりも端末の位置情報の精度のほうが大きく影響します。</li>
+<li>計算は道路に沿っていないため、実際に歩く道のりは直線距離より長くなります。</li>
+<li>1 km 未満の値は10メートル単位に丸めます。それ以上は小数第1位まで表示します。</li>
+</ul>
+<p>この公式を引用する場合：</p>
+<p class="ref fixa" translate="no">Sinnott, R. W. (1984). Virtues of the haversine. <em>Sky and Telescope</em>, <em>68</em>(2), 159.</p>
 <h2>データを使うときの注意</h2>
 <ul>
 <li>地図に地点がないことは、設備が存在しない証拠にはなりません。<a data-d="participe" href="/ja/participate">まだだれも地図に載せていないだけかもしれません</a>。</li>

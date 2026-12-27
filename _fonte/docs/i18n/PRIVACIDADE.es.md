@@ -140,7 +140,7 @@ Como en cualquier acceso a internet, GitHub recibe la dirección IP de quien vis
 
 La página Mapa del sitio es la excepción: para funcionar, busca el mapa de fondo en el almacenamiento del proyecto (Cloudflare R2, el mismo de la aplicación), los puntos en los servidores de Overpass y la ciudad buscada en Nominatim, de OpenStreetMap. Estos servicios reciben la dirección IP de quien abre la página, el área vista en el mapa y el nombre de la ciudad buscada.
 
-**Cerca de mí.** La página Mapa tiene un botón que muestra los puntos cerca de ti. El navegador solo pide tu ubicación después de que tocas el botón, y puedes negarte. Cuando el dispositivo ofrezca esa opción, puedes elegir entre la ubicación exacta y la aproximada. En los dos casos, el mapa muestra los puntos más cercanos. La posición se usa en el momento, en el propio navegador, y no se guarda ni se envía a Relaxe na Bica ni a Google Analytics. La región vista en el mapa se pide al servicio del mapa de fondo. Fuera de Brasil, Overpass recibe un área aproximada, de unos 10 km hacia cada lado. Base legal: consentimiento (LGPD, art. 7, I).
+**Cerca de mí.** La página Mapa tiene un botón que muestra los puntos cerca de ti. El navegador solo pide tu ubicación después de que tocas el botón, y puedes negarte. Cuando el dispositivo ofrezca esa opción, puedes elegir entre la ubicación exacta y la aproximada. En los dos casos, el mapa muestra los puntos más cercanos. La posición se usa en el momento, en el propio navegador, y no se guarda ni se envía a Relaxe na Bica ni a Google Analytics. En Brasil, el navegador también identifica en qué municipio estás, y el mapa abre sus puntos, como en una búsqueda por el nombre. Para eso, el nombre del municipio puede enviarse a Nominatim, que devuelve el contorno, y el área del municipio, a Overpass, cuando haga falta buscar los puntos del momento. La región vista en el mapa se pide al servicio del mapa de fondo. Fuera de Brasil, Overpass recibe un área aproximada, de unos 10 km hacia cada lado. Base legal: consentimiento (LGPD, art. 7, I).
 
 **Enlaces de puntos.** El enlace que la aplicación genera al compartir un punto abre el mapa del sitio en ese punto. En teléfonos Android con la aplicación instalada, el mismo enlace abre la ficha en la aplicación. Para eso, Android verifica en el sitio un archivo público que confirma que la aplicación es del proyecto. Esta comprobación la hace el sistema del teléfono y no envía datos tuyos a Relaxe na Bica.
 
@@ -171,7 +171,7 @@ Cloudflare actúa en nombre del proyecto. No usamos los datos de conexión para 
 |---|---|---|
 | OpenStreetMap | Inicio de sesión, ediciones, avisos y consulta de ediciones | Token de acceso, ediciones, avisos e IP |
 | Overpass | Buscar los puntos y las calles de la ciudad | El área consultada (ciudad o barrio) e IP |
-| Nominatim | Buscar una ciudad por el nombre | El texto escrito en la búsqueda e IP |
+| Nominatim | Buscar una ciudad por el nombre | El texto escrito en la búsqueda o, en Cerca de mí, el nombre del municipio, e IP |
 | Google Analytics, solo en el sitio y solo si aceptas | Contar las visitas y entender el uso del sitio | Páginas vistas, lugar consultado en el mapa y resultado de la consulta, barrio elegido, tipo del punto abierto, PDF solicitado, clics en enlaces y contactos, cambio de idioma, lectura de artículo, origen de la visita, dispositivo, navegador, idioma, cookies de medición e IP |
 | Tu aplicación de mapas | "Ir al punto", si lo eliges | La posición del destino |
 

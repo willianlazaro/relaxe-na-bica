@@ -4,8 +4,8 @@
 "2026-12-26"
 ],
 "blog.html": [
-"e6713de5f891",
-"2026-12-26"
+"c7adc0a2af70",
+"2026-12-27"
 ],
 "blog/banheiro-perto-de-mim.html": [
 "8d95c58ad21c",
@@ -18,6 +18,10 @@
 "blog/cadastrar-banheiro-publico-openstreetmap.html": [
 "d1d4f99866ab",
 "2026-12-26"
+],
+"blog/como-ler-mapa-banheiros-bebedouros-publicos.html": [
+"9b5f93e5cf41",
+"2026-12-27"
 ],
 "blog/corrigir-erros-openstreetmap.html": [
 "3ceebe1c5d07",
@@ -36,12 +40,16 @@
 "2026-12-26"
 ],
 "de/blog.html": [
-"0cdf51b1ca3e",
-"2026-12-26"
+"b3b4aa89a799",
+"2026-12-27"
 ],
 "de/blog/fehler-openstreetmap-korrigieren.html": [
 "f2848982bf89",
 "2026-12-26"
+],
+"de/blog/karte-oeffentliche-toiletten-trinkbrunnen-lesen.html": [
+"e6426fa28416",
+"2026-12-27"
 ],
 "de/blog/oeffentliche-toilette-in-der-naehe.html": [
 "92758d851f72",
@@ -64,19 +72,19 @@
 "2026-12-26"
 ],
 "de/datenschutz.html": [
-"56abfa259812",
-"2026-12-26"
+"9817225857f5",
+"2026-12-27"
 ],
 "de/forschung.html": [
-"9c796bce409d",
-"2026-12-26"
+"036187af165b",
+"2026-12-27"
 ],
 "de/index.html": [
 "29a9f97763e6",
 "2026-12-26"
 ],
 "de/karte.html": [
-"570e2725c0c0",
+"e8087a870353",
 "2026-12-27"
 ],
 "de/karte/staedte/belem-pa.html": [
@@ -128,8 +136,8 @@
 "2026-12-26"
 ],
 "de/neuigkeiten.html": [
-"02321522317c",
-"2026-12-26"
+"97f12d4d01c6",
+"2026-12-27"
 ],
 "de/nutzungsbedingungen.html": [
 "191baedb8524",
@@ -148,8 +156,8 @@
 "2026-12-26"
 ],
 "en/blog.html": [
-"2696056c184a",
-"2026-12-26"
+"c72e05e68687",
+"2026-12-27"
 ],
 "en/blog/fix-errors-openstreetmap.html": [
 "f609f16c898c",
@@ -158,6 +166,10 @@
 "en/blog/how-to-add-public-toilet-openstreetmap.html": [
 "dca6b942cf08",
 "2026-12-26"
+],
+"en/blog/how-to-read-map-public-toilets-drinking-fountains.html": [
+"385af96a2827",
+"2026-12-27"
 ],
 "en/blog/public-toilet-near-me.html": [
 "5cfbc921e73e",
@@ -180,7 +192,7 @@
 "2026-12-26"
 ],
 "en/map.html": [
-"12791f4f2537",
+"2f77118d2c25",
 "2026-12-27"
 ],
 "en/map/cities/belem-pa.html": [
@@ -228,20 +240,20 @@
 "2026-12-26"
 ],
 "en/news.html": [
-"25568a125683",
-"2026-12-26"
+"56ce35a16e39",
+"2026-12-27"
 ],
 "en/participate.html": [
 "c85f421803b6",
 "2026-12-26"
 ],
 "en/privacy.html": [
-"8cd40ea81578",
-"2026-12-26"
+"4d8805a6f66c",
+"2026-12-27"
 ],
 "en/research.html": [
-"732c2b793368",
-"2026-12-26"
+"d4401930fb17",
+"2026-12-27"
 ],
 "en/terms.html": [
 "53de6c0f3211",
@@ -256,8 +268,8 @@
 "2026-12-26"
 ],
 "es/blog.html": [
-"0301aa875f3f",
-"2026-12-26"
+"1aa027b53f5d",
+"2026-12-27"
 ],
 "es/blog/bano-publico-cerca-de-mi.html": [
 "7ced021a0585",
@@ -270,6 +282,10 @@
 "es/blog/como-agregar-bano-publico-openstreetmap.html": [
 "f5e5b1fe5b74",
 "2026-12-26"
+],
+"es/blog/como-leer-mapa-banos-bebederos-publicos.html": [
+"a85661f03e58",
+"2026-12-27"
 ],
 "es/blog/corregir-errores-openstreetmap.html": [
 "232faf79115c",
@@ -288,11 +304,11 @@
 "2026-12-26"
 ],
 "es/investigacion.html": [
-"cef9d284564c",
-"2026-12-26"
+"aa7d3b9a22b5",
+"2026-12-27"
 ],
 "es/mapa.html": [
-"548e4209349a",
+"c9e4c14fa53b",
 "2026-12-27"
 ],
 "es/mapa/ciudades/belem-pa.html": [
@@ -340,16 +356,16 @@
 "2026-12-26"
 ],
 "es/novedades.html": [
-"28f31e93ede5",
-"2026-12-26"
+"9dc54f837889",
+"2026-12-27"
 ],
 "es/participa.html": [
 "7d6d264c76b6",
 "2026-12-26"
 ],
 "es/privacidad.html": [
-"2854969288f4",
-"2026-12-26"
+"97c5e31d547d",
+"2026-12-27"
 ],
 "es/terminos.html": [
 "079aa48f5b86",
@@ -364,12 +380,16 @@
 "2026-12-26"
 ],
 "fr/blog.html": [
-"de2986b56a98",
-"2026-12-26"
+"33d0f61aedc3",
+"2026-12-27"
 ],
 "fr/blog/ajouter-toilettes-publiques-openstreetmap.html": [
 "37e82265c9c3",
 "2026-12-26"
+],
+"fr/blog/comment-lire-carte-toilettes-fontaines-publiques.html": [
+"5201dbc0a558",
+"2026-12-27"
 ],
 "fr/blog/corriger-erreurs-openstreetmap.html": [
 "cd2cfa84dfe6",
@@ -388,7 +408,7 @@
 "2026-12-26"
 ],
 "fr/carte.html": [
-"fcefd029dffc",
+"c59ede15711b",
 "2026-12-27"
 ],
 "fr/carte/villes/belem-pa.html": [
@@ -440,8 +460,8 @@
 "2026-12-26"
 ],
 "fr/confidentialite.html": [
-"dce44f1ce230",
-"2026-12-26"
+"b197fcbfd224",
+"2026-12-27"
 ],
 "fr/donnees.html": [
 "bd791b4c90d2",
@@ -452,16 +472,16 @@
 "2026-12-26"
 ],
 "fr/nouveautes.html": [
-"73a69bfaf867",
-"2026-12-26"
+"f931137b6cfd",
+"2026-12-27"
 ],
 "fr/participer.html": [
 "d86ce73fdb70",
 "2026-12-26"
 ],
 "fr/recherche.html": [
-"bb14bf34cc1a",
-"2026-12-26"
+"9cf8ad7db7f6",
+"2026-12-27"
 ],
 "index.html": [
 "b3364f66f570",
@@ -472,8 +492,8 @@
 "2026-12-26"
 ],
 "it/blog.html": [
-"6a4d1f13627d",
-"2026-12-26"
+"d64ca814e1c5",
+"2026-12-27"
 ],
 "it/blog/aggiungere-bagno-pubblico-openstreetmap.html": [
 "f77635a15cb6",
@@ -486,6 +506,10 @@
 "it/blog/bagno-pubblico-vicino-a-me.html": [
 "fe9e24c5cf78",
 "2026-12-26"
+],
+"it/blog/come-leggere-mappa-bagni-fontanelle-pubbliche.html": [
+"fe1365ec87f0",
+"2026-12-27"
 ],
 "it/blog/correggere-errori-openstreetmap.html": [
 "2e8555aca0d0",
@@ -504,7 +528,7 @@
 "2026-12-26"
 ],
 "it/mappa.html": [
-"4e734a6da361",
+"767b6db4e634",
 "2026-12-27"
 ],
 "it/mappa/citta/belem-pa.html": [
@@ -552,24 +576,24 @@
 "2026-12-26"
 ],
 "it/novita.html": [
-"3d997531bfec",
-"2026-12-26"
+"6b5118f385bc",
+"2026-12-27"
 ],
 "it/partecipa.html": [
 "95b3e80a0f62",
 "2026-12-26"
 ],
 "it/privacy.html": [
-"437ec2a87152",
-"2026-12-26"
+"bf62da2949a6",
+"2026-12-27"
 ],
 "it/progetto.html": [
 "30f26008cf8e",
 "2026-12-26"
 ],
 "it/ricerca.html": [
-"90971f6bc287",
-"2026-12-26"
+"acad024b6f43",
+"2026-12-27"
 ],
 "it/termini.html": [
 "9786ea00236f",
@@ -584,8 +608,8 @@
 "2026-12-26"
 ],
 "ja/blog.html": [
-"8f3504477b74",
-"2026-12-26"
+"7566de24479f",
+"2026-12-27"
 ],
 "ja/blog/fix-errors-openstreetmap.html": [
 "86819c2f2e6d",
@@ -594,6 +618,10 @@
 "ja/blog/how-to-add-public-toilet-openstreetmap.html": [
 "684a5c37231e",
 "2026-12-26"
+],
+"ja/blog/how-to-read-map-public-toilets-drinking-fountains.html": [
+"12e3e1611b14",
+"2026-12-27"
 ],
 "ja/blog/public-toilet-near-me.html": [
 "e38a77a158f6",
@@ -616,7 +644,7 @@
 "2026-12-26"
 ],
 "ja/map.html": [
-"d1f3e5767efc",
+"d2083cb7efe6",
 "2026-12-27"
 ],
 "ja/map/cities/belem-pa.html": [
@@ -664,27 +692,27 @@
 "2026-12-26"
 ],
 "ja/news.html": [
-"947a1588fc38",
-"2026-12-26"
+"1c2165f2e524",
+"2026-12-27"
 ],
 "ja/participate.html": [
 "293e83d04d76",
 "2026-12-26"
 ],
 "ja/privacy.html": [
-"7e370a4f56fb",
-"2026-12-26"
+"3378940f9a2b",
+"2026-12-27"
 ],
 "ja/research.html": [
-"0afaa4d9468d",
-"2026-12-26"
+"668b98b88935",
+"2026-12-27"
 ],
 "ja/terms.html": [
 "ec35195a0b45",
 "2026-12-26"
 ],
 "mapa.html": [
-"33389354fbaa",
+"9ec5bf618c0d",
 "2026-12-27"
 ],
 "mapa/cidades/belem-pa.html": [
@@ -732,20 +760,20 @@
 "2026-12-26"
 ],
 "novidades.html": [
-"ff2546e7ea46",
-"2026-12-26"
+"6ba9fc7ed0ab",
+"2026-12-27"
 ],
 "participe.html": [
 "c6ee4b1be0e1",
 "2026-12-26"
 ],
 "pesquisa.html": [
-"a9cb509bea91",
-"2026-12-26"
+"3c715eff9912",
+"2026-12-27"
 ],
 "privacidade.html": [
-"3c68a7973e5f",
-"2026-12-26"
+"936550fdf572",
+"2026-12-27"
 ],
 "sobre.html": [
 "d4da3773cde5",
