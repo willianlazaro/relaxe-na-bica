@@ -340,12 +340,13 @@
     if (!manter) map.fitBounds(L.latLngBounds([[eu.lat, eu.lon], [alvo.p.lat, alvo.p.lon]]).pad(0.35), { maxZoom: 17, animate: false });
     return ini0 + (n2 ? ' · ' + num(n2) + ' ' + T.pertoraio : '') + (wc ? ' · ' + T.pertowc + ' ' + dist(wc.d) + (fechado(wc.p.tags) ? ' (' + T.fechado.toLowerCase() + ')' : '') : '') + (eu.ac > 500 ? ' · ' + T.aprox : '') + dia;
   }
-  function pedeLocal() {
-    if (!navigator.geolocation) { estado.textContent = T.semloc; return; }
+  function pedeLocal(inicio) { /* inicio: a pessoa tocou em Perto de mim na página inicial. Sem a localização, o mapa abre em Salvador, como sempre, e o aviso fica na tela */
+    inicio = inicio === true; function semLocal() { if (!inicio) { estado.textContent = T.semloc; return; } var vez = busca; abrir(SALVADOR).then(function () { if (vez === busca) estado.textContent = T.semloc; }); }
+    if (!navigator.geolocation) { semLocal(); return; }
     var b = $('perto'); b.disabled = true; estado.textContent = T.localizando; var minha = ++busca; ++seq; poeCidade = false; /* uma busca que não achou a cidade não pode levar o município da pessoa para o endereço */
     navigator.geolocation.getCurrentPosition(async function (g) {
       b.disabled = false; if (minha !== busca) return; soltaPonto(); endCidade(null, true); $('q').value = ''; $('se').value = ''; $('sr').value = ''; $('sp').value = ''; $('res').hidden = true;
-      eu = { lat: g.coords.latitude, lon: g.coords.longitude, ac: g.coords.accuracy || 0 }; var ufs; try { ufs = await ufsPerto(eu.lat, eu.lon); } catch (e) { ufs = null; } if (minha !== busca) return; if (!ufs) { eu = null; estado.textContent = T.falhou; return; }
+      eu = { lat: g.coords.latitude, lon: g.coords.longitude, ac: g.coords.accuracy || 0 }; var ufs; try { ufs = await ufsPerto(eu.lat, eu.lon); } catch (e) { ufs = null; } if (minha !== busca) return; if (!ufs) { eu = null; if (inicio) abrir(SALVADOR); else estado.textContent = T.falhou; return; }
       var c = Math.round(eu.lat * 100) / 100, d = Math.round(eu.lon * 100) / 100, dy = 0.1, dx = 0.1 / Math.max(0.2, Math.cos(eu.lat * Math.PI / 180));
       var volta = [d - dx, c - dy, d + dx, c + dy], mun = null;
       if (ufs.length) { /* no Brasil, abre o município inteiro, como na busca pelo nome, com o ponto azul e a distância */
@@ -353,7 +354,7 @@
         if (mun) { mun.volta = volta; mun.ufs = ufs; orig = 'vizinhanca'; return abrir(mun); }
       }
       orig = 'vizinhanca'; abrir({ id: null, perto: true, name: T.perto, ufs: ufs, br: ufs.length > 0, bbox: volta });
-    }, function () { b.disabled = false; if (minha !== busca) return; estado.textContent = T.semloc; if (atual) $('atualizar').hidden = !!(atual.perto && atual.br); }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
+    }, function () { b.disabled = false; if (minha !== busca) return; semLocal(); if (!inicio && atual) $('atualizar').hidden = !!(atual.perto && atual.br); }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
   }
   $('perto').addEventListener('click', pedeLocal);
   function soDentro(lista, g) { if (!poligono(g)) return lista; var rg = rings(g); return lista.filter(function (p) { return inGeom(p.lon, p.lat, rg); }); }
@@ -596,5 +597,6 @@
     $('busca').dispatchEvent(new Event('submit', { cancelable: true })); return true;
   }
   window.addEventListener('popstate', function () { if (ponto()) return; orig = 'historico'; idi.forEach(function (a) { a.setAttribute('data-q', location.search); }); idiomas(''); if (!abreDoEndereco()) { $('q').value = ''; ++busca; abrir(SALVADOR); } });
-  if (!ponto()) { if (cidadeDoEndereco()) { idi.forEach(function (a) { a.setAttribute('data-q', location.search); }); idiomas(''); nomesProntos.then(function () { if (!abreDoEndereco()) abrir(SALVADOR); }); } else abrir(SALVADOR); }
+  if (location.hash === '#perto') { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} map.fitBounds([[SALVADOR.bbox[1], SALVADOR.bbox[0]], [SALVADOR.bbox[3], SALVADOR.bbox[2]]]); pedeLocal(true); } /* sai do endereço para não pedir a localização de novo ao recarregar */
+  else if (!ponto()) { if (cidadeDoEndereco()) { idi.forEach(function (a) { a.setAttribute('data-q', location.search); }); idiomas(''); nomesProntos.then(function () { if (!abreDoEndereco()) abrir(SALVADOR); }); } else abrir(SALVADOR); }
 })();
