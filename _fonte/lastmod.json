@@ -4,7 +4,7 @@
 "2026-12-28"
 ],
 "blog.html": [
-"a97b4974e9ca",
+"cc5c1a1faa80",
 "2026-12-28"
 ],
 "blog/banheiro-perto-de-mim.html": [
@@ -27,6 +27,10 @@
 "ef3b67441eb2",
 "2026-12-28"
 ],
+"blog/frequencia-mapeamento-banheiros-bebedouros-publicos-brasil.html": [
+"e091ccd9f96b",
+"2026-12-28"
+],
 "blog/onde-encontrar-banheiros-bebedouros-publicos-salvador.html": [
 "017e55c2b224",
 "2026-12-28"
@@ -40,11 +44,15 @@
 "2026-12-28"
 ],
 "de/blog.html": [
-"afe7cb871841",
+"a5b6e1d3f83a",
 "2026-12-28"
 ],
 "de/blog/fehler-openstreetmap-korrigieren.html": [
 "ee955dd8b056",
+"2026-12-28"
+],
+"de/blog/frequencia-mapeamento-banheiros-bebedouros-publicos-brasil.html": [
+"f2d8f85256f7",
 "2026-12-28"
 ],
 "de/blog/karte-oeffentliche-toiletten-trinkbrunnen-lesen.html": [
@@ -65,6 +73,10 @@
 ],
 "de/blog/toiletten-duschen-straende-salvador.html": [
 "d539379bdb39",
+"2026-12-28"
+],
+"de/blog/wie-oft-oeffentliche-toiletten-trinkbrunnen-kartiert-brasilien.html": [
+"c6f24671b37a",
 "2026-12-28"
 ],
 "de/daten.html": [
@@ -136,7 +148,7 @@
 "2026-12-28"
 ],
 "de/neuigkeiten.html": [
-"ff20840b011f",
+"4f07d0aa0657",
 "2026-12-28"
 ],
 "de/nutzungsbedingungen.html": [
@@ -156,11 +168,19 @@
 "2026-12-28"
 ],
 "en/blog.html": [
-"7273848c7234",
+"9039c9ed91ed",
 "2026-12-28"
 ],
 "en/blog/fix-errors-openstreetmap.html": [
 "ef8404da036f",
+"2026-12-28"
+],
+"en/blog/frequencia-mapeamento-banheiros-bebedouros-publicos-brasil.html": [
+"1c16ab2a4187",
+"2026-12-28"
+],
+"en/blog/how-often-public-toilets-drinking-fountains-mapped-brazil.html": [
+"afdd048d0bf5",
 "2026-12-28"
 ],
 "en/blog/how-to-add-public-toilet-openstreetmap.html": [
@@ -240,7 +260,7 @@
 "2026-12-28"
 ],
 "en/news.html": [
-"550cd8e3830d",
+"7b3d04b67a3f",
 "2026-12-28"
 ],
 "en/participate.html": [
@@ -268,7 +288,7 @@
 "2026-12-28"
 ],
 "es/blog.html": [
-"ae532ffdc1a3",
+"c753be072540",
 "2026-12-28"
 ],
 "es/blog/bano-publico-cerca-de-mi.html": [
@@ -293,6 +313,14 @@
 ],
 "es/blog/donde-encontrar-banos-bebederos-publicos-salvador.html": [
 "a8de0fada97c",
+"2026-12-28"
+],
+"es/blog/frecuencia-mapeo-banos-bebederos-publicos-brasil.html": [
+"835662fc2afc",
+"2026-12-28"
+],
+"es/blog/frequencia-mapeamento-banheiros-bebedouros-publicos-brasil.html": [
+"9fd92204ca68",
 "2026-12-28"
 ],
 "es/datos.html": [
@@ -356,7 +384,7 @@
 "2026-12-28"
 ],
 "es/novedades.html": [
-"46e51217c5ca",
+"dd762e21d225",
 "2026-12-28"
 ],
 "es/participa.html": [
@@ -380,7 +408,7 @@
 "2026-12-28"
 ],
 "fr/blog.html": [
-"95ca4b880fb7",
+"97c3ef7f9518",
 "2026-12-28"
 ],
 "fr/blog/ajouter-toilettes-publiques-openstreetmap.html": [
@@ -393,6 +421,14 @@
 ],
 "fr/blog/corriger-erreurs-openstreetmap.html": [
 "d23794f17a46",
+"2026-12-28"
+],
+"fr/blog/frequence-cartographie-toilettes-fontaines-publiques-bresil.html": [
+"0132e301eed9",
+"2026-12-28"
+],
+"fr/blog/frequencia-mapeamento-banheiros-bebedouros-publicos-brasil.html": [
+"5c27c79a81ff",
 "2026-12-28"
 ],
 "fr/blog/ou-trouver-toilettes-fontaines-publiques-salvador.html": [
@@ -472,7 +508,7 @@
 "2026-12-28"
 ],
 "fr/nouveautes.html": [
-"3e5690f25948",
+"bc7cc1d784de",
 "2026-12-28"
 ],
 "fr/participer.html": [
@@ -492,7 +528,7 @@
 "2026-12-28"
 ],
 "it/blog.html": [
-"b6566f3c3927",
+"52fe174f5341",
 "2026-12-28"
 ],
 "it/blog/aggiungere-bagno-pubblico-openstreetmap.html": [
@@ -517,6 +553,14 @@
 ],
 "it/blog/dove-trovare-bagni-fontanelle-pubbliche-salvador.html": [
 "894477a5d02f",
+"2026-12-28"
+],
+"it/blog/frequencia-mapeamento-banheiros-bebedouros-publicos-brasil.html": [
+"b17cbd50c9d1",
+"2026-12-28"
+],
+"it/blog/frequenza-mappatura-bagni-fontanelle-pubbliche-brasile.html": [
+"457fb6bc8dd5",
 "2026-12-28"
 ],
 "it/dati.html": [
@@ -576,7 +620,7 @@
 "2026-12-28"
 ],
 "it/novita.html": [
-"dca8e00e419f",
+"6d02b99318af",
 "2026-12-28"
 ],
 "it/partecipa.html": [
@@ -608,11 +652,19 @@
 "2026-12-28"
 ],
 "ja/blog.html": [
-"8072ce28af37",
+"bd0e978162a8",
 "2026-12-28"
 ],
 "ja/blog/fix-errors-openstreetmap.html": [
 "48e3c7523242",
+"2026-12-28"
+],
+"ja/blog/frequencia-mapeamento-banheiros-bebedouros-publicos-brasil.html": [
+"b2290d516118",
+"2026-12-28"
+],
+"ja/blog/how-often-public-toilets-drinking-fountains-mapped-brazil.html": [
+"f076aea5b359",
 "2026-12-28"
 ],
 "ja/blog/how-to-add-public-toilet-openstreetmap.html": [
@@ -692,7 +744,7 @@
 "2026-12-28"
 ],
 "ja/news.html": [
-"00fa3ef3b9af",
+"23e02b15c6c6",
 "2026-12-28"
 ],
 "ja/participate.html": [
@@ -760,7 +812,7 @@
 "2026-12-28"
 ],
 "novidades.html": [
-"79ff4994cef7",
+"513c85204694",
 "2026-12-28"
 ],
 "participe.html": [

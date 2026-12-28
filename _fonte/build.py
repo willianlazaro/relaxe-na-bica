@@ -55,7 +55,11 @@ ARTIGOS=[dict(slug='cadastrar-banheiro-publico-openstreetmap',data='2026-12-24',
  dict(slug='como-ler-mapa-banheiros-bebedouros-publicos',data='2026-12-27',dabnt='27 dez. 2026',
   titulo='Como ler o mapa de banheiros e bebedouros públicos',
   desc='O que cada cor, número e botão do mapa quer dizer: bairros em azul e laranja, pinos, ficha, tabela, Perto de mim, impressão e os limites da informação.',
-  loc={'en':'how-to-read-map-public-toilets-drinking-fountains','es':'como-leer-mapa-banos-bebederos-publicos','fr':'comment-lire-carte-toilettes-fontaines-publiques','de':'karte-oeffentliche-toiletten-trinkbrunnen-lesen','it':'come-leggere-mappa-bagni-fontanelle-pubbliche','ja':'how-to-read-map-public-toilets-drinking-fountains'})]
+  loc={'en':'how-to-read-map-public-toilets-drinking-fountains','es':'como-leer-mapa-banos-bebederos-publicos','fr':'comment-lire-carte-toilettes-fontaines-publiques','de':'karte-oeffentliche-toiletten-trinkbrunnen-lesen','it':'come-leggere-mappa-bagni-fontanelle-pubbliche','ja':'how-to-read-map-public-toilets-drinking-fountains'}),
+ dict(slug='frequencia-mapeamento-banheiros-bebedouros-publicos-brasil',data='2026-12-28',dabnt='28 dez. 2026',
+  titulo='Com que frequência banheiros e bebedouros públicos são mapeados e conferidos no Brasil?',
+  desc='Quantos banheiros e bebedouros públicos estão no mapa do Brasil, em que ritmo entram novos e com que frequência alguém volta ao local para conferir.',
+  loc={'en':'how-often-public-toilets-drinking-fountains-mapped-brazil','es':'frecuencia-mapeo-banos-bebederos-publicos-brasil','fr':'frequence-cartographie-toilettes-fontaines-publiques-bresil','de':'wie-oft-oeffentliche-toiletten-trinkbrunnen-kartiert-brasilien','it':'frequenza-mappatura-bagni-fontanelle-pubbliche-brasile','ja':'how-often-public-toilets-drinking-fountains-mapped-brazil'})]
 _ART={a['slug']:a for a in ARTIGOS}
 def nome(l,s):
     if s.startswith('mapa/cidades/'): return CSLUG[l]+s[len('mapa/cidades'):]
