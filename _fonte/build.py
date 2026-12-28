@@ -360,7 +360,8 @@ if faltas:
 M404={'pt':('Este ponto não está no mapa.','A página que você procura não existe ou mudou de endereço.','Voltar para o início')}
 for l in LANGS[1:]:
     T=json.load(open(f'i18n/{l}.json',encoding='utf-8')); M404[l]=tuple(nb(T[x],l) for x in M404['pt'])
-blocos=''.join(f'<div data-l="{l}" lang="{LOC[l][0]}"{" class=on" if l=="pt" else ""}><h1>{a}</h1><p class="lema">{b}</p><p><a class="botao" href="/{"" if l=="pt" else l+"/"}">{c}</a></p></div>' for l,(a,b,c) in M404.items())
+MP={'pt':'Abrir o mapa','en':'Open the map','es':'Abrir el mapa','fr':'Ouvrir la carte','de':'Karte öffnen','it':'Apri la mappa','ja':'地図を開く'}
+blocos=''.join(f'<div data-l="{l}" lang="{LOC[l][0]}"{" class=on" if l=="pt" else ""}><h1>{a}</h1><p class="lema">{b}</p><p class="bt404"><a class="botao" href="/{url(l,nome(l,"mapa"))}">{MP[l]}</a><a class="botao sec" href="/{"" if l=="pt" else l+"/"}">{c}</a></p></div>' for l,(a,b,c) in M404.items())
 _nav=['Mapa','Como funciona','Recursos','Exemplo','Sobre','Perguntas','Pular para o conteúdo','Página não encontrada · Relaxe na Bica','Recusar','Aceitar','Preferências de cookies','Aviso de cookies','Política de Privacidade','Este site usa cookies do Google Analytics para contar os acessos, só se você aceitar.']
 _d404={l:{k:nb(json.load(open(f'i18n/{l}.json',encoding='utf-8')).get(k,k),l) for k in _nav} for l in LANGS[1:]}
 _d404['en']['Página não encontrada · Relaxe na Bica']='Page not found · Relaxe na Bica'; _d404['es']['Página não encontrada · Relaxe na Bica']='Página no encontrada · Relaxe na Bica'; _d404['fr']['Página não encontrada · Relaxe na Bica']='Page introuvable · Relaxe na Bica'; _d404['de']['Página não encontrada · Relaxe na Bica']='Seite nicht gefunden · Relaxe na Bica'; _d404['it']['Página não encontrada · Relaxe na Bica']='Pagina non trovata · Relaxe na Bica'; _d404['ja']['Página não encontrada · Relaxe na Bica']='ページが見つかりません · Relaxe na Bica'
@@ -395,6 +396,11 @@ for _f in ['index.html','404.html','ponto.html','login.html']+[x for l in LANGS 
     if _f in ('corpo.html','google8c372fffebed3223.html'): continue
     _h=open(_f,encoding='utf-8').read()
     if '<meta charset="utf-8">' not in _h: print('sem CSP:',_f); continue
+    # o menu marca a página atual, na tela e para o leitor de tela; as páginas de cidade contam como Mapa e os artigos, como Blog
+    _pb=re.search(r'data-pg="([^"]+)"',_h); _pb=_pb[1] if _pb else ''; _al='mapa' if _pb=='mapa' or _pb.startswith('cidade-') else 'blog' if _pb=='blog' or _pb.startswith('artigo-') else 'sobre' if _pb=='sobre' else None
+    if _al:
+        _l=_f.split('/')[0] if _f.split('/')[0] in LANGS[1:] else 'pt'; _i=_h.index('<header'); _j=_h.index('</header>')
+        _t=re.sub(r'(<a (?:data-d="\w+" )?href="'+re.escape('/'+url(_l,nome(_l,_al)))+r'")>',r'\1 aria-current="page">',_h[_i:_j]); assert _t.count('aria-current="page"')>=2,_f; _h=_h[:_i]+_t+_h[_j:]
     _n=csp(_h)
     if _n!=_h: open(_f,'w',encoding='utf-8').write(_n); _np+=1
 print('CSP em',_np,'páginas')
