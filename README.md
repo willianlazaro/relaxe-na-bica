@@ -26,7 +26,7 @@ O código do aplicativo será publicado aqui no lançamento.
 É preciso ter Python 3 e o pacote `markdown`.
 
 ```
-pip install markdown
+pip install markdown pillow
 cd _fonte
 python3 build.py
 ```

@@ -8,7 +8,8 @@
   function fmt(s) { var a = arguments; return s.replace(/\{(\d)\}/g, function (m, i) { return a[+i + 1]; }); }
   function tam(ori) { return ori === 'deitada' ? { W: 1123, H: 794 } : { W: 794, H: 1123 }; }
 
-  bt.addEventListener('click', function () { M = window.RNBMapa && window.RNBMapa(); if (!M) return; op = { modo: M.tipo === 'pais' ? 'p' : M.tipo === 'estado' ? 'e' : M.bairros ? 'b' : 'c', b: M.escolhido || '', pap: 'A4', ori: null, tipos: ORD.slice(), lista: !(M.tipo === 'cidade' && !M.bairros && M.pts.length > 60), porTipo: true }; /* cidade sem bairros e com muitos pontos: a lista passaria de várias páginas, então só sai se a pessoa pedir */ if (op.modo === 'b' && !op.b) op.modo = 'c'; abre(); vivo(); });
+  function toque() { M = window.RNBMapa && window.RNBMapa(); if (!M) return; op = { modo: M.tipo === 'pais' ? 'p' : M.tipo === 'estado' ? 'e' : M.bairros ? 'b' : 'c', b: M.escolhido || '', pap: 'A4', ori: null, tipos: ORD.slice(), lista: !(M.tipo === 'cidade' && !M.bairros && M.pts.length > 60), porTipo: true }; /* cidade sem bairros e com muitos pontos: a lista passaria de várias páginas, então só sai se a pessoa pedir */ if (op.modo === 'b' && !op.b) op.modo = 'c'; abre(); vivo(); }
+  bt.addEventListener('click', toque);
 
   /* ----- janela com as opções e a prévia ----- */
   function abre() {
@@ -152,4 +153,5 @@
     if (!op.fina) { op.fina = true; monta(); } var esperar = function () { var p = pronto; return p.then(function () { return p === pronto ? null : esperar(); }); };
     esperar().then(function () { if (!cx) return; b.disabled = false; b.textContent = tx; var t = document.title; document.title = 'Relaxe na Bica - ' + alvo; var volta = function () { document.title = t; window.removeEventListener('afterprint', volta); }; window.addEventListener('afterprint', volta); window.print(); setTimeout(volta, 60000); });
   }
+  if (bt.getAttribute('data-espera')) { bt.removeAttribute('data-espera'); toque(); } /* o toque que pediu este arquivo */
 })();

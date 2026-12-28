@@ -1,786 +1,786 @@
 {
 "acessibilidade.html": [
-"4f75a6b5950e",
-"2026-12-26"
+"d6911e640fb9",
+"2026-12-28"
 ],
 "blog.html": [
-"c7adc0a2af70",
-"2026-12-27"
+"a97b4974e9ca",
+"2026-12-28"
 ],
 "blog/banheiro-perto-de-mim.html": [
-"8d95c58ad21c",
-"2026-12-26"
+"91203a0396f8",
+"2026-12-28"
 ],
 "blog/banheiros-chuveiros-praias-salvador.html": [
-"6b39a5819206",
-"2026-12-26"
+"e09e1d1eecf6",
+"2026-12-28"
 ],
 "blog/cadastrar-banheiro-publico-openstreetmap.html": [
-"d5f8a3f81bd6",
-"2026-12-27"
+"35058934136b",
+"2026-12-28"
 ],
 "blog/como-ler-mapa-banheiros-bebedouros-publicos.html": [
-"9b5f93e5cf41",
-"2026-12-27"
+"9bcb454ec77f",
+"2026-12-28"
 ],
 "blog/corrigir-erros-openstreetmap.html": [
-"3ceebe1c5d07",
-"2026-12-26"
+"ef3b67441eb2",
+"2026-12-28"
 ],
 "blog/onde-encontrar-banheiros-bebedouros-publicos-salvador.html": [
-"b68c32c1e2cd",
-"2026-12-26"
+"017e55c2b224",
+"2026-12-28"
 ],
 "dados.html": [
-"6453dfc82d1c",
-"2026-12-26"
+"cf0cdaffd817",
+"2026-12-28"
 ],
 "de/barrierefreiheit.html": [
-"630fbd791832",
-"2026-12-26"
+"ad42a360fcd1",
+"2026-12-28"
 ],
 "de/blog.html": [
-"b3b4aa89a799",
-"2026-12-27"
+"afe7cb871841",
+"2026-12-28"
 ],
 "de/blog/fehler-openstreetmap-korrigieren.html": [
-"f2848982bf89",
-"2026-12-26"
+"ee955dd8b056",
+"2026-12-28"
 ],
 "de/blog/karte-oeffentliche-toiletten-trinkbrunnen-lesen.html": [
-"e6426fa28416",
-"2026-12-27"
+"ea8d16390381",
+"2026-12-28"
 ],
 "de/blog/oeffentliche-toilette-in-der-naehe.html": [
-"92758d851f72",
-"2026-12-26"
+"5e5ec468fcc6",
+"2026-12-28"
 ],
 "de/blog/oeffentliche-toilette-openstreetmap-eintragen.html": [
-"4201d6a19a0d",
-"2026-12-27"
+"f79fe359f0f2",
+"2026-12-28"
 ],
 "de/blog/oeffentliche-toiletten-trinkbrunnen-salvador-finden.html": [
-"e6eed78cbc53",
-"2026-12-26"
+"2efd9f02a427",
+"2026-12-28"
 ],
 "de/blog/toiletten-duschen-straende-salvador.html": [
-"6c4f2888d580",
-"2026-12-26"
+"d539379bdb39",
+"2026-12-28"
 ],
 "de/daten.html": [
-"c944a5d8203c",
-"2026-12-26"
+"8a9ddde2dc18",
+"2026-12-28"
 ],
 "de/datenschutz.html": [
-"02eb340e6bf1",
-"2026-12-27"
+"802a5c67fa46",
+"2026-12-28"
 ],
 "de/forschung.html": [
-"82e67c2adb22",
-"2026-12-27"
+"e66cf8044b94",
+"2026-12-28"
 ],
 "de/index.html": [
-"a59c51eab221",
+"6d46f5e4d078",
 "2026-12-28"
 ],
 "de/karte.html": [
-"4e7b79608f5f",
+"692415dc5a24",
 "2026-12-28"
 ],
 "de/karte/staedte/belem-pa.html": [
-"e71dcba9622b",
+"d57ab4496df1",
 "2026-12-28"
 ],
 "de/karte/staedte/belo-horizonte-mg.html": [
-"7346b44054f5",
+"976411498bba",
 "2026-12-28"
 ],
 "de/karte/staedte/curitiba-pr.html": [
-"f76439ab7841",
+"a360cbf7f4df",
 "2026-12-28"
 ],
 "de/karte/staedte/florianopolis-sc.html": [
-"290bb64b0623",
+"feee9cbaa399",
 "2026-12-28"
 ],
 "de/karte/staedte/fortaleza-ce.html": [
-"739fc76ea434",
+"c7d399a46f19",
 "2026-12-28"
 ],
 "de/karte/staedte/porto-alegre-rs.html": [
-"000e1c76fe49",
+"7358a4fed5c9",
 "2026-12-28"
 ],
 "de/karte/staedte/recife-pe.html": [
-"370c6382e057",
+"45797722e632",
 "2026-12-28"
 ],
 "de/karte/staedte/rio-de-janeiro-rj.html": [
-"62d8ab27b132",
+"96b448bc948d",
 "2026-12-28"
 ],
 "de/karte/staedte/salvador-ba.html": [
-"dbdf73c4235c",
+"ea12981a3db3",
 "2026-12-28"
 ],
 "de/karte/staedte/sao-paulo-sp.html": [
-"44786f5e6973",
+"c6b8d0101eb9",
 "2026-12-28"
 ],
 "de/karten.html": [
-"d01b9797cf5d",
-"2026-12-26"
+"1dfe7a5c42d5",
+"2026-12-28"
 ],
 "de/mitmachen.html": [
-"44b88431fff5",
-"2026-12-26"
+"4efcd04e7bfa",
+"2026-12-28"
 ],
 "de/neuigkeiten.html": [
-"97f12d4d01c6",
-"2026-12-27"
+"ff20840b011f",
+"2026-12-28"
 ],
 "de/nutzungsbedingungen.html": [
-"191baedb8524",
-"2026-12-26"
+"b3b8d6354725",
+"2026-12-28"
 ],
 "de/ueber.html": [
-"5dfb2a86de88",
-"2026-12-26"
+"3730edbb67e3",
+"2026-12-28"
 ],
 "en/about.html": [
-"935fafd21879",
-"2026-12-26"
+"fdefd1d11960",
+"2026-12-28"
 ],
 "en/accessibility.html": [
-"a51dbe514dab",
-"2026-12-26"
+"40683a5d5e07",
+"2026-12-28"
 ],
 "en/blog.html": [
-"c72e05e68687",
-"2026-12-27"
+"7273848c7234",
+"2026-12-28"
 ],
 "en/blog/fix-errors-openstreetmap.html": [
-"f609f16c898c",
-"2026-12-26"
+"ef8404da036f",
+"2026-12-28"
 ],
 "en/blog/how-to-add-public-toilet-openstreetmap.html": [
-"53123504dc6a",
-"2026-12-27"
+"53e4aa61f119",
+"2026-12-28"
 ],
 "en/blog/how-to-read-map-public-toilets-drinking-fountains.html": [
-"385af96a2827",
-"2026-12-27"
+"e1bed59fb11a",
+"2026-12-28"
 ],
 "en/blog/public-toilet-near-me.html": [
-"5cfbc921e73e",
-"2026-12-26"
+"ba6b53156f0f",
+"2026-12-28"
 ],
 "en/blog/toilets-showers-salvador-beaches.html": [
-"ca8762ee2651",
-"2026-12-26"
+"08ec0034512c",
+"2026-12-28"
 ],
 "en/blog/where-to-find-public-toilets-drinking-fountains-salvador.html": [
-"61ba9acab1cc",
-"2026-12-26"
+"a621980be55c",
+"2026-12-28"
 ],
 "en/data.html": [
-"7e07fedbc139",
-"2026-12-26"
+"df21feaa1b41",
+"2026-12-28"
 ],
 "en/index.html": [
-"e3eca95d5bef",
+"32ce6c3d7351",
 "2026-12-28"
 ],
 "en/map.html": [
-"f499bc8563f1",
+"520b3eceacde",
 "2026-12-28"
 ],
 "en/map/cities/belem-pa.html": [
-"1645a383a62b",
+"d3d0d88c0984",
 "2026-12-28"
 ],
 "en/map/cities/belo-horizonte-mg.html": [
-"77c7af303cde",
+"6781da640d2a",
 "2026-12-28"
 ],
 "en/map/cities/curitiba-pr.html": [
-"d6b9c51fcfea",
+"e77d11c04fb7",
 "2026-12-28"
 ],
 "en/map/cities/florianopolis-sc.html": [
-"86cc60542a81",
+"33de11e1b9eb",
 "2026-12-28"
 ],
 "en/map/cities/fortaleza-ce.html": [
-"6b84ed9d142b",
+"a0e32a23e2c4",
 "2026-12-28"
 ],
 "en/map/cities/porto-alegre-rs.html": [
-"57ac2f34a6c7",
+"63fc93eb3fe8",
 "2026-12-28"
 ],
 "en/map/cities/recife-pe.html": [
-"3aeaf79ca57b",
+"786d44ca6c31",
 "2026-12-28"
 ],
 "en/map/cities/rio-de-janeiro-rj.html": [
-"63e539488783",
+"a38c49baf2bf",
 "2026-12-28"
 ],
 "en/map/cities/salvador-ba.html": [
-"e55a836f72e9",
+"9ca01ce0f5c8",
 "2026-12-28"
 ],
 "en/map/cities/sao-paulo-sp.html": [
-"1efc8f17b8bf",
+"9d18771eab3d",
 "2026-12-28"
 ],
 "en/maps.html": [
-"717b6c2faf79",
-"2026-12-26"
+"644c8202f885",
+"2026-12-28"
 ],
 "en/news.html": [
-"56ce35a16e39",
-"2026-12-27"
+"550cd8e3830d",
+"2026-12-28"
 ],
 "en/participate.html": [
-"c85f421803b6",
-"2026-12-26"
+"ca973f491a58",
+"2026-12-28"
 ],
 "en/privacy.html": [
-"13b8e82d3ec2",
-"2026-12-27"
+"9dfc9e465f93",
+"2026-12-28"
 ],
 "en/research.html": [
-"1fc21e8a6e29",
-"2026-12-27"
+"5b00280dbdb7",
+"2026-12-28"
 ],
 "en/terms.html": [
-"53de6c0f3211",
-"2026-12-26"
+"ae27f8ed70c4",
+"2026-12-28"
 ],
 "es/accesibilidad.html": [
-"021697b0b56b",
-"2026-12-26"
+"4b2af8503c57",
+"2026-12-28"
 ],
 "es/acerca.html": [
-"9b6ac10602ad",
-"2026-12-26"
+"cb7ce5ff084d",
+"2026-12-28"
 ],
 "es/blog.html": [
-"1aa027b53f5d",
-"2026-12-27"
+"ae532ffdc1a3",
+"2026-12-28"
 ],
 "es/blog/bano-publico-cerca-de-mi.html": [
-"7ced021a0585",
-"2026-12-26"
+"28e537cfdbd7",
+"2026-12-28"
 ],
 "es/blog/banos-duchas-playas-salvador.html": [
-"b64e7b9c9ec4",
-"2026-12-26"
+"271c3aad0df7",
+"2026-12-28"
 ],
 "es/blog/como-agregar-bano-publico-openstreetmap.html": [
-"22f6d86fea29",
-"2026-12-27"
+"150221c10b7a",
+"2026-12-28"
 ],
 "es/blog/como-leer-mapa-banos-bebederos-publicos.html": [
-"a85661f03e58",
-"2026-12-27"
+"61fdf9d23b51",
+"2026-12-28"
 ],
 "es/blog/corregir-errores-openstreetmap.html": [
-"232faf79115c",
-"2026-12-26"
+"af6f6cd0fbb8",
+"2026-12-28"
 ],
 "es/blog/donde-encontrar-banos-bebederos-publicos-salvador.html": [
-"1e6ce5d5589c",
-"2026-12-26"
+"a8de0fada97c",
+"2026-12-28"
 ],
 "es/datos.html": [
-"7b63d7be26ff",
-"2026-12-26"
+"0ab3ae7c801e",
+"2026-12-28"
 ],
 "es/index.html": [
-"1fd114fa8dac",
+"177651c1a8ce",
 "2026-12-28"
 ],
 "es/investigacion.html": [
-"59af247a9264",
-"2026-12-27"
+"7630d32e77e0",
+"2026-12-28"
 ],
 "es/mapa.html": [
-"ddbb83cd2414",
+"1993e7d985de",
 "2026-12-28"
 ],
 "es/mapa/ciudades/belem-pa.html": [
-"8d0498a3b0de",
+"d897002d223a",
 "2026-12-28"
 ],
 "es/mapa/ciudades/belo-horizonte-mg.html": [
-"2084476e8d61",
+"7328a3c7f3fb",
 "2026-12-28"
 ],
 "es/mapa/ciudades/curitiba-pr.html": [
-"be128cc678ad",
+"93f883fb3792",
 "2026-12-28"
 ],
 "es/mapa/ciudades/florianopolis-sc.html": [
-"d0b2caee794f",
+"6509fb6e0403",
 "2026-12-28"
 ],
 "es/mapa/ciudades/fortaleza-ce.html": [
-"9b9805da9bed",
+"988debe6b8a4",
 "2026-12-28"
 ],
 "es/mapa/ciudades/porto-alegre-rs.html": [
-"18dcbfa738ad",
+"80c25951c144",
 "2026-12-28"
 ],
 "es/mapa/ciudades/recife-pe.html": [
-"933a4a9d24a8",
+"d234baa09e21",
 "2026-12-28"
 ],
 "es/mapa/ciudades/rio-de-janeiro-rj.html": [
-"25464c0eaf77",
+"8c4aa57c37fe",
 "2026-12-28"
 ],
 "es/mapa/ciudades/salvador-ba.html": [
-"97afe781b465",
+"5fe67c6effc2",
 "2026-12-28"
 ],
 "es/mapa/ciudades/sao-paulo-sp.html": [
-"ec20b5fd0e91",
+"82a1b9027cc5",
 "2026-12-28"
 ],
 "es/mapas.html": [
-"7f5b6a92e771",
-"2026-12-26"
+"f60aee38ea06",
+"2026-12-28"
 ],
 "es/novedades.html": [
-"9dc54f837889",
-"2026-12-27"
+"46e51217c5ca",
+"2026-12-28"
 ],
 "es/participa.html": [
-"7d6d264c76b6",
-"2026-12-26"
+"c0a31b0d4087",
+"2026-12-28"
 ],
 "es/privacidad.html": [
-"cfa17cfb6d11",
-"2026-12-27"
+"2cbcbc1e6591",
+"2026-12-28"
 ],
 "es/terminos.html": [
-"079aa48f5b86",
-"2026-12-26"
+"d3acf454d10f",
+"2026-12-28"
 ],
 "fr/a-propos.html": [
-"61994238d728",
-"2026-12-26"
+"f210ca09b59c",
+"2026-12-28"
 ],
 "fr/accessibilite.html": [
-"a6ae1d88a41f",
-"2026-12-26"
+"5bd25cf6ae97",
+"2026-12-28"
 ],
 "fr/blog.html": [
-"33d0f61aedc3",
-"2026-12-27"
+"95ca4b880fb7",
+"2026-12-28"
 ],
 "fr/blog/ajouter-toilettes-publiques-openstreetmap.html": [
-"ec56d8adb729",
-"2026-12-27"
+"c7b05d10d174",
+"2026-12-28"
 ],
 "fr/blog/comment-lire-carte-toilettes-fontaines-publiques.html": [
-"5201dbc0a558",
-"2026-12-27"
+"c200958ee740",
+"2026-12-28"
 ],
 "fr/blog/corriger-erreurs-openstreetmap.html": [
-"cd2cfa84dfe6",
-"2026-12-26"
+"d23794f17a46",
+"2026-12-28"
 ],
 "fr/blog/ou-trouver-toilettes-fontaines-publiques-salvador.html": [
-"0cc9e7531d85",
-"2026-12-26"
+"81ecebe07d17",
+"2026-12-28"
 ],
 "fr/blog/toilettes-douches-plages-salvador.html": [
-"8c5299f2ed94",
-"2026-12-26"
+"80148ea5f597",
+"2026-12-28"
 ],
 "fr/blog/toilettes-publiques-pres-de-moi.html": [
-"ba55427f3ebc",
-"2026-12-26"
+"447cfef13d19",
+"2026-12-28"
 ],
 "fr/carte.html": [
-"cee7680d6660",
+"1fe8e9ff9c85",
 "2026-12-28"
 ],
 "fr/carte/villes/belem-pa.html": [
-"e72ed42224c4",
+"bc1b6e929eda",
 "2026-12-28"
 ],
 "fr/carte/villes/belo-horizonte-mg.html": [
-"527610ea6244",
+"2d0d3ae7dd96",
 "2026-12-28"
 ],
 "fr/carte/villes/curitiba-pr.html": [
-"7ad489791b55",
+"1ed17d7cf5c6",
 "2026-12-28"
 ],
 "fr/carte/villes/florianopolis-sc.html": [
-"05358189e9a3",
+"d74727370733",
 "2026-12-28"
 ],
 "fr/carte/villes/fortaleza-ce.html": [
-"31bc7ec05a85",
+"5053ca06ea8d",
 "2026-12-28"
 ],
 "fr/carte/villes/porto-alegre-rs.html": [
-"69acda23c305",
+"8ae5c289bf15",
 "2026-12-28"
 ],
 "fr/carte/villes/recife-pe.html": [
-"ad187468bd34",
+"482128ad3a3a",
 "2026-12-28"
 ],
 "fr/carte/villes/rio-de-janeiro-rj.html": [
-"e4ef5917f532",
+"6ac75782c002",
 "2026-12-28"
 ],
 "fr/carte/villes/salvador-ba.html": [
-"3bbf7a3d7667",
+"e3c73edc1f05",
 "2026-12-28"
 ],
 "fr/carte/villes/sao-paulo-sp.html": [
-"c6aadb154073",
+"af731486d77c",
 "2026-12-28"
 ],
 "fr/cartes.html": [
-"9e2c332b22d2",
-"2026-12-26"
+"f5b5ed4dd7f8",
+"2026-12-28"
 ],
 "fr/conditions.html": [
-"63f8d36af9cf",
-"2026-12-26"
+"c44b80357afc",
+"2026-12-28"
 ],
 "fr/confidentialite.html": [
-"f475ffc342c4",
-"2026-12-27"
+"d3567b19dd92",
+"2026-12-28"
 ],
 "fr/donnees.html": [
-"bd791b4c90d2",
-"2026-12-26"
+"bfa02af3beeb",
+"2026-12-28"
 ],
 "fr/index.html": [
-"1b4d97ceba55",
+"220ec5181fd9",
 "2026-12-28"
 ],
 "fr/nouveautes.html": [
-"f931137b6cfd",
-"2026-12-27"
+"3e5690f25948",
+"2026-12-28"
 ],
 "fr/participer.html": [
-"d86ce73fdb70",
-"2026-12-26"
+"cf5431a13a1c",
+"2026-12-28"
 ],
 "fr/recherche.html": [
-"f4acbf6cd928",
-"2026-12-27"
+"fc229f888748",
+"2026-12-28"
 ],
 "index.html": [
-"c193033107bd",
+"9397c746f5dc",
 "2026-12-28"
 ],
 "it/accessibilita.html": [
-"f2124156ed0f",
-"2026-12-26"
+"7f76144de713",
+"2026-12-28"
 ],
 "it/blog.html": [
-"d64ca814e1c5",
-"2026-12-27"
+"b6566f3c3927",
+"2026-12-28"
 ],
 "it/blog/aggiungere-bagno-pubblico-openstreetmap.html": [
-"8ff0769f7d61",
-"2026-12-27"
+"464fa1375709",
+"2026-12-28"
 ],
 "it/blog/bagni-docce-spiagge-salvador.html": [
-"efedc18b0c46",
-"2026-12-26"
+"e0f145b9b388",
+"2026-12-28"
 ],
 "it/blog/bagno-pubblico-vicino-a-me.html": [
-"fe9e24c5cf78",
-"2026-12-26"
+"3397c6030f84",
+"2026-12-28"
 ],
 "it/blog/come-leggere-mappa-bagni-fontanelle-pubbliche.html": [
-"fe1365ec87f0",
-"2026-12-27"
+"5adb12e400e3",
+"2026-12-28"
 ],
 "it/blog/correggere-errori-openstreetmap.html": [
-"2e8555aca0d0",
-"2026-12-26"
+"416e28cfa35c",
+"2026-12-28"
 ],
 "it/blog/dove-trovare-bagni-fontanelle-pubbliche-salvador.html": [
-"a4e21394f9bc",
-"2026-12-26"
+"894477a5d02f",
+"2026-12-28"
 ],
 "it/dati.html": [
-"6db867018413",
-"2026-12-26"
+"1ea723e4af19",
+"2026-12-28"
 ],
 "it/index.html": [
-"e3af47140a3d",
+"faebb8d506cc",
 "2026-12-28"
 ],
 "it/mappa.html": [
-"90dcb69119a3",
+"d2c77122ce6e",
 "2026-12-28"
 ],
 "it/mappa/citta/belem-pa.html": [
-"998dbcc6d2dc",
+"83e5d5948d52",
 "2026-12-28"
 ],
 "it/mappa/citta/belo-horizonte-mg.html": [
-"378356326dd9",
+"1e4b744d030a",
 "2026-12-28"
 ],
 "it/mappa/citta/curitiba-pr.html": [
-"efae339a3c1d",
+"cfcf35eac9fe",
 "2026-12-28"
 ],
 "it/mappa/citta/florianopolis-sc.html": [
-"b4f883b6ca24",
+"e8f2dec6e90f",
 "2026-12-28"
 ],
 "it/mappa/citta/fortaleza-ce.html": [
-"e50e45c1ae28",
+"9f1fcca678bf",
 "2026-12-28"
 ],
 "it/mappa/citta/porto-alegre-rs.html": [
-"b5c2186ca9ec",
+"6f3ffa214d52",
 "2026-12-28"
 ],
 "it/mappa/citta/recife-pe.html": [
-"a9ca561e4344",
+"5f52547ca0a1",
 "2026-12-28"
 ],
 "it/mappa/citta/rio-de-janeiro-rj.html": [
-"380e3dfddd06",
+"a23d3691e010",
 "2026-12-28"
 ],
 "it/mappa/citta/salvador-ba.html": [
-"8289ad73ac3d",
+"b37b1e24eff8",
 "2026-12-28"
 ],
 "it/mappa/citta/sao-paulo-sp.html": [
-"b9b5b9527d43",
+"4f4f6d90e01e",
 "2026-12-28"
 ],
 "it/mappe.html": [
-"de584a631f66",
-"2026-12-26"
+"124d7420e041",
+"2026-12-28"
 ],
 "it/novita.html": [
-"6b5118f385bc",
-"2026-12-27"
+"dca8e00e419f",
+"2026-12-28"
 ],
 "it/partecipa.html": [
-"95b3e80a0f62",
-"2026-12-26"
+"a419e63c42c3",
+"2026-12-28"
 ],
 "it/privacy.html": [
-"7d26d8f396aa",
-"2026-12-27"
+"a6e5c77077f5",
+"2026-12-28"
 ],
 "it/progetto.html": [
-"30f26008cf8e",
-"2026-12-26"
+"684638209ae8",
+"2026-12-28"
 ],
 "it/ricerca.html": [
-"8054cc7b45f6",
-"2026-12-27"
+"aa4dd50a0415",
+"2026-12-28"
 ],
 "it/termini.html": [
-"9786ea00236f",
-"2026-12-26"
+"1d6b26dae94a",
+"2026-12-28"
 ],
 "ja/about.html": [
-"e109efe4ddd9",
-"2026-12-26"
+"dab1411fc2f0",
+"2026-12-28"
 ],
 "ja/accessibility.html": [
-"64b5a1895fd1",
-"2026-12-26"
+"d1f8b32c4fff",
+"2026-12-28"
 ],
 "ja/blog.html": [
-"7566de24479f",
-"2026-12-27"
+"8072ce28af37",
+"2026-12-28"
 ],
 "ja/blog/fix-errors-openstreetmap.html": [
-"86819c2f2e6d",
-"2026-12-26"
+"48e3c7523242",
+"2026-12-28"
 ],
 "ja/blog/how-to-add-public-toilet-openstreetmap.html": [
-"a6118a5db4ee",
-"2026-12-27"
+"a76765e81bde",
+"2026-12-28"
 ],
 "ja/blog/how-to-read-map-public-toilets-drinking-fountains.html": [
-"12e3e1611b14",
-"2026-12-27"
+"2bf9bbd7f040",
+"2026-12-28"
 ],
 "ja/blog/public-toilet-near-me.html": [
-"e38a77a158f6",
-"2026-12-26"
+"1c558cd0a395",
+"2026-12-28"
 ],
 "ja/blog/toilets-showers-salvador-beaches.html": [
-"64e33b6bda9a",
-"2026-12-26"
+"468e19d88d39",
+"2026-12-28"
 ],
 "ja/blog/where-to-find-public-toilets-drinking-fountains-salvador.html": [
-"dc152b330125",
-"2026-12-26"
+"34b0a0df2306",
+"2026-12-28"
 ],
 "ja/data.html": [
-"1a63612eabab",
-"2026-12-26"
+"3ce9bdfecdcc",
+"2026-12-28"
 ],
 "ja/index.html": [
-"b7441ae08049",
+"9bade4069103",
 "2026-12-28"
 ],
 "ja/map.html": [
-"51cc16d33129",
+"91f07e262493",
 "2026-12-28"
 ],
 "ja/map/cities/belem-pa.html": [
-"f74a622be2ce",
+"5b9ff2a3cef6",
 "2026-12-28"
 ],
 "ja/map/cities/belo-horizonte-mg.html": [
-"674ba0bfc50e",
+"729694946a1c",
 "2026-12-28"
 ],
 "ja/map/cities/curitiba-pr.html": [
-"2efc22773cc7",
+"8875b0a8ea04",
 "2026-12-28"
 ],
 "ja/map/cities/florianopolis-sc.html": [
-"1f1f8cd3e9c9",
+"837a68531825",
 "2026-12-28"
 ],
 "ja/map/cities/fortaleza-ce.html": [
-"f98704a37508",
+"ae58f4939620",
 "2026-12-28"
 ],
 "ja/map/cities/porto-alegre-rs.html": [
-"58e420455afa",
+"eb0117538a25",
 "2026-12-28"
 ],
 "ja/map/cities/recife-pe.html": [
-"7fa69cbc6c13",
+"57aaf19bdd16",
 "2026-12-28"
 ],
 "ja/map/cities/rio-de-janeiro-rj.html": [
-"6409907c2ad7",
+"8d40c09c07da",
 "2026-12-28"
 ],
 "ja/map/cities/salvador-ba.html": [
-"44cbd39a2a25",
+"7d93ae3d6ef2",
 "2026-12-28"
 ],
 "ja/map/cities/sao-paulo-sp.html": [
-"8a35fea5b5e1",
+"fe0737dab066",
 "2026-12-28"
 ],
 "ja/maps.html": [
-"9486a41dcda1",
-"2026-12-26"
+"946ea8b3293c",
+"2026-12-28"
 ],
 "ja/news.html": [
-"1c2165f2e524",
-"2026-12-27"
+"00fa3ef3b9af",
+"2026-12-28"
 ],
 "ja/participate.html": [
-"293e83d04d76",
-"2026-12-26"
+"890fbb806c48",
+"2026-12-28"
 ],
 "ja/privacy.html": [
-"4617af6581e9",
-"2026-12-27"
+"9505f7273336",
+"2026-12-28"
 ],
 "ja/research.html": [
-"5ce9bd5e14cc",
-"2026-12-27"
+"f1f793bad17a",
+"2026-12-28"
 ],
 "ja/terms.html": [
-"ec35195a0b45",
-"2026-12-26"
+"08c9a24b9b33",
+"2026-12-28"
 ],
 "mapa.html": [
-"58575d0060e8",
+"824838cde6a7",
 "2026-12-28"
 ],
 "mapa/cidades/belem-pa.html": [
-"5e760c15a5e9",
+"3a9eb1a0a9d6",
 "2026-12-28"
 ],
 "mapa/cidades/belo-horizonte-mg.html": [
-"c03881e374ad",
+"9c36adce06d5",
 "2026-12-28"
 ],
 "mapa/cidades/curitiba-pr.html": [
-"2309fcd7d2c9",
+"1c1277421a43",
 "2026-12-28"
 ],
 "mapa/cidades/florianopolis-sc.html": [
-"9621f02ceb50",
+"19feddf16f75",
 "2026-12-28"
 ],
 "mapa/cidades/fortaleza-ce.html": [
-"56e3c2823076",
+"9afe93082b62",
 "2026-12-28"
 ],
 "mapa/cidades/porto-alegre-rs.html": [
-"c98a9513e6be",
+"4ec81e2f8887",
 "2026-12-28"
 ],
 "mapa/cidades/recife-pe.html": [
-"82819eaa1d1f",
+"ab2f48de02e1",
 "2026-12-28"
 ],
 "mapa/cidades/rio-de-janeiro-rj.html": [
-"c1f6c95309dd",
+"bd56392ac2de",
 "2026-12-28"
 ],
 "mapa/cidades/salvador-ba.html": [
-"4dcafb98a670",
+"8e8b35724d60",
 "2026-12-28"
 ],
 "mapa/cidades/sao-paulo-sp.html": [
-"30f89dc184aa",
+"fd04256f6387",
 "2026-12-28"
 ],
 "mapas.html": [
-"82ae0ade130e",
-"2026-12-26"
+"29104bc6e3ab",
+"2026-12-28"
 ],
 "novidades.html": [
-"6ba9fc7ed0ab",
-"2026-12-27"
+"79ff4994cef7",
+"2026-12-28"
 ],
 "participe.html": [
-"c6ee4b1be0e1",
-"2026-12-26"
+"46cb17c861ce",
+"2026-12-28"
 ],
 "pesquisa.html": [
-"0a39f0092d3f",
-"2026-12-27"
+"ead539cb5e3e",
+"2026-12-28"
 ],
 "privacidade.html": [
-"8a627ed36237",
-"2026-12-27"
+"bbe8768319b8",
+"2026-12-28"
 ],
 "sobre.html": [
-"d4da3773cde5",
-"2026-12-26"
+"0cab76ae924f",
+"2026-12-28"
 ],
 "termos.html": [
-"459419b7b5f9",
-"2026-12-26"
+"f20a2dc089e0",
+"2026-12-28"
 ]
 }

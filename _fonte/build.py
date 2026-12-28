@@ -81,18 +81,20 @@ HEAD='''<!DOCTYPE html>
 <meta property="og:url" content="https://relaxenabica.com.br/{u}"><meta property="og:image" content="https://relaxenabica.com.br/img/social.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="preload" href="/outfit-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
 </head>
 <body data-pg="{pg}">
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-{ck}<header class="topo"><div class="w"><a class="marca" href="/"><img src="/icone.svg" width="32" height="32" alt="Ícone do aplicativo Relaxe na Bica">Relaxe na Bica</a>
+{ck}<header class="topo"><div class="w"><a class="marca" href="/"><img src="/icone.svg" width="32" height="32" alt="">Relaxe na Bica</a>
 <nav class="larga" aria-label="Principal">'''+NAV+'''</nav>
 <div class="acoes">{idi}<a class="aces" href="/acessibilidade.html" aria-label="Acessibilidade">'''+ICO_ACES+'''</a>
 <details class="menu"><summary aria-label="Abrir o menu"><span></span><span></span><span></span></summary><nav aria-label="Principal, no celular">'''+NAV+'''</nav></details></div></div></header>
 '''
 CK='''<div id="ck" class="ck" role="region" aria-label="Aviso de cookies" tabindex="-1" hidden><div class="w"><p>Este site usa cookies do Google Analytics para contar os acessos, só se você aceitar. <a href="/privacidade.html">Política de Privacidade</a></p><div class="ck-b"><button type="button" id="ck-nao">Recusar</button><button type="button" id="ck-sim">Aceitar</button></div></div></div>
 '''
-def _fl(href,txt): return f'<a href="{href}">{txt}</a>' if href.startswith('/') else f'<a href="{href}" target="_blank" rel="noopener">{txt}</a>'  # página do próprio site abre na mesma aba
+def _fl(href,txt): return f'<a href="{href}">{txt}</a>' if href.startswith(('/','mailto:')) else f'<a href="{href}" target="_blank" rel="noopener">{txt}</a>'  # página do próprio site abre na mesma aba
 PREF='<p><button type="button" id="ck-pref" class="ck-pref">Preferências de cookies</button></p>\n'
 # Rodapé: Mapa, Sobre e Blog já estão no menu do topo. Primeira linha, conteúdo; segunda, informações do site.
 def _pg(*q): d={s:t for s,t,_ in PAG}; return ''.join(_fl(f'/{s}.html',d[s]) for s in q)
@@ -165,8 +167,18 @@ def guarda(u,h): PT[u]=h
 for src,dst,t in [('PRIVACIDADE','privacidade','Política de Privacidade'),('TERMOS','termos','Termos de Uso')]:
     md=open(f'{DOCS}/{src}.md',encoding='utf-8').read().replace('[DATA]',D).replace('**[E-MAIL DE CONTATO]**',f'<{E}>').replace('**[LINK DO REPOSITÓRIO]**',f'<{R}>')
     guarda(dst+'.html',(page(f'{t} · Relaxe na Bica',f'{t} do aplicativo Relaxe na Bica.',dst+'.html','<main id="conteudo" class="doc"><div class="w estreito">@@MIOLO@@</div></main>'),tabelas(markdown.markdown(md,extensions=['tables'])),src))
+def lista_blog(b):  # na lista do Blog, cada foto vira uma versão menor (blog/img/lista), e da segunda em diante só carrega quando a pessoa chega perto
+    from PIL import Image
+    os.makedirs('blog/img/lista',exist_ok=True); n=[0]
+    def f(m):
+        o='blog/img/'+m[1]; d='blog/img/lista/'+m[1].rsplit('.',1)[0]+'.webp'
+        if not os.path.exists(d) or os.path.getmtime(d)<os.path.getmtime(o):
+            im=Image.open(o).convert('RGB'); w=min(960,im.width); im.resize((w,round(im.height*w/im.width)),Image.LANCZOS).save(d,quality=82,method=6)
+        n[0]+=1; return '<img '+('' if n[0]==1 else 'loading="lazy" decoding="async" ')+f'src="/{d}"'
+    return re.sub(r'<img src="/blog/img/([a-z0-9-]+\.jpg)"',f,b)
 for s,t,d in PAG:
     b=open(f'paginas/{s}.html',encoding='utf-8').read().replace('{E}',E).replace('{R}',R)
+    if s=='blog': b=lista_blog(b)
     guarda(s+'.html',(page(TIT.get(s,(f'{t} · Relaxe na Bica',None))[0],TIT.get(s,(None,None))[1] or d,s+'.html',f'<main id="conteudo" class="doc"><div class="w estreito">{b}</div></main>'),None,None))
 for A in ARTIGOS:
     b=open(f'paginas/blog-{A["slug"]}.html',encoding='utf-8').read()
@@ -248,7 +260,7 @@ def _dest(m):
     if not d and any(p==('/' if l=='pt' else '/'+l+'/')+CSLUG[l]+'/'+c['slug'] for l in LANGS for c in CIDADES): d='cidade'
     return m.group(0) if not d else '<a data-d="'+d+'" '+m.group(0)[3:]
 def marca(h): return _RE_A.sub(_dest,h)
-def versao(h): return marca(art(cid(loc(limpa(h))))).replace('href="/site.css"','href="/site.css?v='+_v('site.css')+'"').replace('src="/mapa.js"','src="/mapa.js?v='+_v('mapa.js')+'"').replace('src="/impressao.js"','src="/impressao.js?v='+_v('impressao.js')+'"').replace('src="/exportar.js"','src="/exportar.js?v='+_v('exportar.js')+'"').replace('src="/medicao.js"','src="/medicao.js?v='+_v('medicao.js')+'"')
+def versao(h): return marca(art(cid(loc(limpa(h))))).replace('href="/site.css"','href="/site.css?v='+_v('site.css')+'"').replace('src="/mapa.js"','src="/mapa.js?v='+_v('mapa.js')+'"').replace('data-js="/impressao.js"','data-js="/impressao.js?v='+_v('impressao.js')+'"').replace('data-js="/exportar.js"','data-js="/exportar.js?v='+_v('exportar.js')+'"').replace('src="/medicao.js"','src="/medicao.js?v='+_v('medicao.js')+'"')
 NAOTRAD={'SANTANA, Willian Lázaro Alves Muniz de.',': mapeamento colaborativo de banheiros, bebedouros e outros equipamentos públicos de água e saneamento. Versão 1.0. Salvador, 2026. Aplicativo para dispositivos móveis. Disponível em: https://github.com/willianlazaro/relaxe-na-bica. Acesso em: 22 dez. 2026.','Dados © colaboradores do OpenStreetMap, sob licença ODbL. Extraídos em 22/12/2026.','CARVALHO, Daniela da Silva.','Banheiros públicos em Salvador',': acessibilidade e direitos à água e ao saneamento. 2026. Trabalho de Conclusão de Curso (Bacharelado em Engenharia Sanitária e Ambiental), Escola Politécnica, Universidade Federal da Bahia, Salvador, 2026. Disponível em:','drive.google.com/file/d/1Gwn81-8K4nWpYJaAbJA_zg-XZs-PHlFA','Relaxe na Bica','OpenStreetMap','Google Play','App Store',E,'GitHub','#RelaxeNaBica','404'}
 NAOTRAD|={'https://drive.google.com/file/d/1Gwn81-8K4nWpYJaAbJA_zg-XZs-PHlFA','. Acesso em: 22 dez. 2026.','OPENSTREETMAP.','Dados geográficos de Salvador, BA','. © colaboradores do OpenStreetMap, sob licença ODbL. [S. l.]: OpenStreetMap Foundation, 2026. Disponível em:','https://www.openstreetmap.org',': mapeamento colaborativo de banheiros, bebedouros e outros equipamentos públicos de água e saneamento. Versão 1.0. Salvador, 2026. Aplicativo para dispositivos móveis. Disponível em:','https://github.com/willianlazaro/relaxe-na-bica'} # referências ABNT ficam em português
 NAOTRAD|={'. Acesso em:','22 dez. 2026','OPENSTREETMAP (OSM).','Dados geográficos de [local do estudo]','. © colaboradores do OpenStreetMap, sob licença ODbL. [S. l.]: OpenStreetMap Foundation,','. Disponível em:'}

@@ -460,6 +460,10 @@
   async function lerUF(s) { var r = await fetch('/pontos/' + s.toLowerCase() + '.json'); if (r.status === 404) return []; if (!r.ok) throw new Error('uf ' + s); return (await r.json()).map(function (e) { return { id: e[0], lat: e[1], lon: e[2], tags: e[3] || {} }; }).filter(function (p) { p.t = typeOf(p.tags); return p.t && !semAcesso(p.tags) && !fora(p.tags); }); }
   /* a impressão pede os pontos direto ao OpenStreetMap, como o botão Atualizar pontos; se não der, o mapa continua com o que tinha */
   async function atualiza() { var c = atual, p = prt, sb = selB && selB.n; if (!c || !p) return false; orig = 'atualizar'; await abrir(c, null, true, true); if (atual !== c) return false; if (!prt) { imp(p); return false; } if (sb && bairros) { selB = bairros.filter(function (b) { return b.n === sb; })[0] || null; selZ = map.getZoom(); draw(); pinta(); } return true; }
+  /* a folha de impressão e a exportação só são carregadas no primeiro toque em cada botão; o próprio arquivo abre a janela quando termina de carregar (data-espera) */
+  [BI, BD].forEach(function (b) { if (!b || !b.getAttribute('data-js')) return; var pedido = false; b.addEventListener('click', function () {
+    if (pedido) return; pedido = true; b.setAttribute('data-espera', '1'); var s = document.createElement('script'); s.src = b.getAttribute('data-js');
+    s.onerror = function () { s.remove(); pedido = false; b.removeAttribute('data-espera'); var td = $('td'), er = td && (td.content || td).querySelector('[data-k=erro]'); if (er) estado.textContent = er.textContent; }; document.body.appendChild(s); }); });
   window.RNBMapa = function () {
     if (!prt) return null; var c = prt.tipo === 'cidade', o = { tipo: prt.tipo, regiao: !!prt.regiao, nome: prt.nome, dia: prt.dia, vivo: !!prt.vivo, atualiza: atualiza, br: !!prt.br, areas: prt.areas || [], total: prt.total, porTipo: prt.porTipo || null, caixa: prt.caixa || null, geo: c ? prt.geo : null, bairros: c && bairros && bairros.length ? bairros : null, escolhido: selB ? selB.n : '',
       pts: c || prt.tipo === 'estado' ? pts.filter(function (p) { return !fora(p.tags); }) : [], LANG: LANG, COLOR: COLOR, nomes: {}, plural: nomesTipo(), esc: esc, num: num, ohTxt: ohTxt, inGeom: inGeom, conferido: conferido, overpass: overpass, mede: mede, slug: slugC, baixa: baixavel(prt), ufs: prt.ufs || [], lerUF: lerUF,
@@ -561,10 +565,14 @@
     } catch (e) { if (my === seq) { estado.textContent = ''; $('falhag').hidden = false; fim(cg, 'erro', { etapa_erro: 'totais', local: iso }); } }
   }
   /* a lista de estados vem do arquivo de contornos; escolher num seletor limpa os de cima, para não ficar dúvida sobre o que vale */
-  pega('ufs', '/geo/ufs.json').then(function (u) { var se = $('se'); u.ufs.slice().sort(function (a, b) { return a.n.localeCompare(b.n, LANG); }).forEach(function (x) { var o = document.createElement('option'); o.value = x.s; o.textContent = x.n; o.setAttribute('translate', 'no'); se.appendChild(o); }); }).catch(function () {});
+  /* os contornos só são baixados para montar as listas quando a pessoa abre Mais filtros */
+  var listas = false; function enche() { if (listas) return; listas = true;
+  pega('ufs', '/geo/ufs.json').then(function (u) { var se = $('se'); if (se.options.length > 1) return; u.ufs.slice().sort(function (a, b) { return a.n.localeCompare(b.n, LANG); }).forEach(function (x) { var o = document.createElement('option'); o.value = x.s; o.textContent = x.n; o.setAttribute('translate', 'no'); se.appendChild(o); }); }).catch(function () {});
   Promise.all([pega('paises', '/geo/paises.json'), pega('mundo', '/geo/mundo.json').catch(function () { return { paises: [] }; })]).then(function (r) { var P = r[0], sp = $('sp'), v = sp.value, ls = [], tem = {}; Object.keys(P.paises).forEach(function (k) { k.split('+').forEach(function (i) { tem[i] = 1; ls.push([i, nomePais(i)]); }); });
     r[1].paises.forEach(function (p) { if (p.i && !tem[p.i]) { tem[p.i] = 1; ls.push([p.i, nomePais(p.i)]); } }); // território que está no mapa mas não tem total próprio também entra na lista; a tela dele mostra "sem dados"
-    while (sp.options.length > 1) sp.remove(1); ls.sort(function (a, b) { return a[1].localeCompare(b[1], LANG); }).forEach(function (x) { var o = document.createElement('option'); o.value = x[0]; o.textContent = x[1]; sp.appendChild(o); }); sp.value = v; }).catch(function () {});
+    while (sp.options.length > 1) sp.remove(1); ls.sort(function (a, b) { return a[1].localeCompare(b[1], LANG); }).forEach(function (x) { var o = document.createElement('option'); o.value = x[0]; o.textContent = x[1]; sp.appendChild(o); }); sp.value = v; }).catch(function () { listas = false; });
+  }
+  (function () { var d = $('se').closest('details'); if (!d) return enche(); d.addEventListener('toggle', function () { if (d.open) enche(); }); if (d.open) enche(); })();
   /* escolher num seletor já busca, sem precisar do botão; o botão continua valendo */
   function vai() { var f = $('busca'); if (f.requestSubmit) f.requestSubmit(); else f.querySelector('button[type=submit]').click(); }
   $('se').addEventListener('change', function () { $('q').value = ''; $('sr').value = ''; $('sp').value = 'BR'; vai(); });

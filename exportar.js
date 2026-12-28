@@ -9,7 +9,8 @@
   function fmt(s) { var a = arguments; return s.replace(/\{(\d)\}/g, function (m, i) { return a[+i + 1]; }); }
   function quantos(n) { return n === 1 ? I.qtd1 : fmt(I.qtd, M.num(n)); }
 
-  bt.addEventListener('click', function () { M = window.RNBMapa && window.RNBMapa(); if (!M || !M.baixa) return; $('dd-nome').textContent = M.nome; $('dd-qtd').textContent = quantos(M.pts.length || M.total) + (M.dia ? ' · ' + fmt(I.dados, M.dia) : ''); $('dd-av').textContent = ''; if (!escolheu) mt.value = M.br ? 'mgb' : 'iso'; explica(); dg.showModal(); });
+  function toque() { M = window.RNBMapa && window.RNBMapa(); if (!M || !M.baixa) return; $('dd-nome').textContent = M.nome; $('dd-qtd').textContent = quantos(M.pts.length || M.total) + (M.dia ? ' · ' + fmt(I.dados, M.dia) : ''); $('dd-av').textContent = ''; if (!escolheu) mt.value = M.br ? 'mgb' : 'iso'; explica(); dg.showModal(); }
+  bt.addEventListener('click', toque);
   /* padrão de metadados: no Brasil abre no Perfil MGB e, fora dele, na norma internacional; depois vale o que a pessoa escolheu */
   var mt = $('dd-meta'), escolheu = false; function explica() { $('dd-mtx').textContent = I['m_' + mt.value] + ' ' + I.mnota; }
   mt.addEventListener('change', function () { escolheu = true; explica(); });
@@ -111,4 +112,5 @@
       partes.push(l, nb, w); indice.push(c, nb); pos += l.length + nb.length + w.length; ti += c.length + nb.length; }
     return new Blob(partes.concat(indice, [cab(22, [[4, 0x06054b50], [2, 0], [2, 0], [2, arqs.length], [2, arqs.length], [4, ti], [4, pos], [2, 0]])]));
   }
+  if (bt.getAttribute('data-espera')) { bt.removeAttribute('data-espera'); toque(); } /* o toque que pediu este arquivo */
 })();
