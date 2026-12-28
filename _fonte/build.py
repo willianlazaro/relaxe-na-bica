@@ -1,6 +1,6 @@
 # Gera o site do Relaxe na Bica: páginas em português a partir de corpo.html, paginas/*.html e dos documentos
 # legais, e as versões em inglês, espanhol, francês e alemão trocando os textos pelos de i18n/xx.json.
-import markdown, re, os, json, html as _html
+import markdown, re, os, json, sys, html as _html; sys.path.insert(0,os.getcwd()); import refs_apa
 E='contato@relaxenabica.com.br'; R='https://github.com/willianlazaro/relaxe-na-bica'; D='27 de dezembro de 2026'
 DOCS=os.environ.get('RNB_DOCS',os.path.join(os.path.dirname(os.path.abspath(__file__)),'docs'))
 LANGS=['pt','en','es','fr','de','it','ja']
@@ -343,6 +343,7 @@ for l in LANGS:
     for u,(h,miolo,src) in PT.items():
         if l!='pt':
             h,falt=traduz(h,l,u,T)
+            if u.startswith('blog/'): h=refs_apa.lista(h,l,APA,data_apa,data_hoje,u)  # referências em APA fora do português
             if falt: faltas.setdefault(l,[]).extend(x for x in falt if x not in faltas.get(l,[]))
             if src:
                 miolo=tabelas(markdown.markdown(open(f'{DOCS}/i18n/{src}.{l}.md',encoding='utf-8').read(),extensions=['tables']))
@@ -358,7 +359,7 @@ for l in LANGS:
             else:  # nos outros idiomas, a citação sai em APA (7ª edição), com a data por extenso no idioma da página
                 if l=='en': _t=re.sub(r': ([a-z])',lambda m:': '+m.group(1).upper(),_t)
                 _r=f'Santana, W. L. A. M. de. ({data_apa(_a["data"],l)}). <em>{_html.escape(_t,quote=False)}</em>. Relaxe na Bica. <a href="{_c}">{_c}</a>'
-            h=h.replace('@@CITA@@',_r.replace('?. ','? '))
+            h=h.replace('@@CITA@@',_r.replace('?. ','? ').replace('?</em>. ','?</em> '))
         if '@@LISTA@@' in h: h=h.replace('@@LISTA@@',lista(T) if (not T or all(k in T for k in ['Bebedouro','Torneira','Banheiro público','Gratuito','Horário não informado'])) else lista())
         destino=url(l,(nome(l,u[:-5])+'.html') if u else 'index.html')
         os.makedirs(os.path.dirname(destino) or '.',exist_ok=True)
