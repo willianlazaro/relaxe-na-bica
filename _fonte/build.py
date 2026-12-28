@@ -373,6 +373,26 @@ os.makedirs('.well-known',exist_ok=True)
 open('.well-known/assetlinks.json','w').write(json.dumps([{"relation":["delegate_permission/common.handle_all_urls"],"target":{"namespace":"android_app","package_name":"com.willbarril.relaxenabica","sha256_cert_fingerprints":["8E:B7:A9:12:60:9B:ED:E8:18:A1:E8:E5:F1:D1:B7:8D:40:9A:E8:C4:28:7F:B6:4D:6A:D0:C3:98:64:E4:6F:22"]}}],indent=1)+'\n')  # impressão digital da assinatura de teste; trocar pela de lançamento quando ela existir
 urls=['']+[s+'.html' for s in SLUGS]+[f'mapa/cidades/{c["slug"]}.html' for c in CIDADES]+[f'blog/{a["slug"]}.html' for a in ARTIGOS]
 open('sitemap.xml','w',encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>https://relaxenabica.com.br/{url(l,nome(l,u[:-5])) if u else url(l,u)}</loc><lastmod>{_LM[url(l,(nome(l,u[:-5])+".html") if u else "index.html")][1]}</lastmod></url>' for l in LANGS for u in urls)+'</urlset>\n')
+# Política de segurança de conteúdo (CSP), igual em todas as páginas: o navegador só roda os scripts do próprio site, os embutidos que têm a impressão digital
+# (sha256) calculada aqui e os do Google, que só são pedidos depois do aceite. Script embutido novo entra sozinho; endereço novo de dados precisa entrar na lista.
+import base64, glob, hashlib
+CSP=("default-src 'self'; script-src 'self' https://www.googletagmanager.com{h}; style-src 'self' 'unsafe-inline'; "
+     "img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; "
+     "connect-src 'self' https://mapas.relaxenabica.com.br https://nominatim.openstreetmap.org https://overpass-api.de https://overpass.private.coffee https://overpass.kumi.systems "
+     "https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; "
+     "font-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'")
+def csp(h):
+    d=sorted({base64.b64encode(hashlib.sha256(m.group(2).encode('utf-8')).digest()).decode() for m in re.finditer(r'<script(?![^>]*(?:\ssrc=|ld\+json))([^>]*)>(.*?)</script>',h,re.S)})
+    h=re.sub(r'<meta http-equiv="Content-Security-Policy"[^>]*>\n?','',h)
+    return h.replace('<meta charset="utf-8">','<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="'+CSP.format(h=''.join(" 'sha256-"+x+"'" for x in d))+'">',1)
+_np=0
+for _f in ['index.html','404.html','ponto.html']+[x for l in LANGS for x in glob.glob(('' if l=='pt' else l+'/')+('*.html' if l=='pt' else '**/*.html'),recursive=l!='pt')]+[x for p_ in ('mapa','blog') for x in glob.glob(p_+'/**/*.html',recursive=True)]:
+    if _f in ('corpo.html','google8c372fffebed3223.html'): continue
+    _h=open(_f,encoding='utf-8').read()
+    if '<meta charset="utf-8">' not in _h: print('sem CSP:',_f); continue
+    _n=csp(_h)
+    if _n!=_h: open(_f,'w',encoding='utf-8').write(_n); _np+=1
+print('CSP em',_np,'páginas')
 json.dump(_LM,open(_LM_ARQ,'w',encoding='utf-8'),ensure_ascii=False,indent=0,sort_keys=True)
 if FALHOU:
     print('SITE COM TEXTO SEM TRADUÇÃO: veja site_faltas.json na pasta temporária'); raise SystemExit(1)

@@ -75,6 +75,11 @@
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag('js', new Date());
+    /* o endereço vai sem o que vem depois do #: é ali que fica o identificador do ponto aberto por link */
+    var semAlvo = function (u) { try { u = new URL(u || location.href, location.href); window.gtag('set', { page_location: u.origin + u.pathname + u.search }); } catch (e) {} };
+    semAlvo();
+    try { ['pushState', 'replaceState'].forEach(function (n) { var f = history[n]; history[n] = function (a, b, u) { semAlvo(u); return f.apply(history, arguments); }; }); } catch (e) {} /* a troca de cidade muda o endereço sem recarregar a página */
+    window.addEventListener('popstate', function () { semAlvo(); });
     var s = document.createElement('script'); s.async = true;
     s.src = 'https://www.googletagmanager.com/gtm.js?id=' + ID;
     document.head.appendChild(s);
