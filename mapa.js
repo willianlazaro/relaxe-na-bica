@@ -439,6 +439,8 @@
   document.querySelectorAll('#tab thead button').forEach(function (b) { b.addEventListener('click', function () { var k = b.getAttribute('data-s'); if (k === sortK) sortD = -sortD; else { sortK = k; sortD = k === 'n' ? 1 : -1; } if (bairros) tabela(); }); });
 
   $('volta').addEventListener('click', function () { setTimeout(function () { $('q').focus(); }, 0); }); /* o link de volta deixa o campo pronto para digitar */
+  /* no celular, os três botões ficam abaixo do mapa, para o mapa aparecer já na primeira tela; no computador, ficam acima. Mudam de lugar na página, e não só no desenho, para a ordem do teclado e do leitor de tela acompanhar */
+  (function () { var mq = window.matchMedia('(max-width:820px)'), pc = $('atualizar').parentNode, pe = $('barra2'); if (!pe) return; function poe() { var alvo = mq.matches ? pe : pc; ['atualizar', 'baixar', 'imprimir'].forEach(function (i) { if ($(i).parentNode !== alvo) alvo.appendChild($(i)); }); } poe(); if (mq.addEventListener) mq.addEventListener('change', poe); })();
   $('atualizar').addEventListener('click', function () { if (atual) { orig = 'atualizar'; abrir(atual, null, true, true); } });
 
   /* ----- estado, região, Brasil e mundo -----
