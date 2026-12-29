@@ -138,7 +138,8 @@
   map.on('popupopen', function (e) { var x = e.popup._closeButton; if (x) x.setAttribute('aria-label', T.fecharf); });
   map.on('popupclose', function () { map.getContainer().classList.remove('com-ficha'); });
   /* Ficha do ponto no mapa, em duas colunas: à esquerda o essencial, sempre; à direita o que mais estiver informado no mapa. */
-  function conferido(t) { var c = t.check_date || t['survey:date'] || t['check_date:opening_hours'] || ''; return /^\d{4}-\d{2}-\d{2}$/.test(c) ? c : /^\d{4}-\d{2}$/.test(c) ? c + '-01' : ''; } /* data da última conferência: a mesma leitura do aplicativo */
+  /* data da última conferência, ou vazio: a mesma leitura do aplicativo. Só mês e ano valem como o dia 1º; data que não existe (mês 13, 31 de fevereiro) não vale */
+  function conferido(t) { var c = t.check_date || t['survey:date'] || t['check_date:opening_hours'] || ''; if (/^\d{4}-\d{2}$/.test(c)) c += '-01'; if (!/^\d{4}-\d{2}-\d{2}$/.test(c)) return ''; var d = new Date(c + 'T00:00:00Z'); return !isNaN(d) && d.toISOString().slice(0, 10) === c ? c : ''; }
   function popup(p) {
     var d = document.createElement('div'); d.className = 'pop';
     var el = function (tag, txt, cls, pai) { var e = document.createElement(tag); if (txt != null) e.textContent = txt; if (cls) e.className = cls; (pai || d).appendChild(e); return e; };
