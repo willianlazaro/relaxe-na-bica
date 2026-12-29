@@ -131,23 +131,20 @@ def nomes():
     return len(lista)
 
 def tipo(t):
-    g = lambda k: t.get(k) or t.get('disused:' + k)
-    if g('amenity') == 'toilets': return 'wc'
-    if g('amenity') == 'drinking_water': return 'dw'
-    if g('amenity') == 'shower': return 'sh'
-    if g('man_made') == 'water_tap' or g('amenity') == 'water_point': return 'tp'
-    if g('amenity') == 'watering_place': return 'an'
-    if g('natural') == 'spring': return 'ft'
-    if hospeda(t): return 'wc'
-    return None
+    # tipo do que está em uso hoje, ou None. O uso antigo (disused:) está fora de uso e não entra no total
+    a = t.get('amenity')
+    if a in ('toilets', 'drinking_water', 'shower'): return {'toilets': 'wc', 'drinking_water': 'dw', 'shower': 'sh'}[a]
+    if t.get('man_made') == 'water_tap' or a == 'water_point': return 'tp'
+    if a == 'watering_place': return 'an'
+    if t.get('natural') == 'spring': return 'ft'
+    return 'wc' if hospeda(t) else None
 def hospeda(t):
     # lugar que tem banheiro confirmado dentro dele; a marcação de acesso é do lugar, não do banheiro
     return t.get('toilets') == 'yes' and (t.get('shop') == 'mall' or t.get('amenity') == 'bus_station' or t.get('public_transport') == 'station' or t.get('railway') == 'station' or t.get('aeroway') == 'terminal')
 def conta(t):
     # tipo do ponto que entra no total, ou None: só o que está em uso e não é privado nem sem acesso
-    k = tipo(t)
-    if not k or (t.get('access') in ('private', 'no') and not (hospeda(t) and t.get('amenity') != 'toilets')): return None
-    return None if t.get('disused:amenity') or t.get('disused:man_made') or t.get('disused:natural') else k
+    if t.get('access') in ('private', 'no') and not (hospeda(t) and t.get('amenity') != 'toilets'): return None
+    return tipo(t)
 
 def area(g):
     # área aproximada, em graus corrigidos pela latitude: serve só para comparar um contorno com o anterior

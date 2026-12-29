@@ -1,26 +1,14 @@
 # Números das páginas de cidade que vão escritos no HTML (total por tipo e tabela por bairro), para quem lê a página sem executar o mapa.
-# O total por tipo vem da própria página da cidade (contorno do município); a tabela é calculada aqui, com a regra de mapa.js.
+# O total por tipo vem da própria página da cidade (contorno do município); a tabela é calculada aqui, com a regra de pontos.py, a mesma de mapa.js.
 # Uso: python3 cidades_num.py <pasta do repositório>   grava cidades_num.json
 import json, gzip, sys, os
+from pontos import conta
 R = sys.argv[1]
 K = ['wc', 'dw', 'sh', 'tp', 'an', 'ft']
 TOT = {  # lido nas páginas em 25/12/2026, dados de 24/12/2026 (Salvador: 26/12/2026)
  'salvador-ba': [59, 7, 7, 3, 0, 8], 'rio-de-janeiro-rj': [277, 31, 4, 22, 0, 3], 'recife-pe': [87, 6, 0, 0, 0, 48], 'fortaleza-ce': [94, 17, 3, 3, 0, 0],
  'porto-alegre-rs': [70, 21, 0, 15, 0, 3], 'curitiba-pr': [64, 23, 0, 20, 0, 2], 'belem-pa': [52, 23, 0, 0, 0, 3], 'belo-horizonte-mg': [36, 18, 0, 4, 0, 3],
  'florianopolis-sc': [46, 9, 7, 3, 0, 7], 'sao-paulo-sp': [330, 119, 4, 12, 3, 24]}
-def hosp(t): return t.get('toilets') == 'yes' and (t.get('shop') == 'mall' or t.get('amenity') == 'bus_station' or t.get('public_transport') == 'station' or t.get('railway') == 'station' or t.get('aeroway') == 'terminal')
-def tipo(t):
-    g = lambda k: t.get(k) or t.get('disused:' + k)
-    a = g('amenity')
-    if a in ('toilets', 'drinking_water', 'shower'): return {'toilets': 'wc', 'drinking_water': 'dw', 'shower': 'sh'}[a]
-    if g('man_made') == 'water_tap' or a == 'water_point': return 'tp'
-    if a == 'watering_place': return 'an'
-    if g('natural') == 'spring': return 'ft'
-    return 'wc' if hosp(t) else None
-def fora(t): return any(t.get('disused:' + k) for k in ('amenity', 'man_made', 'natural'))
-def sem(t):
-    if hosp(t) and t.get('amenity') != 'toilets' and t.get('disused:amenity') != 'toilets': return False
-    return t.get('access') in ('private', 'no')
 def anel(x, y, r):
     d = False; j = len(r) - 1
     for i in range(len(r)):
@@ -33,7 +21,7 @@ for slug, tot in TOT.items():
     uf = slug[-2:]; e = idx.get(uf + '-' + slug[:-3].replace('-', '')); linhas = []
     if e:
         with open(f'{R}/bairros/{e[0]}.bin', 'rb') as f: f.seek(e[1]); fs = json.loads(gzip.decompress(f.read(e[2])))['features']
-        pts = [(p[2], p[1], tipo(p[3])) for p in json.load(open(f'{R}/pontos/{uf}.json')) if tipo(p[3]) and not fora(p[3]) and not sem(p[3])]
+        pts = [(p[2], p[1], conta(p[3])) for p in json.load(open(f'{R}/pontos/{uf}.json')) if conta(p[3])]
         bs = []
         for f in fs:
             g = f['geometry']; ps = [g['coordinates']] if g['type'] == 'Polygon' else g['coordinates']

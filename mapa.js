@@ -50,15 +50,14 @@
   function num(n, d) { return n.toLocaleString(LANG, { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
   /* local de entretenimento adulto não aparece, como no aplicativo. No Brasil, motel é um deles; em outros países, é hotel de estrada */
   function adulto(t, br) { return /^(brothel|stripclub|swingerclub|love_hotel)$/.test(t.amenity || '') || t.shop === 'erotic' || (!!br && t.tourism === 'motel'); }
-  function typeOf(t) {
-    var g = function (k) { return t[k] || t['disused:' + k]; };
-    if (g('amenity') === 'toilets') return 'wc'; if (g('amenity') === 'drinking_water') return 'dw'; if (g('amenity') === 'shower') return 'sh';
-    if (g('man_made') === 'water_tap' || g('amenity') === 'water_point') return 'tp'; if (g('amenity') === 'watering_place') return 'an'; if (g('natural') === 'spring') return 'ft'; if (hospeda(t)) return 'wc'; return null;
-  }
+  function tipoDe(a, m, n) { return a === 'toilets' ? 'wc' : a === 'drinking_water' ? 'dw' : a === 'shower' ? 'sh' : m === 'water_tap' || a === 'water_point' ? 'tp' : a === 'watering_place' ? 'an' : n === 'spring' ? 'ft' : null; }
   /* lugar com banheiro confirmado dentro dele (shopping, rodoviária, estação, terminal): entra como banheiro, igual ao aplicativo; a marcação de acesso é do lugar, não do banheiro */
   function hospeda(t) { return t.toilets === 'yes' && (t.shop === 'mall' || t.amenity === 'bus_station' || t.public_transport === 'station' || t.railway === 'station' || t.aeroway === 'terminal'); }
-  function semAcesso(t) { if (hospeda(t) && t.amenity !== 'toilets' && t['disused:amenity'] !== 'toilets') return false; return t.access === 'private' || t.access === 'no'; } /* a mesma regra do aplicativo: privado ou sem acesso não aparece */
-  function fora(t) { return !!(t['disused:amenity'] || t['disused:man_made'] || t['disused:natural']); }
+  /* vale o que o lugar é hoje; o uso antigo (disused:) só conta quando não há um uso atual no lugar dele, e aí o ponto está fora de uso */
+  function emUso(t) { return tipoDe(t.amenity, t.man_made, t.natural) || (hospeda(t) ? 'wc' : null); }
+  function typeOf(t) { var v = function (k) { return t[k] ? null : t['disused:' + k]; }; return emUso(t) || tipoDe(v('amenity'), v('man_made'), v('natural')); }
+  function fora(t) { return !emUso(t); } /* de um ponto que aparece no mapa */
+  function semAcesso(t) { if (hospeda(t) && t.amenity !== 'toilets') return false; return t.access === 'private' || t.access === 'no'; } /* a mesma regra do aplicativo: privado ou sem acesso não aparece */
 
   async function overpass(q) { // servidores públicos: quando estão cheios, espera um pouco e tenta de novo
     var err;
