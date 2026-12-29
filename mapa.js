@@ -147,8 +147,10 @@
   function popup(p) {
     var d = document.createElement('div'); d.className = 'pop';
     var el = function (tag, txt, cls, pai) { var e = document.createElement(tag); if (txt != null) e.textContent = txt; if (cls) e.className = cls; (pai || d).appendChild(e); return e; };
-    el('strong', T[p.t]); if (p.tags.name) el('div', p.tags.name, 'nm').setAttribute('translate', 'no');
-    var t = p.tags, sn = function (v) { return v === 'yes' ? T.sim : v === 'no' ? T.nao : null; };
+    el('strong', T[p.t]); var t = p.tags;
+    if (dentro(t)) el('div', (t.name ? T.dentrode.replace('{0}', function () { return t.name; }) : T.dentro) + (t.shop === 'mall' ? ' ' + T.consumo : ''), 'nm'); /* em comércio pode ser preciso consumir; estação, rodoviária e aeroporto não levam esse aviso */
+    else if (t.name) el('div', t.name, 'nm').setAttribute('translate', 'no');
+    var sn = function (v) { return v === 'yes' ? T.sim : v === 'no' ? T.nao : null; };
     var fee = t.fee === 'no' ? T.gratis : t.fee === 'yes' ? T.pago : T.ni, wh = t.wheelchair === 'yes' ? T.sim : t.wheelchair === 'no' ? T.nao : t.wheelchair === 'limited' ? T.parcial : T.ni;
     var quem = (t.access === 'customers') ? T.clientes : (t.access === 'yes' || t.access === 'permissive' || t.access === 'public') ? T.todos : T.ni;
     var esq = [[T.quem, quem], [T.custo, fee], [T.horario, (ohTxt(t.opening_hours) || T.ni) + (fechado(t) ? ' · ' + T.fechado : '')], [T.rodas, wh]];

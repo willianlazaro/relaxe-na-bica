@@ -1384,5 +1384,8 @@
  "Qual arquivo baixar": "Which file to download",
  "Janela Baixar os dados do site, com Salvador, BA, 84 pontos, dados de 26 de dezembro de 2026, e os formatos GeoJSON, CSV e KMZ": "The Download data window of the website, with Salvador, BA, 84 points, data from December 26, 2026, and the GeoJSON, CSV and KMZ formats. Text in Portuguese",
  "Gráfico de barras dos banheiros públicos no Brasil: 4.497 no mapa, 1.056 informam o acesso para cadeira de rodas e 721 informam que são acessíveis": "Bar chart of public toilets in Brazil: 4,497 on the map, 1,056 state whether there is wheelchair access and 721 state that they are accessible. Text in Portuguese",
- "Passo a passo para baixar dados abertos de banheiros, bebedouros e outros equipamentos públicos, escolher o programa certo e conhecer os limites dos dados.": "Step by step: download open data on public toilets, drinking fountains and other facilities, choose the right program and understand the limits of the data."
+ "Passo a passo para baixar dados abertos de banheiros, bebedouros e outros equipamentos públicos, escolher o programa certo e conhecer os limites dos dados.": "Step by step: download open data on public toilets, drinking fountains and other facilities, choose the right program and understand the limits of the data.",
+ "Dentro de {0}.": "Inside {0}.",
+ "Dentro de outro lugar.": "Inside another place.",
+ "Pode exigir consumo.": "A purchase may be required."
 }

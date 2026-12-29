@@ -1361,5 +1361,8 @@
  "Qual arquivo baixar": "Quale file scaricare",
  "Janela Baixar os dados do site, com Salvador, BA, 84 pontos, dados de 26 de dezembro de 2026, e os formatos GeoJSON, CSV e KMZ": "Finestra Scarica i dati del sito, con Salvador, BA, 84 punti, dati del 26 dicembre 2026, e i formati GeoJSON, CSV e KMZ. Testo in portoghese",
  "Gráfico de barras dos banheiros públicos no Brasil: 4.497 no mapa, 1.056 informam o acesso para cadeira de rodas e 721 informam que são acessíveis": "Grafico a barre dei bagni pubblici in Brasile: 4.497 sulla mappa, 1.056 indicano l’accesso in sedia a rotelle e 721 indicano di essere accessibili. Testo in portoghese",
- "Passo a passo para baixar dados abertos de banheiros, bebedouros e outros equipamentos públicos, escolher o programa certo e conhecer os limites dos dados.": "Passo dopo passo: scaricare dati aperti su bagni, fontanelle e altre strutture pubbliche, scegliere il programma giusto e conoscere i limiti dei dati."
+ "Passo a passo para baixar dados abertos de banheiros, bebedouros e outros equipamentos públicos, escolher o programa certo e conhecer os limites dos dados.": "Passo dopo passo: scaricare dati aperti su bagni, fontanelle e altre strutture pubbliche, scegliere il programma giusto e conoscere i limiti dei dati.",
+ "Dentro de {0}.": "All'interno di {0}.",
+ "Dentro de outro lugar.": "All'interno di un altro luogo.",
+ "Pode exigir consumo.": "Può richiedere una consumazione."
 }
