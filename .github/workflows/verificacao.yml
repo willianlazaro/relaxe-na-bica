@@ -25,7 +25,7 @@ jobs:
         id: gera
         # as páginas são apagadas antes: assim, página que saiu da fonte e continuou publicada também aparece como diferença
         run: |
-          git ls-files -z '*.html' sitemap.xml ':(exclude)_fonte' ':(exclude)corpo.html' ':(exclude)google8c372fffebed3223.html' | xargs -0 rm
+          git ls-files -z '*.html' sitemap.xml ':(exclude)_fonte' ':(exclude)google8c372fffebed3223.html' | xargs -0 rm
           python3 _fonte/build.py
       - name: Comparar as páginas publicadas com a fonte
         run: |
