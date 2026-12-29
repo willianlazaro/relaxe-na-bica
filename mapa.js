@@ -63,7 +63,7 @@
     for (var round = 0; round < 3; round++) {
       if (round) await new Promise(function (ok) { setTimeout(ok, 5000 * round); });
       for (var i = 0; i < OVERPASS.length; i++) {
-        try { var r = await fetch(OVERPASS[i], { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' } }); if (r.ok) { var j = await r.json(); var base = Date.parse((j && j.osm3s || {}).timestamp_osm_base || ''); if (j && j.elements && !(j.remark && /timed out|runtime error|out of memory|error/i.test(j.remark)) && !(base && Date.now() - base > 24 * 36e5)) return j; /* servidor com dados de mais de um dia atrás vale como falha, igual ao aplicativo */ } err = r.status; /* resposta com aviso de erro ou de tempo esgotado pode estar pela metade */ } catch (e) { err = e; }
+        try { var r = await fetch(OVERPASS[i], { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' } }); if (r.ok) { var j = await r.json(); var base = Date.parse((j && j.osm3s || {}).timestamp_osm_base || ''); if (j && Array.isArray(j.elements) && !(j.remark && /timed out|runtime error|out of memory|error/i.test(j.remark)) && !(base && Date.now() - base > 24 * 36e5)) return j; /* servidor com dados de mais de um dia atrás vale como falha, igual ao aplicativo */ } err = r.status; /* resposta com aviso de erro ou de tempo esgotado pode estar pela metade */ } catch (e) { err = e; }
       }
     }
     throw new Error('overpass ' + err);
@@ -71,7 +71,8 @@
   /* só entra o que tem forma de ponto do mapa: tipo e número válidos, posição possível e etiquetas em texto (a mesma conferência do aplicativo) */
   function numEm(v, a, b) { return typeof v === 'number' && isFinite(v) && v >= a && v <= b; }
   function soTexto(t) { var o = {}; Object.keys(t && typeof t === 'object' ? t : {}).forEach(function (k) { if (typeof t[k] === 'string') o[k] = t[k]; }); return o; }
-  function parse(j) { return j.elements.filter(function (e) { return e && (e.type === 'node' || e.type === 'way' || e.type === 'relation') && Number.isSafeInteger(e.id) && e.id > 0; }).map(function (e) { var lat = e.lat != null ? e.lat : e.center && e.center.lat, lon = e.lon != null ? e.lon : e.center && e.center.lon; return { id: e.type[0] + e.id, type: e.type, n: e.id, lat: lat, lon: lon, tags: soTexto(e.tags) }; }).filter(function (p) { p.t = typeOf(p.tags); return numEm(p.lat, -90, 90) && numEm(p.lon, -180, 180) && p.t && !semAcesso(p.tags); }); }
+  function validos(j) { return j.elements.filter(function (e) { return e && (e.type === 'node' || e.type === 'way' || e.type === 'relation') && Number.isSafeInteger(e.id) && e.id > 0; }).map(function (e) { var lat = e.lat != null ? e.lat : e.center && e.center.lat, lon = e.lon != null ? e.lon : e.center && e.center.lon; return { id: e.type[0] + e.id, type: e.type, n: e.id, lat: lat, lon: lon, tags: soTexto(e.tags) }; }).filter(function (p) { return numEm(p.lat, -90, 90) && numEm(p.lon, -180, 180); }); }
+  function parse(j) { return validos(j).filter(function (p) { p.t = typeOf(p.tags); return p.t && !semAcesso(p.tags); }); }
   /* espelho diário: um arquivo por estado, gravado no próprio site por uma tarefa automática; devolve null se não houver */
   var espIdx = null;
   async function espelho(city) {
@@ -371,7 +372,7 @@
     if (aqui && !city.vizinhos) { try { city.volta10 = null; city.volta10 = await espelhoPerto({ ufs: city.ufs, bbox: city.volta }); } catch (e) {} if (my !== seq) return; }
     if (esp) { novos = esp.pts; dia = ' · ' + T.dadosde + ' ' + esp.dia; }
     else {
-      try { if (city.perto && city.br) throw new Error('espelho'); /* no Brasil, a área em volta da pessoa não vai para o Overpass */ novos = parse(await overpass(queryBBox(city.bbox))); }
+      try { if (city.perto && city.br) throw new Error('espelho'); /* no Brasil, a área em volta da pessoa não vai para o Overpass */ var resp = await overpass(queryBBox(city.bbox)); if (manter && pts.length >= 5 && !validos(resp).length) throw new Error('vazio'); /* lista vazia onde já havia pontos é falha do servidor: ficam os que estão na tela, como no aplicativo */ novos = parse(resp); }
       catch (e) { if (my !== seq) return; if (!ctx) mede('erro_componente', { componente: 'vizinhanca', escala: 'ponto' }); else fim(ctx, 'erro', { etapa_erro: 'pontos', cidade: city.name }); estado.textContent = T.falhou; $('atualizar').hidden = !!(city.perto && city.br); if (!manter) { pts = []; bairros = null; draw(); lyB.clearLayers(); lyL.clearLayers(); $('painel').hidden = true; } /* falhou ao trocar de cidade: não deixa na tela os pontos da cidade anterior */ return; }
     }
     var geoC = await gp; if (my !== seq) return; /* chegou depois de outra busca: não mexe em nada */
