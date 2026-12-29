@@ -57,10 +57,13 @@
  "exportacao": [
   {"regra": 1, "caso": "sem conferência, a coluna fica vazia", "etiquetas": {"amenity": "toilets"}, "uf": "ba", "esperado": {"conferido": ""}},
   {"regra": 1, "caso": "com conferência", "etiquetas": {"amenity": "toilets", "check_date": "2024-05"}, "uf": "ba", "esperado": {"conferido": "2024-05-01"}},
+  {"regra": 4, "caso": "ponto em uso", "etiquetas": {"amenity": "toilets"}, "uf": "ba", "esperado": {"tipo": "Banheiro", "operante": "sim"}},
+  {"regra": 4, "caso": "ponto fora de uso também sai no arquivo", "etiquetas": {"disused:amenity": "toilets"}, "uf": "ba", "esperado": {"tipo": "Banheiro", "operante": "não"}},
   {"regra": 6, "caso": "estado do ponto", "etiquetas": {"amenity": "drinking_water", "bottle": "yes"}, "uf": "ba", "esperado": {"tipo": "Bebedouro", "uf": "BA", "bottle": "yes"}},
   {"regra": 6, "caso": "fora do Brasil, sem estado", "etiquetas": {"amenity": "toilets"}, "uf": null, "esperado": {"uf": ""}}
  ],
  "cidade": [
+  {"regra": 4, "caso": "fora de uso não conta", "contorno": [-38.6, -13.1, -38.4, -12.9], "caixa": [-38.6, -13.1, -38.4, -12.9], "pessoa": [-13.0, -38.5], "pontos": [{"lat": -13.01, "lon": -38.5, "etiquetas": {"amenity": "toilets"}}, {"lat": -13.002, "lon": -38.5, "etiquetas": {"disused:amenity": "toilets"}}, {"lat": -13.02, "lon": -38.5, "etiquetas": {"amenity": "drinking_water"}}], "esperado": {"total": 2, "banheiro": "1,1 km"}},
   {"regra": 5, "caso": "o banheiro mais perto fica no município vizinho", "contorno": [-38.6, -13.1, -38.4, -12.9], "caixa": [-38.6, -13.1, -38.4, -12.9], "pessoa": [-12.902, -38.5], "pontos": [{"lat": -12.95, "lon": -38.5, "etiquetas": {"amenity": "toilets"}}, {"lat": -12.898, "lon": -38.5, "etiquetas": {"amenity": "toilets"}}], "esperado": {"total": 1, "banheiro": "440 m"}},
   {"regra": 5, "caso": "banheiro a mais de 10 km não é perto", "contorno": [-38.6, -13.1, -38.4, -12.9], "caixa": [-38.6, -13.1, -38.4, -12.9], "pessoa": [-13.09, -38.5], "pontos": [{"lat": -12.95, "lon": -38.5, "etiquetas": {"amenity": "toilets"}}], "esperado": {"total": 1, "banheiro": null}},
   {"regra": 8, "caso": "sem o contorno da cidade, o total não aparece", "contorno": null, "caixa": [-38.6, -13.1, -38.4, -12.9], "pessoa": [-13.0, -38.5], "pontos": [{"lat": -13.01, "lon": -38.5, "etiquetas": {"amenity": "toilets"}}, {"lat": -13.02, "lon": -38.5, "etiquetas": {"amenity": "toilets"}}], "esperado": {"total": null, "banheiro": "1,1 km"}},

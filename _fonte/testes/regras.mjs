@@ -26,7 +26,7 @@ function abre({ fetch = async () => ({ ok: false, status: 404 }), instante, hash
   g.window = g; const ctx = vm.createContext(g);
   if (instante) vm.runInContext(`{ const D = Date, t = ${Date.parse(instante)}; globalThis.Date = class extends D { constructor(...a) { if (a.length) super(...a); else super(t); } static now() { return t; } }; }`, ctx);
   const gancho = (arq, extra) => { const s = le(arq), i = s.lastIndexOf('})();'); vm.runInContext(s.slice(0, i) + extra + s.slice(i), ctx, { filename: arq }); };
-  gancho('mapa.js', ';window.R = { parse, popup, conferido, fechado, dist, abrir, fusoDe, fuso: function (v) { FUSO = v; }, eu: function (v) { eu = v; }, pts: function () { return pts; }, estado: function () { return estado.textContent; } };');
+  gancho('mapa.js', ';window.R = { parse, fora, popup, conferido, fechado, dist, abrir, fusoDe, fuso: function (v) { FUSO = v; }, eu: function (v) { eu = v; }, pts: function () { return pts; }, estado: function () { return estado.textContent; } };');
   gancho('exportar.js', ';window.E = { linha, geojson, COLS, M: function (m) { M = m; } };');
   return g;
 }
