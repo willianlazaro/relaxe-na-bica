@@ -48,6 +48,8 @@
 
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function num(n, d) { return n.toLocaleString(LANG, { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+  /* local de entretenimento adulto não aparece, como no aplicativo. No Brasil, motel é um deles; em outros países, é hotel de estrada */
+  function adulto(t, br) { return /^(brothel|stripclub|swingerclub|love_hotel)$/.test(t.amenity || '') || t.shop === 'erotic' || (!!br && t.tourism === 'motel'); }
   function typeOf(t) {
     var g = function (k) { return t[k] || t['disused:' + k]; };
     if (g('amenity') === 'toilets') return 'wc'; if (g('amenity') === 'drinking_water') return 'dw'; if (g('amenity') === 'shower') return 'sh';
@@ -72,7 +74,7 @@
   function numEm(v, a, b) { return typeof v === 'number' && isFinite(v) && v >= a && v <= b; }
   function soTexto(t) { var o = {}; Object.keys(t && typeof t === 'object' ? t : {}).forEach(function (k) { if (typeof t[k] === 'string') o[k] = t[k]; }); return o; }
   function validos(j) { return j.elements.filter(function (e) { return e && (e.type === 'node' || e.type === 'way' || e.type === 'relation') && Number.isSafeInteger(e.id) && e.id > 0; }).map(function (e) { var lat = e.lat != null ? e.lat : e.center && e.center.lat, lon = e.lon != null ? e.lon : e.center && e.center.lon; return { id: e.type[0] + e.id, type: e.type, n: e.id, lat: lat, lon: lon, tags: soTexto(e.tags) }; }).filter(function (p) { return numEm(p.lat, -90, 90) && numEm(p.lon, -180, 180); }); }
-  function parse(j) { return validos(j).filter(function (p) { p.t = typeOf(p.tags); return p.t && !semAcesso(p.tags); }); }
+  function parse(j, br) { return validos(j).filter(function (p) { p.t = typeOf(p.tags); return p.t && !semAcesso(p.tags) && !adulto(p.tags, br); }); }
   /* espelho diário: um arquivo por estado, gravado no próprio site por uma tarefa automática; devolve null se não houver */
   var espIdx = null;
   async function espelho(city) {
@@ -372,7 +374,7 @@
     if (aqui && !city.vizinhos) { try { city.volta10 = null; city.volta10 = await espelhoPerto({ ufs: city.ufs, bbox: city.volta }); } catch (e) {} if (my !== seq) return; }
     if (esp) { novos = esp.pts; dia = ' · ' + T.dadosde + ' ' + esp.dia; }
     else {
-      try { if (city.perto && city.br) throw new Error('espelho'); /* no Brasil, a área em volta da pessoa não vai para o Overpass */ var resp = await overpass(queryBBox(city.bbox)); if (manter && pts.length >= 5 && !validos(resp).length) throw new Error('vazio'); /* lista vazia onde já havia pontos é falha do servidor: ficam os que estão na tela, como no aplicativo */ novos = parse(resp); }
+      try { if (city.perto && city.br) throw new Error('espelho'); /* no Brasil, a área em volta da pessoa não vai para o Overpass */ var resp = await overpass(queryBBox(city.bbox)); if (manter && pts.length >= 5 && !validos(resp).length) throw new Error('vazio'); /* lista vazia onde já havia pontos é falha do servidor: ficam os que estão na tela, como no aplicativo */ novos = parse(resp, city.br || city.pais === 'br'); }
       catch (e) { if (my !== seq) return; if (!ctx) mede('erro_componente', { componente: 'vizinhanca', escala: 'ponto' }); else fim(ctx, 'erro', { etapa_erro: 'pontos', cidade: city.name }); estado.textContent = T.falhou; $('atualizar').hidden = !!(city.perto && city.br); if (!manter) { pts = []; bairros = null; draw(); lyB.clearLayers(); lyL.clearLayers(); $('painel').hidden = true; } /* falhou ao trocar de cidade: não deixa na tela os pontos da cidade anterior */ return; }
     }
     var geoC = await gp; if (my !== seq) return; /* chegou depois de outra busca: não mexe em nada */
@@ -590,13 +592,14 @@
     (async function () {
       estado.textContent = T.carregando;
       try {
-        var tipo = { n: 'node', w: 'way', r: 'relation' }[m[1]]; var j = await overpass('[out:json][timeout:25];' + tipo + '(' + m[2] + ');out center;'), one = parse(j)[0], hosp = null;
+        var tipo = { n: 'node', w: 'way', r: 'relation' }[m[1]]; var j = await overpass('[out:json][timeout:25];' + tipo + '(' + m[2] + ');out center;'), one = parse(j)[0], hosp = null, ufs = null;
         if (!one && j.elements[0] && (j.elements[0].tags || {}).toilets === 'yes') { var e = j.elements[0], la = e.lat != null ? e.lat : e.center && e.center.lat, lo = e.lon != null ? e.lon : e.center && e.center.lon; if (la != null) one = hosp = { id: e.type[0] + e.id, type: e.type, n: e.id, lat: la, lon: lo, tags: e.tags, t: 'wc' }; } /* banheiro dentro de outro local (shopping, bar): o aplicativo compartilha o local, então o link precisa abrir */
+        if (one) { try { ufs = await ufsPerto(one.lat, one.lon); } catch (e) {} if (adulto(one.tags, !ufs || ufs.length)) one = null; } /* sem saber o país, vale a regra do Brasil */
         if (my !== seq) return; /* a pessoa já pediu outra coisa */
         if (!one) { fim(cp, 'ponto_ausente'); orig = 'retorno_padrao'; await abrir(SALVADOR); if (seq === my + 1) estado.textContent = T.pnao + ' ' + estado.textContent; return; } /* o aviso fica; o mapa abre na cidade padrão */
-        try { FUSO = fusoDe((await ufsPerto(one.lat, one.lon))[0]); } catch (e) { FUSO = null; } if (my !== seq) return;
+        FUSO = ufs ? fusoDe(ufs[0]) : null;
         var d = 0.012; pts = [one]; bairros = null; lyB.clearLayers(); lyL.clearLayers(); $('painel').hidden = true; focoId = one.id; map.setView([one.lat, one.lon], 19, { animate: false }); draw(); fim(cp, 'ponto_exibido', { tipo: one.t }); /* o ponto do link aparece na hora, com a ficha aberta; os vizinhos chegam depois */
-        orig = 'vizinhanca'; abrir({ id: null, name: one.tags.name || T[one.t], bbox: [one.lon - d, one.lat - d, one.lon + d, one.lat + d], extra: one }, one.id, true); /* o ponto do link fica guardado com a área, para continuar no mapa em "Atualizar pontos" */
+        orig = 'vizinhanca'; abrir({ id: null, pais: !ufs || ufs.length ? 'br' : '', name: one.tags.name || T[one.t], bbox: [one.lon - d, one.lat - d, one.lon + d, one.lat + d], extra: one }, one.id, true); /* o ponto do link fica guardado com a área, para continuar no mapa em "Atualizar pontos" */
       } catch (e) { if (my === seq) { estado.textContent = T.falhou; fim(cp, 'erro', { etapa_erro: 'ponto_link' }); } }
     })(); return true; }
   window.addEventListener('hashchange', ponto);
