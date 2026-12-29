@@ -1,5 +1,5 @@
 # Em cada pull request, gera o site de novo e confere se as páginas publicadas são as que a fonte (_fonte/) produz,
-# se os links internos funcionam e se não ficou texto sem tradução. Só lê o repositório: não grava nem publica nada.
+# se os links internos funcionam, se não ficou texto sem tradução e se as regras do mapa dão o resultado esperado. Só lê o repositório: não grava nem publica nada.
 name: Verificação do site
 on:
   pull_request:
@@ -39,3 +39,6 @@ jobs:
       - name: Conferir links internos e traduções
         if: ${{ !cancelled() && steps.gera.outcome == 'success' }}  # também quando a comparação acusa diferença
         run: python3 _fonte/verifica.py
+      - name: Conferir as regras do mapa com os casos de teste
+        if: ${{ !cancelled() }}
+        run: node _fonte/testes/regras.mjs

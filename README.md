@@ -46,7 +46,13 @@ Para conferir links internos, títulos e descrições depois de gerar:
 python3 _fonte/verifica.py
 ```
 
-Cada pull request passa por essa conferência e é reprovado se as páginas publicadas forem diferentes das que a fonte gera.
+Para conferir as regras do mapa com os casos de teste, sem consultar a internet (precisa também de Node):
+
+```
+node _fonte/testes/regras.mjs
+```
+
+Cada pull request passa por essas conferências e é reprovado se as páginas publicadas forem diferentes das que a fonte gera.
 
 ## Dados
 
