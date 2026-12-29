@@ -41,9 +41,9 @@
 
   /* ----- formatos ----- */
   function geojson(l) { return JSON.stringify({ type: 'FeatureCollection', features: l.map(function (p) { return { type: 'Feature', id: p.id, geometry: { type: 'Point', coordinates: [+p.lon.toFixed(7), +p.lat.toFixed(7)] }, properties: Object.assign({}, p.tags, { osm_id: p.id, tipo: TIPO[p.t], bairro: p.bairro, uf: p.uf, operante: usa(p), conferido: M.conferido(p.tags) || null }) }; /* os campos do site valem sobre uma etiqueta de mesmo nome */ }) }); }
-  /* Célula de CSV, a mesma regra do aplicativo (csvCel, em core.js): texto que uma planilha leria como fórmula leva apóstrofo, no começo do valor
-     ou depois de um ponto e vírgula, tabulação ou quebra de linha, porque há planilhas que separam as colunas por ponto e vírgula. */
-  function celula(v) { if (v == null) return ''; if (typeof v === 'number') return isFinite(v) ? String(v) : ''; v = String(v).replace(/(^|[;\t\r\n])(\s*)(?=[=+@]|-(?!\d+(?:\.\d+)?\s*(?:;|$)))/g, "$1'$2"); if (/^[\t\r\n]/.test(v)) v = "'" + v; return /[",\n\r;\t]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+  /* Célula de CSV: texto que uma planilha leria como fórmula leva apóstrofo, no começo do valor ou depois de um ponto e vírgula, tabulação ou
+     quebra de linha, porque há planilhas que separam as colunas por ponto e vírgula. Espaços e aspas antes do sinal não escondem a fórmula. */
+  function celula(v) { if (v == null) return ''; if (typeof v === 'number') return isFinite(v) ? String(v) : ''; v = String(v).replace(/(^|[;\t\r\n])((?:[^\S\t\r\n]|")*)(?=[=+@]|-(?!\d+(?:\.\d+)?[\s"]*(?:;|$)))/g, "$1'$2"); if (/^[\t\r\n]/.test(v)) v = "'" + v; return /[",\n\r;\t]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
   function csv(l) { return '\ufeff' + COLS.join(',') + '\n' + l.map(function (p) { return linha(p).map(celula).join(','); }).join('\n'); }
   function K(v) { return X(String(v).replace(/</g, '‹').replace(/>/g, '›')); } /* texto do KML: o balão do Google Earth lê HTML */
   function X(v) { return M.esc(String(v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '')); }
