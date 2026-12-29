@@ -48,6 +48,10 @@ def overpass(q):
 
 def numero(v, a, b): return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) and a <= v <= b
 
+def adulto(t):
+    # local de entretenimento adulto não aparece, como no aplicativo. No Brasil, que é o único país deste arquivo, motel é um deles
+    return t.get('amenity') in ('brothel', 'stripclub', 'swingerclub', 'love_hotel') or t.get('shop') == 'erotic' or t.get('tourism') == 'motel'
+
 def enxuga(j):
     # só entra o que tem forma de ponto do mapa: tipo e número válidos, posição possível e etiquetas em texto
     out = []
@@ -57,6 +61,7 @@ def enxuga(j):
         lat = e.get('lat', c.get('lat')); lon = e.get('lon', c.get('lon'))
         if not numero(lat, -90, 90) or not numero(lon, -180, 180): continue
         t = e.get('tags') if isinstance(e.get('tags'), dict) else {}
+        if adulto(t): continue
         out.append([e['type'][0] + str(e['id']), round(lat, 6), round(lon, 6), {k: t[k][:LIMITE_ETIQUETA] for k in CHAVES if isinstance(t.get(k), str)}])
     out.sort(key=lambda p: p[0])
     return out
