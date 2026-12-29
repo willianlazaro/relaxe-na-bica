@@ -1,0 +1,41 @@
+# Em cada pull request, gera o site de novo e confere se as páginas publicadas são as que a fonte (_fonte/) produz,
+# se os links internos funcionam e se não ficou texto sem tradução. Só lê o repositório: não grava nem publica nada.
+name: Verificação do site
+on:
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: verificacao-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - name: Instalar o que o gerador usa
+        run: pip install --disable-pip-version-check -r _fonte/requirements.txt
+      - name: Gerar o site do zero (falha se houver texto sem tradução)
+        id: gera
+        # as páginas são apagadas antes: assim, página que saiu da fonte e continuou publicada também aparece como diferença
+        run: |
+          git ls-files -z '*.html' sitemap.xml ':(exclude)_fonte' ':(exclude)corpo.html' ':(exclude)google8c372fffebed3223.html' | xargs -0 rm
+          python3 _fonte/build.py
+      - name: Comparar as páginas publicadas com a fonte
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git status --short
+            git --no-pager diff --stat
+            echo "::error::As páginas publicadas não são as que a fonte gera. Mude os textos em _fonte/, rode python3 _fonte/build.py e envie a fonte e as páginas no mesmo commit."
+            exit 1
+          fi
+          echo "As páginas publicadas são iguais às geradas."
+      - name: Conferir links internos e traduções
+        if: ${{ !cancelled() && steps.gera.outcome == 'success' }}  # também quando a comparação acusa diferença
+        run: python3 _fonte/verifica.py
