@@ -120,7 +120,7 @@
     var D = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'], dn = D[q.getDay()], ontem = D[(q.getDay() + 6) % 7], mins = q.getHours() * 60 + q.getMinutes(), res = null, sabe = false, M = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 };
     var regras = o.split(';').map(function (x) { return x.trim(); }).filter(Boolean);
     for (var i = 0; i < regras.length; i++) {
-      var dr = /^(\d{4}) (\w{3}) (\d{1,2})-(\d{4}) (\w{3}) (\d{1,2}) off$/.exec(regras[i]);
+      var dr = /^(\d{4}) (\w{3}) (\d{1,2})-(\d{4}) (\w{3}) (\d{1,2}) off(?:\s*".*)?$/.exec(regras[i]); /* o fechamento pode trazer o motivo entre aspas */
       if (dr) { if (q >= new Date(+dr[1], M[dr[2]], +dr[3]) && q <= new Date(+dr[4], M[dr[5]], +dr[6], 23, 59)) return false; continue; }
       var m = /^((?:Mo|Tu|We|Th|Fr|Sa|Su|PH)(?:[-,](?:Mo|Tu|We|Th|Fr|Sa|Su|PH))*)?\s*(.*)$/.exec(regras[i]); if (!m) continue;
       var dias = m[1] ? m[1].split(',') : null, h = m[2], vale = function (dia) { if (!dias) return true; return dias.some(function (g) { var ab = g.split('-'), a = D.indexOf(ab[0]), b = ab[1] ? D.indexOf(ab[1]) : a, k = D.indexOf(dia); return a >= 0 && (a <= b ? k >= a && k <= b : k >= a || k <= b); }); };
