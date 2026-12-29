@@ -4,7 +4,7 @@
    A recusa vale para todas as abas abertas: as outras percebem a mudança e recarregam sem a medição. */
 (function () {
   'use strict';
-  var ID = 'GTM-K35TMQQS', K = 'rnb_medicao';
+  var ID = 'GTM-K35TMQQS', GA = 'G-R9J6G5FHWR', K = 'rnb_medicao';
   var aviso = document.getElementById('ck'), pref = document.getElementById('ck-pref');
   var ligado = false, veioDoRodape = false;
   function le() { try { return localStorage.getItem(K); } catch (e) { return null; } }
@@ -72,6 +72,7 @@
   function erro404() { if (pg() === 'erro404') mede('pagina_nao_encontrada', {}); }
   function liga() {
     if (ligado) return; ligado = true;
+    window['ga-disable-' + GA] = false;
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag('js', new Date());
@@ -85,6 +86,7 @@
     document.head.appendChild(s);
   }
   function apagaCookies() {
+    window['ga-disable-' + GA] = true; /* o Google para de gravar antes de os cookies serem apagados */
     var partes = location.hostname.split('.'), doms = [''];
     for (var i = 0; i < partes.length - 1; i++) doms.push('.' + partes.slice(i).join('.'));
     document.cookie.split(';').forEach(function (c) {
@@ -112,7 +114,8 @@
     apagaCookies(); if (ligado || antes === 'sim') location.reload();
   }
   function aceito() { return le() === 'sim' && !recusouAqui(); }
-  if (aceito()) { liga(); erro404(); }
+  /* sem aceite, apaga também o cookie que o Google tenha regravado enquanto a página recarregava */
+  if (aceito()) { liga(); erro404(); } else apagaCookies();
   /* a escolha mudou em outra aba, ou a página voltou do histórico: se a medição está ligada aqui e o aceite acabou, recarrega sem ela */
   function confere() { if (ligado && !aceito()) { apagaCookies(); location.reload(); } }
   window.addEventListener('storage', function (e) { if (e.key === K || e.key === null) confere(); });
