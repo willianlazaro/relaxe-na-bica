@@ -18,7 +18,7 @@ python3 _fonte/verifica.py               # links internos, títulos e descriçõ
 
 Mude a fonte em `_fonte/` e gere de novo. São gerados:
 
-- as páginas `.html` da raiz, de `blog/`, de `mapa/` e das pastas `en/`, `es/`, `fr/`, `de/`, `it/` e `ja/`. Exceções: `google8c372fffebed3223.html` (confirmação do Google) e `corpo.html` (cópia antiga, que o gerador não usa);
+- as páginas `.html` da raiz, de `blog/`, de `mapa/` e das pastas `en/`, `es/`, `fr/`, `de/`, `it/` e `ja/`. Exceção: `google8c372fffebed3223.html` (confirmação do Google);
 - `sitemap.xml`, `.well-known/assetlinks.json` e `blog/img/lista/`;
 - `_fonte/lastmod.json` e `_fonte/miniaturas.json`.
 
