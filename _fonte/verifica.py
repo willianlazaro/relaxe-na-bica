@@ -10,14 +10,7 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SITE = 'https://relaxenabica.com.br'
 IDIOMAS = ['en', 'es', 'fr', 'de', 'it', 'ja']
 # Descrições que já estavam em português quando esta verificação foi criada: página em português -> idiomas. Ao traduzir, tire daqui.
-PENDENTES = {
-    'sobre.html': 'en es fr de it ja',
-    'blog/corrigir-erros-openstreetmap.html': 'en es fr de it ja',
-    'blog/como-ler-mapa-banheiros-bebedouros-publicos.html': 'en es fr de it ja',
-    'blog/frequencia-mapeamento-banheiros-bebedouros-publicos-brasil.html': 'en es fr de it ja',
-    'privacidade.html': 'it ja',
-    'termos.html': 'it ja',
-}
+PENDENTES = {}
 
 def publicados():
     # o GitHub Pages não publica o que começa com _ ou . (menos o que está em include) nem o que está em exclude, no _config.yml
