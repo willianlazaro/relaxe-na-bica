@@ -592,8 +592,7 @@
     (async function () {
       estado.textContent = T.carregando;
       try {
-        var tipo = { n: 'node', w: 'way', r: 'relation' }[m[1]]; var j = await overpass('[out:json][timeout:25];' + tipo + '(' + m[2] + ');out center;'), one = parse(j)[0], hosp = null, ufs = null;
-        if (!one && j.elements[0] && (j.elements[0].tags || {}).toilets === 'yes') { var e = j.elements[0], la = e.lat != null ? e.lat : e.center && e.center.lat, lo = e.lon != null ? e.lon : e.center && e.center.lon; if (la != null) one = hosp = { id: e.type[0] + e.id, type: e.type, n: e.id, lat: la, lon: lo, tags: e.tags, t: 'wc' }; } /* banheiro dentro de outro local (shopping, bar): o aplicativo compartilha o local, então o link precisa abrir */
+        var tipo = { n: 'node', w: 'way', r: 'relation' }[m[1]]; var j = await overpass('[out:json][timeout:25];' + tipo + '(' + m[2] + ');out center;'), one = parse(j)[0], ufs = null; /* o link abre o que o mapa mostra: lugar privado ou bar com banheiro não entram */
         if (one) { try { ufs = await ufsPerto(one.lat, one.lon); } catch (e) {} if (adulto(one.tags, !ufs || ufs.length)) one = null; } /* sem saber o país, vale a regra do Brasil */
         if (my !== seq) return; /* a pessoa já pediu outra coisa */
         if (!one) { fim(cp, 'ponto_ausente'); orig = 'retorno_padrao'; await abrir(SALVADOR); if (seq === my + 1) estado.textContent = T.pnao + ' ' + estado.textContent; return; } /* o aviso fica; o mapa abre na cidade padrão */
