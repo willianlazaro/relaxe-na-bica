@@ -17,21 +17,36 @@ Por enquanto, o site do projeto.
 | `en/`, `es/`, `fr/`, `de/`, `it/`, `ja/` | As mesmas páginas nos outros idiomas |
 | `_fonte/` | Arquivos que geram o site: textos, traduções e o programa `build.py` |
 | `mapa.js`, `vendor/`, `bairros/` | Página Mapa: programa, biblioteca Leaflet e limites de bairros do IBGE, Censo 2022 |
+| `pontos/`, `geo/` | Dados do mapa, gravados por tarefas automáticas: pontos do OpenStreetMap no Brasil, contornos e totais |
 | `exemplo-ondina.pdf`, `mapas/` | Mapas de bairros em PDF, gerados pelo site |
 
 O código do aplicativo será publicado aqui no lançamento.
 
 ## Como gerar o site
 
-É preciso ter Python 3 e o pacote `markdown`.
+É preciso ter Python 3. Na primeira vez, instale os pacotes que o gerador usa:
 
 ```
-pip install markdown pillow
-cd _fonte
-python3 build.py
+pip install -r _fonte/requirements.txt
 ```
 
-As páginas são gravadas na pasta de onde o programa é executado. Os textos em português ficam em `corpo.html`, `paginas/` e `docs/`. As traduções ficam em `i18n/` e em `docs/i18n/`.
+Para gerar o site:
+
+```
+python3 _fonte/build.py
+```
+
+O comando funciona de qualquer pasta, lê os textos de `_fonte/` e grava as páginas na raiz do repositório. Sem mudança na fonte, o `git diff` fica vazio.
+
+Os textos em português ficam em `_fonte/corpo.html`, `_fonte/paginas/` e `_fonte/docs/`. As traduções ficam em `_fonte/i18n/` e em `_fonte/docs/i18n/`. As páginas da raiz e das pastas de idioma não devem ser editadas à mão, porque a próxima geração desfaz a mudança.
+
+Para conferir links internos, títulos e descrições depois de gerar:
+
+```
+python3 _fonte/verifica.py
+```
+
+Cada pull request passa por essa conferência e é reprovado se as páginas publicadas forem diferentes das que a fonte gera.
 
 ## Dados
 
