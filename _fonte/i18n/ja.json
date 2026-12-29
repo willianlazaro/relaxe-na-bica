@@ -1362,5 +1362,8 @@
  "Qual arquivo baixar": "どのファイルをダウンロードするか",
  "Janela Baixar os dados do site, com Salvador, BA, 84 pontos, dados de 26 de dezembro de 2026, e os formatos GeoJSON, CSV e KMZ": "サイトの「データをダウンロード」の画面。サルヴァドール（BA）、84か所、2026年12月26日のデータ、GeoJSON、CSV、KMZ の形式が表示されている。文字はポルトガル語",
  "Gráfico de barras dos banheiros públicos no Brasil: 4.497 no mapa, 1.056 informam o acesso para cadeira de rodas e 721 informam que são acessíveis": "ブラジルの公衆トイレの棒グラフ。地図に4,497か所、車椅子での利用について書かれているものが1,056か所、利用できるとされているものが721か所。文字はポルトガル語",
- "Passo a passo para baixar dados abertos de banheiros, bebedouros e outros equipamentos públicos, escolher o programa certo e conhecer os limites dos dados.": "公衆トイレ、水飲み場、そのほかの公共設備のオープンデータをダウンロードし、適切なプログラムを選び、データの限界を知るための手順を紹介します。"
+ "Passo a passo para baixar dados abertos de banheiros, bebedouros e outros equipamentos públicos, escolher o programa certo e conhecer os limites dos dados.": "公衆トイレ、水飲み場、そのほかの公共設備のオープンデータをダウンロードし、適切なプログラムを選び、データの限界を知るための手順を紹介します。",
+ "Dentro de {0}.": "{0}の中にあります。",
+ "Dentro de outro lugar.": "別の施設の中にあります。",
+ "Pode exigir consumo.": "利用には飲食などが必要な場合があります。"
 }
