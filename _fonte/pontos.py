@@ -132,18 +132,20 @@ def nomes():
 
 def tipo(t):
     # tipo do que está em uso hoje, ou None. O uso antigo (disused:) está fora de uso e não entra no total
+    return proprio(t) or ('wc' if hospeda(t) else None)
+def proprio(t):
     a = t.get('amenity')
     if a in ('toilets', 'drinking_water', 'shower'): return {'toilets': 'wc', 'drinking_water': 'dw', 'shower': 'sh'}[a]
     if t.get('man_made') == 'water_tap' or a == 'water_point': return 'tp'
     if a == 'watering_place': return 'an'
     if t.get('natural') == 'spring': return 'ft'
-    return 'wc' if hospeda(t) else None
+    return None
 def hospeda(t):
     # lugar que tem banheiro confirmado dentro dele; a marcação de acesso é do lugar, não do banheiro
     return t.get('toilets') == 'yes' and (t.get('shop') == 'mall' or t.get('amenity') == 'bus_station' or t.get('public_transport') == 'station' or t.get('railway') == 'station' or t.get('aeroway') == 'terminal')
 def conta(t):
     # tipo do ponto que entra no total, ou None: só o que está em uso e não é privado nem sem acesso
-    if t.get('access') in ('private', 'no') and not (hospeda(t) and t.get('amenity') != 'toilets'): return None
+    if t.get('access') in ('private', 'no') and (proprio(t) or not hospeda(t)): return None
     return tipo(t)
 
 def area(g):

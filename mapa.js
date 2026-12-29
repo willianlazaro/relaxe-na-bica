@@ -54,10 +54,12 @@
   /* lugar com banheiro confirmado dentro dele (shopping, rodoviária, estação, terminal): entra como banheiro, igual ao aplicativo; a marcação de acesso é do lugar, não do banheiro */
   function hospeda(t) { return t.toilets === 'yes' && (t.shop === 'mall' || t.amenity === 'bus_station' || t.public_transport === 'station' || t.railway === 'station' || t.aeroway === 'terminal'); }
   /* vale o que o lugar é hoje; o uso antigo (disused:) só conta quando não há um uso atual no lugar dele, e aí o ponto está fora de uso */
-  function emUso(t) { return tipoDe(t.amenity, t.man_made, t.natural) || (hospeda(t) ? 'wc' : null); }
+  function proprio(t) { return tipoDe(t.amenity, t.man_made, t.natural); }
+  function emUso(t) { return proprio(t) || (hospeda(t) ? 'wc' : null); }
   function typeOf(t) { var v = function (k) { return t[k] ? null : t['disused:' + k]; }; return emUso(t) || tipoDe(v('amenity'), v('man_made'), v('natural')); }
   function fora(t) { return !emUso(t); } /* de um ponto que aparece no mapa */
-  function semAcesso(t) { if (hospeda(t) && t.amenity !== 'toilets') return false; return t.access === 'private' || t.access === 'no'; } /* a mesma regra do aplicativo: privado ou sem acesso não aparece */
+  function dentro(t) { return !proprio(t) && hospeda(t); } /* o ponto é o lugar, e o banheiro fica dentro dele */
+  function semAcesso(t) { return !dentro(t) && (t.access === 'private' || t.access === 'no'); } /* a mesma regra do aplicativo: privado ou sem acesso não aparece */
 
   async function overpass(q) { // servidores públicos: quando estão cheios, espera um pouco e tenta de novo
     var err;
