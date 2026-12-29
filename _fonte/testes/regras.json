@@ -67,5 +67,11 @@
   {"regra": 13, "caso": "banheiro dentro de shopping privado vale como o mais perto", "contorno": [-38.6, -13.1, -38.4, -12.9], "caixa": [-38.6, -13.1, -38.4, -12.9], "pessoa": [-13.0, -38.5], "pontos": [{"lat": -13.01, "lon": -38.5, "etiquetas": {"amenity": "toilets"}}, {"lat": -13.005, "lon": -38.5, "etiquetas": {"shop": "mall", "toilets": "yes", "access": "private"}}], "esperado": {"total": 2, "banheiro": "560 m"}},
   {"regra": 13, "caso": "banheiro privado não vale como o mais perto", "contorno": [-38.6, -13.1, -38.4, -12.9], "caixa": [-38.6, -13.1, -38.4, -12.9], "pessoa": [-13.0, -38.5], "pontos": [{"lat": -13.01, "lon": -38.5, "etiquetas": {"amenity": "toilets"}}, {"lat": -13.005, "lon": -38.5, "etiquetas": {"amenity": "toilets", "access": "private"}}], "esperado": {"total": 1, "banheiro": "1,1 km"}}
  ],
- "respostas": []
+ "respostas": [
+  {"regra": 2, "caso": "lista vazia onde havia pontos: ficam os guardados", "guardados": 6, "servidores": [{"elements": []}], "esperado": 6},
+  {"regra": 2, "caso": "lista vazia onde quase não havia pontos: vale a resposta", "guardados": 3, "servidores": [{"elements": []}], "esperado": 0},
+  {"regra": 2, "caso": "resposta com defeito: vale a do servidor seguinte", "guardados": 6, "servidores": [{"elements": {}}, {"elements": [{"type": "node", "id": 901, "lat": -13.0, "lon": -38.5, "tags": {"amenity": "toilets"}}, {"type": "node", "id": 902, "lat": -13.0, "lon": -38.5, "tags": {"amenity": "toilets"}}]}], "esperado": 2},
+  {"regra": 2, "caso": "resposta sem a lista: vale a do servidor seguinte", "guardados": 0, "servidores": [{}, {"elements": [{"type": "node", "id": 901, "lat": -13.0, "lon": -38.5, "tags": {"amenity": "toilets"}}]}], "esperado": 1},
+  {"regra": 2, "caso": "resposta boa", "guardados": 6, "servidores": [{"elements": [{"type": "node", "id": 901, "lat": -13.0, "lon": -38.5, "tags": {"amenity": "toilets"}}]}], "esperado": 1}
+ ]
 }
