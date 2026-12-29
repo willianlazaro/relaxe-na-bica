@@ -5,11 +5,11 @@
   var $ = function (i) { return document.getElementById(i); }, bt = $('baixar'), td = $('td'), dg = $('dlg-dados'); if (!bt || !td || !dg || !dg.showModal) return;
   var I = {}; (td.content || td).querySelectorAll('[data-k]').forEach(function (s) { I[s.getAttribute('data-k')] = s.textContent; });
   var ORD = ['wc', 'dw', 'sh', 'tp', 'an', 'ft'], TIPO = { wc: 'Banheiro', dw: 'Bebedouro', sh: 'Chuveiro', tp: 'Torneira', an: 'Para animais', ft: 'Fonte natural' }; /* valor do campo tipo: igual ao do aplicativo e igual em todos os idiomas */
-  var COLS = ['osm_id', 'tipo', 'lat', 'lon', 'bairro', 'uf', 'name', 'access', 'fee', 'charge', 'wheelchair', 'opening_hours', 'level', 'female', 'male', 'unisex', 'changing_table', 'bottle', 'cold_water', 'hot_water', 'drinking_water', 'conferido'], M = null, enc = new TextEncoder();
+  var COLS = ['osm_id', 'tipo', 'lat', 'lon', 'bairro', 'uf', 'name', 'access', 'fee', 'charge', 'wheelchair', 'opening_hours', 'level', 'female', 'male', 'unisex', 'changing_table', 'bottle', 'cold_water', 'hot_water', 'drinking_water', 'operante', 'conferido'], M = null, enc = new TextEncoder();
   function fmt(s) { var a = arguments; return s.replace(/\{(\d)\}/g, function (m, i) { return a[+i + 1]; }); }
   function quantos(n) { return n === 1 ? I.qtd1 : fmt(I.qtd, M.num(n)); }
 
-  function toque() { M = window.RNBMapa && window.RNBMapa(); if (!M || !M.baixa) return; $('dd-nome').textContent = M.nome; $('dd-qtd').textContent = quantos(M.pts.length || M.total) + (M.dia ? ' · ' + fmt(I.dados, M.dia) : ''); $('dd-av').textContent = ''; if (!escolheu) mt.value = M.br ? 'mgb' : 'iso'; explica(); dg.showModal(); }
+  function toque() { M = window.RNBMapa && window.RNBMapa(); if (!M || !M.baixa) return; $('dd-nome').textContent = M.nome; $('dd-qtd').textContent = quantos(M.todos.length || M.total) + (M.dia ? ' · ' + fmt(I.dados, M.dia) : ''); $('dd-av').textContent = ''; if (!escolheu) mt.value = M.br ? 'mgb' : 'iso'; explica(); dg.showModal(); }
   bt.addEventListener('click', toque);
   /* padrão de metadados: no Brasil abre no Perfil MGB e, fora dele, na norma internacional; depois vale o que a pessoa escolheu */
   var mt = $('dd-meta'), escolheu = false; function explica() { $('dd-mtx').textContent = I['m_' + mt.value] + ' ' + I.mnota; }
@@ -31,15 +31,16 @@
 
   /* ----- os pontos da tela; na região e no Brasil, a tela só tem os totais, então os pontos vêm dos arquivos de cada estado ----- */
   async function pontos() {
-    var l = M.pts.map(function (p) { return { p: p, uf: M.ufs[0] || '' }; });
+    var l = M.todos.map(function (p) { return { p: p, uf: M.ufs[0] || '' }; });
     if (!l.length && M.ufs.length) { l = []; for (var i = 0; i < M.ufs.length; i++) (await M.lerUF(M.ufs[i])).forEach(function (p) { l.push({ p: p, uf: M.ufs[i] }); }); }
     if (!l.length) throw new Error('vazio');
     return l.map(function (x) { var p = x.p, b = M.bairros && M.bairros.filter(function (b) { return p.lon >= b.bb[0] && p.lon <= b.bb[2] && p.lat >= b.bb[1] && p.lat <= b.bb[3] && M.inGeom(p.lon, p.lat, b.polys); })[0]; return { id: p.id, t: p.t, lat: p.lat, lon: p.lon, tags: p.tags, bairro: b ? b.n : null, uf: x.uf || null }; });
   }
-  function linha(p) { return [p.id, TIPO[p.t], p.lat.toFixed(7), p.lon.toFixed(7), p.bairro, p.uf].concat(COLS.slice(6, -1).map(function (k) { return p.tags[k]; }), M.conferido(p.tags) || null); }
+  function usa(p) { return M.fora(p.tags) ? 'não' : 'sim'; } /* o que está fora de uso também vai no arquivo, com "não" na coluna operante: o mesmo valor do aplicativo, igual em todos os idiomas */
+  function linha(p) { return [p.id, TIPO[p.t], p.lat.toFixed(7), p.lon.toFixed(7), p.bairro, p.uf].concat(COLS.slice(6, -2).map(function (k) { return p.tags[k]; }), usa(p), M.conferido(p.tags) || null); }
 
   /* ----- formatos ----- */
-  function geojson(l) { return JSON.stringify({ type: 'FeatureCollection', features: l.map(function (p) { return { type: 'Feature', id: p.id, geometry: { type: 'Point', coordinates: [+p.lon.toFixed(7), +p.lat.toFixed(7)] }, properties: Object.assign({}, p.tags, { osm_id: p.id, tipo: TIPO[p.t], bairro: p.bairro, uf: p.uf, conferido: M.conferido(p.tags) || null }) }; /* os campos do site valem sobre uma etiqueta de mesmo nome */ }) }); }
+  function geojson(l) { return JSON.stringify({ type: 'FeatureCollection', features: l.map(function (p) { return { type: 'Feature', id: p.id, geometry: { type: 'Point', coordinates: [+p.lon.toFixed(7), +p.lat.toFixed(7)] }, properties: Object.assign({}, p.tags, { osm_id: p.id, tipo: TIPO[p.t], bairro: p.bairro, uf: p.uf, operante: usa(p), conferido: M.conferido(p.tags) || null }) }; /* os campos do site valem sobre uma etiqueta de mesmo nome */ }) }); }
   /* Célula de CSV, a mesma regra do aplicativo (csvCel, em core.js): texto que uma planilha leria como fórmula leva apóstrofo, no começo do valor
      ou depois de um ponto e vírgula, tabulação ou quebra de linha, porque há planilhas que separam as colunas por ponto e vírgula. */
   function celula(v) { if (v == null) return ''; if (typeof v === 'number') return isFinite(v) ? String(v) : ''; v = String(v).replace(/(^|[;\t\r\n])(\s*)(?=[=+@]|-(?!\d+(?:\.\d+)?\s*(?:;|$)))/g, "$1'$2"); if (/^[\t\r\n]/.test(v)) v = "'" + v; return /[",\n\r;\t]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }

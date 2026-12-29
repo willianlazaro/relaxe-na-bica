@@ -458,8 +458,8 @@
   /* O que a folha de impressão (impressao.js) precisa saber da tela: a cidade ou o país que está no mapa, com os mesmos pontos e a mesma contagem. O botão só aparece quando há o que imprimir. */
   var BI = $('imprimir'), BD = $('baixar'), prt = null; /* BD: baixar os pontos (exportar.js); num país estrangeiro só há o total, então não aparece */
   function imp(x) { prt = x; if (BI) BI.hidden = !x; if (BD) BD.hidden = !x || !baixavel(x); }
-  function baixavel(x) { return x.tipo === 'pais' ? !!(x.br && x.total) : pts.some(function (p) { return !fora(p.tags); }); }
-  async function lerUF(s) { var r = await fetch('/pontos/' + s.toLowerCase() + '.json'); if (r.status === 404) return []; if (!r.ok) throw new Error('uf ' + s); return (await r.json()).map(function (e) { return { id: e[0], lat: e[1], lon: e[2], tags: e[3] || {} }; }).filter(function (p) { p.t = typeOf(p.tags); return p.t && !semAcesso(p.tags) && !fora(p.tags); }); }
+  function baixavel(x) { return x.tipo === 'pais' ? !!(x.br && x.total) : pts.length > 0; }
+  async function lerUF(s) { var r = await fetch('/pontos/' + s.toLowerCase() + '.json'); if (r.status === 404) return []; if (!r.ok) throw new Error('uf ' + s); return (await r.json()).map(function (e) { return { id: e[0], lat: e[1], lon: e[2], tags: e[3] || {} }; }).filter(function (p) { p.t = typeOf(p.tags); return p.t && !semAcesso(p.tags); }); }
   /* a impressão pede os pontos direto ao OpenStreetMap, como o botão Atualizar pontos; se não der, o mapa continua com o que tinha */
   async function atualiza() { var c = atual, p = prt, sb = selB && selB.n; if (!c || !p) return false; orig = 'atualizar'; await abrir(c, null, true, true); if (atual !== c) return false; if (!prt) { imp(p); return false; } if (sb && bairros) { selB = bairros.filter(function (b) { return b.n === sb; })[0] || null; selZ = map.getZoom(); draw(); pinta(); } return true; }
   /* a folha de impressão e a exportação só são carregadas no primeiro toque em cada botão; o próprio arquivo abre a janela quando termina de carregar (data-espera) */
@@ -468,7 +468,7 @@
     s.onerror = function () { s.remove(); pedido = false; b.removeAttribute('data-espera'); var td = $('td'), er = td && (td.content || td).querySelector('[data-k=erro]'); if (er) estado.textContent = er.textContent; }; document.body.appendChild(s); }); });
   window.RNBMapa = function () {
     if (!prt) return null; var c = prt.tipo === 'cidade', o = { tipo: prt.tipo, regiao: !!prt.regiao, nome: prt.nome, dia: prt.dia, vivo: !!prt.vivo, atualiza: atualiza, br: !!prt.br, areas: prt.areas || [], total: prt.total, porTipo: prt.porTipo || null, caixa: prt.caixa || null, geo: c ? prt.geo : null, bairros: c && bairros && bairros.length ? bairros : null, escolhido: selB ? selB.n : '',
-      pts: c || prt.tipo === 'estado' ? pts.filter(function (p) { return !fora(p.tags); }) : [], LANG: LANG, COLOR: COLOR, nomes: {}, plural: nomesTipo(), esc: esc, num: num, ohTxt: ohTxt, inGeom: inGeom, conferido: conferido, overpass: overpass, mede: mede, slug: slugC, baixa: baixavel(prt), ufs: prt.ufs || [], lerUF: lerUF,
+      pts: c || prt.tipo === 'estado' ? pts.filter(function (p) { return !fora(p.tags); }) : [], todos: c || prt.tipo === 'estado' ? pts : [], fora: fora, LANG: LANG, COLOR: COLOR, nomes: {}, plural: nomesTipo(), esc: esc, num: num, ohTxt: ohTxt, inGeom: inGeom, conferido: conferido, overpass: overpass, mede: mede, slug: slugC, baixa: baixavel(prt), ufs: prt.ufs || [], lerUF: lerUF,
       fundo: function (m, dpr) { var l = camadas('light', null, dpr); l.forEach(function (x) { x.addTo(m); }); if (l[1].setZIndex) l[1].setZIndex(2); return l; } };
     TIPOS.forEach(function (k) { o.nomes[k] = T[k]; }); return o;
   };
