@@ -21,6 +21,8 @@
   {"regra": 7, "caso": "local adulto fora do Brasil não aparece", "etiquetas": {"amenity": "toilets", "shop": "erotic"}, "brasil": false, "esperado": null},
   {"regra": 7, "caso": "torneira em local adulto não aparece", "etiquetas": {"amenity": "stripclub", "man_made": "water_tap"}, "brasil": true, "esperado": null},
   {"regra": 7, "caso": "torneira em local adulto fora do Brasil não aparece", "etiquetas": {"amenity": "love_hotel", "man_made": "water_tap"}, "brasil": false, "esperado": null},
+  {"regra": 14, "caso": "bar com banheiro não aparece", "etiquetas": {"amenity": "bar", "toilets": "yes"}, "brasil": true, "esperado": null},
+  {"regra": 14, "caso": "lugar privado com banheiro não aparece", "etiquetas": {"amenity": "school", "toilets": "yes", "access": "private"}, "brasil": true, "esperado": null},
   {"regra": 15, "caso": "acesso a quem vai ao local fica como não informado", "etiquetas": {"amenity": "toilets", "access": "destination"}, "brasil": true, "esperado": {"tipo": "wc", "operante": true, "dentro": null, "acesso": null}},
   {"regra": 15, "caso": "acesso com valor desconhecido fica como não informado", "etiquetas": {"amenity": "toilets", "access": "permit"}, "brasil": true, "esperado": {"tipo": "wc", "operante": true, "dentro": null, "acesso": null}}
  ],
