@@ -4,8 +4,8 @@
 "2026-12-28"
 ],
 "blog.html": [
-"cc5c1a1faa80",
-"2026-12-28"
+"951a51934953",
+"2026-12-29"
 ],
 "blog/banheiro-perto-de-mim.html": [
 "91203a0396f8",
@@ -20,16 +20,20 @@
 "2026-12-28"
 ],
 "blog/como-ler-mapa-banheiros-bebedouros-publicos.html": [
-"9bcb454ec77f",
-"2026-12-28"
+"a718d5e875ea",
+"2026-12-29"
+],
+"blog/como-usar-dados-banheiros-bebedouros-publicos-pesquisa.html": [
+"b3ef7a80c48b",
+"2026-12-29"
 ],
 "blog/corrigir-erros-openstreetmap.html": [
 "ef3b67441eb2",
 "2026-12-28"
 ],
 "blog/frequencia-mapeamento-banheiros-bebedouros-publicos-brasil.html": [
-"e091ccd9f96b",
-"2026-12-28"
+"4c127b460e4c",
+"2026-12-29"
 ],
 "blog/onde-encontrar-banheiros-bebedouros-publicos-salvador.html": [
 "017e55c2b224",
@@ -44,19 +48,27 @@
 "2026-12-28"
 ],
 "de/blog.html": [
-"a5b6e1d3f83a",
-"2026-12-28"
+"4f6790bb442a",
+"2026-12-29"
+],
+"de/blog/como-usar-dados-banheiros-bebedouros-publicos-pesquisa.html": [
+"dcd1f59ce4f6",
+"2026-12-29"
+],
+"de/blog/daten-oeffentliche-toiletten-trinkbrunnen-forschung-nutzen.html": [
+"939ee3f40791",
+"2026-12-29"
 ],
 "de/blog/fehler-openstreetmap-korrigieren.html": [
-"d95f78d63b37",
-"2026-12-29"
+"80a4e7e55776",
+"2026-12-28"
 ],
 "de/blog/frequencia-mapeamento-banheiros-bebedouros-publicos-brasil.html": [
 "f2d8f85256f7",
 "2026-12-28"
 ],
 "de/blog/karte-oeffentliche-toiletten-trinkbrunnen-lesen.html": [
-"44047aa92c09",
+"179402dcaf8a",
 "2026-12-29"
 ],
 "de/blog/oeffentliche-toilette-in-der-naehe.html": [
@@ -76,7 +88,7 @@
 "2026-12-28"
 ],
 "de/blog/wie-oft-oeffentliche-toiletten-trinkbrunnen-kartiert-brasilien.html": [
-"e11c951d4fe5",
+"e6f7034ac8dd",
 "2026-12-29"
 ],
 "de/daten.html": [
@@ -148,39 +160,43 @@
 "2026-12-28"
 ],
 "de/neuigkeiten.html": [
-"4f07d0aa0657",
-"2026-12-28"
+"41d5c44fab6d",
+"2026-12-29"
 ],
 "de/nutzungsbedingungen.html": [
 "b3b8d6354725",
 "2026-12-28"
 ],
 "de/ueber.html": [
-"d879eca5b97a",
-"2026-12-29"
+"3730edbb67e3",
+"2026-12-28"
 ],
 "en/about.html": [
-"a5c60e6af69e",
-"2026-12-29"
+"fdefd1d11960",
+"2026-12-28"
 ],
 "en/accessibility.html": [
 "40683a5d5e07",
 "2026-12-28"
 ],
 "en/blog.html": [
-"9039c9ed91ed",
-"2026-12-28"
+"3997653eaa4e",
+"2026-12-29"
+],
+"en/blog/como-usar-dados-banheiros-bebedouros-publicos-pesquisa.html": [
+"841863788a3a",
+"2026-12-29"
 ],
 "en/blog/fix-errors-openstreetmap.html": [
-"fef89ec0ea6c",
-"2026-12-29"
+"932777c02431",
+"2026-12-28"
 ],
 "en/blog/frequencia-mapeamento-banheiros-bebedouros-publicos-brasil.html": [
 "1c16ab2a4187",
 "2026-12-28"
 ],
 "en/blog/how-often-public-toilets-drinking-fountains-mapped-brazil.html": [
-"1f2abf7b1eb8",
+"87053d8572f3",
 "2026-12-29"
 ],
 "en/blog/how-to-add-public-toilet-openstreetmap.html": [
@@ -188,7 +204,11 @@
 "2026-12-28"
 ],
 "en/blog/how-to-read-map-public-toilets-drinking-fountains.html": [
-"69e18cf98929",
+"a9253fdb72dc",
+"2026-12-29"
+],
+"en/blog/how-to-use-public-toilets-drinking-fountains-data-research.html": [
+"ac9df56b40ca",
 "2026-12-29"
 ],
 "en/blog/public-toilet-near-me.html": [
@@ -260,8 +280,8 @@
 "2026-12-28"
 ],
 "en/news.html": [
-"7b3d04b67a3f",
-"2026-12-28"
+"06d39ca7717d",
+"2026-12-29"
 ],
 "en/participate.html": [
 "ca973f491a58",
@@ -284,12 +304,12 @@
 "2026-12-28"
 ],
 "es/acerca.html": [
-"ba09d357d88f",
-"2026-12-29"
+"cb7ce5ff084d",
+"2026-12-28"
 ],
 "es/blog.html": [
-"c753be072540",
-"2026-12-28"
+"13508d966a52",
+"2026-12-29"
 ],
 "es/blog/bano-publico-cerca-de-mi.html": [
 "28e537cfdbd7",
@@ -304,19 +324,27 @@
 "2026-12-28"
 ],
 "es/blog/como-leer-mapa-banos-bebederos-publicos.html": [
-"323f4577d984",
+"06a2659f8c56",
+"2026-12-29"
+],
+"es/blog/como-usar-dados-banheiros-bebedouros-publicos-pesquisa.html": [
+"de184470f9ab",
+"2026-12-29"
+],
+"es/blog/como-usar-datos-banos-bebederos-publicos-investigacion.html": [
+"a34f1166956a",
 "2026-12-29"
 ],
 "es/blog/corregir-errores-openstreetmap.html": [
-"2c75e32c5cc1",
-"2026-12-29"
+"aceadef4b319",
+"2026-12-28"
 ],
 "es/blog/donde-encontrar-banos-bebederos-publicos-salvador.html": [
 "64637751b2a1",
 "2026-12-28"
 ],
 "es/blog/frecuencia-mapeo-banos-bebederos-publicos-brasil.html": [
-"215a66cea371",
+"8c6d881d6b1d",
 "2026-12-29"
 ],
 "es/blog/frequencia-mapeamento-banheiros-bebedouros-publicos-brasil.html": [
@@ -384,8 +412,8 @@
 "2026-12-28"
 ],
 "es/novedades.html": [
-"dd762e21d225",
-"2026-12-28"
+"3bb332f26bc5",
+"2026-12-29"
 ],
 "es/participa.html": [
 "c0a31b0d4087",
@@ -400,31 +428,39 @@
 "2026-12-28"
 ],
 "fr/a-propos.html": [
-"b5ca5db5e438",
-"2026-12-29"
+"f210ca09b59c",
+"2026-12-28"
 ],
 "fr/accessibilite.html": [
 "5bd25cf6ae97",
 "2026-12-28"
 ],
 "fr/blog.html": [
-"97c3ef7f9518",
-"2026-12-28"
+"d432fe795cfc",
+"2026-12-29"
 ],
 "fr/blog/ajouter-toilettes-publiques-openstreetmap.html": [
 "302513089374",
 "2026-12-28"
 ],
 "fr/blog/comment-lire-carte-toilettes-fontaines-publiques.html": [
-"34b312b3b4c5",
+"086988ea1e99",
+"2026-12-29"
+],
+"fr/blog/comment-utiliser-donnees-toilettes-fontaines-publiques-recherche.html": [
+"e0199308fb4a",
+"2026-12-29"
+],
+"fr/blog/como-usar-dados-banheiros-bebedouros-publicos-pesquisa.html": [
+"a6c0779e29fd",
 "2026-12-29"
 ],
 "fr/blog/corriger-erreurs-openstreetmap.html": [
-"493513eb1676",
-"2026-12-29"
+"d5cf031e80d9",
+"2026-12-28"
 ],
 "fr/blog/frequence-cartographie-toilettes-fontaines-publiques-bresil.html": [
-"ddaa58bdde11",
+"d64a7f2672a6",
 "2026-12-29"
 ],
 "fr/blog/frequencia-mapeamento-banheiros-bebedouros-publicos-brasil.html": [
@@ -508,8 +544,8 @@
 "2026-12-28"
 ],
 "fr/nouveautes.html": [
-"bc7cc1d784de",
-"2026-12-28"
+"cb4101485c3a",
+"2026-12-29"
 ],
 "fr/participer.html": [
 "cf5431a13a1c",
@@ -528,8 +564,8 @@
 "2026-12-28"
 ],
 "it/blog.html": [
-"52fe174f5341",
-"2026-12-28"
+"d6982e388f6e",
+"2026-12-29"
 ],
 "it/blog/aggiungere-bagno-pubblico-openstreetmap.html": [
 "8b704aafea5d",
@@ -544,12 +580,20 @@
 "2026-12-28"
 ],
 "it/blog/come-leggere-mappa-bagni-fontanelle-pubbliche.html": [
-"00a284505bd8",
+"44addafb823a",
+"2026-12-29"
+],
+"it/blog/come-usare-dati-bagni-fontanelle-pubbliche-ricerca.html": [
+"29a63853ea2f",
+"2026-12-29"
+],
+"it/blog/como-usar-dados-banheiros-bebedouros-publicos-pesquisa.html": [
+"a16401eb14b7",
 "2026-12-29"
 ],
 "it/blog/correggere-errori-openstreetmap.html": [
-"3dc46a694e70",
-"2026-12-29"
+"9102fff2e6e7",
+"2026-12-28"
 ],
 "it/blog/dove-trovare-bagni-fontanelle-pubbliche-salvador.html": [
 "98d7fed97cab",
@@ -560,7 +604,7 @@
 "2026-12-28"
 ],
 "it/blog/frequenza-mappatura-bagni-fontanelle-pubbliche-brasile.html": [
-"3aeea4730091",
+"32ce88acdcff",
 "2026-12-29"
 ],
 "it/dati.html": [
@@ -620,51 +664,55 @@
 "2026-12-28"
 ],
 "it/novita.html": [
-"6d02b99318af",
-"2026-12-28"
+"866e713318c3",
+"2026-12-29"
 ],
 "it/partecipa.html": [
 "a419e63c42c3",
 "2026-12-28"
 ],
 "it/privacy.html": [
-"1dfd4f68cd19",
-"2026-12-29"
+"a6e5c77077f5",
+"2026-12-28"
 ],
 "it/progetto.html": [
-"a7ed39ac35ca",
-"2026-12-29"
+"684638209ae8",
+"2026-12-28"
 ],
 "it/ricerca.html": [
 "aa4dd50a0415",
 "2026-12-28"
 ],
 "it/termini.html": [
-"61d572115722",
-"2026-12-29"
+"1d6b26dae94a",
+"2026-12-28"
 ],
 "ja/about.html": [
-"bcc73fae4906",
-"2026-12-29"
+"dab1411fc2f0",
+"2026-12-28"
 ],
 "ja/accessibility.html": [
 "d1f8b32c4fff",
 "2026-12-28"
 ],
 "ja/blog.html": [
-"bd0e978162a8",
-"2026-12-28"
+"d9cb308d503d",
+"2026-12-29"
+],
+"ja/blog/como-usar-dados-banheiros-bebedouros-publicos-pesquisa.html": [
+"2fb66fd465b0",
+"2026-12-29"
 ],
 "ja/blog/fix-errors-openstreetmap.html": [
-"96db8170473c",
-"2026-12-29"
+"34b1cc0637c4",
+"2026-12-28"
 ],
 "ja/blog/frequencia-mapeamento-banheiros-bebedouros-publicos-brasil.html": [
 "b2290d516118",
 "2026-12-28"
 ],
 "ja/blog/how-often-public-toilets-drinking-fountains-mapped-brazil.html": [
-"75a058b02a10",
+"a9cd357aa89c",
 "2026-12-29"
 ],
 "ja/blog/how-to-add-public-toilet-openstreetmap.html": [
@@ -672,7 +720,11 @@
 "2026-12-28"
 ],
 "ja/blog/how-to-read-map-public-toilets-drinking-fountains.html": [
-"85671a0d82ae",
+"52420b73581a",
+"2026-12-29"
+],
+"ja/blog/how-to-use-public-toilets-drinking-fountains-data-research.html": [
+"363d42e4409f",
 "2026-12-29"
 ],
 "ja/blog/public-toilet-near-me.html": [
@@ -744,24 +796,24 @@
 "2026-12-28"
 ],
 "ja/news.html": [
-"23e02b15c6c6",
-"2026-12-28"
+"308f24d40313",
+"2026-12-29"
 ],
 "ja/participate.html": [
 "890fbb806c48",
 "2026-12-28"
 ],
 "ja/privacy.html": [
-"b081be29d4cf",
-"2026-12-29"
+"9505f7273336",
+"2026-12-28"
 ],
 "ja/research.html": [
 "f1f793bad17a",
 "2026-12-28"
 ],
 "ja/terms.html": [
-"a1c0bc14a3ef",
-"2026-12-29"
+"08c9a24b9b33",
+"2026-12-28"
 ],
 "mapa.html": [
 "824838cde6a7",
@@ -812,8 +864,8 @@
 "2026-12-28"
 ],
 "novidades.html": [
-"513c85204694",
-"2026-12-28"
+"ffca89cc3cb4",
+"2026-12-29"
 ],
 "participe.html": [
 "46cb17c861ce",

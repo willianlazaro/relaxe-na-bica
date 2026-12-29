@@ -2,7 +2,6 @@ include:
   - .well-known
 exclude:
   - README.md
-  - CLAUDE.md
   - CONTRIBUTING.md
   - CHANGELOG.md
   - SECURITY.md
