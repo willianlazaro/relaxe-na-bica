@@ -27,7 +27,7 @@ function abre({ fetch = async () => ({ ok: false, status: 404 }), instante, hash
   if (instante) vm.runInContext(`{ const D = Date, t = ${Date.parse(instante)}; globalThis.Date = class extends D { constructor(...a) { if (a.length) super(...a); else super(t); } static now() { return t; } }; }`, ctx);
   const gancho = (arq, extra) => { const s = le(arq), i = s.lastIndexOf('})();'); vm.runInContext(s.slice(0, i) + extra + s.slice(i), ctx, { filename: arq }); };
   gancho('mapa.js', ';window.R = { parse, fora, popup, conferido, fechado, dist, abrir, fusoDe, fuso: function (v) { FUSO = v; }, eu: function (v) { eu = v; }, pts: function () { return pts; }, estado: function () { return estado.textContent; } };');
-  gancho('exportar.js', ';window.E = { linha, geojson, COLS, M: function (m) { M = m; } };');
+  gancho('exportar.js', ';window.E = { linha, geojson, csv, COLS, M: function (m) { M = m; } };');
   return g;
 }
 const no = (id, t, lat = -13, lon = -38.5) => ({ type: 'node', id, lat, lon, tags: t });
@@ -55,6 +55,21 @@ for (const c of CASOS.exportacao) {
   const l = g0.E.linha(x), q = JSON.parse(g0.E.geojson([x])).features[0].properties, tab = {}, geo = {};
   for (const k of Object.keys(c.esperado)) { tab[k] = l[g0.E.COLS.indexOf(k)] ?? ''; geo[k] = q[k] ?? ''; }
   confere('exportação (tabela)', c, tab, c.esperado); confere('exportação (GeoJSON)', c, geo, c.esperado);
+}
+/* baixar os dados em CSV: texto que uma planilha leria como fórmula leva apóstrofo, também quando há aspas ou espaços antes do sinal.
+   Cada caso é o nome de um ponto e a célula esperada no arquivo, já com as aspas do CSV. */
+const CSV = [
+  ['"=1+1', `"'""=1+1"`], ['x;"=1+1', `"x;'""=1+1"`], // aspas no começo e depois de ponto e vírgula
+  ['"+1+1', `"'""+1+1"`], ['"-1+1', `"'""-1+1"`], ['"@a', `"'""@a"`],
+  ['x\t"=1+1', `"x\t'""=1+1"`], ['x\n"=1+1', `"x\n'""=1+1"`], ['x\r"=1+1', `"x\r'""=1+1"`],
+  [' " "=1+1', `"' "" ""=1+1"`], ['x; "" @a', `"x;' """" @a"`],
+  ['"\n=1+1', `"""\n'=1+1"`], ['"\t=1+1', `"""\t'=1+1"`], ['"=1;"=2', `"'""=1;'""=2"`], // cada coluna e cada linha com o seu apóstrofo
+  ['=1+1', "'=1+1"], [' =1+1', "' =1+1"], ['x;=1+1', `"x;'=1+1"`], ['-1+1', "'-1+1"],
+  ['-5', '-5'], ['"-5"', '"""-5"""'], ['Bar "Sol"', '"Bar ""Sol"""'], ['a "=1"', '"a ""=1"""'], ['Sol', 'Sol'], // não são fórmula: ficam como estão
+];
+for (const [nome, celula] of CSV) {
+  const um = name => g0.E.csv([{ id: 'n1', t: 'wc', lat: -13, lon: -38.5, tags: { amenity: 'toilets', name }, bairro: null, uf: 'BA' }]);
+  confere('CSV', { regra: 'fórmula', caso: JSON.stringify(nome) }, um(nome), um('NOME').replace('NOME', () => celula));
 }
 /* a cidade inteira: contagem, contorno, município vizinho e o banheiro mais perto */
 const quadro = q => ({ type: 'Polygon', coordinates: [[[q[0], q[1]], [q[2], q[1]], [q[2], q[3]], [q[0], q[3]], [q[0], q[1]]]] });
