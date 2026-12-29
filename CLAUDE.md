@@ -1,6 +1,6 @@
 # Relaxe na Bica: site
 
-Repositório **público**. A `main` é publicada em relaxenabica.com.br pelo GitHub Pages. O código do aplicativo Android é privado e não entra aqui, nem senhas, chaves ou dados pessoais.
+Repositório **público**. A `main` é publicada em relaxenabica.com.br pelo GitHub Pages. O código do aplicativo Android é privado até o lançamento, quando será publicado neste repositório. Até lá, não entra aqui. Senhas, chaves e dados pessoais não entram nunca.
 
 ## Gerar e conferir
 
