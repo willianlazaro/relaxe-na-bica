@@ -1,0 +1,57 @@
+{
+ "sobre": "Casos de teste das regras comuns ao site e ao aplicativo: só etiquetas de exemplo e o resultado esperado. O mesmo arquivo fica nos dois repositórios. Mudou em um, muda no outro.",
+ "pontos": [
+  {"regra": 0, "caso": "banheiro", "etiquetas": {"amenity": "toilets"}, "brasil": true, "esperado": {"tipo": "wc", "operante": true, "dentro": null, "acesso": null}},
+  {"regra": 0, "caso": "bebedouro", "etiquetas": {"amenity": "drinking_water"}, "brasil": true, "esperado": {"tipo": "dw", "operante": true, "dentro": null, "acesso": null}},
+  {"regra": 0, "caso": "chuveiro", "etiquetas": {"amenity": "shower"}, "brasil": true, "esperado": {"tipo": "sh", "operante": true, "dentro": null, "acesso": null}},
+  {"regra": 0, "caso": "torneira", "etiquetas": {"man_made": "water_tap"}, "brasil": true, "esperado": {"tipo": "tp", "operante": true, "dentro": null, "acesso": null}},
+  {"regra": 0, "caso": "ponto de água", "etiquetas": {"amenity": "water_point"}, "brasil": true, "esperado": {"tipo": "tp", "operante": true, "dentro": null, "acesso": null}},
+  {"regra": 0, "caso": "bebedouro para animais", "etiquetas": {"amenity": "watering_place"}, "brasil": true, "esperado": {"tipo": "an", "operante": true, "dentro": null, "acesso": null}},
+  {"regra": 0, "caso": "fonte natural", "etiquetas": {"natural": "spring"}, "brasil": true, "esperado": {"tipo": "ft", "operante": true, "dentro": null, "acesso": null}},
+  {"regra": 0, "caso": "banheiro para clientes", "etiquetas": {"amenity": "toilets", "access": "customers"}, "brasil": true, "esperado": {"tipo": "wc", "operante": true, "dentro": null, "acesso": "clientes"}},
+  {"regra": 0, "caso": "banheiro para qualquer pessoa", "etiquetas": {"amenity": "toilets", "access": "yes"}, "brasil": true, "esperado": {"tipo": "wc", "operante": true, "dentro": null, "acesso": "todos"}},
+  {"regra": 0, "caso": "banheiro privado não aparece", "etiquetas": {"amenity": "toilets", "access": "private"}, "brasil": true, "esperado": null},
+  {"regra": 0, "caso": "bebedouro sem acesso não aparece", "etiquetas": {"amenity": "drinking_water", "access": "no"}, "brasil": true, "esperado": null},
+  {"regra": 0, "caso": "banheiro fora de uso", "etiquetas": {"disused:amenity": "toilets"}, "brasil": true, "esperado": {"tipo": "wc", "operante": false, "dentro": null, "acesso": null}},
+  {"regra": 0, "caso": "torneira fora de uso", "etiquetas": {"disused:man_made": "water_tap"}, "brasil": true, "esperado": {"tipo": "tp", "operante": false, "dentro": null, "acesso": null}},
+  {"regra": 0, "caso": "shopping que não tem banheiro", "etiquetas": {"shop": "mall", "toilets": "no"}, "brasil": true, "esperado": null},
+  {"regra": 15, "caso": "acesso a quem vai ao local fica como não informado", "etiquetas": {"amenity": "toilets", "access": "destination"}, "brasil": true, "esperado": {"tipo": "wc", "operante": true, "dentro": null, "acesso": null}},
+  {"regra": 15, "caso": "acesso com valor desconhecido fica como não informado", "etiquetas": {"amenity": "toilets", "access": "permit"}, "brasil": true, "esperado": {"tipo": "wc", "operante": true, "dentro": null, "acesso": null}}
+ ],
+ "conferencia": [],
+ "horario": [
+  {"regra": 3, "caso": "Bahia, 21h30 de lá: ainda aberto", "etiquetas": {"amenity": "toilets", "opening_hours": "Mo-Su 08:00-22:00"}, "uf": "ba", "perto": false, "aparelho": "Asia/Tokyo", "instante": "2026-12-30T00:30:00Z", "fechado": false},
+  {"regra": 3, "caso": "Bahia, 22h30 de lá: já fechou", "etiquetas": {"amenity": "toilets", "opening_hours": "Mo-Su 08:00-22:00"}, "uf": "ba", "perto": false, "aparelho": "Asia/Tokyo", "instante": "2026-12-30T01:30:00Z", "fechado": true},
+  {"regra": 3, "caso": "Amazonas, 21h30 de lá: ainda aberto", "etiquetas": {"amenity": "toilets", "opening_hours": "Mo-Su 08:00-22:00"}, "uf": "am", "perto": false, "aparelho": "Asia/Tokyo", "instante": "2026-12-30T01:30:00Z", "fechado": false},
+  {"regra": 3, "caso": "Acre, 21h30 de lá: ainda aberto", "etiquetas": {"amenity": "toilets", "opening_hours": "Mo-Su 08:00-22:00"}, "uf": "ac", "perto": false, "aparelho": "Asia/Tokyo", "instante": "2026-12-30T02:30:00Z", "fechado": false},
+  {"regra": 3, "caso": "Mato Grosso, 22h30 de lá: já fechou", "etiquetas": {"amenity": "toilets", "opening_hours": "Mo-Su 08:00-22:00"}, "uf": "mt", "perto": false, "aparelho": "Asia/Tokyo", "instante": "2026-12-30T02:30:00Z", "fechado": true},
+  {"regra": 3, "caso": "fora do Brasil, longe da pessoa: não diz nada", "etiquetas": {"amenity": "toilets", "opening_hours": "Mo-Su 08:00-22:00"}, "uf": null, "perto": false, "aparelho": "Asia/Tokyo", "instante": "2026-12-29T15:30:00Z", "fechado": false},
+  {"regra": 3, "caso": "fora do Brasil, perto da pessoa, 0h30 no aparelho: fechado", "etiquetas": {"amenity": "toilets", "opening_hours": "Mo-Su 08:00-22:00"}, "uf": null, "perto": true, "aparelho": "Asia/Tokyo", "instante": "2026-12-29T15:30:00Z", "fechado": true},
+  {"regra": 3, "caso": "fora do Brasil, perto da pessoa, 12h30 no aparelho: aberto", "etiquetas": {"amenity": "toilets", "opening_hours": "Mo-Su 08:00-22:00"}, "uf": null, "perto": true, "aparelho": "Asia/Tokyo", "instante": "2026-12-29T03:30:00Z", "fechado": false}
+ ],
+ "distancia": [
+  {"regra": 17, "metros": 0, "esperado": "10 m"},
+  {"regra": 17, "metros": 4, "esperado": "10 m"},
+  {"regra": 17, "metros": 14, "esperado": "10 m"},
+  {"regra": 17, "metros": 16, "esperado": "20 m"},
+  {"regra": 17, "metros": 444, "esperado": "440 m"},
+  {"regra": 17, "metros": 944, "esperado": "940 m"},
+  {"regra": 17, "metros": 949.9, "esperado": "950 m"},
+  {"regra": 17, "metros": 950, "esperado": "1,0 km"},
+  {"regra": 17, "metros": 999, "esperado": "1,0 km"},
+  {"regra": 17, "metros": 1150, "esperado": "1,2 km"},
+  {"regra": 17, "metros": 9960, "esperado": "10,0 km"}
+ ],
+ "exportacao": [
+  {"regra": 6, "caso": "estado do ponto", "etiquetas": {"amenity": "drinking_water", "bottle": "yes"}, "uf": "ba", "esperado": {"tipo": "Bebedouro", "uf": "BA", "bottle": "yes"}},
+  {"regra": 6, "caso": "fora do Brasil, sem estado", "etiquetas": {"amenity": "toilets"}, "uf": null, "esperado": {"uf": ""}}
+ ],
+ "cidade": [
+  {"regra": 5, "caso": "o banheiro mais perto fica no município vizinho", "contorno": [-38.6, -13.1, -38.4, -12.9], "caixa": [-38.6, -13.1, -38.4, -12.9], "pessoa": [-12.902, -38.5], "pontos": [{"lat": -12.95, "lon": -38.5, "etiquetas": {"amenity": "toilets"}}, {"lat": -12.898, "lon": -38.5, "etiquetas": {"amenity": "toilets"}}], "esperado": {"total": 1, "banheiro": "440 m"}},
+  {"regra": 5, "caso": "banheiro a mais de 10 km não é perto", "contorno": [-38.6, -13.1, -38.4, -12.9], "caixa": [-38.6, -13.1, -38.4, -12.9], "pessoa": [-13.09, -38.5], "pontos": [{"lat": -12.95, "lon": -38.5, "etiquetas": {"amenity": "toilets"}}], "esperado": {"total": 1, "banheiro": null}},
+  {"regra": 8, "caso": "sem o contorno da cidade, o total não aparece", "contorno": null, "caixa": [-38.6, -13.1, -38.4, -12.9], "pessoa": [-13.0, -38.5], "pontos": [{"lat": -13.01, "lon": -38.5, "etiquetas": {"amenity": "toilets"}}, {"lat": -13.02, "lon": -38.5, "etiquetas": {"amenity": "toilets"}}], "esperado": {"total": null, "banheiro": "1,1 km"}},
+  {"regra": 13, "caso": "banheiro dentro de shopping privado vale como o mais perto", "contorno": [-38.6, -13.1, -38.4, -12.9], "caixa": [-38.6, -13.1, -38.4, -12.9], "pessoa": [-13.0, -38.5], "pontos": [{"lat": -13.01, "lon": -38.5, "etiquetas": {"amenity": "toilets"}}, {"lat": -13.005, "lon": -38.5, "etiquetas": {"shop": "mall", "toilets": "yes", "access": "private"}}], "esperado": {"total": 2, "banheiro": "560 m"}},
+  {"regra": 13, "caso": "banheiro privado não vale como o mais perto", "contorno": [-38.6, -13.1, -38.4, -12.9], "caixa": [-38.6, -13.1, -38.4, -12.9], "pessoa": [-13.0, -38.5], "pontos": [{"lat": -13.01, "lon": -38.5, "etiquetas": {"amenity": "toilets"}}, {"lat": -13.005, "lon": -38.5, "etiquetas": {"amenity": "toilets", "access": "private"}}], "esperado": {"total": 1, "banheiro": "1,1 km"}}
+ ],
+ "respostas": []
+}

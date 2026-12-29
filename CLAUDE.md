@@ -8,10 +8,12 @@ Repositório **público**. A `main` é publicada em relaxenabica.com.br pelo Git
 pip install -r _fonte/requirements.txt   # só na primeira vez
 python3 _fonte/build.py                  # gera as páginas, nos 7 idiomas
 python3 _fonte/verifica.py               # links internos, títulos e descrições sem tradução
+node _fonte/testes/regras.mjs            # regras do mapa, com respostas inventadas
 ```
 
 - Sem mudança na fonte, o `git diff` depois de gerar tem de ficar vazio.
 - Texto novo em português precisa de tradução nos 6 arquivos de `_fonte/i18n/`; sem ela, o `build.py` termina com erro.
+- `_fonte/testes/regras.json` tem os casos das regras comuns ao site e ao aplicativo, só com etiquetas de exemplo e o resultado esperado. Regra nova ou mudada ganha caso ali.
 - `.github/workflows/verificacao.yml` repete tudo em cada PR.
 
 ## Nunca editar à mão

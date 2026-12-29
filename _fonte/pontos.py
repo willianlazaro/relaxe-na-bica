@@ -138,6 +138,11 @@ def tipo(t):
 def hospeda(t):
     # lugar que tem banheiro confirmado dentro dele; a marcação de acesso é do lugar, não do banheiro
     return t.get('toilets') == 'yes' and (t.get('shop') == 'mall' or t.get('amenity') == 'bus_station' or t.get('public_transport') == 'station' or t.get('railway') == 'station' or t.get('aeroway') == 'terminal')
+def conta(t):
+    # tipo do ponto que entra no total, ou None: só o que está em uso e não é privado nem sem acesso
+    k = tipo(t)
+    if not k or (t.get('access') in ('private', 'no') and not (hospeda(t) and t.get('amenity') != 'toilets')): return None
+    return None if t.get('disused:amenity') or t.get('disused:man_made') or t.get('disused:natural') else k
 
 def area(g):
     # área aproximada, em graus corrigidos pela latitude: serve só para comparar um contorno com o anterior
@@ -197,10 +202,8 @@ def totais():
         c = {'wc': 0, 'dw': 0, 'sh': 0, 'tp': 0, 'an': 0, 'ft': 0, 'tot': 0}
         for e in lista:
             t = e[3] if len(e) > 3 and e[3] else {}
-            k = tipo(t)
-            if not k or (t.get('access') in ('private', 'no') and not (hospeda(t) and t.get('amenity') != 'toilets')): continue
-            if t.get('disused:amenity') or t.get('disused:man_made') or t.get('disused:natural'): continue
-            c[k] += 1; c['tot'] += 1
+            k = conta(t)
+            if k: c[k] += 1; c['tot'] += 1
         out[uf] = c
     json.dump(out, open('pontos/totais.json', 'w', encoding='utf-8'), separators=(',', ':'), sort_keys=True)
     return len(out)
