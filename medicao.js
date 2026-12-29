@@ -4,7 +4,7 @@
    A recusa vale para todas as abas abertas: as outras percebem a mudança e recarregam sem a medição. */
 (function () {
   'use strict';
-  var ID = 'GTM-K35TMQQS', GA = 'G-R9J6G5FHWR', K = 'rnb_medicao';
+  var GA = 'G-R9J6G5FHWR', K = 'rnb_medicao';
   var aviso = document.getElementById('ck'), pref = document.getElementById('ck-pref');
   var ligado = false, veioDoRodape = false;
   function le() { try { return localStorage.getItem(K); } catch (e) { return null; } }
@@ -79,10 +79,11 @@
     /* o endereço vai sem o que vem depois do #: é ali que fica o identificador do ponto aberto por link */
     var semAlvo = function (u) { try { u = new URL(u || location.href, location.href); window.gtag('set', { page_location: u.origin + u.pathname + u.search }); } catch (e) {} };
     semAlvo();
+    window.gtag('config', GA);
     try { ['pushState', 'replaceState'].forEach(function (n) { var f = history[n]; history[n] = function (a, b, u) { semAlvo(u); return f.apply(history, arguments); }; }); } catch (e) {} /* a troca de cidade muda o endereço sem recarregar a página */
     window.addEventListener('popstate', function () { semAlvo(); });
     var s = document.createElement('script'); s.async = true;
-    s.src = 'https://www.googletagmanager.com/gtm.js?id=' + ID;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA;
     document.head.appendChild(s);
   }
   function apagaCookies() {
