@@ -1,6 +1,6 @@
 # Informativa sulla privacy di Relaxe na Bica
 
-**Ultimo aggiornamento: 27 dicembre 2026**
+**Ultimo aggiornamento: 30 dicembre 2026**
 
 *Questa è una traduzione. In caso di divergenza prevale la versione in portoghese.*
 
@@ -64,7 +64,7 @@ Dopo l'accesso, OpenStreetMap consegna all'app una chiave di accesso (token). L'
 Quando aggiungi, correggi, verifichi o rimuovi un punto, l'app invia a OpenStreetMap:
 
 - la posizione del punto e le risposte che hai dato (per esempio: gratuito, accessibile, orario);
-- una registrazione della modifica con il tuo **nome utente**, **data e ora**, il nome e la versione dell'app, la lingua, i contrassegni (hashtag) dell'app e della campagna, se c'è, e la tua scelta di non comparire nella classifica, se è il caso.
+- una registrazione della modifica con il tuo **nome utente**, **data e ora**, il nome e la versione dell'app, la lingua, i contrassegni (hashtag) dell'app, della campagna, se c'è, e il tuo hashtag personale, se ne hai creato uno, e la tua scelta di non comparire nella classifica, se è il caso. Quando annulli un invio, la nuova modifica porta anche un contrassegno che indica la modifica annullata, perché non conti nella classifica.
 
 **Queste informazioni sono pubbliche e restano nella cronologia del punto, su OpenStreetMap, in modo permanente**, con la licenza Open Database License (ODbL). Chiunque può vederle e riutilizzarle.
 
@@ -97,7 +97,7 @@ Se le attivi, l'app mostra al massimo un promemoria alla settimana per aggiornar
 - coda degli invii in sospeso e cronologia dei tuoi invii;
 - badge e conteggi del tuo profilo;
 - campagne a cui partecipi o hai partecipato;
-- valutazioni del protocollo DHAS (modalità per la ricerca). **Non vanno a OpenStreetMap** ed escono dal cellulare solo se esporti il file.
+- valutazioni del protocollo DHAS (modalità per la ricerca). **Non vanno a OpenStreetMap** ed escono dal cellulare solo se esporti il file. Il file contiene la data e il luogo di ogni valutazione e, se il tuo account è collegato, il tuo nome utente di OpenStreetMap.
 
 - **Base giuridica:** legittimo interesse, perché l'app funzioni (LGPD, art. 7, IX).
 
@@ -138,7 +138,7 @@ Il sito del progetto ha pagine semplici, ospitate su GitHub Pages. Non ha moduli
 
 Come in qualsiasi accesso a internet, GitHub riceve l'indirizzo IP di chi visita il sito e può registrarlo per sicurezza, secondo l'[informativa sulla privacy di GitHub](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement). Relaxe na Bica non riceve né conserva queste registrazioni.
 
-La pagina Mappa del sito è l'eccezione: per funzionare, cerca la mappa di base nell'archivio del progetto (Cloudflare R2, lo stesso dell'app), i punti sui server di Overpass e la città cercata su Nominatim, di OpenStreetMap. Questi servizi ricevono l'indirizzo IP di chi apre la pagina, l'area vista sulla mappa e il nome della città cercata.
+Le pagine con mappa (la pagina Mappa e le pagine delle città) sono l'eccezione: per funzionare, cercano la mappa di base nell'archivio del progetto (Cloudflare R2, lo stesso dell'app), i punti sui server di Overpass e la città cercata su Nominatim, di OpenStreetMap. Questi servizi ricevono l'indirizzo IP di chi apre la pagina, l'area vista sulla mappa e il nome della città cercata. Per aprire più in fretta, il contorno delle città cercate per nome resta salvato nel tuo browser fino a 30 giorni.
 
 **Vicino a me.** La pagina Mappa ha un pulsante che mostra i punti vicino a te. Il browser chiede la tua posizione solo dopo che lo tocchi, e puoi rifiutare. Quando il dispositivo offre questa opzione, puoi scegliere tra la posizione esatta e quella approssimativa. In entrambi i casi, la mappa mostra i punti più vicini. La posizione viene usata sul momento, nel browser stesso, e non viene conservata né inviata a Relaxe na Bica o a Google Analytics. In Brasile, il browser individua anche il comune in cui ti trovi, e la mappa apre i suoi punti, come in una ricerca per nome. Per farlo, il nome del comune può essere inviato a Nominatim, che restituisce il contorno, e l'area del comune a Overpass, quando serve cercare i punti del momento. La zona vista sulla mappa viene richiesta al servizio della mappa di base. Fuori dal Brasile, Overpass riceve un'area approssimativa, di circa 10 km per lato. Base giuridica: consenso (LGPD, art. 7, I).
 
@@ -146,7 +146,7 @@ La pagina Mappa del sito è l'eccezione: per funzionare, cerca la mappa di base 
 
 **Misurazione delle visite, solo con il tuo consenso.** Per sapere quante persone visitano il sito e quali pagine sono più usate, il sito usa Google Analytics. Alla prima visita, un avviso chiede se accetti. Se rifiuti, Google Analytics non viene caricato e non viene salvato nessun cookie. Il sito funziona allo stesso modo.
 
-Se accetti, Google Analytics salva cookie di misurazione nel tuo browser e riceve: le pagine viste, i clic sui link in uscita e sui file scaricati e lo scorrimento della pagina. Dall'uso della mappa, riceve la città, lo stato, la regione o il paese consultato, se la consultazione ha trovato punti, non ne ha trovati o non è riuscita, quanto tempo ha richiesto, il quartiere scelto nell'elenco dei quartieri della città, il tipo del punto di cui è stata aperta la scheda e se quella scheda indica orario, costo e accessibilità. Dal resto del sito, riceve la mappa di quartiere richiesta in PDF, le domande e gli elenchi aperti, il cambio di lingua, i clic sui link principali e sui link di contatto (senza l'indirizzo, l'oggetto o il testo del messaggio), la lettura di un articolo fino alla fine e l'arrivo a un indirizzo che non esiste. Riceve anche la provenienza della visita, la lingua, il tipo di dispositivo e di browser, e il paese e la città approssimativi, stimati dall'indirizzo IP. Ciò che viene inviato è il luogo riconosciuto dalla mappa, mai il testo che hai digitato nella ricerca, né la tua posizione, né l'identificativo del punto. Google dichiara di non conservare l'indirizzo IP. Non colleghiamo questi dati al tuo nome né a un account, e non sono usati per la pubblicità.
+Se accetti, Google Analytics salva cookie di misurazione nel tuo browser e riceve: le pagine viste, i clic sui link in uscita (con l'indirizzo aperto, come quello di un punto su OpenStreetMap) e sui file scaricati e lo scorrimento della pagina. Dall'uso della mappa, riceve la città, lo stato, la regione o il paese consultato, se la consultazione ha trovato punti, non ne ha trovati o non è riuscita, quanto tempo ha richiesto, il quartiere scelto nell'elenco dei quartieri della città, il tipo del punto di cui è stata aperta la scheda e se quella scheda indica orario, costo e accessibilità. Dal resto del sito, riceve la mappa di quartiere richiesta in PDF, le domande e gli elenchi aperti, il cambio di lingua, i clic sui link principali e sui link di contatto (senza l'indirizzo, l'oggetto o il testo del messaggio), la lettura di un articolo fino alla fine e l'arrivo a un indirizzo che non esiste. Riceve anche la provenienza della visita, la lingua, il tipo di dispositivo e di browser, e il paese e la città approssimativi, stimati dall'indirizzo IP. Ciò che viene inviato è il luogo riconosciuto dalla mappa, mai il testo che hai digitato nella ricerca, né la tua posizione, né l'identificativo del punto. Google dichiara di non conservare l'indirizzo IP. Non colleghiamo questi dati al tuo nome né a un account, e non sono usati per la pubblicità.
 
 Puoi cambiare idea in qualsiasi momento in **Preferenze sui cookie**, nel piè di pagina del sito. Se rifiuti, il sito cancella i cookie di misurazione.
 
@@ -171,7 +171,7 @@ Cloudflare agisce per conto del progetto. Non usiamo i dati di accesso per ident
 |---|---|---|
 | OpenStreetMap | Accesso, modifiche, segnalazioni e consultazione delle modifiche | Chiave di accesso, modifiche, segnalazioni e IP |
 | Overpass | Cercare i punti e le strade della città | L'area consultata (città o quartiere) e l'IP |
-| Nominatim | Cercare una città per nome | Il testo digitato nella ricerca o, in Vicino a me, il nome del comune, e l'IP |
+| Nominatim | Cercare una città per nome | Il testo digitato nella ricerca, la città scaricata nell'app (per ottenerne il contorno) o, in Vicino a me, il nome del comune, e l'IP |
 | Google Analytics, solo sul sito e solo se accetti | Contare le visite e capire l'uso del sito | Pagine viste, luogo consultato sulla mappa e risultato della consultazione, quartiere scelto, tipo del punto aperto, PDF richiesto, clic su link e contatti, cambio di lingua, lettura di un articolo, provenienza della visita, dispositivo, browser, lingua, cookie di misurazione e IP |
 | La tua app di mappe | "Vai al punto", se lo scegli | La posizione della destinazione |
 
