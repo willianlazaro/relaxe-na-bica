@@ -1392,5 +1392,7 @@
  "bairro": "quartier",
  "banheiro mapeado": "toilettes cartographiées",
  "bebedouro mapeado": "fontaine d'eau potable cartographiée",
- "ponto a até 2 km": "point à moins de 2 km"
+ "ponto a até 2 km": "point à moins de 2 km",
+ "Sem internet. Confira a conexão e tente de novo.": "Pas d'internet. Vérifiez la connexion et réessayez.",
+ "O mapa precisa do JavaScript, que está desligado neste navegador. Ligue e recarregue a página.": "La carte a besoin de JavaScript, désactivé dans ce navigateur. Activez-le et rechargez la page."
 }

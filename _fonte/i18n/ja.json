@@ -1370,5 +1370,7 @@
  "bairro": "地区",
  "banheiro mapeado": "登録済みのトイレ",
  "bebedouro mapeado": "登録済みの水飲み場",
- "ponto a até 2 km": "か所（2 km 以内）"
+ "ponto a até 2 km": "か所（2 km 以内）",
+ "Sem internet. Confira a conexão e tente de novo.": "インターネットに接続されていません。接続を確認して、もう一度お試しください。",
+ "O mapa precisa do JavaScript, que está desligado neste navegador. Ligue e recarregue a página.": "地図には JavaScript が必要ですが、このブラウザでは無効になっています。有効にして、ページを再読み込みしてください。"
 }

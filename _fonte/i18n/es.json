@@ -1392,5 +1392,7 @@
  "bairro": "barrio",
  "banheiro mapeado": "baño mapeado",
  "bebedouro mapeado": "bebedero mapeado",
- "ponto a até 2 km": "punto a menos de 2 km"
+ "ponto a até 2 km": "punto a menos de 2 km",
+ "Sem internet. Confira a conexão e tente de novo.": "Sin internet. Revisa la conexión e inténtalo de nuevo.",
+ "O mapa precisa do JavaScript, que está desligado neste navegador. Ligue e recarregue a página.": "El mapa necesita JavaScript, que está desactivado en este navegador. Actívalo y recarga la página."
 }

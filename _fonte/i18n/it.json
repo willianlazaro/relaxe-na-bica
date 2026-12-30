@@ -1369,5 +1369,7 @@
  "bairro": "quartiere",
  "banheiro mapeado": "bagno mappato",
  "bebedouro mapeado": "fontanella mappata",
- "ponto a até 2 km": "punto entro 2 km"
+ "ponto a até 2 km": "punto entro 2 km",
+ "Sem internet. Confira a conexão e tente de novo.": "Nessuna connessione a internet. Controlla la connessione e riprova.",
+ "O mapa precisa do JavaScript, que está desligado neste navegador. Ligue e recarregue a página.": "La mappa ha bisogno di JavaScript, che è disattivato in questo browser. Attivalo e ricarica la pagina."
 }

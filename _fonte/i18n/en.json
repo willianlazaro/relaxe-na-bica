@@ -1392,5 +1392,7 @@
  "bairro": "neighborhood",
  "banheiro mapeado": "toilet mapped",
  "bebedouro mapeado": "drinking fountain mapped",
- "ponto a até 2 km": "point within 2 km"
+ "ponto a até 2 km": "point within 2 km",
+ "Sem internet. Confira a conexão e tente de novo.": "No internet. Check your connection and try again.",
+ "O mapa precisa do JavaScript, que está desligado neste navegador. Ligue e recarregue a página.": "The map needs JavaScript, which is turned off in this browser. Turn it on and reload the page."
 }
