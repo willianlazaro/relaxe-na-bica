@@ -78,7 +78,7 @@ const arquivos = pontos => async u => u === '/pontos/idx.json' ? resposta({ ba: 
 for (const c of CASOS.cidade) {
   const g = abre({ fetch: arquivos(c.pontos) }), [la, lo] = c.pessoa; g.R.eu({ lat: la, lon: lo, ac: 5 });
   await g.R.abrir({ id: 'ba-teste', uf: 'ba', br: true, aqui: true, name: 'Teste, BA', bbox: c.caixa, geo: c.contorno ? quadro(c.contorno) : null, ufs: ['ba'], volta: [lo - 0.1, la - 0.1, lo + 0.1, la + 0.1] });
-  const s = g.R.estado(), t = /^Teste, BA · (\d+) pontos(?! a até)/.exec(s), w = /banheiro mais perto a cerca de ([\d,]+ k?m)/.exec(s);
+  const s = g.R.estado(), t = /^Teste, BA · (\d+) pontos?(?! a até)(?!s)/.exec(s), w = /banheiro mais perto a cerca de ([\d,]+ k?m)/.exec(s);
   confere('cidade', c, { total: t ? +t[1] : null, banheiro: w ? w[1] : null }, c.esperado);
 }
 /* link de um ponto (#p=n1): abre o mesmo que o mapa mostra */

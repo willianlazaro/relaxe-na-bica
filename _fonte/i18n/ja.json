@@ -1365,5 +1365,10 @@
  "Passo a passo para baixar dados abertos de banheiros, bebedouros e outros equipamentos públicos, escolher o programa certo e conhecer os limites dos dados.": "公衆トイレ、水飲み場、そのほかの公共設備のオープンデータをダウンロードし、適切なプログラムを選び、データの限界を知るための手順を紹介します。",
  "Dentro de {0}.": "{0}の中にあります。",
  "Dentro de outro lugar.": "別の施設の中にあります。",
- "Pode exigir consumo.": "利用には飲食などが必要な場合があります。"
+ "Pode exigir consumo.": "利用には飲食などが必要な場合があります。",
+ "ponto": "地点",
+ "bairro": "地区",
+ "banheiro mapeado": "登録済みのトイレ",
+ "bebedouro mapeado": "登録済みの水飲み場",
+ "ponto a até 2 km": "か所（2 km 以内）"
 }

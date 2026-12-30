@@ -1387,5 +1387,10 @@
  "Passo a passo para baixar dados abertos de banheiros, bebedouros e outros equipamentos públicos, escolher o programa certo e conhecer os limites dos dados.": "Pas à pas pour télécharger des données ouvertes sur les toilettes, fontaines et autres équipements publics, choisir le bon programme et connaître leurs limites.",
  "Dentro de {0}.": "À l'intérieur de {0}.",
  "Dentro de outro lugar.": "À l'intérieur d'un autre lieu.",
- "Pode exigir consumo.": "Une consommation peut être exigée."
+ "Pode exigir consumo.": "Une consommation peut être exigée.",
+ "ponto": "point",
+ "bairro": "quartier",
+ "banheiro mapeado": "toilettes cartographiées",
+ "bebedouro mapeado": "fontaine d'eau potable cartographiée",
+ "ponto a até 2 km": "point à moins de 2 km"
 }
