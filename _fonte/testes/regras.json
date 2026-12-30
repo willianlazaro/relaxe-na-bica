@@ -89,8 +89,12 @@
   {"regra": 3, "caso": "horário marcado como fechado: 10h", "etiquetas": {"amenity": "toilets", "opening_hours": "Mo-Fr 08:00-18:00 off"}, "uf": "ba", "perto": false, "aparelho": "Asia/Tokyo", "instante": "2026-12-30T13:00:00Z", "fechado": true},
   {"regra": 3, "caso": "primeira segunda do mês, que a regra não entende: não diz nada", "etiquetas": {"amenity": "toilets", "opening_hours": "Mo[1] 09:00-12:00"}, "uf": "ba", "perto": false, "aparelho": "Asia/Tokyo", "instante": "2026-12-30T13:00:00Z", "fechado": false},
   {"regra": 3, "caso": "sem hora para fechar: não diz nada", "etiquetas": {"amenity": "toilets", "opening_hours": "Mo-Fr 08:00+; Sa 08:00-12:00"}, "uf": "ba", "perto": false, "aparelho": "Asia/Tokyo", "instante": "2026-12-30T13:00:00Z", "fechado": false},
-  {"regra": 3, "caso": "fora do horário, mas com \"ligue\": não diz nada", "etiquetas": {"amenity": "toilets", "opening_hours": "Mo-Fr 08:00-18:00 || \"ligue\""}, "uf": "ba", "perto": false, "aparelho": "Asia/Tokyo", "instante": "2026-12-30T01:00:00Z", "fechado": false}
- ],
+  {"regra": 3, "caso": "fora do horário, mas com \"ligue\": não diz nada", "etiquetas": {"amenity": "toilets", "opening_hours": "Mo-Fr 08:00-18:00 || \"ligue\""}, "uf": "ba", "perto": false, "aparelho": "Asia/Tokyo", "instante": "2026-12-30T01:00:00Z", "fechado": false},
+    {"regra": 3, "caso": "horário 20h às 26h de sábado: aberto domingo à 1h", "etiquetas": {"amenity": "toilets", "opening_hours": "Sa 20:00-26:00"}, "uf": "ba", "perto": false, "aparelho": "Asia/Tokyo", "instante": "2026-12-27T04:00:00Z", "fechado": false},
+    {"regra": 3, "caso": "o mesmo: domingo às 3h já fechou", "etiquetas": {"amenity": "toilets", "opening_hours": "Sa 20:00-26:00"}, "uf": "ba", "perto": false, "aparelho": "Asia/Tokyo", "instante": "2026-12-27T06:00:00Z", "fechado": true},
+    {"regra": 3, "caso": "o mesmo: sábado à 1h ainda não abriu", "etiquetas": {"amenity": "toilets", "opening_hours": "Sa 20:00-26:00"}, "uf": "ba", "perto": false, "aparelho": "Asia/Tokyo", "instante": "2026-12-26T04:00:00Z", "fechado": true},
+    {"regra": 3, "caso": "o mesmo: segunda à 1h está fechado", "etiquetas": {"amenity": "toilets", "opening_hours": "Sa 20:00-26:00"}, "uf": "ba", "perto": false, "aparelho": "Asia/Tokyo", "instante": "2026-12-28T04:00:00Z", "fechado": true}
+  ],
  "horario_texto": [
   {"regra": 3, "caso": "2026 Dec 20-2027 Jan 10 off \"obra\"", "opening_hours": "2026 Dec 20-2027 Jan 10 off \"obra\"", "texto": {"pt": "20 de dez. de 2026 a 10 de jan. de 2027: fechado (obra)", "en": "Dec 20, 2026 to Jan 10, 2027: closed (obra)"}},
   {"regra": 3, "caso": "Mo-Su 06:00-22:00; Dec 31-Jan 01 off; PH off", "opening_hours": "Mo-Su 06:00-22:00; Dec 31-Jan 01 off; PH off", "texto": {"pt": "Todo dia, 6h às 22h · 31 de dez. a 1 de jan.: fechado · feriados: fechado", "ja": "毎日 6時〜22時 · 12月31日〜1月1日 休み · 祝日 休み"}},

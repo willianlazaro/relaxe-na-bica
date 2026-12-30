@@ -54,8 +54,8 @@ for (const c of CASOS.uso) {
   confere('uso', c, [{ Sim: 'yes', Não: 'no', Parcial: 'limited', 'Em parte': 'limited' }[f.pares['Cadeira de rodas']] || null, /imprópria/.test(a) ? 'no' : /sem tratamento/.test(a) ? 'untreated' : a ? 'conditional' : null, QUEM[f.pares['Quem pode usar']] || null], [c.rodas, c.agua, c.quem]);
 }
 /* a folha impressa diz o mesmo que a ficha: água imprópria e acesso restrito */
-{ const s = le('impressao.js'), i = s.indexOf('  function item('), f = s.slice(i, s.indexOf('\n', i)), item = new Function('M', 'I', 'corta', 'onde', 'preco', f + ';return item')({ COLOR: {}, nomes: {}, esc: x => x, ohTxt: () => '', aguaRuim: g0.R.aguaRuim, restrito: g0.R.restrito }, {}, x => x, () => '');
-  for (const c of CASOS.uso) { const p = g0.R.parse({ elements: [no(1, c.etiquetas)] }, true)[0], h = item(p, 0, []); confere('folha impressa', c, [/<b>No mapa, esta água/.test(h), Object.keys(QUEM).some(q => h.includes(q))], [!!c.agua, !!c.quem]); } }
+{ const s = le('impressao.js'), i = s.indexOf('  function item('), f = s.slice(i, s.indexOf('\n', i)), item = new Function('M', 'I', 'corta', 'onde', 'preco', f + ';return item')({ COLOR: {}, nomes: {}, esc: x => x, ohTxt: () => '', aguaCurta: p => g0.R.aguaRuim(p) && 'AGUA', restrito: g0.R.restrito }, {}, x => x, () => '');
+  for (const c of CASOS.uso) { const p = g0.R.parse({ elements: [no(1, c.etiquetas)] }, true)[0], h = item(p, 0, []); confere('folha impressa', c, [h.includes('<b>AGUA</b>'), Object.keys(QUEM).some(q => h.includes(q))], [!!c.agua, !!c.quem]); } }
 for (const c of CASOS.distancia) confere('distância', c, g0.R.dist(c.metros), c.esperado);
 for (const c of CASOS.horario) { const g = abre({ instante: c.instante }); g.R.fuso(c.perto ? 'aqui' : g.R.fusoDe(c.uf)); confere('horário', c, g.R.fechado(c.etiquetas), c.fechado); }
 for (const c of CASOS.horario_texto) for (const l in c.texto) confere('horário por extenso (' + l + ')', c, g0.R.extenso(c.opening_hours, l), c.texto[l]);

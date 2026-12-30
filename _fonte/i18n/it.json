@@ -1377,5 +1377,8 @@
  "Só moradores": "Solo residenti",
  "No mapa, esta água está marcada como imprópria para beber.": "Sulla mappa, quest’acqua è segnata come non potabile.",
  "No mapa, esta água está marcada como sem tratamento.": "Sulla mappa, quest’acqua è segnata come non trattata.",
- "No mapa, esta água só serve para beber em certas condições.": "Sulla mappa, quest’acqua è potabile solo a certe condizioni."
+ "No mapa, esta água só serve para beber em certas condições.": "Sulla mappa, quest’acqua è potabile solo a certe condizioni.",
+ "Água imprópria para beber": "Acqua non potabile",
+ "Água sem tratamento": "Acqua non trattata",
+ "Água própria só em certas condições": "Acqua potabile solo a certe condizioni"
 }
