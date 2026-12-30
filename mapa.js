@@ -115,25 +115,39 @@
   var FUSO = null, FUSOS = { ac: 'America/Rio_Branco', am: 'America/Manaus', ro: 'America/Porto_Velho', rr: 'America/Boa_Vista', mt: 'America/Cuiaba', ms: 'America/Campo_Grande' };
   function fusoDe(uf) { return uf ? FUSOS[uf] || 'America/Sao_Paulo' : null; }
   function agora() { if (!FUSO) return null; var d = new Date(); if (FUSO === 'aqui') return d; try { var p = {}; new Intl.DateTimeFormat('en-US', { timeZone: FUSO, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' }).formatToParts(d).forEach(function (x) { p[x.type] = +x.value; }); return new Date(p.year, p.month - 1, p.day, p.hour % 24, p.minute); } catch (e) { return null; } }
+  /* ABERTO AGORA? A mesma regra no site e no aplicativo. true aberto, false fechado, null quando o horário tem algo que a regra não entende: melhor não dizer nada do que afirmar errado.
+     Entende dias, meses e datas (Jan-Mar, Dec 24-26, 2026 Dec 20-2027 Jan 10), vários intervalos, intervalo que vira a noite, "off" no dia inteiro ou em parte dele, comentários entre aspas e "||". */
   function abertoAgora(o, q) {
-    if (!o) return null; o = o.trim(); if (o === '24/7') return true;
-    var D = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'], dn = D[q.getDay()], ontem = D[(q.getDay() + 6) % 7], mins = q.getHours() * 60 + q.getMinutes(), res = null, sabe = false, M = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 };
-    /* vírgula depois de uma hora e antes de um dia (Mo-Fr 08:00-18:00, Sa 08:00-12:00) começa outra regra, que se soma às anteriores em vez de trocá-las */
-    var regras = [], soma = []; o.split(';').forEach(function (s) { s.replace(/(\d\d:\d\d\+?)\s*,\s*(?=(?:Mo|Tu|We|Th|Fr|Sa|Su|PH)\b)/g, '$1\n').split('\n').forEach(function (x, k) { if (x.trim()) { regras.push(x.trim()); soma.push(k > 0); } }); });
+    if (!o || !q) return null; o = String(o).trim(); if (o === '24/7') return true;
+    var D = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'], M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], d1 = '(?:' + D.join('|') + '|PH|SH)', m1 = '(?:' + M.join('|') + ')', est = '(off|closed|open|unknown)';
+    var maius = function (x) { return /^[ps]h$/i.test(x) ? x.toUpperCase() : x.charAt(0).toUpperCase() + x.slice(1).toLowerCase(); }, re = function (s, f) { return new RegExp(s, f || ''); };
+    o = o.replace(/"[^"]*"/g, ' "" ').replace(/\s*[-–]\s*/g, '-').replace(re('\\b' + est + '\\b', 'gi'), function (x) { return x.toLowerCase(); }).replace(re('\\b(' + d1 + '|' + m1 + ')\\b', 'gi'), maius)
+      .replace(re('\\b(' + d1 + '|' + m1 + ')\\s*:\\s*(?=\\d)', 'g'), '$1 ').replace(re('\\b(' + d1 + ')\\s*,\\s*(?=' + d1 + '\\b)', 'g'), '$1,').replace(/\|\|/g, ';+');
+    /* vírgula depois de uma hora e antes de um dia (Mo-Fr 08:00-18:00, Sa 08:00-12:00) começa outra regra, que se soma às anteriores em vez de trocá-las; "||" também soma */
+    var regras = []; o.split(';').forEach(function (s) { var mais = s.charAt(0) === '+'; s.replace(/^\+/, '').replace(re('(\\d:\\d\\d\\+?)\\s*,\\s*(?=(?:' + d1 + '|' + m1 + ')\\b)', 'g'), '$1\n').replace(/(off|closed|open|unknown|24\/7|"")\s*,\s*/g, '$1\n').split('\n').forEach(function (x, k) { if (x.trim()) regras.push({ x: x.trim(), soma: mais || k > 0 }); }); });
+    var ontem = new Date(q.getFullYear(), q.getMonth(), q.getDate() - 1), mins = q.getHours() * 60 + q.getMinutes(), res = null, sabe = false, duvida = false;
+    var reData = re('^(?:(\\d{4}) )?(' + m1 + ')(?: (\\d{1,2}))?(?:-(?:(?:(\\d{4}) )?(' + m1 + ')(?: (\\d{1,2}))?|(\\d{1,2})))?(?=[ ,]|$)'), reDias = re('^' + d1 + '(?:[-,]' + d1 + ')*(?= |$)'), hh = '\\d{1,2}:\\d\\d-\\d{1,2}:\\d\\d', reHora = re('^(24\\/7|' + hh + '(?:\\s*,\\s*' + hh + ')*)?\\s*' + est + '?$');
+    /* um período de datas vale no dia x? Sem o ano, vale todo ano, e pode virar o ano (Dec 31-Jan 01) */
+    var naData = function (p, x) {
+      var ma = M.indexOf(p[2]), da = +p[3] || 1, faixa = p[5] || p[7], mb = p[5] ? M.indexOf(p[5]) : ma, db = +(p[6] || p[7]) || (p[5] || !p[3] ? 31 : da), k = x.getMonth() * 100 + x.getDate(), a = ma * 100 + da, b = mb * 100 + db;
+      if (!p[1]) return a <= b ? k >= a && k <= b : k >= a || k <= b;
+      var ya = +p[1], yb = +p[4] || (faixa && b < a ? ya + 1 : ya), n = x.getFullYear() * 1e4 + k; return n >= ya * 1e4 + a && n <= yb * 1e4 + b; };
     for (var i = 0; i < regras.length; i++) {
-      var dr = /^(\d{4}) (\w{3}) (\d{1,2})-(\d{4}) (\w{3}) (\d{1,2}) off(?:\s*".*)?$/.exec(regras[i]); /* o fechamento pode trazer o motivo entre aspas */
-      if (dr) { if (q >= new Date(+dr[1], M[dr[2]], +dr[3]) && q <= new Date(+dr[4], M[dr[5]], +dr[6], 23, 59)) return false; continue; }
-      var m = /^((?:Mo|Tu|We|Th|Fr|Sa|Su|PH)(?:[-,](?:Mo|Tu|We|Th|Fr|Sa|Su|PH))*)?\s*(.*)$/.exec(regras[i]); if (!m) continue;
-      var dias = m[1] ? m[1].split(',') : null, h = m[2], vale = function (dia) { if (!dias) return true; return dias.some(function (g) { var ab = g.split('-'), a = D.indexOf(ab[0]), b = ab[1] ? D.indexOf(ab[1]) : a, k = D.indexOf(dia); return a >= 0 && (a <= b ? k >= a && k <= b : k >= a || k <= b); }); };
-      if (dias && dias.every(function (g) { return g.split('-').every(function (x) { return x === 'PH'; }); })) continue; /* regra só de feriado: o mapa não sabe os feriados */
-      var hoje = vale(dn), vesp = vale(ontem);
-      if (h === 'off' || h === 'closed') { sabe = true; if (hoje) res = false; continue; }
-      if (h === '24/7' || h === '00:00-24:00') { sabe = true; if (hoje) res = true; continue; }
-      var ab = false, algum = false;
-      h.split(',').forEach(function (x) { var t = /(\d\d):(\d\d)-(\d\d):(\d\d)/.exec(x); if (!t) return; algum = true; var a = +t[1] * 60 + +t[2], b = +t[3] * 60 + +t[4]; if (b > a ? (hoje && mins >= a && mins < b) : ((hoje && mins >= a) || (vesp && mins < b))) ab = true; }); /* horário que vira a noite: a madrugada pertence ao dia anterior */
-      if (!algum) continue; sabe = true; if (ab) res = true; else if (hoje && !(soma[i] && res)) res = false;
+      var r = regras[i].x.replace(/""/g, ' ').replace(/\s+/g, ' ').trim(), datas = [], p; if (!r) { duvida = true; continue; } /* só um comentário ("ligue antes") */
+      while ((p = reData.exec(r))) { datas.push(p); r = r.slice(p[0].length).trim(); if (r.charAt(0) !== ',') break; r = r.slice(1).trim(); }
+      var dm = reDias.exec(r), dias = dm ? dm[0].split(',') : null; if (dm) r = r.slice(dm[0].length).trim();
+      var h = reHora.exec(r); if (!h || (!h[1] && !h[2]) || h[2] === 'unknown') return null;
+      if (dias && dias.every(function (g) { return /^[PS]H(-[PS]H)?$/.test(g); })) continue; /* regra só de feriado ou de férias: a regra não sabe os feriados */
+      var vale = function (x) { if (datas.length && !datas.some(function (y) { return naData(y, x); })) return false; if (!dias) return true; var k = x.getDay(); return dias.some(function (g) { var ab = g.split('-'), a = D.indexOf(ab[0]), b = ab[1] ? D.indexOf(ab[1]) : a; return a >= 0 && b >= 0 && (a <= b ? k >= a && k <= b : k >= a || k <= b); }); };
+      var hoje = vale(q), vesp = vale(ontem), fecha = h[2] === 'off' || h[2] === 'closed', ab = false;
+      if (fecha && !h[1]) { if (datas.length && !dias) { if (hoje) return false; continue; } /* fechado nestas datas: vale em qualquer posição do texto */ sabe = true; if (hoje) res = false; continue; }
+      (!h[1] || h[1] === '24/7' ? '00:00-24:00' : h[1]).split(',').forEach(function (x) { var t = /(\d+):(\d+)-(\d+):(\d+)/.exec(x), a = (+t[1] % 24) * 60 + +t[2], b = +t[3] * 60 + +t[4];
+        if (b > a ? (hoje && mins >= a && mins < b) || (b > 1440 && vesp && mins < b - 1440) : (hoje && mins >= a) || (vesp && mins < b)) ab = true; }); /* horário que vira a noite: a madrugada pertence ao dia anterior */
+      if (fecha) { if (ab) res = false; continue; } /* fechado só em parte do dia: o resto do dia segue a regra anterior */
+      sabe = true; if (ab) res = true; else if (hoje && !(regras[i].soma && res)) res = false;
     }
-    return res == null && sabe ? false : res;
+    /* há horário escrito, mas nenhuma regra vale para hoje (Mo-Fr num sábado): está fechado, e não "sem informação" */
+    if (duvida && res !== true) return null; return res == null && sabe ? false : res;
   }
   function fechado(t) { if (fora(t) || !t.opening_hours) return false; var q = agora(); return !!q && abertoAgora(t.opening_hours, q) === false; }
   /* largura da ficha: 400 no computador; no celular, o que couber no mapa */
