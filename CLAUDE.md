@@ -15,6 +15,7 @@ node _fonte/testes/regras.mjs            # regras do mapa, com respostas inventa
 - Texto novo em português precisa de tradução nos 6 arquivos de `_fonte/i18n/`; sem ela, o `build.py` termina com erro.
 - `_fonte/testes/regras.json` tem os casos das regras comuns ao site e ao aplicativo, só com etiquetas de exemplo e o resultado esperado. Regra nova ou mudada ganha caso ali.
 - `.github/workflows/verificacao.yml` repete tudo em cada PR.
+- `.github/workflows/indexnow.yml` avisa o Bing e outros buscadores sobre as páginas que mudaram, depois que a mudança chega à `main`. O arquivo `.txt` da raiz com nome de 32 caracteres é a chave pública desse aviso: não apague.
 
 ## Nunca editar à mão
 

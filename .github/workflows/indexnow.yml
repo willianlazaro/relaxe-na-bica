@@ -1,0 +1,29 @@
+# Depois que uma mudança de página chega à main, avisa os buscadores que usam o IndexNow (Bing e outros).
+# Pela aba Actions, "Run workflow" envia todas as páginas do site.
+name: Avisar os buscadores
+on:
+  push:
+    branches: [main]
+    paths: ['_fonte/lastmod.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+jobs:
+  avisa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Esperar a publicação do site
+        if: github.event_name == 'push'
+        run: sleep 240
+      - name: Enviar as páginas
+        env:
+          ANTES: ${{ github.event.before }}
+        run: python3 _fonte/indexnow.py "$ANTES"

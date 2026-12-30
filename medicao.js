@@ -4,6 +4,8 @@
    A recusa vale para todas as abas abertas: as outras percebem a mudança e recarregam sem a medição. */
 (function () {
   'use strict';
+  /* a mesma página responde com e sem .html: o endereço fica sempre na forma curta, na barra, nos links copiados e na contagem */
+  if (location.hostname === 'relaxenabica.com.br' && /\.html$/.test(location.pathname)) try { history.replaceState(history.state, '', location.pathname.replace(/index\.html$/, '').replace(/\.html$/, '') + location.search + location.hash); } catch (e) {}
   var GA = 'G-R9J6G5FHWR', K = 'rnb_medicao';
   var aviso = document.getElementById('ck'), pref = document.getElementById('ck-pref');
   var ligado = false, veioDoRodape = false;

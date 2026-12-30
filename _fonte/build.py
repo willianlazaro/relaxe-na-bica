@@ -18,7 +18,7 @@ TIT={'acessibilidade':('Acessibilidade do site e do aplicativo · Relaxe na Bica
  'participe':('Como participar do mapeamento colaborativo de banheiros e bebedouros · Relaxe na Bica','Quatro formas de ajudar: testar o aplicativo, revisar traduções, mapear banheiros e bebedouros no OpenStreetMap e contribuir com o código.'),
  'novidades':('Novidades do site e do aplicativo · Relaxe na Bica',None),
  'sobre':('Sobre o projeto: quem faz e por quê · Relaxe na Bica',None),
- 'blog':('Blog: tutoriais e relatos de campo · Relaxe na Bica',None)}
+ 'blog':('Blog sobre banheiros e bebedouros públicos · Relaxe na Bica',None)}
 PAG=[('acessibilidade','Acessibilidade','O que o site e o aplicativo Relaxe na Bica oferecem em acessibilidade e como relatar uma barreira.'),
      ('pesquisa','Pesquisa','Recursos do Relaxe na Bica para quem pesquisa: avaliação de banheiros públicos, campanhas e exportação de dados.'),
      ('dados','Dados abertos','De onde vêm os dados do Relaxe na Bica, com que licença e como obtê-los.'),
@@ -252,7 +252,7 @@ MAPAS=json.load(open(fonte('mapas/lista.json'),encoding='utf-8'))
 def _lin(m):
     q=dict(m['leg']); url=f"/mapas/{m['slug']}.pdf"
     return f'<tr><th scope="row" translate="no">{m["bairro"]}</th><td><a href="{url}" download aria-label="{m["bairro"]} · PDF" translate="no">PDF</a></td><td>{m["tot"]}</td>'+''.join(f'<td class="so-pc">{q.get(k,0)}</td>' for k in ['Banheiro','Bebedouro','Chuveiro','Torneira','Fonte natural'])+'</tr>'
-_mp=('<h1>Mapas de Salvador para imprimir</h1>\n<p class="intro">Mapas de 28 bairros de Salvador, Bahia, gerados pelo site em 30 de dezembro de 2026, com os dados do OpenStreetMap de 29 de dezembro de 2026. Por retratarem aquele momento, os números podem ser diferentes dos que o mapa do site mostra hoje.</p>\n<p>Para outro bairro, outra cidade, um estado, uma região ou um país, <a href="/mapa.html">abra o mapa</a> e use o botão Imprimir ou salvar em PDF.</p>\n'
+_mp=('<h1>Mapas de Salvador para imprimir</h1>\n<p class="intro">Mapas de 28 bairros de Salvador, Bahia, gerados pelo site em 30 de dezembro de 2026, com os dados do OpenStreetMap de 29 de dezembro de 2026. Por retratarem aquele momento, os números podem ser diferentes dos que o mapa do site mostra hoje.</p>\n<p>Para outro bairro, outra cidade, um estado, uma região ou um país, <a href="/mapa.html">abra o mapa</a> e use o botão Imprimir ou salvar em PDF.</p>\n<ul><li><a href="/mapa/cidades/salvador-ba.html">Banheiros e bebedouros públicos em Salvador</a></li></ul>\n'
  '<p>Cada arquivo traz o mapa do bairro, a legenda e a lista de pontos, em folha A4. Quase todos têm uma página; o de Ondina tem três. Os arquivos estão em português.</p>\n'
  '<div class="rolagem" tabindex="0" role="region" aria-label="Tabela de mapas por bairro"><table class="mapas"><thead><tr><th scope="col">Bairro</th><th scope="col">Arquivo</th><th scope="col">Equipamentos</th><th scope="col" class="so-pc">Banheiros</th><th scope="col" class="so-pc">Bebedouros</th><th scope="col" class="so-pc">Chuveiros</th><th scope="col" class="so-pc">Torneiras</th><th scope="col" class="so-pc">Fontes naturais</th></tr></thead><tbody>'+''.join(_lin(m) for m in MAPAS)+'</tbody></table></div>\n'
  '<h2>Como ler</h2>\n<ul>\n<li>A coluna Equipamentos soma banheiros, bebedouros, chuveiros, torneiras e fontes naturais mapeados no dia. No celular, a tabela mostra só esse total. No computador, mostra também cada tipo.</li>\n<li>Um bairro que não aparece aqui pode não ter pontos mapeados ainda. <a href="/participe.html">Veja como mapear</a>.</li>\n<li>Os dados podem ter mudado desde então. Antes de sair, confira no local.</li>\n<li>Os PDFs não têm marcação para leitores de tela.</li>\n<li>Dados © colaboradores do OpenStreetMap, licença ODbL. Limites de bairros: IBGE, Censo 2022.</li>\n</ul>')
@@ -325,9 +325,26 @@ def lastmod(destino,h):
 # Dados estruturados básicos (schema.org), para os buscadores: que página é, de que site, em que idioma e quando mudou.
 def dados_est(h,destino,l,inicio):
     g=lambda r: _html.unescape((re.search(r,h,re.S) or [None,''])[1])
+    site='https://relaxenabica.com.br/'; raiz=site+('' if l=='pt' else l+'/'); texto=lambda x: _html.unescape(re.sub(r'<[^>]+>','',x)).strip()
+    org={'@type':'Organization','@id':site+'#org','name':'Relaxe na Bica','url':site,'logo':site+'img/social.png','sameAs':[R]}
     d={'@context':'https://schema.org','@type':'WebSite' if inicio else 'WebPage','name':'Relaxe na Bica' if inicio else g(r'<title>(.*?)</title>'),'description':g(r'name="description" content="(.*?)"'),'url':g(r'rel="canonical" href="(.*?)"'),'inLanguage':LOC[l][0] if l!='pt' else 'pt-BR','dateModified':lastmod(destino,h),'author':{'@type':'Person','name':'Willian Lázaro'}}
-    if not inicio: d['isPartOf']={'@type':'WebSite','name':'Relaxe na Bica','url':'https://relaxenabica.com.br/'+('' if l=='pt' else l+'/')}
-    return h.replace('</head>','<script type="application/ld+json">'+json.dumps(d,ensure_ascii=False).replace('</','<\\/')+'</script>\n</head>',1)
+    d['publisher']=org
+    if not inicio: d['isPartOf']={'@type':'WebSite','name':'Relaxe na Bica','url':raiz}
+    pg=(re.search(r'data-pg="([^"]+)"',h) or [None,''])[1]; h1=texto((re.search(r'<h1[^>]*>(.*?)</h1>',h,re.S) or [None,''])[1]); blocos=[d]
+    if pg.startswith('artigo-'):  # artigo do blog: título, foto e datas próprios
+        A=_ART[pg[7:]]; foto=re.search(r'<img src="(/blog/img/[^"]+)"',h)
+        d.update({'@type':'BlogPosting','headline':h1,'datePublished':A['data'],'dateModified':max(A['data'],d['dateModified']),'mainEntityOfPage':d['url'],'author':{'@type':'Person','name':'Willian Lázaro','url':site+url(l,nome(l,'sobre'))}}); d.pop('name')
+        if foto: d['image']=site[:-1]+foto[1]
+    if pg=='dados': blocos.append({'@context':'https://schema.org','@type':'Dataset','name':h1,'description':d['description'],'url':d['url'],'license':'https://opendatacommons.org/licenses/odbl/1-0/','isAccessibleForFree':True,'creator':{'@type':'Organization','name':'OpenStreetMap','url':'https://www.openstreetmap.org/copyright'},'publisher':org,'inLanguage':d['inLanguage']})
+    if pg.startswith(('artigo-','cidade-')):  # o caminho que aparece no alto da página
+        pai='blog' if pg.startswith('artigo-') else 'mapa'; m=re.search(r'<p class="migalha">\s*<a [^>]*>(.*?)</a>',h,re.S)
+        blocos.append({'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':texto(m[1]),'item':site+url(l,nome(l,pai))},{'@type':'ListItem','position':2,'name':h1,'item':d['url']}]})
+    return h.replace('</head>',''.join('<script type="application/ld+json">'+json.dumps(x,ensure_ascii=False).replace('</','<\\/')+'</script>\n' for x in blocos)+'</head>',1)
+# Página que só leva a outra. O GitHub Pages não faz redirecionamento 301; com atualização imediata e canônica, e sem "noindex",
+# os buscadores entendem que o endereço mudou de vez. O script mantém o que vem depois de ? e de # (o link de um ponto do mapa).
+def leva(arq,l,novo):
+    os.makedirs(os.path.dirname(arq) or '.',exist_ok=True)
+    open(arq,'w',encoding='utf-8').write(f'<!doctype html>\n<html lang="{LOC[l][0]}"><head><meta charset="utf-8"><title>Relaxe na Bica</title><link rel="canonical" href="https://relaxenabica.com.br{novo}"><script>location.replace("{novo}"+location.search+location.hash)</script><meta http-equiv="refresh" content="0; url={novo}"></head><body><p><a href="{novo}">Relaxe na Bica</a></p></body></html>\n')
 MES={'en':'January February March April May June July August September October November December','es':'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre','fr':'janvier février mars avril mai juin juillet août septembre octobre novembre décembre','de':'Januar Februar März April Mai Juni Juli August September Oktober November Dezember','it':'gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre'}
 def data_apa(iso,l):
     y,m,d=map(int,iso.split('-'))
@@ -386,8 +403,10 @@ for l in LANGS:
         if u.startswith('mapa/cidades/'): h=numeros(h,l,u[13:-5])
         open(destino,'w',encoding='utf-8').write(dados_est(versao(h),destino,l,not u))
         if u and destino!=url(l,u) and l not in ('it','ja') and '/' not in u and u not in ('sobre.html','blog.html'):  # páginas novas não têm endereço antigo  # endereço antigo: leva ao novo e mantém o que vem depois de # (o link de um ponto do mapa)
-            novo='/'+destino[:-5]
-            open(url(l,u),'w',encoding='utf-8').write(f'<!doctype html>\n<html lang="{LOC[l][0]}"><head><meta charset="utf-8"><title>Relaxe na Bica</title><meta name="robots" content="noindex"><link rel="canonical" href="https://relaxenabica.com.br{novo}"><script>location.replace("{novo}"+location.search+location.hash)</script><meta http-equiv="refresh" content="0; url={novo}"></head><body><p><a href="{novo}">Relaxe na Bica</a></p></body></html>\n')
+            leva(url(l,u),l,'/'+destino[:-5])
+    # com barra no fim (/mapa/, /en/map/), o servidor procura index.html dentro da pasta e respondia 404
+    for p in ('mapa','blog')+(('mapas',) if l=='pt' else ()): leva(url(l,nome(l,p))+'/index.html',l,'/'+url(l,nome(l,p)))
+    leva(url(l,nome(l,'mapa/cidades/salvador-ba')).rsplit('/',1)[0]+'/index.html',l,'/'+url(l,nome(l,'mapa')))
 if faltas:
     json.dump(faltas,open(os.path.join(__import__('tempfile').gettempdir(),'site_faltas.json'),'w',encoding='utf-8'),ensure_ascii=False,indent=0)
     print('FALTA TRADUZIR:',{l:len(v) for l,v in faltas.items()})
@@ -404,7 +423,7 @@ _f404=[x for x in dict.fromkeys(_html.unescape(x).strip() for x in re.findall(r'
 _nav=list(dict.fromkeys(list(_nav)+_f404))  # rodapé e nomes lidos em voz alta também mudam de idioma no 404
 _d404={l:{k:nb(json.load(open(fonte(f'i18n/{l}.json'),encoding='utf-8')).get(k,k),l) for k in _nav} for l in LANGS[1:]}
 _d404['en']['Página não encontrada · Relaxe na Bica']='Page not found · Relaxe na Bica'; _d404['es']['Página não encontrada · Relaxe na Bica']='Página no encontrada · Relaxe na Bica'; _d404['fr']['Página não encontrada · Relaxe na Bica']='Page introuvable · Relaxe na Bica'; _d404['de']['Página não encontrada · Relaxe na Bica']='Seite nicht gefunden · Relaxe na Bica'; _d404['it']['Página não encontrada · Relaxe na Bica']='Pagina non trovata · Relaxe na Bica'; _d404['ja']['Página não encontrada · Relaxe na Bica']='ページが見つかりません · Relaxe na Bica'
-_js404='(function(){function f(){var m=location.pathname.match(/^\\/('+_LG+')\\//);if(!m)return;var l=m[1],D='+json.dumps(_d404,ensure_ascii=False)+'[l],N='+json.dumps(TSLUG)+'[l];document.documentElement.lang=l;document.title=D["Página não encontrada · Relaxe na Bica"];document.querySelectorAll("[data-l]").forEach(function(d){d.classList.toggle("on",d.getAttribute("data-l")===l)});var k=document.getElementById("ck");if(k){k.setAttribute("aria-label",D["Aviso de cookies"]);var kp=k.querySelector("p");if(kp&&kp.firstChild&&kp.firstChild.nodeType===3)kp.firstChild.nodeValue=D["Este site usa cookies do Google Analytics para contar os acessos, só se você aceitar."]+" "}document.querySelectorAll(".topo a, .pular, footer nav a, #ck a, #ck button, #ck-pref").forEach(function(a){var t=a.textContent.trim();if(D[t])a.textContent=D[t];var h=a.getAttribute("href");if(h&&h.charAt(0)==="/"&&!/^\\/('+_LG+')\\//.test(h)&&!/\\.(css|svg|pdf)$/.test(h))a.setAttribute("href","/"+l+h.replace(/^\\/([a-z]+)(?=$|[#?])/,function(x,k){return "/"+(N[k]||k)}))});document.querySelectorAll(".topo [aria-label], footer [aria-label]").forEach(function(e){var t=e.getAttribute("aria-label");if(D[t])e.setAttribute("aria-label",D[t])});document.querySelectorAll("footer p").forEach(function(p){[].slice.call(p.childNodes).concat([].slice.call(p.querySelectorAll("a"))).forEach(function(n){if(n.nodeType===1)n=n.firstChild;if(!n||n.nodeType!==3)return;var v=n.nodeValue,t=v.trim();if(D[t])n.nodeValue=v.replace(t,function(){return D[t]})})})}f();document.addEventListener("DOMContentLoaded",f)})()'
+_js404='(function(){var pb=location.pathname;if(pb.length>4&&/[^\\/]\\/$/.test(pb)){location.replace(pb.slice(0,-1)+location.search+location.hash);return}function f(){var m=location.pathname.match(/^\\/('+_LG+')\\//);if(!m)return;var l=m[1],D='+json.dumps(_d404,ensure_ascii=False)+'[l],N='+json.dumps(TSLUG)+'[l];document.documentElement.lang=l;document.title=D["Página não encontrada · Relaxe na Bica"];document.querySelectorAll("[data-l]").forEach(function(d){d.classList.toggle("on",d.getAttribute("data-l")===l)});var k=document.getElementById("ck");if(k){k.setAttribute("aria-label",D["Aviso de cookies"]);var kp=k.querySelector("p");if(kp&&kp.firstChild&&kp.firstChild.nodeType===3)kp.firstChild.nodeValue=D["Este site usa cookies do Google Analytics para contar os acessos, só se você aceitar."]+" "}document.querySelectorAll(".topo a, .pular, footer nav a, #ck a, #ck button, #ck-pref").forEach(function(a){var t=a.textContent.trim();if(D[t])a.textContent=D[t];var h=a.getAttribute("href");if(h&&h.charAt(0)==="/"&&!/^\\/('+_LG+')\\//.test(h)&&!/\\.(css|svg|pdf)$/.test(h))a.setAttribute("href","/"+l+h.replace(/^\\/([a-z]+)(?=$|[#?])/,function(x,k){return "/"+(N[k]||k)}))});document.querySelectorAll(".topo [aria-label], footer [aria-label]").forEach(function(e){var t=e.getAttribute("aria-label");if(D[t])e.setAttribute("aria-label",D[t])});document.querySelectorAll("footer p").forEach(function(p){[].slice.call(p.childNodes).concat([].slice.call(p.querySelectorAll("a"))).forEach(function(n){if(n.nodeType===1)n=n.firstChild;if(!n||n.nodeType!==3)return;var v=n.nodeValue,t=v.trim();if(D[t])n.nodeValue=v.replace(t,function(){return D[t]})})})}f();document.addEventListener("DOMContentLoaded",f)})()'
 open('404.html','w',encoding='utf-8').write(versao(page('Página não encontrada · Relaxe na Bica','Página não encontrada.','404.html',multi=False,body='<main id="conteudo" class="erro"><div class="w"><p class="cod" aria-hidden="true">404</p>'+blocos+'</div></main>\n<script>'+_js404+'</script>')))
 # /ponto: endereço dos links de ponto compartilhados pelo aplicativo. No navegador, leva ao mapa do site no mesmo ponto;
 # em celular Android com o aplicativo instalado, o sistema abre o aplicativo (ver .well-known/assetlinks.json).
@@ -431,7 +450,7 @@ def csp(h):
     h=re.sub(r'<meta http-equiv="Content-Security-Policy"[^>]*>\n?','',h)
     return h.replace('<meta charset="utf-8">','<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="'+CSP.format(h=''.join(" 'sha256-"+x+"'" for x in d))+'">',1)
 _np=0
-for _f in ['index.html','404.html','ponto.html','login.html']+[x for l in LANGS for x in glob.glob(('' if l=='pt' else l+'/')+('*.html' if l=='pt' else '**/*.html'),recursive=l!='pt')]+[x for p_ in ('mapa','blog') for x in glob.glob(p_+'/**/*.html',recursive=True)]:
+for _f in ['index.html','404.html','ponto.html','login.html']+[x for l in LANGS for x in glob.glob(('' if l=='pt' else l+'/')+('*.html' if l=='pt' else '**/*.html'),recursive=l!='pt')]+[x for p_ in ('mapa','blog') for x in glob.glob(p_+'/**/*.html',recursive=True)]+['mapas/index.html']:
     if _f in ('corpo.html','google8c372fffebed3223.html'): continue
     _h=open(_f,encoding='utf-8').read()
     if '<meta charset="utf-8">' not in _h: print('sem CSP:',_f); continue
