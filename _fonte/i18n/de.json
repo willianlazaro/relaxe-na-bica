@@ -1401,5 +1401,8 @@
  "Só moradores": "Nur für Anwohner",
  "No mapa, esta água está marcada como imprópria para beber.": "Auf der Karte ist dieses Wasser als kein Trinkwasser eingetragen.",
  "No mapa, esta água está marcada como sem tratamento.": "Auf der Karte ist dieses Wasser als unbehandelt eingetragen.",
- "No mapa, esta água só serve para beber em certas condições.": "Laut Karte ist dieses Wasser nur unter bestimmten Bedingungen trinkbar."
+ "No mapa, esta água só serve para beber em certas condições.": "Laut Karte ist dieses Wasser nur unter bestimmten Bedingungen trinkbar.",
+ "Água imprópria para beber": "Kein Trinkwasser",
+ "Água sem tratamento": "Unbehandeltes Wasser",
+ "Água própria só em certas condições": "Nur unter Bedingungen trinkbar"
 }

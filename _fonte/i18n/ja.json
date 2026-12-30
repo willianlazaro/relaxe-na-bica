@@ -1378,5 +1378,8 @@
  "Só moradores": "住民専用",
  "No mapa, esta água está marcada como imprópria para beber.": "地図では、この水は飲用不可と登録されています。",
  "No mapa, esta água está marcada como sem tratamento.": "地図では、この水は未処理と登録されています。",
- "No mapa, esta água só serve para beber em certas condições.": "地図では、この水は特定の条件でのみ飲用できます。"
+ "No mapa, esta água só serve para beber em certas condições.": "地図では、この水は特定の条件でのみ飲用できます。",
+ "Água imprópria para beber": "飲用不可の水",
+ "Água sem tratamento": "未処理の水",
+ "Água própria só em certas condições": "条件付きで飲める水"
 }
