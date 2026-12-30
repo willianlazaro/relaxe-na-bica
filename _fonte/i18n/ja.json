@@ -1372,5 +1372,11 @@
  "bebedouro mapeado": "登録済みの水飲み場",
  "ponto a até 2 km": "か所（2 km 以内）",
  "Sem internet. Confira a conexão e tente de novo.": "インターネットに接続されていません。接続を確認して、もう一度お試しください。",
- "O mapa precisa do JavaScript, que está desligado neste navegador. Ligue e recarregue a página.": "地図には JavaScript が必要ですが、このブラウザでは無効になっています。有効にして、ページを再読み込みしてください。"
+ "O mapa precisa do JavaScript, que está desligado neste navegador. Ligue e recarregue a página.": "地図には JavaScript が必要ですが、このブラウザでは無効になっています。有効にして、ページを再読み込みしてください。",
+ "Só pessoas com deficiência": "障害のある方専用",
+ "Com autorização": "許可が必要",
+ "Só moradores": "住民専用",
+ "No mapa, esta água está marcada como imprópria para beber.": "地図では、この水は飲用不可と登録されています。",
+ "No mapa, esta água está marcada como sem tratamento.": "地図では、この水は未処理と登録されています。",
+ "No mapa, esta água só serve para beber em certas condições.": "地図では、この水は特定の条件でのみ飲用できます。"
 }

@@ -44,10 +44,15 @@ const g0 = abre();
 for (const c of CASOS.pontos) {
   const p = g0.R.parse({ elements: [no(1, c.etiquetas)] }, c.brasil)[0]; let r = null;
   if (p) { const f = ficha(g0, p), d = f.linhas.filter(x => /^Dentro de /.test(x))[0];
-    r = { tipo: p.t, operante: f.pares['Status'] === 'Operante', dentro: !d ? null : /consumo/.test(d) ? 'comercio' : 'lugar', acesso: { 'Todos': 'todos', 'Só clientes': 'clientes', 'não informado': null }[f.pares['Quem pode usar']] }; }
+    r = { tipo: p.t, operante: f.pares['Status'] === 'Operante', dentro: !d ? null : /consumo/.test(d) ? 'comercio' : 'lugar', acesso: { 'Todos': 'todos', 'Só clientes': 'clientes', 'não informado': null }[f.pares['Quem pode usar']] ?? null }; }
   confere('pontos', c, r, c.esperado);
 }
 for (const c of CASOS.conferencia) confere('conferência', c, g0.R.conferido(c.etiquetas), c.esperado);
+const QUEM = { 'Só clientes': 'clientes', 'Só pessoas com deficiência': 'deficiencia', 'Com autorização': 'autorizacao', 'Só moradores': 'moradores' };
+for (const c of CASOS.uso) {
+  const f = ficha(g0, g0.R.parse({ elements: [no(1, c.etiquetas)] }, true)[0]), a = f.linhas.find(x => /^No mapa, esta água/.test(x)) || '';
+  confere('uso', c, [{ Sim: 'yes', Não: 'no', Parcial: 'limited', 'Em parte': 'limited' }[f.pares['Cadeira de rodas']] || null, /imprópria/.test(a) ? 'no' : /sem tratamento/.test(a) ? 'untreated' : a ? 'conditional' : null, QUEM[f.pares['Quem pode usar']] || null], [c.rodas, c.agua, c.quem]);
+}
 for (const c of CASOS.distancia) confere('distância', c, g0.R.dist(c.metros), c.esperado);
 for (const c of CASOS.horario) { const g = abre({ instante: c.instante }); g.R.fuso(c.perto ? 'aqui' : g.R.fusoDe(c.uf)); confere('horário', c, g.R.fechado(c.etiquetas), c.fechado); }
 for (const c of CASOS.horario_texto) for (const l in c.texto) confere('horário por extenso (' + l + ')', c, g0.R.extenso(c.opening_hours, l), c.texto[l]);

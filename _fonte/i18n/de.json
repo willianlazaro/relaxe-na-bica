@@ -1395,5 +1395,11 @@
  "bebedouro mapeado": "kartierter Trinkwasserbrunnen",
  "ponto a até 2 km": "Punkt im Umkreis von 2 km",
  "Sem internet. Confira a conexão e tente de novo.": "Kein Internet. Prüfe die Verbindung und versuche es erneut.",
- "O mapa precisa do JavaScript, que está desligado neste navegador. Ligue e recarregue a página.": "Die Karte braucht JavaScript, das in diesem Browser ausgeschaltet ist. Schalte es ein und lade die Seite neu."
+ "O mapa precisa do JavaScript, que está desligado neste navegador. Ligue e recarregue a página.": "Die Karte braucht JavaScript, das in diesem Browser ausgeschaltet ist. Schalte es ein und lade die Seite neu.",
+ "Só pessoas com deficiência": "Nur für Menschen mit Behinderung",
+ "Com autorização": "Mit Genehmigung",
+ "Só moradores": "Nur für Anwohner",
+ "No mapa, esta água está marcada como imprópria para beber.": "Auf der Karte ist dieses Wasser als kein Trinkwasser eingetragen.",
+ "No mapa, esta água está marcada como sem tratamento.": "Auf der Karte ist dieses Wasser als unbehandelt eingetragen.",
+ "No mapa, esta água só serve para beber em certas condições.": "Laut Karte ist dieses Wasser nur unter bestimmten Bedingungen trinkbar."
 }

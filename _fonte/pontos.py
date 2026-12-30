@@ -6,7 +6,7 @@ import json, math, os, re, sys, time, unicodedata, urllib.parse, urllib.request,
 
 UFS = 'ac al am ap ba ce df es go ma mg ms mt pa pb pe pi pr rj rn ro rr rs sc se sp to'.split()
 SERVIDORES = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass.kumi.systems/api/interpreter']
-CHAVES = ['name', 'amenity', 'man_made', 'natural', 'disused:amenity', 'disused:man_made', 'disused:natural', 'fee', 'charge', 'opening_hours', 'wheelchair', 'access', 'level', 'female', 'male', 'unisex', 'changing_table', 'bottle', 'cold_water', 'hot_water', 'drinking_water', 'check_date', 'survey:date', 'check_date:opening_hours', 'toilets', 'shop', 'public_transport', 'railway', 'aeroway']
+CHAVES = ['name', 'amenity', 'man_made', 'natural', 'disused:amenity', 'disused:man_made', 'disused:natural', 'fee', 'charge', 'opening_hours', 'wheelchair', 'toilets:wheelchair', 'access', 'level', 'female', 'male', 'unisex', 'changing_table', 'bottle', 'cold_water', 'hot_water', 'drinking_water', 'check_date', 'survey:date', 'check_date:opening_hours', 'toilets', 'shop', 'public_transport', 'railway', 'aeroway']
 LIMITE_RESPOSTA = 80 * 1024 * 1024  # bytes de uma resposta do Overpass
 LIMITE_ARQUIVO = 12 * 1024 * 1024  # bytes do arquivo de um estado (o maior, Mato Grosso, tem uns 3 MB)
 LIMITE_ETIQUETA = 255  # o OpenStreetMap não aceita valores maiores

@@ -1371,5 +1371,11 @@
  "bebedouro mapeado": "fontanella mappata",
  "ponto a até 2 km": "punto entro 2 km",
  "Sem internet. Confira a conexão e tente de novo.": "Nessuna connessione a internet. Controlla la connessione e riprova.",
- "O mapa precisa do JavaScript, que está desligado neste navegador. Ligue e recarregue a página.": "La mappa ha bisogno di JavaScript, che è disattivato in questo browser. Attivalo e ricarica la pagina."
+ "O mapa precisa do JavaScript, que está desligado neste navegador. Ligue e recarregue a página.": "La mappa ha bisogno di JavaScript, che è disattivato in questo browser. Attivalo e ricarica la pagina.",
+ "Só pessoas com deficiência": "Solo persone con disabilità",
+ "Com autorização": "Con autorizzazione",
+ "Só moradores": "Solo residenti",
+ "No mapa, esta água está marcada como imprópria para beber.": "Sulla mappa, quest’acqua è segnata come non potabile.",
+ "No mapa, esta água está marcada como sem tratamento.": "Sulla mappa, quest’acqua è segnata come non trattata.",
+ "No mapa, esta água só serve para beber em certas condições.": "Sulla mappa, quest’acqua è potabile solo a certe condizioni."
 }
