@@ -68,7 +68,11 @@ ARTIGOS=[dict(slug='cadastrar-banheiro-publico-openstreetmap',data='2026-12-24',
  dict(slug='como-usar-dados-banheiros-bebedouros-publicos-pesquisa',data='2026-12-29',dabnt='29 dez. 2026',
   titulo='Como usar dados de banheiros e bebedouros públicos na sua pesquisa, mesmo tendo poucas noções de geoprocessamento',
   desc='Passo a passo para baixar dados abertos de banheiros, bebedouros e outros equipamentos públicos, escolher o programa certo e conhecer os limites dos dados.',
-  loc={'en':'how-to-use-public-toilets-drinking-fountains-data-research','es':'como-usar-datos-banos-bebederos-publicos-investigacion','fr':'comment-utiliser-donnees-toilettes-fontaines-publiques-recherche','de':'daten-oeffentliche-toiletten-trinkbrunnen-forschung-nutzen','it':'come-usare-dati-bagni-fontanelle-pubbliche-ricerca','ja':'how-to-use-public-toilets-drinking-fountains-data-research'})]
+  loc={'en':'how-to-use-public-toilets-drinking-fountains-data-research','es':'como-usar-datos-banos-bebederos-publicos-investigacion','fr':'comment-utiliser-donnees-toilettes-fontaines-publiques-recherche','de':'daten-oeffentliche-toiletten-trinkbrunnen-forschung-nutzen','it':'come-usare-dati-bagni-fontanelle-pubbliche-ricerca','ja':'how-to-use-public-toilets-drinking-fountains-data-research'}),
+ dict(slug='mapeamento-colaborativo-openstreetmap-agua-saneamento',data='2026-12-30',dabnt='30 dez. 2026',
+  titulo='Mapeamento colaborativo e OpenStreetMap: como colocar banheiros e bebedouros no mapa',
+  desc='O que é mapeamento colaborativo, como funciona o OpenStreetMap e como ajudar a mapear banheiros, bebedouros e outros equipamentos públicos de água e saneamento.',
+  loc={'en':'collaborative-mapping-openstreetmap-water-sanitation','es':'mapeo-colaborativo-openstreetmap-agua-saneamiento','fr':'cartographie-collaborative-openstreetmap-eau-assainissement','de':'gemeinschaftliche-kartierung-openstreetmap-wasser-sanitaer','it':'mappatura-collaborativa-openstreetmap-acqua-servizi-igienici','ja':'collaborative-mapping-openstreetmap-water-sanitation'})]
 _ART={a['slug']:a for a in ARTIGOS}
 def nome(l,s):
     if s.startswith('mapa/cidades/'): return CSLUG[l]+s[len('mapa/cidades'):]
@@ -153,14 +157,14 @@ def tabelas(h):  # tabela larga rola para o lado, também pelo teclado
     return re.sub('<table>',f,h).replace('</table>','</table></div>')
 def nb(v,l): return re.sub(r' ([?!:;»])','\u00a0\\1',v).replace('« ','«\u00a0') if l=='fr' else v
 
-# lista em texto do exemplo de Ondina (mesmo conteúdo do PDF de 26/12/2026); os nomes e os endereços vêm do OpenStreetMap e não são traduzidos
+# lista em texto do exemplo de Ondina (mesmo conteúdo do PDF de 30/12/2026); os nomes e os endereços vêm do OpenStreetMap e não são traduzidos
 ONDINA=[('Bebedouro', 'A 60 m da Rua Barão de Jeremoabo', 1),
         ('Bebedouro', 'Rua Barão de Jeremoabo', 0),
         ('Bebedouro', 'Rua Barão de Jeremoabo', 0),
         ('Torneira', 'Rua Barão de Jeremoabo', 0),
         ('Bebedouro', 'A 80 m da Rua Barão de Jeremoabo', 1),
         ('Bebedouro', 'A 60 m da Rua Barão de Jeremoabo', 1),
-        ('Torneira', 'A 60 m da Rua Barão de Jeremoabo', 0),
+        ('Torneira', 'A 60 m da Rua Barão de Jeremoabo', 0, 'Água imprópria para beber'),
         ('Bebedouro', 'A 50 m da Rua Barão de Jeremoabo', 0),
         ('*Salto 15', 'Rua Professor Sabino Silva, 836', 0),
         ('Banheiro público', 'A 40 m da Rua Jardim Botânico', 1),
@@ -168,12 +172,12 @@ ONDINA=[('Bebedouro', 'A 60 m da Rua Barão de Jeremoabo', 1),
         ('Banheiro público', 'A 130 m da Primeira Travessa Corte Grande', 1),
         ('Banheiro público', 'A 180 m da Rua Raymundo Pereira de Magalhães', 1),
         ('Banheiro público', 'A 90 m da Ladeira do Jardim Zoológico', 1),
-        ('*Fonte do Chega Nego', 'Avenida Oceânica', 0),
+        ('*Fonte do Chega Nego', 'Avenida Oceânica', 0, 'Água imprópria para beber'),
         ('Banheiro público', 'Ciclovia Orla Ondina', 0),
         ('Chuveiro', 'Ciclovia Orla Ondina', 1)]
 def lista(T=None):
     t=(lambda s: T[s]) if T else (lambda s: s)
-    return '<ol>'+''.join('<li>'+(f'<span translate="no">{n[1:]}</span>' if n.startswith('*') else t(n))+f' · <span translate="no">{loc}</span>'+(' · '+t('Gratuito') if g else '')+' · '+t('Horário não informado')+'</li>' for n,loc,g in ONDINA)+'</ol>'
+    return '<ol>'+''.join('<li>'+(f'<span translate="no">{n[1:]}</span>' if n.startswith('*') else t(n))+f' · <span translate="no">{loc}</span>'+(' · '+t('Gratuito') if g else '')+' · '+t(o[0] if o else 'Horário não informado')+'</li>' for n,loc,g,*o in ONDINA)+'</ol>'
 
 PT={}  # caminho -> (html em português com marcas, depois traduzido)
 def guarda(u,h): PT[u]=h
@@ -248,7 +252,7 @@ MAPAS=json.load(open(fonte('mapas/lista.json'),encoding='utf-8'))
 def _lin(m):
     q=dict(m['leg']); url=f"/mapas/{m['slug']}.pdf"
     return f'<tr><th scope="row" translate="no">{m["bairro"]}</th><td><a href="{url}" download aria-label="{m["bairro"]} · PDF" translate="no">PDF</a></td><td>{m["tot"]}</td>'+''.join(f'<td class="so-pc">{q.get(k,0)}</td>' for k in ['Banheiro','Bebedouro','Chuveiro','Torneira','Fonte natural'])+'</tr>'
-_mp=('<h1>Mapas de Salvador para imprimir</h1>\n<p class="intro">Mapas de 28 bairros de Salvador, Bahia, gerados pelo site em 26 de dezembro de 2026, com os dados que estavam no OpenStreetMap naquele dia. Por retratarem aquele momento, os números podem ser diferentes dos que o mapa do site mostra hoje.</p>\n<p>Para outro bairro, outra cidade, um estado, uma região ou um país, <a href="/mapa.html">abra o mapa</a> e use o botão Imprimir ou salvar em PDF.</p>\n'
+_mp=('<h1>Mapas de Salvador para imprimir</h1>\n<p class="intro">Mapas de 28 bairros de Salvador, Bahia, gerados pelo site em 30 de dezembro de 2026, com os dados do OpenStreetMap de 29 de dezembro de 2026. Por retratarem aquele momento, os números podem ser diferentes dos que o mapa do site mostra hoje.</p>\n<p>Para outro bairro, outra cidade, um estado, uma região ou um país, <a href="/mapa.html">abra o mapa</a> e use o botão Imprimir ou salvar em PDF.</p>\n'
  '<p>Cada arquivo traz o mapa do bairro, a legenda e a lista de pontos, em folha A4. Quase todos têm uma página; o de Ondina tem três. Os arquivos estão em português.</p>\n'
  '<div class="rolagem" tabindex="0" role="region" aria-label="Tabela de mapas por bairro"><table class="mapas"><thead><tr><th scope="col">Bairro</th><th scope="col">Arquivo</th><th scope="col">Equipamentos</th><th scope="col" class="so-pc">Banheiros</th><th scope="col" class="so-pc">Bebedouros</th><th scope="col" class="so-pc">Chuveiros</th><th scope="col" class="so-pc">Torneiras</th><th scope="col" class="so-pc">Fontes naturais</th></tr></thead><tbody>'+''.join(_lin(m) for m in MAPAS)+'</tbody></table></div>\n'
  '<h2>Como ler</h2>\n<ul>\n<li>A coluna Equipamentos soma banheiros, bebedouros, chuveiros, torneiras e fontes naturais mapeados no dia. No celular, a tabela mostra só esse total. No computador, mostra também cada tipo.</li>\n<li>Um bairro que não aparece aqui pode não ter pontos mapeados ainda. <a href="/participe.html">Veja como mapear</a>.</li>\n<li>Os dados podem ter mudado desde então. Antes de sair, confira no local.</li>\n<li>Os PDFs não têm marcação para leitores de tela.</li>\n<li>Dados © colaboradores do OpenStreetMap, licença ODbL. Limites de bairros: IBGE, Censo 2022.</li>\n</ul>')
@@ -305,7 +309,7 @@ def traduz(h,l,u,T):
     h=re.sub(r'href="/(#[a-z]+|(?:'+'|'.join(SLUGS)+r')\.html(?:\?cidade=[a-z0-9-]+)?(?:#[a-z-]+)?|mapa/cidades/[a-z0-9-]+\.html|blog/[a-z0-9-]+\.html)?"',lambda m: f'href="/{l}/{m.group(1) or ""}"',h)
     h=h.replace(f'<link rel="canonical" href="https://relaxenabica.com.br/{u}">',f'<link rel="canonical" href="https://relaxenabica.com.br/{l}/{u}">').replace(f'property="og:url" content="https://relaxenabica.com.br/{u}"',f'property="og:url" content="https://relaxenabica.com.br/{l}/{u}"')
     if l=='ja':  # em japonês não há espaço entre as frases, e o ponto final é 。
-        h=re.sub(r'([、。：])\s+(<a )',r'\1\2',h); h=re.sub(r'(</a>)\s+([、。])',r'\1\2',h); h=re.sub(r'([\u3040-\u30ff\u4e00-\u9fff]</a>)\.(?=\s|<)',r'\1。',h)
+        h=re.sub(r'([、。：])\s+(<a )',r'\1\2',h); h=re.sub(r'(</a>)\s+([、。])',r'\1\2',h); h=re.sub(r'([\u3040-\u30ff\u4e00-\u9fff](?:<span aria-hidden="true">&nbsp;↗</span><span class="vh">[^<]*</span>)?</a>)\.(?=\s|<)',r'\1。',h)
     aviso=T['Tradução feita com inteligência artificial. Se você é falante nativo e quer revisar, escreva para']
     h=h.replace('</div></footer>',f'<p class="ia">{aviso} <a href="mailto:{E}">{E}</a>.</p>\n</div></footer>')
     return nb(h,l) if l=='fr' else h, falt
