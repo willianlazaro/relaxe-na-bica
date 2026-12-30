@@ -401,7 +401,7 @@
   /* nomes das cidades que têm bairros no IBGE; o Nominatim não permite sugerir ao digitar, por isso as listas são do próprio site */
   var APELIDO = { madri: 'Madrid, España' };
   var nomes = [], busca = 0;
-  var nomesProntos = fetch('/bairros/nomes.json').then(function (r) { return r.ok ? r.json() : []; }).then(function (l) { nomes = l; }).catch(function () {});
+  var nomesProntos = fetch('/bairros/nomes.json').then(function (r) { return r.ok ? r.json() : []; }).then(function (l) { if (Array.isArray(l)) nomes = l; }).catch(function () {});
   /* a lista de cidades encontradas fica por cima da página: fecha com Esc, ao tocar fora dela e ao mudar o texto do campo */
   function fechaRes(foco) { var u = $('res'); if (u.hidden) return; u.hidden = true; $('q').setAttribute('aria-expanded', 'false'); $('q').removeAttribute('aria-activedescendant'); if (foco) $('q').focus(); }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('res').hidden) { e.preventDefault(); fechaRes(true); } }); /* sem isto, o Esc também apagaria o texto do campo */
