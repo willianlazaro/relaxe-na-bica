@@ -85,17 +85,26 @@ def normal(chave):  # o resultado voltou ao comum: esquece a espera
     esp = le(ESPERA, {})
     if isinstance(esp, dict) and chave in esp: esp.pop(chave); json.dump(esp, open(ESPERA, 'w', encoding='utf-8'), separators=(',', ':'), sort_keys=True)
 
+def por_tipo(lista):  # quantos pontos em uso há de cada tipo
+    c = {}
+    for x in lista:
+        k = tipo(x[3])
+        if k: c[k] = c.get(k, 0) + 1
+    return c
+
 def pontos():
     os.makedirs('pontos', exist_ok=True); feitos = {}; falhas = []; vistos = set()  # vistos: a segunda tentativa da mesma execução não conta como repetição
     def um(uf):
         p = enxuga(overpass(consulta(uf)))
-        arq = 'pontos/%s.json' % uf; antes = 0
-        try: antes = len(json.load(open(arq, encoding='utf-8')))
+        arq = 'pontos/%s.json' % uf; antes = 0; sumiu = []
+        try:
+            velho = json.load(open(arq, encoding='utf-8')); antes = len(velho); ca, cd = por_tipo(velho), por_tipo(p)
+            sumiu = [k for k in ca if ca[k] >= 10 and cd.get(k, 0) < ca[k] * 0.5]  # um tipo inteiro pode sumir sem o total cair pela metade
         except Exception: pass
         if antes and not p: raise RuntimeError('lista vazia, antes %d pontos' % antes)
         # menos da metade ou mais que o dobro do que havia: fica o arquivo anterior até o resultado se repetir em quatro execuções (dois dias)
-        if antes and (len(p) < antes * 0.5 or len(p) > antes * 2 + 30):
-            if uf in vistos or not confirma(uf, len(p), 4): vistos.add(uf); raise RuntimeError('resultado suspeito: %d pontos, antes %d; espera confirmação' % (len(p), antes))
+        if antes and (sumiu or len(p) < antes * 0.5 or len(p) > antes * 2 + 30):
+            if uf in vistos or not confirma(uf, len(p), 4): vistos.add(uf); raise RuntimeError('resultado suspeito: %d pontos, antes %d%s; espera confirmação' % (len(p), antes, ', menos ' + ', '.join(sumiu) if sumiu else ''))
         else: normal(uf)
         corpo = json.dumps(p, ensure_ascii=False, separators=(',', ':'))
         if len(corpo.encode('utf-8')) > LIMITE_ARQUIVO: raise RuntimeError('arquivo grande demais: %d pontos' % len(p))  # só este estado fica com o arquivo anterior; os outros seguem

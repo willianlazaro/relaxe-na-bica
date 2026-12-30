@@ -1387,5 +1387,10 @@
  "Passo a passo para baixar dados abertos de banheiros, bebedouros e outros equipamentos públicos, escolher o programa certo e conhecer os limites dos dados.": "Step by step: download open data on public toilets, drinking fountains and other facilities, choose the right program and understand the limits of the data.",
  "Dentro de {0}.": "Inside {0}.",
  "Dentro de outro lugar.": "Inside another place.",
- "Pode exigir consumo.": "A purchase may be required."
+ "Pode exigir consumo.": "A purchase may be required.",
+ "ponto": "point",
+ "bairro": "neighborhood",
+ "banheiro mapeado": "toilet mapped",
+ "bebedouro mapeado": "drinking fountain mapped",
+ "ponto a até 2 km": "point within 2 km"
 }

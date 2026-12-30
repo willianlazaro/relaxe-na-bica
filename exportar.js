@@ -18,7 +18,7 @@
   $('dd-x').addEventListener('click', function () { dg.close(); });
   $('dd-ok').addEventListener('click', async function () {
     var b = this, f = dg.querySelector('input[name=fmt]:checked').value, av = $('dd-av'); b.disabled = true; av.textContent = I.preparando;
-    try { var p = await pontos(), d = new Date(), z = function (n) { return (n < 10 ? '0' : '') + n; }, nome = 'bica_' + M.nome.split(',')[0].toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{N}]+/gu, '_') + '_' + d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate());
+    try { var p = await pontos(); $('dd-qtd').textContent = quantos(p.length) + (M.dia ? ' · ' + fmt(I.dados, M.dia) : ''); /* o arquivo leva também o que está fora de uso, que o total do mapa não conta */ var d = new Date(), z = function (n) { return (n < 10 ? '0' : '') + n; }, nome = 'bica_' + M.nome.split(',')[0].toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{N}]+/gu, '_') + '_' + d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate());
       var li = limites(), ba = divisoes(), xml = [nome + '_metadados_' + mt.value.toUpperCase() + '.xml', metadados(p)];
       if (f === 'kmz') baixa(nome + '_kmz.zip', 'application/zip', await zipa([[nome + '.kmz', new Uint8Array(await (await zipa(await kmz(p, li, ba))).arrayBuffer())], xml, [I.leiame + '.txt', leiame(p, '', ba)]]));
       else if (f === 'csv') baixa(nome + '_csv.zip', 'application/zip', await zipa([[nome + '.csv', csv(p)], [nome + '.qml', qml()], xml, [I.leiame + '.txt', leiame(p, I.pasta)]]));
