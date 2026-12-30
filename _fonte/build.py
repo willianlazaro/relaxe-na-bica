@@ -309,7 +309,7 @@ def traduz(h,l,u,T):
     h=re.sub(r'href="/(#[a-z]+|(?:'+'|'.join(SLUGS)+r')\.html(?:\?cidade=[a-z0-9-]+)?(?:#[a-z-]+)?|mapa/cidades/[a-z0-9-]+\.html|blog/[a-z0-9-]+\.html)?"',lambda m: f'href="/{l}/{m.group(1) or ""}"',h)
     h=h.replace(f'<link rel="canonical" href="https://relaxenabica.com.br/{u}">',f'<link rel="canonical" href="https://relaxenabica.com.br/{l}/{u}">').replace(f'property="og:url" content="https://relaxenabica.com.br/{u}"',f'property="og:url" content="https://relaxenabica.com.br/{l}/{u}"')
     if l=='ja':  # em japonês não há espaço entre as frases, e o ponto final é 。
-        h=re.sub(r'([、。：])\s+(<a )',r'\1\2',h); h=re.sub(r'(</a>)\s+([、。])',r'\1\2',h); h=re.sub(r'([\u3040-\u30ff\u4e00-\u9fff]</a>)\.(?=\s|<)',r'\1。',h)
+        h=re.sub(r'([、。：])\s+(<a )',r'\1\2',h); h=re.sub(r'(</a>)\s+([、。])',r'\1\2',h); h=re.sub(r'([\u3040-\u30ff\u4e00-\u9fff](?:<span aria-hidden="true">&nbsp;↗</span><span class="vh">[^<]*</span>)?</a>)\.(?=\s|<)',r'\1。',h)
     aviso=T['Tradução feita com inteligência artificial. Se você é falante nativo e quer revisar, escreva para']
     h=h.replace('</div></footer>',f'<p class="ia">{aviso} <a href="mailto:{E}">{E}</a>.</p>\n</div></footer>')
     return nb(h,l) if l=='fr' else h, falt
