@@ -26,7 +26,7 @@ function abre({ fetch = async () => ({ ok: false, status: 404 }), instante, hash
   g.window = g; const ctx = vm.createContext(g);
   if (instante) vm.runInContext(`{ const D = Date, t = ${Date.parse(instante)}; globalThis.Date = class extends D { constructor(...a) { if (a.length) super(...a); else super(t); } static now() { return t; } }; }`, ctx);
   const gancho = (arq, extra) => { const s = le(arq), i = s.lastIndexOf('})();'); vm.runInContext(s.slice(0, i) + extra + s.slice(i), ctx, { filename: arq }); };
-  gancho('mapa.js', ';window.R = { extenso: function (o, l) { return ohExtenso(o, OHL[l], l === "pt" ? "pt-BR" : l); }, parse, fora, popup, conferido, fechado, dist, abrir, fusoDe, fuso: function (v) { FUSO = v; }, eu: function (v) { eu = v; }, pts: function () { return pts; }, estado: function () { return estado.textContent; } };');
+  gancho('mapa.js', ';window.R = { aguaRuim, restrito, extenso: function (o, l) { return ohExtenso(o, OHL[l], l === "pt" ? "pt-BR" : l); }, parse, fora, popup, conferido, fechado, dist, abrir, fusoDe, fuso: function (v) { FUSO = v; }, eu: function (v) { eu = v; }, pts: function () { return pts; }, estado: function () { return estado.textContent; } };');
   gancho('exportar.js', ';window.E = { linha, geojson, csv, COLS, M: function (m) { M = m; } };');
   return g;
 }
@@ -53,6 +53,9 @@ for (const c of CASOS.uso) {
   const f = ficha(g0, g0.R.parse({ elements: [no(1, c.etiquetas)] }, true)[0]), a = f.linhas.find(x => /^No mapa, esta água/.test(x)) || '';
   confere('uso', c, [{ Sim: 'yes', Não: 'no', Parcial: 'limited', 'Em parte': 'limited' }[f.pares['Cadeira de rodas']] || null, /imprópria/.test(a) ? 'no' : /sem tratamento/.test(a) ? 'untreated' : a ? 'conditional' : null, QUEM[f.pares['Quem pode usar']] || null], [c.rodas, c.agua, c.quem]);
 }
+/* a folha impressa diz o mesmo que a ficha: água imprópria e acesso restrito */
+{ const s = le('impressao.js'), i = s.indexOf('  function item('), f = s.slice(i, s.indexOf('\n', i)), item = new Function('M', 'I', 'corta', 'onde', f + ';return item')({ COLOR: {}, nomes: {}, esc: x => x, ohTxt: () => '', aguaRuim: g0.R.aguaRuim, restrito: g0.R.restrito }, {}, x => x, () => '');
+  for (const c of CASOS.uso) { const p = g0.R.parse({ elements: [no(1, c.etiquetas)] }, true)[0], h = item(p, 0, []); confere('folha impressa', c, [/<b>No mapa, esta água/.test(h), Object.keys(QUEM).some(q => h.includes(q))], [!!c.agua, !!c.quem]); } }
 for (const c of CASOS.distancia) confere('distância', c, g0.R.dist(c.metros), c.esperado);
 for (const c of CASOS.horario) { const g = abre({ instante: c.instante }); g.R.fuso(c.perto ? 'aqui' : g.R.fusoDe(c.uf)); confere('horário', c, g.R.fechado(c.etiquetas), c.fechado); }
 for (const c of CASOS.horario_texto) for (const l in c.texto) confere('horário por extenso (' + l + ')', c, g0.R.extenso(c.opening_hours, l), c.texto[l]);

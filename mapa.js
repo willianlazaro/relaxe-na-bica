@@ -61,6 +61,9 @@
   function dentro(t) { return !proprio(t) && hospeda(t); } /* o ponto é o lugar, e o banheiro fica dentro dele */
   /* cadeira de rodas: banheiro feito para ela (designated) vale como sim. Num shopping ou estação, wheelchair fala do prédio, e o banheiro de dentro só tem resposta com toilets:wheelchair */
   function rodas(t) { var v = dentro(t) ? t['toilets:wheelchair'] : t.wheelchair || t['toilets:wheelchair']; return v === 'designated' ? 'yes' : v === 'yes' || v === 'limited' || v === 'no' ? v : null; }
+  function restrito(t) { return { customers: T.clientes, disabled: T.acdef, permit: T.acaut, residents: T.acmor }[t.access] || ''; }
+  /* aviso de saúde: a água que o mapa diz não ser para beber, na ficha e na folha impressa */
+  function aguaRuim(p) { return p.t === 'dw' || p.t === 'tp' || p.t === 'ft' ? { no: T.agno, untreated: T.agst, conditional: T.agco }[p.tags.drinking_water] || '' : ''; }
   function semAcesso(t) { return !dentro(t) && (t.access === 'private' || t.access === 'no'); } /* a mesma regra do aplicativo: privado ou sem acesso não aparece */
 
   async function overpass(q) { // servidores públicos: quando estão cheios, espera um pouco e tenta de novo
@@ -183,10 +186,10 @@
     el('strong', T[p.t]); var t = p.tags;
     if (dentro(t)) el('div', (t.name ? T.dentrode.replace('{0}', function () { return t.name; }) : T.dentro) + (t.shop === 'mall' ? ' ' + T.consumo : ''), 'nm'); /* em comércio pode ser preciso consumir; estação, rodoviária e aeroporto não levam esse aviso */
     else if (t.name) el('div', t.name, 'nm').setAttribute('translate', 'no');
-    if (p.t === 'dw' || p.t === 'tp' || p.t === 'ft') { var ag = { no: T.agno, untreated: T.agst, conditional: T.agco }[t.drinking_water]; if (ag) el('div', ag, 'nm fora'); } /* aviso de saúde: a água que o mapa diz não ser para beber */
+    if (aguaRuim(p)) el('div', aguaRuim(p), 'nm fora');
     var sn = function (v) { return v === 'yes' ? T.sim : v === 'no' ? T.nao : null; };
     var fee = t.fee === 'no' ? T.gratis : t.fee === 'yes' ? T.pago : T.ni, wh = { yes: T.sim, no: T.nao, limited: T.parcial }[rodas(t)] || T.ni;
-    var quem = { customers: T.clientes, disabled: T.acdef, permit: T.acaut, residents: T.acmor }[t.access] || ((t.access === 'yes' || t.access === 'permissive' || t.access === 'public') ? T.todos : T.ni);
+    var quem = restrito(t) || ((t.access === 'yes' || t.access === 'permissive' || t.access === 'public') ? T.todos : T.ni);
     var esq = [[T.quem, quem], [T.custo, fee], [T.horario, (ohTxt(t.opening_hours) || T.ni) + (fechado(t) ? ' · ' + T.fechado : '')], [T.rodas, wh]];
     var inop = fora(t), dir = [[T.status, inop ? T.inoperante : T.operante, inop ? 'fora' : '']];
     var lv = t.level != null && String(t.level).trim() !== '' ? (String(t.level).trim() === '0' ? T.terreo : String(t.level).trim()) : null; if (p.t !== 'an' && p.t !== 'ft') dir.push([T.andar, lv || T.ni]); /* a coluna da direita é fixa, como a da esquerda: o que falta aparece como não informado */
@@ -510,7 +513,7 @@
     s.onerror = function () { s.remove(); pedido = false; b.removeAttribute('data-espera'); var td = $('td'), er = td && (td.content || td).querySelector('[data-k=erro]'); if (er) estado.textContent = er.textContent; }; document.body.appendChild(s); }); });
   window.RNBMapa = function () {
     if (!prt) return null; var c = prt.tipo === 'cidade', o = { tipo: prt.tipo, regiao: !!prt.regiao, nome: prt.nome, dia: prt.dia, vivo: !!prt.vivo, atualiza: atualiza, br: !!prt.br, areas: prt.areas || [], total: prt.total, porTipo: prt.porTipo || null, caixa: prt.caixa || null, geo: c ? prt.geo : null, bairros: c && bairros && bairros.length ? bairros : null, escolhido: selB ? selB.n : '',
-      pts: c || prt.tipo === 'estado' ? pts.filter(function (p) { return !fora(p.tags); }) : [], todos: c || prt.tipo === 'estado' ? pts : [], fora: fora, LANG: LANG, COLOR: COLOR, nomes: {}, plural: nomesTipo(), esc: esc, num: num, ohTxt: ohTxt, inGeom: inGeom, conferido: conferido, overpass: overpass, mede: mede, slug: slugC, baixa: baixavel(prt), ufs: prt.ufs || [], lerUF: lerUF,
+      pts: c || prt.tipo === 'estado' ? pts.filter(function (p) { return !fora(p.tags); }) : [], todos: c || prt.tipo === 'estado' ? pts : [], fora: fora, LANG: LANG, COLOR: COLOR, nomes: {}, plural: nomesTipo(), esc: esc, num: num, aguaRuim: aguaRuim, restrito: restrito, ohTxt: ohTxt, inGeom: inGeom, conferido: conferido, overpass: overpass, mede: mede, slug: slugC, baixa: baixavel(prt), ufs: prt.ufs || [], lerUF: lerUF,
       fundo: function (m, dpr) { var l = camadas('light', null, dpr); l.forEach(function (x) { x.addTo(m); }); if (l[1].setZIndex) l[1].setZIndex(2); return l; } };
     TIPOS.forEach(function (k) { o.nomes[k] = T[k]; }); return o;
   };
