@@ -53,7 +53,7 @@
  "pontos": "地点",
  "Funciona sem internet e com acessibilidade": "オフラインでも、アクセシビリティにも対応",
  "O bairro de Ondina, em Salvador, Bahia, em uma folha.": "ブラジル・バイーア州サルヴァドールのオンジーナ地区を、1枚に。",
- "Este é um exemplo de exportação do bairro de Ondina, gerado pelo site em 26 de dezembro de 2026, com os dados que estavam no OpenStreetMap naquele dia. O bairro tinha 17 pontos: 7 banheiros, 6 bebedouros e 4 chuveiros, torneiras e fontes. O arquivo tem 3 páginas A4, com o mapa, a legenda e a lista de pontos.": "これはオンジーナ地区の書き出し例で、2026年12月26日にサイトが、その日の OpenStreetMap のデータから作成しました。地区には17地点がありました。トイレ7、水飲み場6、シャワー・蛇口・湧き水が合わせて4です。ファイルはA4で3ページあり、地図、凡例、地点の一覧が入っています。",
+ "Este é um exemplo de exportação do bairro de Ondina, gerado pelo site em 30 de dezembro de 2026, com os dados do OpenStreetMap de 29 de dezembro de 2026. O bairro tinha 17 pontos: 7 banheiros, 6 bebedouros e 4 chuveiros, torneiras e fontes. O arquivo tem 3 páginas A4, com o mapa, a legenda e a lista de pontos.": "これはオンジーナ地区の書き出し例で、2026年12月30日にサイトが、2026年12月29日の OpenStreetMap のデータから作成しました。地区には17地点がありました。トイレ7、水飲み場6、シャワー・蛇口・湧き水が合わせて4です。ファイルはA4で3ページあり、地図、凡例、地点の一覧が入っています。",
  "Baixar o PDF de exemplo": "サンプルPDFをダウンロード",
  "Para quem é e quem está por trás.": "だれのためのもので、だれが作っているか。",
  "Para quem é": "だれのためのものか",
@@ -899,8 +899,8 @@
  "Para o Google Earth, o ArcGIS Pro e outros programas. A simbologia já vai embutida.": "Google Earth、ArcGIS Proなどのソフト向け。シンボロジーは埋め込み済みです。",
  "Dados © colaboradores do OpenStreetMap, licença ODbL. Ao utilizar os dados, cite a fonte.": "データ © OpenStreetMap 協力者、ODbL ライセンス。データを利用する際は、出典を明記してください。",
  "Dados © colaboradores do OpenStreetMap, licença ODbL 1.0. Ao utilizar os dados, cite a fonte.": "データ © OpenStreetMap 協力者、ODbL 1.0 ライセンス。データを利用する際は、出典を明記してください。",
- "Mapas de 28 bairros de Salvador, Bahia, gerados pelo site em 26 de dezembro de 2026, com os dados que estavam no OpenStreetMap naquele dia.": "ブラジル・バイーア州サルヴァドールの28地区の地図です。2026年12月26日にサイトが、その日の OpenStreetMap のデータから作成しました。",
- "Mapas de 28 bairros de Salvador, Bahia, gerados pelo site em 26 de dezembro de 2026, com os dados que estavam no OpenStreetMap naquele dia. Por retratarem aquele momento, os números podem ser diferentes dos que o mapa do site mostra hoje.": "ブラジル・バイーア州サルヴァドールの28地区の地図です。2026年12月26日にサイトが、その日の OpenStreetMap のデータから作成しました。その時点を写したものなので、数字は、サイトの地図が今日表示するものと異なる場合があります。",
+ "Mapas de 28 bairros de Salvador, Bahia, gerados pelo site em 30 de dezembro de 2026, com os dados do OpenStreetMap de 29 de dezembro de 2026.": "ブラジル・バイーア州サルヴァドールの28地区の地図です。2026年12月30日にサイトが、2026年12月29日の OpenStreetMap のデータから作成しました。",
+ "Mapas de 28 bairros de Salvador, Bahia, gerados pelo site em 30 de dezembro de 2026, com os dados do OpenStreetMap de 29 de dezembro de 2026. Por retratarem aquele momento, os números podem ser diferentes dos que o mapa do site mostra hoje.": "ブラジル・バイーア州サルヴァドールの28地区の地図です。2026年12月30日にサイトが、2026年12月29日の OpenStreetMap のデータから作成しました。その時点を写したものなので、数字は、サイトの地図が今日表示するものと異なる場合があります。",
  "Mapas de 28 bairros de Salvador em PDF, com banheiros, bebedouros e outros equipamentos públicos de água e saneamento, prontos para imprimir em A4.": "サルヴァドールの28地区の地図（PDF）。公衆トイレ、水飲み場、そのほかの水と衛生の公共設備を掲載し、A4でそのまま印刷できます。",
  "mapas em PDF de 28 bairros": "28地区のPDF地図",
  "dos bairros Boa Viagem, Monte Serrat, Bonfim, Barra, Ondina, Rio Vermelho, Pituba, Costa Azul, Jardim Armação, Boca do Rio, Pituaçu e Stella Maris.": "があります。対象の地区は、Boa Viagem、Monte Serrat、Bonfim、Barra、Ondina、Rio Vermelho、Pituba、Costa Azul、Jardim Armação、Boca do Rio、Pituaçu、Stella Marisです。",
@@ -1575,5 +1575,6 @@
  "Tela O que você encontrou, com seis opções: banheiro, bebedouro, chuveiro, torneira, para animais e fonte natural": "「何を見つけましたか」の画面。選択肢はトイレ、水飲み場、シャワー、水栓、動物用、湧き水の6つ。文字はポルトガル語",
  "Tela Avisar um problema, com as opções está quebrado ou sem água, está fechado, não existe mais e outra coisa, um campo de detalhe e a informação de que o aviso vira uma nota pública no OpenStreetMap": "「問題を知らせる」の画面。選択肢は、壊れているか水が出ない、閉まっている、もう存在しない、そのほか。詳細の入力欄と、知らせが OpenStreetMap の公開メモになるという説明がある。文字はポルトガル語",
  "Folha impressa do bairro Chame-Chame, em Salvador, com os dois banheiros públicos circulados e marcados à caneta azul, duas letras, A e B, em outros pontos do bairro e três anotações à mão no rodapé": "サルヴァドールのシャメ・シャメ地区の印刷した用紙。2つの公衆トイレが青いペンで丸く囲まれ、チェックが付いている。地区の別の場所に A と B の2文字、下に手書きのメモが3つある。文字はポルトガル語",
- "O que é mapeamento colaborativo, como funciona o OpenStreetMap e como ajudar a mapear banheiros, bebedouros e outros equipamentos públicos de água e saneamento.": "協働マッピングとは何か、OpenStreetMap はどう動いているのか、トイレ、水飲み場、そのほかの水と衛生の公共設備を地図に載せる手伝いの方法を紹介します。"
+ "O que é mapeamento colaborativo, como funciona o OpenStreetMap e como ajudar a mapear banheiros, bebedouros e outros equipamentos públicos de água e saneamento.": "協働マッピングとは何か、OpenStreetMap はどう動いているのか、トイレ、水飲み場、そのほかの水と衛生の公共設備を地図に載せる手伝いの方法を紹介します。",
+ ": os 28 mapas de Salvador e o exemplo de Ondina foram atualizados, com os dados de 29 de dezembro de 2026.": "：サルヴァドールの28地区の地図とオンジーナの例を、2026年12月29日のデータで更新しました。"
 }
