@@ -91,6 +91,17 @@
   {"regra": 3, "caso": "sem hora para fechar: não diz nada", "etiquetas": {"amenity": "toilets", "opening_hours": "Mo-Fr 08:00+; Sa 08:00-12:00"}, "uf": "ba", "perto": false, "aparelho": "Asia/Tokyo", "instante": "2026-12-30T13:00:00Z", "fechado": false},
   {"regra": 3, "caso": "fora do horário, mas com \"ligue\": não diz nada", "etiquetas": {"amenity": "toilets", "opening_hours": "Mo-Fr 08:00-18:00 || \"ligue\""}, "uf": "ba", "perto": false, "aparelho": "Asia/Tokyo", "instante": "2026-12-30T01:00:00Z", "fechado": false}
  ],
+ "horario_texto": [
+  {"regra": 3, "caso": "2026 Dec 20-2027 Jan 10 off \"obra\"", "opening_hours": "2026 Dec 20-2027 Jan 10 off \"obra\"", "texto": {"pt": "20 de dez. de 2026 a 10 de jan. de 2027: fechado (obra)", "en": "Dec 20, 2026 to Jan 10, 2027: closed (obra)"}},
+  {"regra": 3, "caso": "Mo-Su 06:00-22:00; Dec 31-Jan 01 off; PH off", "opening_hours": "Mo-Su 06:00-22:00; Dec 31-Jan 01 off; PH off", "texto": {"pt": "Todo dia, 6h às 22h · 31 de dez. a 1 de jan.: fechado · feriados: fechado", "ja": "毎日 6時〜22時 · 12月31日〜1月1日 休み · 祝日 休み"}},
+  {"regra": 3, "caso": "Mo-Sa 09:00-22:00 open \"Praça\" || Su 13:30-22:00 open \"Lojas\"", "opening_hours": "Mo-Sa 09:00-22:00 open \"Praça\" || Su 13:30-22:00 open \"Lojas\"", "texto": {"pt": "Seg a sáb, 9h às 22h (Praça) · dom, 13h30 às 22h (Lojas)"}},
+  {"regra": 3, "caso": "08:00-18:00; 12:00-13:00 off", "opening_hours": "08:00-18:00; 12:00-13:00 off", "texto": {"pt": "Todo dia, 8h às 18h · 12h às 13h: fechado", "de": "Täglich, 8h bis 18h · 12h bis 13h: geschlossen"}},
+  {"regra": 3, "caso": "Jan-Mar 08:00-18:00", "opening_hours": "Jan-Mar 08:00-18:00", "texto": {"pt": "Janeiro a março, 8h às 18h"}},
+  {"regra": 3, "caso": "Mo-Fr 08:00-12:00,14:00-18:00; Sa 08:00-12:00", "opening_hours": "Mo-Fr 08:00-12:00,14:00-18:00; Sa 08:00-12:00", "texto": {"pt": "Seg a sex, 8h às 12h e 14h às 18h · sáb, 8h às 12h"}},
+  {"regra": 3, "caso": "24/7", "opening_hours": "24/7", "texto": {"pt": "Sempre aberto"}},
+  {"regra": 3, "caso": "Mo-Fr 08:00+", "opening_hours": "Mo-Fr 08:00+", "texto": {"pt": "Seg a sex 08:00+"}},
+  {"regra": 3, "caso": "mo - fr 8:00-18:00", "opening_hours": "mo - fr 8:00-18:00", "texto": {"pt": "Seg a sex, 8h às 18h"}}
+ ],
  "distancia": [
   {"regra": 17, "metros": 0, "esperado": "10 m"},
   {"regra": 17, "metros": 4, "esperado": "10 m"},

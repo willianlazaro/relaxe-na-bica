@@ -26,7 +26,7 @@ function abre({ fetch = async () => ({ ok: false, status: 404 }), instante, hash
   g.window = g; const ctx = vm.createContext(g);
   if (instante) vm.runInContext(`{ const D = Date, t = ${Date.parse(instante)}; globalThis.Date = class extends D { constructor(...a) { if (a.length) super(...a); else super(t); } static now() { return t; } }; }`, ctx);
   const gancho = (arq, extra) => { const s = le(arq), i = s.lastIndexOf('})();'); vm.runInContext(s.slice(0, i) + extra + s.slice(i), ctx, { filename: arq }); };
-  gancho('mapa.js', ';window.R = { parse, fora, popup, conferido, fechado, dist, abrir, fusoDe, fuso: function (v) { FUSO = v; }, eu: function (v) { eu = v; }, pts: function () { return pts; }, estado: function () { return estado.textContent; } };');
+  gancho('mapa.js', ';window.R = { extenso: function (o, l) { return ohExtenso(o, OHL[l], l === "pt" ? "pt-BR" : l); }, parse, fora, popup, conferido, fechado, dist, abrir, fusoDe, fuso: function (v) { FUSO = v; }, eu: function (v) { eu = v; }, pts: function () { return pts; }, estado: function () { return estado.textContent; } };');
   gancho('exportar.js', ';window.E = { linha, geojson, csv, COLS, M: function (m) { M = m; } };');
   return g;
 }
@@ -50,6 +50,7 @@ for (const c of CASOS.pontos) {
 for (const c of CASOS.conferencia) confere('conferência', c, g0.R.conferido(c.etiquetas), c.esperado);
 for (const c of CASOS.distancia) confere('distância', c, g0.R.dist(c.metros), c.esperado);
 for (const c of CASOS.horario) { const g = abre({ instante: c.instante }); g.R.fuso(c.perto ? 'aqui' : g.R.fusoDe(c.uf)); confere('horário', c, g.R.fechado(c.etiquetas), c.fechado); }
+for (const c of CASOS.horario_texto) for (const l in c.texto) confere('horário por extenso (' + l + ')', c, g0.R.extenso(c.opening_hours, l), c.texto[l]);
 for (const c of CASOS.exportacao) {
   const p = g0.R.parse({ elements: [no(1, c.etiquetas)] }, true)[0], uf = c.uf ? c.uf.toUpperCase() : null, x = { id: p.id, t: p.t, lat: p.lat, lon: p.lon, tags: p.tags, bairro: null, uf }; g0.E.M(g0.R);
   const l = g0.E.linha(x), q = JSON.parse(g0.E.geojson([x])).features[0].properties, tab = {}, geo = {};
