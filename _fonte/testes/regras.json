@@ -137,5 +137,24 @@
   {"regra": 2, "caso": "resposta com defeito: vale a do servidor seguinte", "guardados": 6, "servidores": [{"elements": {}}, {"elements": [{"type": "node", "id": 901, "lat": -13.0, "lon": -38.5, "tags": {"amenity": "toilets"}}, {"type": "node", "id": 902, "lat": -13.0, "lon": -38.5, "tags": {"amenity": "toilets"}}]}], "esperado": 2},
   {"regra": 2, "caso": "resposta sem a lista: vale a do servidor seguinte", "guardados": 0, "servidores": [{}, {"elements": [{"type": "node", "id": 901, "lat": -13.0, "lon": -38.5, "tags": {"amenity": "toilets"}}]}], "esperado": 1},
   {"regra": 2, "caso": "resposta boa", "guardados": 6, "servidores": [{"elements": [{"type": "node", "id": 901, "lat": -13.0, "lon": -38.5, "tags": {"amenity": "toilets"}}]}], "esperado": 1}
- ]
+ ],
+  "uso": [
+    {"regra": 1, "caso": "acessível", "etiquetas": {"amenity": "toilets", "wheelchair": "yes"}, "rodas": "yes", "agua": null, "quem": null},
+    {"regra": 2, "caso": "feito para cadeira de rodas vale como sim", "etiquetas": {"amenity": "toilets", "wheelchair": "designated"}, "rodas": "yes", "agua": null, "quem": null},
+    {"regra": 3, "caso": "em parte", "etiquetas": {"amenity": "toilets", "wheelchair": "limited"}, "rodas": "limited", "agua": null, "quem": null},
+    {"regra": 4, "caso": "não acessível", "etiquetas": {"amenity": "toilets", "wheelchair": "no"}, "rodas": "no", "agua": null, "quem": null},
+    {"regra": 5, "caso": "valor desconhecido: sem informação", "etiquetas": {"amenity": "toilets", "wheelchair": "maybe"}, "rodas": null, "agua": null, "quem": null},
+    {"regra": 6, "caso": "banheiro só com a etiqueta própria", "etiquetas": {"amenity": "toilets", "toilets:wheelchair": "yes"}, "rodas": "yes", "agua": null, "quem": null},
+    {"regra": 7, "caso": "shopping acessível não diz nada do banheiro", "etiquetas": {"shop": "mall", "toilets": "yes", "wheelchair": "yes"}, "rodas": null, "agua": null, "quem": null},
+    {"regra": 8, "caso": "banheiro do shopping, com etiqueta própria", "etiquetas": {"shop": "mall", "toilets": "yes", "wheelchair": "yes", "toilets:wheelchair": "no"}, "rodas": "no", "agua": null, "quem": null},
+    {"regra": 9, "caso": "só clientes", "etiquetas": {"amenity": "toilets", "access": "customers"}, "rodas": null, "agua": null, "quem": "clientes"},
+    {"regra": 10, "caso": "só pessoas com deficiência", "etiquetas": {"amenity": "toilets", "access": "disabled"}, "rodas": null, "agua": null, "quem": "deficiencia"},
+    {"regra": 11, "caso": "com autorização", "etiquetas": {"amenity": "toilets", "access": "permit"}, "rodas": null, "agua": null, "quem": "autorizacao"},
+    {"regra": 12, "caso": "só moradores", "etiquetas": {"amenity": "toilets", "access": "residents"}, "rodas": null, "agua": null, "quem": "moradores"},
+    {"regra": 13, "caso": "fonte com água imprópria", "etiquetas": {"natural": "spring", "drinking_water": "no"}, "rodas": null, "agua": "no", "quem": null},
+    {"regra": 14, "caso": "torneira sem tratamento", "etiquetas": {"man_made": "water_tap", "drinking_water": "untreated"}, "rodas": null, "agua": "untreated", "quem": null},
+    {"regra": 15, "caso": "bebedouro em certas condições", "etiquetas": {"amenity": "drinking_water", "drinking_water": "conditional"}, "rodas": null, "agua": "conditional", "quem": null},
+    {"regra": 16, "caso": "água boa não leva aviso", "etiquetas": {"amenity": "drinking_water", "drinking_water": "yes"}, "rodas": null, "agua": null, "quem": null},
+    {"regra": 17, "caso": "banheiro sem água para beber não leva aviso", "etiquetas": {"amenity": "toilets", "drinking_water": "no"}, "rodas": null, "agua": null, "quem": null}
+  ]
 }

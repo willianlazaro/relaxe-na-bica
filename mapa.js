@@ -59,6 +59,8 @@
   function typeOf(t) { var v = function (k) { return t[k] ? null : t['disused:' + k]; }; return emUso(t) || tipoDe(v('amenity'), v('man_made'), v('natural')); }
   function fora(t) { return !emUso(t); } /* de um ponto que aparece no mapa */
   function dentro(t) { return !proprio(t) && hospeda(t); } /* o ponto é o lugar, e o banheiro fica dentro dele */
+  /* cadeira de rodas: banheiro feito para ela (designated) vale como sim. Num shopping ou estação, wheelchair fala do prédio, e o banheiro de dentro só tem resposta com toilets:wheelchair */
+  function rodas(t) { var v = dentro(t) ? t['toilets:wheelchair'] : t.wheelchair || t['toilets:wheelchair']; return v === 'designated' ? 'yes' : v === 'yes' || v === 'limited' || v === 'no' ? v : null; }
   function semAcesso(t) { return !dentro(t) && (t.access === 'private' || t.access === 'no'); } /* a mesma regra do aplicativo: privado ou sem acesso não aparece */
 
   async function overpass(q) { // servidores públicos: quando estão cheios, espera um pouco e tenta de novo
@@ -181,9 +183,10 @@
     el('strong', T[p.t]); var t = p.tags;
     if (dentro(t)) el('div', (t.name ? T.dentrode.replace('{0}', function () { return t.name; }) : T.dentro) + (t.shop === 'mall' ? ' ' + T.consumo : ''), 'nm'); /* em comércio pode ser preciso consumir; estação, rodoviária e aeroporto não levam esse aviso */
     else if (t.name) el('div', t.name, 'nm').setAttribute('translate', 'no');
+    if (p.t === 'dw' || p.t === 'tp' || p.t === 'ft') { var ag = { no: T.agno, untreated: T.agst, conditional: T.agco }[t.drinking_water]; if (ag) el('div', ag, 'nm fora'); } /* aviso de saúde: a água que o mapa diz não ser para beber */
     var sn = function (v) { return v === 'yes' ? T.sim : v === 'no' ? T.nao : null; };
-    var fee = t.fee === 'no' ? T.gratis : t.fee === 'yes' ? T.pago : T.ni, wh = t.wheelchair === 'yes' ? T.sim : t.wheelchair === 'no' ? T.nao : t.wheelchair === 'limited' ? T.parcial : T.ni;
-    var quem = (t.access === 'customers') ? T.clientes : (t.access === 'yes' || t.access === 'permissive' || t.access === 'public') ? T.todos : T.ni;
+    var fee = t.fee === 'no' ? T.gratis : t.fee === 'yes' ? T.pago : T.ni, wh = { yes: T.sim, no: T.nao, limited: T.parcial }[rodas(t)] || T.ni;
+    var quem = { customers: T.clientes, disabled: T.acdef, permit: T.acaut, residents: T.acmor }[t.access] || ((t.access === 'yes' || t.access === 'permissive' || t.access === 'public') ? T.todos : T.ni);
     var esq = [[T.quem, quem], [T.custo, fee], [T.horario, (ohTxt(t.opening_hours) || T.ni) + (fechado(t) ? ' · ' + T.fechado : '')], [T.rodas, wh]];
     var inop = fora(t), dir = [[T.status, inop ? T.inoperante : T.operante, inop ? 'fora' : '']];
     var lv = t.level != null && String(t.level).trim() !== '' ? (String(t.level).trim() === '0' ? T.terreo : String(t.level).trim()) : null; if (p.t !== 'an' && p.t !== 'ft') dir.push([T.andar, lv || T.ni]); /* a coluna da direita é fixa, como a da esquerda: o que falta aparece como não informado */
