@@ -316,6 +316,7 @@
   var atual = null, poeCidade = false, doEndereco = false;
   /* Endereço próprio da busca por cidade: /mapa?cidade=salvador-ba. Quem recebe o link abre a mesma cidade.
      Sem o parâmetro, a página abre como sempre. O endereço canônico continua sendo o da página do mapa. */
+  function falha() { return navigator.onLine === false && T.semnet ? T.semnet : T.falhou; } /* sem internet, a culpa não é dos servidores */
   function un(n, k) { return num(n) + ' ' + (n === 1 && T[k + '1'] || T[k]); } /* um ponto, dois pontos */
   function slugC(n) { return String(n).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
   function cidadeDoEndereco() { try { var c = new URLSearchParams(location.search).get('cidade'); if (!c) { var pg = document.body.getAttribute('data-pg') || ''; if (pg.indexOf('cidade-') === 0 && pg !== 'cidade-salvador-ba') c = pg.slice(7); } /* a página de uma cidade abre a própria cidade */ return c && /^[a-z0-9-]{2,80}$/.test(c) ? c : null; } catch (e) { return null; } }
@@ -385,7 +386,7 @@
     var b = $('perto'); b.disabled = true; estado.textContent = T.localizando; var minha = ++busca; ++seq; poeCidade = false; /* uma busca que não achou a cidade não pode levar o município da pessoa para o endereço */
     navigator.geolocation.getCurrentPosition(async function (g) {
       b.disabled = false; if (minha !== busca) return; soltaPonto(); endCidade(null, true); $('q').value = ''; $('se').value = ''; $('sr').value = ''; $('sp').value = ''; $('res').hidden = true;
-      eu = { lat: g.coords.latitude, lon: g.coords.longitude, ac: g.coords.accuracy || 0 }; var ufs; try { ufs = await ufsPerto(eu.lat, eu.lon); } catch (e) { ufs = null; } if (minha !== busca) return; if (!ufs) { eu = null; if (inicio) abrir(SALVADOR); else estado.textContent = T.falhou; return; }
+      eu = { lat: g.coords.latitude, lon: g.coords.longitude, ac: g.coords.accuracy || 0 }; var ufs; try { ufs = await ufsPerto(eu.lat, eu.lon); } catch (e) { ufs = null; } if (minha !== busca) return; if (!ufs) { eu = null; if (inicio) abrir(SALVADOR); else estado.textContent = falha(); return; }
       var c = Math.round(eu.lat * 100) / 100, d = Math.round(eu.lon * 100) / 100, dy = 0.1, dx = 0.1 / Math.max(0.2, Math.cos(eu.lat * Math.PI / 180));
       var volta = [d - dx, c - dy, d + dx, c + dy], mun = null;
       if (ufs.length) { /* no Brasil, abre o município inteiro, como na busca pelo nome, com o ponto azul e a distância */
@@ -410,7 +411,7 @@
     if (esp) { novos = esp.pts; dia = ' · ' + T.dadosde + ' ' + esp.dia; }
     else {
       try { if (city.perto && city.br) throw new Error('espelho'); /* no Brasil, a área em volta da pessoa não vai para o Overpass */ var resp = await overpass(queryBBox(city.bbox)); if (manter && pts.length >= 5 && !validos(resp).length) throw new Error('vazio'); /* lista vazia onde já havia pontos é falha do servidor: ficam os que estão na tela, como no aplicativo */ novos = parse(resp, city.br || city.pais === 'br'); }
-      catch (e) { if (my !== seq) return; if (!ctx) mede('erro_componente', { componente: 'vizinhanca', escala: 'ponto' }); else fim(ctx, 'erro', { etapa_erro: 'pontos', cidade: city.name }); estado.textContent = T.falhou; $('atualizar').hidden = !!(city.perto && city.br); if (!manter) { pts = []; bairros = null; draw(); lyB.clearLayers(); lyL.clearLayers(); $('painel').hidden = true; } else if (antes) imp(antes); /* os pontos de antes continuam na tela: dá para baixar e imprimir */ /* falhou ao trocar de cidade: não deixa na tela os pontos da cidade anterior */ return; }
+      catch (e) { if (my !== seq) return; if (!ctx) mede('erro_componente', { componente: 'vizinhanca', escala: 'ponto' }); else fim(ctx, 'erro', { etapa_erro: 'pontos', cidade: city.name }); estado.textContent = falha(); $('atualizar').hidden = !!(city.perto && city.br); if (!manter) { pts = []; bairros = null; draw(); lyB.clearLayers(); lyL.clearLayers(); $('painel').hidden = true; } else if (antes) imp(antes); /* os pontos de antes continuam na tela: dá para baixar e imprimir */ /* falhou ao trocar de cidade: não deixa na tela os pontos da cidade anterior */ return; }
     }
     var geoC = await gp; if (my !== seq) return; /* chegou depois de outra busca: não mexe em nada */
     pts = soDentro(novos, geoC); if (extra && !pts.some(function (x) { return x.id === extra.id; })) pts.push(extra); /* ponto do link que a busca da área não traz */ bairros = null; lyB.clearLayers(); lyL.clearLayers(); $('painel').hidden = true;
@@ -475,7 +476,7 @@
       if (!list.length) { estado.textContent = T.nada; fim(cb, 'sem_correspondencia'); return; }
       if (list.length === 1) { pend = cb; return abrir(list[0]); }
       estado.textContent = ''; list.forEach(function (c) { var li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.textContent = c.name; b.setAttribute('translate', 'no'); b.onclick = function () { ul.hidden = true; if (cb === op) pend = cb; else orig = 'busca'; abrir(c); }; li.appendChild(b); ul.appendChild(li); }); ul.hidden = false; ul.querySelector('button').focus();
-    } catch (e) { if (minha === busca) { estado.textContent = T.falhou; fim(cb, 'erro', { etapa_erro: 'nome' }); } }
+    } catch (e) { if (minha === busca) { estado.textContent = falha(); fim(cb, 'erro', { etapa_erro: 'nome' }); } }
   });
   document.querySelectorAll('#tab thead button').forEach(function (b) { b.addEventListener('click', function () { var k = b.getAttribute('data-s'); if (k === sortK) sortD = -sortD; else { sortK = k; sortD = k === 'n' ? 1 : -1; } if (bairros) tabela(); }); });
 
@@ -635,7 +636,7 @@
         FUSO = ufs ? fusoDe(ufs[0]) : null;
         var d = 0.012; pts = [one]; bairros = null; lyB.clearLayers(); lyL.clearLayers(); $('painel').hidden = true; focoId = one.id; map.setView([one.lat, one.lon], 19, { animate: false }); draw(); fim(cp, 'ponto_exibido', { tipo: one.t }); /* o ponto do link aparece na hora, com a ficha aberta; os vizinhos chegam depois */
         orig = 'vizinhanca'; abrir({ id: null, pais: !ufs || ufs.length ? 'br' : '', name: one.tags.name || T[one.t], bbox: [one.lon - d, one.lat - d, one.lon + d, one.lat + d], extra: one }, one.id, true); /* o ponto do link fica guardado com a área, para continuar no mapa em "Atualizar pontos" */
-      } catch (e) { if (my === seq) { estado.textContent = T.falhou; fim(cp, 'erro', { etapa_erro: 'ponto_link' }); } }
+      } catch (e) { if (my === seq) { estado.textContent = falha(); fim(cp, 'erro', { etapa_erro: 'ponto_link' }); } }
     })(); return true; }
   window.addEventListener('hashchange', ponto);
   function abreDoEndereco() {
