@@ -238,6 +238,7 @@ html.mapa-cheio{overflow:hidden}
 details.bairros{margin:18px 0;border:1px solid var(--line);border-radius:14px;padding:4px 16px}
 details.bairros summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px;box-sizing:border-box}
 @media(max-width:600px){.cartoes{grid-template-columns:repeat(3,1fr);gap:8px}.cartoes li{padding:10px}.cartoes b{font-size:1.375rem}.cartoes span{font-size:.75rem}}
+@media(max-width:359px){.cartoes{grid-template-columns:repeat(2,minmax(0,1fr))}.cartoes span{overflow-wrap:break-word}}
 .mapa-pg #busca[hidden],.mapa-pg .dica[hidden]{display:none}
 .doc ul.cartoes{padding-left:0;margin:20px 0}
 /* blog */
@@ -361,3 +362,5 @@ button:focus-visible,input:focus-visible,select:focus-visible,.rolagem:focus-vis
 /* área de toque maior, sem mudar o desenho: links do rodapé e nomes e títulos das tabelas */
 footer nav a{position:relative}footer nav a::after{content:"";position:absolute;inset:-4px -8px}
 #tab th,#tab2 thead th{position:relative}#tab tbody button::after,#tab thead button::before,#tab2 thead button::before{content:"";position:absolute;inset:0}
+/* tela muito estreita: a legenda dos tipos fica em uma coluna, porque os nomes em alemão não cabem em duas */
+@media (max-width:359px){.tipos{grid-template-columns:auto}}
