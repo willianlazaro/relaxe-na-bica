@@ -91,63 +91,79 @@
 
   /* Horário em frase, no idioma da página (o mapa guarda "Mo-Fr 08:00-17:00"). */
   var OHL = {
-    pt: { Mo: 'seg', Tu: 'ter', We: 'qua', Th: 'qui', Fr: 'sex', Sa: 'sáb', Su: 'dom', PH: 'feriados', a: ' a ', as: ' às ', e: ' e ', todo: 'todo dia', off: 'fechado', sempre: 'Sempre aberto' },
-    en: { Mo: 'Mon', Tu: 'Tue', We: 'Wed', Th: 'Thu', Fr: 'Fri', Sa: 'Sat', Su: 'Sun', PH: 'holidays', a: ' to ', as: ' to ', e: ' and ', todo: 'every day', off: 'closed', sempre: 'Always open' },
-    es: { Mo: 'lun', Tu: 'mar', We: 'mié', Th: 'jue', Fr: 'vie', Sa: 'sáb', Su: 'dom', PH: 'festivos', a: ' a ', as: ' a ', e: ' y ', todo: 'todos los días', off: 'cerrado', sempre: 'Siempre abierto' },
-    fr: { Mo: 'lun', Tu: 'mar', We: 'mer', Th: 'jeu', Fr: 'ven', Sa: 'sam', Su: 'dim', PH: 'jours fériés', a: ' au ', as: ' à ', e: ' et ', todo: 'tous les jours', off: 'fermé', sempre: 'Toujours ouvert' },
-    de: { Mo: 'Mo', Tu: 'Di', We: 'Mi', Th: 'Do', Fr: 'Fr', Sa: 'Sa', Su: 'So', PH: 'Feiertage', a: ' bis ', as: ' bis ', e: ' und ', todo: 'täglich', off: 'geschlossen', sempre: 'Immer geöffnet' },
-    it: { Mo: 'lun', Tu: 'mar', We: 'mer', Th: 'gio', Fr: 'ven', Sa: 'sab', Su: 'dom', PH: 'festivi', a: ' a ', as: '–', e: ' e ', todo: 'tutti i giorni', off: 'chiuso', sempre: 'Sempre aperto', cl: 1 },
-    ja: { Mo: '月', Tu: '火', We: '水', Th: '木', Fr: '金', Sa: '土', Su: '日', PH: '祝日', a: '〜', as: '〜', e: '、', todo: '毎日', off: '休み', sempre: '24時間', h: '時', m: '分', dl: '・', dt: ' ' }
+    pt: { Mo: 'seg', Tu: 'ter', We: 'qua', Th: 'qui', Fr: 'sex', Sa: 'sáb', Su: 'dom', PH: 'feriados', SH: 'férias escolares', a: ' a ', as: ' às ', e: ' e ', todo: 'todo dia', off: 'fechado', sempre: 'Sempre aberto' },
+    en: { Mo: 'Mon', Tu: 'Tue', We: 'Wed', Th: 'Thu', Fr: 'Fri', Sa: 'Sat', Su: 'Sun', PH: 'holidays', SH: 'school holidays', a: ' to ', as: ' to ', e: ' and ', todo: 'every day', off: 'closed', sempre: 'Always open' },
+    es: { Mo: 'lun', Tu: 'mar', We: 'mié', Th: 'jue', Fr: 'vie', Sa: 'sáb', Su: 'dom', PH: 'festivos', SH: 'vacaciones escolares', a: ' a ', as: ' a ', e: ' y ', todo: 'todos los días', off: 'cerrado', sempre: 'Siempre abierto' },
+    fr: { Mo: 'lun', Tu: 'mar', We: 'mer', Th: 'jeu', Fr: 'ven', Sa: 'sam', Su: 'dim', PH: 'jours fériés', SH: 'vacances scolaires', a: ' au ', as: ' à ', e: ' et ', todo: 'tous les jours', off: 'fermé', sempre: 'Toujours ouvert' },
+    de: { Mo: 'Mo', Tu: 'Di', We: 'Mi', Th: 'Do', Fr: 'Fr', Sa: 'Sa', Su: 'So', PH: 'Feiertage', SH: 'Schulferien', a: ' bis ', as: ' bis ', e: ' und ', todo: 'täglich', off: 'geschlossen', sempre: 'Immer geöffnet' },
+    it: { Mo: 'lun', Tu: 'mar', We: 'mer', Th: 'gio', Fr: 'ven', Sa: 'sab', Su: 'dom', PH: 'festivi', SH: 'vacanze scolastiche', a: ' a ', as: '–', e: ' e ', todo: 'tutti i giorni', off: 'chiuso', sempre: 'Sempre aperto', cl: 1 },
+    ja: { Mo: '月', Tu: '火', We: '水', Th: '木', Fr: '金', Sa: '土', Su: '日', PH: '祝日', SH: '学校休暇', a: '〜', as: '〜', e: '、', todo: '毎日', off: '休み', sempre: '24時間', h: '時', m: '分', dl: '・', dt: ' ' }
   };
-  function ohTxt(o) {
-    if (!o) return null; var W = OHL[LANG.slice(0, 2)] || OHL.pt; if (o.trim() === '24/7') return W.sempre;
-    var hora = function (h, m) { if (W.cl) return (+h) + ':' + m; return (+h) + (W.h || 'h') + (m === '00' ? '' : m + (W.m || '')); };
-    try {
-      return o.split(';').map(function (r) { return r.trim(); }).filter(Boolean).map(function (r) {
-        return r.replace(/^Mo-Su\b/, '\u0001').replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su|PH)-(Mo|Tu|We|Th|Fr|Sa|Su)\b/g, function (a, x, y) { return '\u0002' + x + '\u0003' + y + '\u0002'; }).replace(/,(?=\D)/g, W.dl || ', ').replace(/\boff\b/g, '\u0004')
-          .replace(/(\d\d):(\d\d)-(\d\d):(\d\d)/g, function (a, h1, m1, h2, m2) { return hora(h1, m1) + W.as + hora(h2, m2); }).replace(/,(?=\d)/g, W.e).replace(/^([^\d]+?) (\d)/, '$1' + (W.dt || ', ') + '$2').replace(/^(\d)/, '\u0001' + (W.dt || ', ') + '$1')
-          .replace(/\u0002(\w\w)\u0003(\w\w)\u0002/g, function (a, x, y) { return W[x] + W.a + W[y]; }).replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su|PH)\b/g, function (d) { return W[d]; }).replace(/\u0001/g, W.todo).replace(/\u0004/g, W.off);
-      }).join(' · ').replace(/^./, function (c) { return c.toUpperCase(); });
-    } catch (e) { return o; }
-  }
+  function ohTxt(o) { return ohExtenso(o, OHL[LANG.slice(0, 2)] || OHL.pt, LANG.slice(0, 2) === 'pt' ? 'pt-BR' : LANG); }
   /* Aberto ou fechado agora: a mesma leitura do aplicativo. A hora é a do estado do ponto (o Brasil tem quatro fusos). Fora do Brasil só vale em Perto de mim,
      quando a hora do aparelho é a do lugar; nas outras cidades do mundo o fuso não é conhecido e nada é dito. */
   var FUSO = null, FUSOS = { ac: 'America/Rio_Branco', am: 'America/Manaus', ro: 'America/Porto_Velho', rr: 'America/Boa_Vista', mt: 'America/Cuiaba', ms: 'America/Campo_Grande' };
   function fusoDe(uf) { return uf ? FUSOS[uf] || 'America/Sao_Paulo' : null; }
   function agora() { if (!FUSO) return null; var d = new Date(); if (FUSO === 'aqui') return d; try { var p = {}; new Intl.DateTimeFormat('en-US', { timeZone: FUSO, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' }).formatToParts(d).forEach(function (x) { p[x.type] = +x.value; }); return new Date(p.year, p.month - 1, p.day, p.hour % 24, p.minute); } catch (e) { return null; } }
-  /* ABERTO AGORA? A mesma regra no site e no aplicativo. true aberto, false fechado, null quando o horário tem algo que a regra não entende: melhor não dizer nada do que afirmar errado.
+  /* HORÁRIO: a mesma leitura no site e no aplicativo, usada para dizer se está aberto agora e para escrever o horário por extenso.
      Entende dias, meses e datas (Jan-Mar, Dec 24-26, 2026 Dec 20-2027 Jan 10), vários intervalos, intervalo que vira a noite, "off" no dia inteiro ou em parte dele, comentários entre aspas e "||". */
-  function abertoAgora(o, q) {
-    if (!o || !q) return null; o = String(o).trim(); if (o === '24/7') return true;
-    var D = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'], M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], d1 = '(?:' + D.join('|') + '|PH|SH)', m1 = '(?:' + M.join('|') + ')', est = '(off|closed|open|unknown)';
-    var maius = function (x) { return /^[ps]h$/i.test(x) ? x.toUpperCase() : x.charAt(0).toUpperCase() + x.slice(1).toLowerCase(); }, re = function (s, f) { return new RegExp(s, f || ''); };
-    o = o.replace(/"[^"]*"/g, ' "" ').replace(/\s*[-–]\s*/g, '-').replace(re('\\b' + est + '\\b', 'gi'), function (x) { return x.toLowerCase(); }).replace(re('\\b(' + d1 + '|' + m1 + ')\\b', 'gi'), maius)
-      .replace(re('\\b(' + d1 + '|' + m1 + ')\\s*:\\s*(?=\\d)', 'g'), '$1 ').replace(re('\\b(' + d1 + ')\\s*,\\s*(?=' + d1 + '\\b)', 'g'), '$1,').replace(/\|\|/g, ';+');
+  var OHD = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'], OHM = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], OHR = (function () {
+    var d1 = '(?:' + OHD.join('|') + '|PH|SH)', m1 = '(?:' + OHM.join('|') + ')', est = '(off|closed|open|unknown)', hh = '\\d{1,2}:\\d\\d-\\d{1,2}:\\d\\d', re = function (s, f) { return new RegExp(s, f || ''); };
+    return { est: re('\\b' + est + '\\b', 'gi'), nome: re('\\b(' + d1 + '|' + m1 + ')\\b', 'gi'), dois: re('\\b(' + d1 + '|' + m1 + ')\\s*:\\s*(?=\\d)', 'g'), virg: re('\\b(' + d1 + ')\\s*,\\s*(?=' + d1 + '\\b)', 'g'), outra: re('(\\d:\\d\\d\\+?)\\s*,\\s*(?=(?:' + d1 + '|' + m1 + ')\\b)', 'g'),
+      data: re('^(?:(\\d{4}) )?(' + m1 + ')(?: (\\d{1,2}))?(?:-(?:(?:(\\d{4}) )?(' + m1 + ')(?: (\\d{1,2}))?|(\\d{1,2})))?(?=[ ,]|$)'), dias: re('^' + d1 + '(?:[-,]' + d1 + ')*(?= |$)'), hora: re('^(24\\/7|' + hh + '(?:\\s*,\\s*' + hh + ')*)?\\s*' + est + '?$') }; })();
+  /* separa o texto em regras. Cada uma traz datas, dias, horas, estado e comentários; ok falso quer dizer que sobrou algo que a leitura não entende */
+  var OHG = {}, OHN = 0; /* o mesmo texto se repete em muitos pontos e é lido a cada movimento do mapa: a leitura fica guardada */
+  function ohRegras(o) {
+    var chave = '=' + o; if (OHG[chave]) return OHG[chave]; if (OHN++ > 3000) { OHG = {}; OHN = 0; }
+    var com = [], l = OHG[chave] = []; o = String(o).replace(/"([^"]*)"?/g, function (a, c) { return ' "' + (com.push(c.trim()) - 1) + '" '; }).replace(/\s*[-–]\s*/g, '-').replace(OHR.est, function (x) { return x.toLowerCase(); })
+      .replace(OHR.nome, function (x) { return /^[ps]h$/i.test(x) ? x.toUpperCase() : x.charAt(0).toUpperCase() + x.slice(1).toLowerCase(); }).replace(OHR.dois, '$1 ').replace(OHR.virg, '$1,').replace(/\|\|/g, ';+');
     /* vírgula depois de uma hora e antes de um dia (Mo-Fr 08:00-18:00, Sa 08:00-12:00) começa outra regra, que se soma às anteriores em vez de trocá-las; "||" também soma */
-    var regras = []; o.split(';').forEach(function (s) { var mais = s.charAt(0) === '+'; s.replace(/^\+/, '').replace(re('(\\d:\\d\\d\\+?)\\s*,\\s*(?=(?:' + d1 + '|' + m1 + ')\\b)', 'g'), '$1\n').replace(/(off|closed|open|unknown|24\/7|"")\s*,\s*/g, '$1\n').split('\n').forEach(function (x, k) { if (x.trim()) regras.push({ x: x.trim(), soma: mais || k > 0 }); }); });
-    var ontem = new Date(q.getFullYear(), q.getMonth(), q.getDate() - 1), mins = q.getHours() * 60 + q.getMinutes(), res = null, sabe = false, duvida = false;
-    var reData = re('^(?:(\\d{4}) )?(' + m1 + ')(?: (\\d{1,2}))?(?:-(?:(?:(\\d{4}) )?(' + m1 + ')(?: (\\d{1,2}))?|(\\d{1,2})))?(?=[ ,]|$)'), reDias = re('^' + d1 + '(?:[-,]' + d1 + ')*(?= |$)'), hh = '\\d{1,2}:\\d\\d-\\d{1,2}:\\d\\d', reHora = re('^(24\\/7|' + hh + '(?:\\s*,\\s*' + hh + ')*)?\\s*' + est + '?$');
+    o.split(';').forEach(function (s) { var mais = s.charAt(0) === '+'; s.replace(/^\+/, '').replace(OHR.outra, '$1\n').replace(/(off|closed|open|unknown|24\/7|"\d+")\s*,\s*/g, '$1\n').split('\n').forEach(function (x, k) {
+      if (!x.trim()) return; var g = { soma: mais || k > 0, datas: [], dias: null, horas: null, est: '', com: [], ok: true, vazia: false }, p;
+      var r = x.replace(/"(\d+)"/g, function (a, n) { if (com[+n]) g.com.push(com[+n]); return ' '; }).replace(/\s+/g, ' ').trim(); g.txt = r; l.push(g); if (!r) { g.vazia = true; return; } /* só um comentário ("ligue antes") */
+      while ((p = OHR.data.exec(r))) { g.datas.push(p); r = r.slice(p[0].length).trim(); if (r.charAt(0) !== ',') break; r = r.slice(1).trim(); }
+      var dm = OHR.dias.exec(r); if (dm) { g.dias = dm[0].split(','); r = r.slice(dm[0].length).trim(); }
+      var h = OHR.hora.exec(r); if (!h || (!h[1] && !h[2])) { g.ok = false; return; } g.est = h[2] || ''; g.horas = h[1] ? h[1].split(/\s*,\s*/) : null; }); });
+    return l;
+  }
+  /* ABERTO AGORA? true aberto, false fechado, null quando o horário tem algo que a leitura não entende: melhor não dizer nada do que afirmar errado */
+  function abertoAgora(o, q) {
+    if (!o || !q) return null; if (String(o).trim() === '24/7') return true;
+    var ontem = new Date(q.getFullYear(), q.getMonth(), q.getDate() - 1), mins = q.getHours() * 60 + q.getMinutes(), res = null, sabe = false, duvida = false, regras = ohRegras(o);
     /* um período de datas vale no dia x? Sem o ano, vale todo ano, e pode virar o ano (Dec 31-Jan 01) */
     var naData = function (p, x) {
-      var ma = M.indexOf(p[2]), da = +p[3] || 1, faixa = p[5] || p[7], mb = p[5] ? M.indexOf(p[5]) : ma, db = +(p[6] || p[7]) || (p[5] || !p[3] ? 31 : da), k = x.getMonth() * 100 + x.getDate(), a = ma * 100 + da, b = mb * 100 + db;
+      var ma = OHM.indexOf(p[2]), da = +p[3] || 1, faixa = p[5] || p[7], mb = p[5] ? OHM.indexOf(p[5]) : ma, db = +(p[6] || p[7]) || (p[5] || !p[3] ? 31 : da), k = x.getMonth() * 100 + x.getDate(), a = ma * 100 + da, b = mb * 100 + db;
       if (!p[1]) return a <= b ? k >= a && k <= b : k >= a || k <= b;
       var ya = +p[1], yb = +p[4] || (faixa && b < a ? ya + 1 : ya), n = x.getFullYear() * 1e4 + k; return n >= ya * 1e4 + a && n <= yb * 1e4 + b; };
     for (var i = 0; i < regras.length; i++) {
-      var r = regras[i].x.replace(/""/g, ' ').replace(/\s+/g, ' ').trim(), datas = [], p; if (!r) { duvida = true; continue; } /* só um comentário ("ligue antes") */
-      while ((p = reData.exec(r))) { datas.push(p); r = r.slice(p[0].length).trim(); if (r.charAt(0) !== ',') break; r = r.slice(1).trim(); }
-      var dm = reDias.exec(r), dias = dm ? dm[0].split(',') : null; if (dm) r = r.slice(dm[0].length).trim();
-      var h = reHora.exec(r); if (!h || (!h[1] && !h[2]) || h[2] === 'unknown') return null;
-      if (dias && dias.every(function (g) { return /^[PS]H(-[PS]H)?$/.test(g); })) continue; /* regra só de feriado ou de férias: a regra não sabe os feriados */
-      var vale = function (x) { if (datas.length && !datas.some(function (y) { return naData(y, x); })) return false; if (!dias) return true; var k = x.getDay(); return dias.some(function (g) { var ab = g.split('-'), a = D.indexOf(ab[0]), b = ab[1] ? D.indexOf(ab[1]) : a; return a >= 0 && b >= 0 && (a <= b ? k >= a && k <= b : k >= a || k <= b); }); };
-      var hoje = vale(q), vesp = vale(ontem), fecha = h[2] === 'off' || h[2] === 'closed', ab = false;
-      if (fecha && !h[1]) { if (datas.length && !dias) { if (hoje) return false; continue; } /* fechado nestas datas: vale em qualquer posição do texto */ sabe = true; if (hoje) res = false; continue; }
-      (!h[1] || h[1] === '24/7' ? '00:00-24:00' : h[1]).split(',').forEach(function (x) { var t = /(\d+):(\d+)-(\d+):(\d+)/.exec(x), a = (+t[1] % 24) * 60 + +t[2], b = +t[3] * 60 + +t[4];
+      var g = regras[i], datas = g.datas, dias = g.dias; if (g.vazia) { duvida = true; continue; } if (!g.ok || g.est === 'unknown') return null;
+      if (dias && dias.every(function (y) { return /^[PS]H(-[PS]H)?$/.test(y); })) continue; /* regra só de feriado ou de férias: a leitura não sabe os feriados */
+      var vale = function (x) { if (datas.length && !datas.some(function (y) { return naData(y, x); })) return false; if (!dias) return true; var k = x.getDay(); return dias.some(function (y) { var ab = y.split('-'), a = OHD.indexOf(ab[0]), b = ab[1] ? OHD.indexOf(ab[1]) : a; return a >= 0 && b >= 0 && (a <= b ? k >= a && k <= b : k >= a || k <= b); }); };
+      var hoje = vale(q), vesp = vale(ontem), fecha = g.est === 'off' || g.est === 'closed', ab = false;
+      if (fecha && !g.horas) { if (datas.length && !dias) { if (hoje) return false; continue; } /* fechado nestas datas: vale em qualquer posição do texto */ sabe = true; if (hoje) res = false; continue; }
+      (!g.horas || g.horas[0] === '24/7' ? ['00:00-24:00'] : g.horas).forEach(function (x) { var t = /(\d+):(\d+)-(\d+):(\d+)/.exec(x), a = (+t[1] % 24) * 60 + +t[2], b = +t[3] * 60 + +t[4];
         if (b > a ? (hoje && mins >= a && mins < b) || (b > 1440 && vesp && mins < b - 1440) : (hoje && mins >= a) || (vesp && mins < b)) ab = true; }); /* horário que vira a noite: a madrugada pertence ao dia anterior */
       if (fecha) { if (ab) res = false; continue; } /* fechado só em parte do dia: o resto do dia segue a regra anterior */
-      sabe = true; if (ab) res = true; else if (hoje && !(regras[i].soma && res)) res = false;
+      sabe = true; if (ab) res = true; else if (hoje && !(g.soma && res)) res = false;
     }
     /* há horário escrito, mas nenhuma regra vale para hoje (Mo-Fr num sábado): está fechado, e não "sem informação" */
     if (duvida && res !== true) return null; return res == null && sabe ? false : res;
+  }
+  /* O horário por extenso, no idioma W (palavras em OHL); loc é o idioma das datas. O que a leitura não entende sai como está no mapa, só com os dias traduzidos. */
+  function ohExtenso(o, W, loc) {
+    if (!o) return null; o = String(o); if (o.trim() === '24/7') return W.sempre;
+    var hora = function (h, m) { h = +h > 24 ? +h - 24 : +h; if (W.cl) return h + ':' + m; /* italiano: 6:00–22:00 */ return h + (W.h || 'h') + (m === '00' ? '' : m + (W.m || '')); }, dia = function (d) { return W[d] || d; };
+    var data = function (y, m, d) { var f = d ? { day: 'numeric', month: 'short' } : { month: 'long' }; if (y) f.year = 'numeric'; return new Intl.DateTimeFormat(loc, f).format(new Date(+y || 2024, OHM.indexOf(m), +d || 1)); };
+    var min = function (s) { return s.charAt(0).toLowerCase() + s.slice(1); };
+    return ohRegras(o).map(function (g) {
+      var com = g.com.length ? g.com.join(', ') : ''; if (g.vazia) return com; com = com ? ' (' + com + ')' : '';
+      if (!g.ok) return g.txt.replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su)-(Mo|Tu|We|Th|Fr|Sa|Su)\b/g, function (a, x, y) { return dia(x) + W.a + dia(y); }).replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su|PH|SH)\b/g, dia) + com;
+      var q = []; if (g.datas.length) q.push(g.datas.map(function (p) { return data(p[1], p[2], p[3]) + (p[5] || p[7] ? W.a + data(p[4] || p[1], p[5] || p[2], p[6] || p[7]) : ''); }).join(W.dl || ', '));
+      if (g.dias) q.push(g.dias.map(function (x) { var ab = x.split('-'); return x === 'Mo-Su' ? W.todo : dia(ab[0]) + (ab[1] ? W.a + dia(ab[1]) : ''); }).join(W.dl || ', '));
+      var fecha = g.est === 'off' || g.est === 'closed', hs = g.horas ? (g.horas[0] === '24/7' ? min(W.sempre) : g.horas.map(function (x) { var t = /(\d+):(\d+)-(\d+):(\d+)/.exec(x); return hora(t[1], t[2]) + W.as + hora(t[3], t[4]); }).join(W.e)) : fecha || g.est === 'unknown' ? '' : min(W.sempre);
+      if (!q.length && hs && !fecha && g.horas && g.horas[0] !== '24/7') q.push(W.todo); if (hs) q.push(hs);
+      return q.join(W.dt || ', ') + (fecha ? (q.length ? W.dt || ': ' : '') + W.off : '') + com;
+    }).filter(Boolean).join(' · ').replace(/^./, function (c) { return c.toUpperCase(); }) || null;
   }
   function fechado(t) { if (fora(t) || !t.opening_hours) return false; var q = agora(); return !!q && abertoAgora(t.opening_hours, q) === false; }
   /* largura da ficha: 400 no computador; no celular, o que couber no mapa */

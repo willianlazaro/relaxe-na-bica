@@ -46,7 +46,7 @@
   function celula(v) { if (v == null) return ''; if (typeof v === 'number') return isFinite(v) ? String(v) : ''; v = String(v).replace(/(^|[;\t\r\n])((?:[^\S\t\r\n]|")*)(?=[=+@]|-(?!\d+(?:\.\d+)?[\s"]*(?:;|$)))/g, "$1'$2"); if (/^[\t\r\n]/.test(v)) v = "'" + v; return /[",\n\r;\t]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
   function csv(l) { return '\ufeff' + COLS.join(',') + '\n' + l.map(function (p) { return linha(p).map(celula).join(','); }).join('\n'); }
   function K(v) { return X(String(v).replace(/</g, '‹').replace(/>/g, '›')); } /* texto do KML: o balão do Google Earth lê HTML */
-  function X(v) { return M.esc(String(v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '')); }
+  function X(v) { return M.esc(String(v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g, '')); }
   function qml() { return "<!DOCTYPE qgis PUBLIC 'http://mrcc.com/qgis.dtd' 'SYSTEM'>\n" + '<qgis version="3.22.0" styleCategories="Symbology">\n' + simbolos() + '</qgis>\n'; } /* estilo do QGIS: com o mesmo nome dos dados e na mesma pasta, é aplicado sozinho */
   function simbolos() {
     var rgb = function (h) { return [1, 3, 5].map(function (i) { return parseInt(h.slice(i, i + 2), 16); }).join(',') + ',255'; };
