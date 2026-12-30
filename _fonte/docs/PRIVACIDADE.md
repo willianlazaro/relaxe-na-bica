@@ -1,6 +1,6 @@
 # Política de Privacidade do Relaxe na Bica
 
-**Última atualização: 27 de dezembro de 2026**
+**Última atualização: 30 de dezembro de 2026**
 
 O Relaxe na Bica é um aplicativo gratuito, sem anúncios, sem fins lucrativos e de código aberto. Ele mostra e ajuda a mapear banheiros, bebedouros e outros equipamentos públicos de água e saneamento, usando o OpenStreetMap.
 
@@ -62,7 +62,7 @@ Depois do login, o OpenStreetMap entrega ao aplicativo uma chave de acesso (toke
 Quando você adiciona, corrige, confere ou remove um ponto, o aplicativo envia ao OpenStreetMap:
 
 - a posição do ponto e as respostas que você deu (por exemplo: gratuito, acessível, horário);
-- um registro da edição com o seu **nome de usuário**, **data e hora**, o nome e a versão do aplicativo, o idioma, as marcas (hashtags) do aplicativo e da campanha, se houver, e a sua escolha de não aparecer no ranking, se for o caso.
+- um registro da edição com o seu **nome de usuário**, **data e hora**, o nome e a versão do aplicativo, o idioma, as marcas (hashtags) do aplicativo, da campanha, se houver, e a sua hashtag pessoal, se você criou uma, e a sua escolha de não aparecer no ranking, se for o caso. Quando você desfaz um envio, a nova edição leva também uma marca que aponta a edição desfeita, para ela não contar no ranking.
 
 **Essas informações são públicas e ficam no histórico do ponto, no OpenStreetMap, de forma permanente**, sob a licença Open Database License (ODbL). Qualquer pessoa pode vê-las e reutilizá-las.
 
@@ -95,7 +95,7 @@ Se você ativar, o aplicativo mostra no máximo um lembrete por semana para atua
 - fila de envios pendentes e histórico dos seus envios;
 - selos e contagens do seu perfil;
 - campanhas de que você participa ou participou;
-- avaliações do protocolo DHAS (modo para pesquisa). Elas **não vão para o OpenStreetMap** e só saem do celular se você exportar o arquivo.
+- avaliações do protocolo DHAS (modo para pesquisa). Elas **não vão para o OpenStreetMap** e só saem do celular se você exportar o arquivo. O arquivo leva a data e o lugar de cada avaliação e, se a sua conta estiver conectada, o seu nome de usuário do OpenStreetMap.
 
 - **Base legal:** legítimo interesse, para o aplicativo funcionar (LGPD, art. 7º, IX).
 
@@ -136,7 +136,7 @@ O site do projeto tem páginas simples, hospedadas no GitHub Pages. Ele não tem
 
 Como em qualquer acesso à internet, o GitHub recebe o endereço IP de quem visita o site e pode registrá-lo por segurança, conforme a [declaração de privacidade do GitHub](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement). O Relaxe na Bica não recebe nem guarda esses registros.
 
-A página Mapa do site é a exceção: para funcionar, ela busca o mapa de fundo no armazenamento do projeto (Cloudflare R2, o mesmo do aplicativo), os pontos nos servidores do Overpass e a cidade pesquisada no Nominatim, do OpenStreetMap. Esses serviços recebem o endereço IP de quem abre a página, a área vista no mapa e o nome da cidade pesquisada.
+As páginas com mapa (a página Mapa e as páginas de cidades) são a exceção: para funcionar, elas buscam o mapa de fundo no armazenamento do projeto (Cloudflare R2, o mesmo do aplicativo), os pontos nos servidores do Overpass e a cidade pesquisada no Nominatim, do OpenStreetMap. Esses serviços recebem o endereço IP de quem abre a página, a área vista no mapa e o nome da cidade pesquisada. Para abrir mais rápido, o contorno das cidades buscadas pelo nome fica guardado no seu navegador por até 30 dias.
 
 **Perto de mim.** A página Mapa tem um botão que mostra os pontos perto de você. O navegador só pede a sua localização depois que você toca nele, e você pode recusar. Quando o aparelho oferecer essa opção, você pode escolher entre a localização exata e a aproximada. Nos dois casos, o mapa mostra os pontos mais próximos. A posição é usada na hora, no próprio navegador, e não é guardada nem enviada ao Relaxe na Bica ou ao Google Analytics. No Brasil, o navegador também identifica em que município você está, e o mapa abre os pontos dele, como em uma busca pelo nome. Para isso, o nome do município pode ser enviado ao Nominatim, que devolve o contorno, e a área do município, ao Overpass, quando for preciso buscar os pontos do momento. A região vista no mapa é pedida ao serviço do mapa de fundo. Fora do Brasil, o Overpass recebe uma área aproximada, de cerca de 10 km para cada lado. Base legal: consentimento (LGPD, art. 7º, I).
 
@@ -144,7 +144,7 @@ A página Mapa do site é a exceção: para funcionar, ela busca o mapa de fundo
 
 **Medição de visitas, só com o seu aceite.** Para saber quantas pessoas visitam o site e quais páginas são mais usadas, o site usa o Google Analytics. Na primeira visita, um aviso pergunta se você aceita. Se você recusar, o Google Analytics não é carregado e nenhum cookie é gravado. O site funciona do mesmo jeito.
 
-Se você aceitar, o Google Analytics grava cookies de medição no seu navegador e recebe: as páginas vistas, os cliques em links de saída e em arquivos baixados e a rolagem da página. Do uso do mapa, recebe a cidade, o estado, a região ou o país consultado, se a consulta encontrou pontos, não encontrou ou falhou, quanto tempo levou, o bairro escolhido na lista de bairros da cidade, o tipo do ponto cuja ficha foi aberta e se essa ficha informa horário, custo e acessibilidade. Do restante do site, recebe o mapa de bairro pedido em PDF, as perguntas e listas abertas, a troca de idioma, os cliques nos principais links e nos links de contato (sem o endereço, o assunto ou o texto da mensagem), a leitura de um artigo até o fim e a chegada a um endereço que não existe. Recebe também de onde veio a visita, o idioma, o tipo de aparelho e de navegador, e o país e a cidade aproximados, estimados pelo endereço IP. O que é enviado é o lugar reconhecido pelo mapa, nunca o texto que você digitou na busca, nem a sua localização, nem o identificador do ponto. O Google informa que não guarda o endereço IP. Não ligamos esses dados ao seu nome nem a uma conta, e eles não são usados para anúncios.
+Se você aceitar, o Google Analytics grava cookies de medição no seu navegador e recebe: as páginas vistas, os cliques em links de saída (com o endereço aberto, como o de um ponto no OpenStreetMap) e em arquivos baixados e a rolagem da página. Do uso do mapa, recebe a cidade, o estado, a região ou o país consultado, se a consulta encontrou pontos, não encontrou ou falhou, quanto tempo levou, o bairro escolhido na lista de bairros da cidade, o tipo do ponto cuja ficha foi aberta e se essa ficha informa horário, custo e acessibilidade. Do restante do site, recebe o mapa de bairro pedido em PDF, as perguntas e listas abertas, a troca de idioma, os cliques nos principais links e nos links de contato (sem o endereço, o assunto ou o texto da mensagem), a leitura de um artigo até o fim e a chegada a um endereço que não existe. Recebe também de onde veio a visita, o idioma, o tipo de aparelho e de navegador, e o país e a cidade aproximados, estimados pelo endereço IP. O que é enviado é o lugar reconhecido pelo mapa, nunca o texto que você digitou na busca, nem a sua localização, nem o identificador do ponto. O Google informa que não guarda o endereço IP. Não ligamos esses dados ao seu nome nem a uma conta, e eles não são usados para anúncios.
 
 Você pode mudar de ideia a qualquer momento em **Preferências de cookies**, no rodapé do site. Ao recusar, o site apaga os cookies de medição.
 
@@ -169,7 +169,7 @@ A Cloudflare atua em nome do projeto. Não usamos os dados de acesso para identi
 |---|---|---|
 | OpenStreetMap | Login, edições, avisos e consulta de edições | Chave de acesso, edições, avisos e IP |
 | Overpass | Buscar os pontos e as ruas da cidade | A área consultada (cidade ou bairro) e IP |
-| Nominatim | Buscar uma cidade pelo nome | O texto digitado na busca ou, em Perto de mim, o nome do município, e IP |
+| Nominatim | Buscar uma cidade pelo nome | O texto digitado na busca, a cidade baixada no aplicativo (para obter o contorno dela) ou, em Perto de mim, o nome do município, e IP |
 | Google Analytics, só no site e só se você aceitar | Contar as visitas e entender o uso do site | Páginas vistas, lugar consultado no mapa e resultado da consulta, bairro escolhido, tipo do ponto aberto, PDF pedido, cliques em links e contatos, troca de idioma, leitura de artigo, origem da visita, aparelho, navegador, idioma, cookies de medição e IP |
 | Seu aplicativo de mapas | "Ir até o ponto", se você escolher | A posição do destino |
 

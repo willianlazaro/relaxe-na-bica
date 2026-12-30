@@ -1,6 +1,6 @@
 # Politique de confidentialité de Relaxe na Bica
 
-**Dernière mise à jour : 27 décembre 2026**
+**Dernière mise à jour : 30 décembre 2026**
 
 *Ceci est une traduction. En cas de divergence, la version en portugais prévaut.*
 
@@ -64,7 +64,7 @@ Après la connexion, OpenStreetMap remet à l'application une clé d'accès (jet
 Lorsque vous ajoutez, corrigez, vérifiez ou retirez un point, l'application envoie à OpenStreetMap :
 
 - la position du point et les réponses que vous avez données (par exemple : gratuit, accessible, horaires) ;
-- un enregistrement de la modification avec votre **nom d'utilisateur**, **la date et l'heure**, le nom et la version de l'application, la langue, les marques (hashtags) de l'application et de la campagne, le cas échéant, et votre choix de ne pas apparaître dans le classement, le cas échéant.
+- un enregistrement de la modification avec votre **nom d'utilisateur**, **la date et l'heure**, le nom et la version de l'application, la langue, les marques (hashtags) de l'application, de la campagne, le cas échéant, et votre hashtag personnel, si vous en avez créé un, et votre choix de ne pas apparaître dans le classement, le cas échéant. Quand vous annulez un envoi, la nouvelle modification porte aussi une marque qui désigne la modification annulée, pour qu'elle ne compte pas dans le classement.
 
 **Ces informations sont publiques et restent dans l'historique du point, sur OpenStreetMap, de façon permanente**, sous la licence Open Database License (ODbL). Tout le monde peut les voir et les réutiliser.
 
@@ -97,7 +97,7 @@ Si vous l'activez, l'application affiche au maximum un rappel par semaine pour m
 - file des envois en attente et historique de vos envois ;
 - badges et décomptes de votre profil ;
 - campagnes auxquelles vous participez ou avez participé ;
-- évaluations du protocole DHEA (mode destiné à la recherche). Elles **ne vont pas sur OpenStreetMap** et ne quittent le téléphone que si vous exportez le fichier.
+- évaluations du protocole DHEA (mode destiné à la recherche). Elles **ne vont pas sur OpenStreetMap** et ne quittent le téléphone que si vous exportez le fichier. Le fichier contient la date et le lieu de chaque évaluation et, si votre compte est connecté, votre nom d'utilisateur OpenStreetMap.
 
 - **Base légale :** intérêt légitime, pour que l'application fonctionne (LGPD, art. 7, IX).
 
@@ -138,7 +138,7 @@ Le site du projet est composé de pages simples, hébergées sur GitHub Pages. I
 
 Comme pour tout accès à internet, GitHub reçoit l'adresse IP des personnes qui visitent le site et peut l'enregistrer pour des raisons de sécurité, conformément à la [déclaration de confidentialité de GitHub](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement). Relaxe na Bica ne reçoit pas et ne conserve pas ces journaux.
 
-La page Carte du site est l'exception : pour fonctionner, elle récupère le fond de carte dans le stockage du projet (Cloudflare R2, le même que celui de l'application), les points auprès des serveurs d'Overpass et la ville recherchée auprès de Nominatim, d'OpenStreetMap. Ces services reçoivent l'adresse IP de la personne qui ouvre la page, la zone affichée sur la carte et le nom de la ville recherchée.
+Les pages avec carte (la page Carte et les pages de villes) sont l'exception : pour fonctionner, elles récupèrent le fond de carte dans le stockage du projet (Cloudflare R2, le même que celui de l'application), les points auprès des serveurs d'Overpass et la ville recherchée auprès de Nominatim, d'OpenStreetMap. Ces services reçoivent l'adresse IP de la personne qui ouvre la page, la zone affichée sur la carte et le nom de la ville recherchée. Pour ouvrir plus vite, le contour des villes recherchées par leur nom est conservé dans votre navigateur pendant 30 jours au maximum.
 
 **Près de moi.** La page Carte a un bouton qui montre les points près de vous. Le navigateur ne demande votre position qu'après que vous avez touché ce bouton, et vous pouvez refuser. Lorsque l'appareil propose cette option, vous pouvez choisir entre la position exacte et la position approximative. Dans les deux cas, la carte montre les points les plus proches. La position est utilisée sur le moment, dans le navigateur lui-même, et n'est ni conservée ni envoyée à Relaxe na Bica ou à Google Analytics. Au Brésil, le navigateur identifie aussi la commune où vous êtes, et la carte ouvre ses points, comme dans une recherche par nom. Pour cela, le nom de la commune peut être envoyé à Nominatim, qui renvoie le contour, et la zone de la commune à Overpass, lorsqu'il faut récupérer les points du moment. La région affichée sur la carte est demandée au service du fond de carte. Hors du Brésil, Overpass reçoit une zone approximative, d'environ 10 km de chaque côté. Base légale : consentement (LGPD, art. 7, I).
 
@@ -146,7 +146,7 @@ La page Carte du site est l'exception : pour fonctionner, elle récupère le fon
 
 **Mesure des visites, seulement avec votre accord.** Pour savoir combien de personnes visitent le site et quelles pages sont les plus utilisées, le site utilise Google Analytics. Lors de la première visite, un avis vous demande si vous acceptez. Si vous refusez, Google Analytics n'est pas chargé et aucun cookie n'est enregistré. Le site fonctionne de la même façon.
 
-Si vous acceptez, Google Analytics enregistre des cookies de mesure dans votre navigateur et reçoit : les pages vues, les clics sur les liens sortants et sur les fichiers téléchargés et le défilement de la page. De l'utilisation de la carte, il reçoit la ville, l'État, la région ou le pays consulté, si la consultation a trouvé des points, n'en a pas trouvé ou a échoué, le temps qu'elle a pris, le quartier choisi dans la liste des quartiers de la ville, le type du point dont la fiche a été ouverte et si cette fiche indique les horaires, le coût et l'accessibilité. Du reste du site, il reçoit la carte de quartier demandée en PDF, les questions et les listes ouvertes, le changement de langue, les clics sur les principaux liens et sur les liens de contact (sans l'adresse, l'objet ni le texte du message), la lecture d'un article jusqu'à la fin et l'arrivée à une adresse qui n'existe pas. Il reçoit aussi la provenance de la visite, la langue, le type d'appareil et de navigateur, ainsi que le pays et la ville approximatifs, estimés à partir de l'adresse IP. Ce qui est envoyé est le lieu reconnu par la carte, jamais le texte que vous avez saisi dans la recherche, ni votre position, ni l'identifiant du point. Google indique ne pas conserver l'adresse IP. Nous ne relions pas ces données à votre nom ni à un compte, et elles ne servent pas à la publicité.
+Si vous acceptez, Google Analytics enregistre des cookies de mesure dans votre navigateur et reçoit : les pages vues, les clics sur les liens sortants (avec l'adresse ouverte, comme celle d'un point sur OpenStreetMap) et sur les fichiers téléchargés et le défilement de la page. De l'utilisation de la carte, il reçoit la ville, l'État, la région ou le pays consulté, si la consultation a trouvé des points, n'en a pas trouvé ou a échoué, le temps qu'elle a pris, le quartier choisi dans la liste des quartiers de la ville, le type du point dont la fiche a été ouverte et si cette fiche indique les horaires, le coût et l'accessibilité. Du reste du site, il reçoit la carte de quartier demandée en PDF, les questions et les listes ouvertes, le changement de langue, les clics sur les principaux liens et sur les liens de contact (sans l'adresse, l'objet ni le texte du message), la lecture d'un article jusqu'à la fin et l'arrivée à une adresse qui n'existe pas. Il reçoit aussi la provenance de la visite, la langue, le type d'appareil et de navigateur, ainsi que le pays et la ville approximatifs, estimés à partir de l'adresse IP. Ce qui est envoyé est le lieu reconnu par la carte, jamais le texte que vous avez saisi dans la recherche, ni votre position, ni l'identifiant du point. Google indique ne pas conserver l'adresse IP. Nous ne relions pas ces données à votre nom ni à un compte, et elles ne servent pas à la publicité.
 
 Vous pouvez changer d'avis à tout moment dans **Préférences de cookies**, en bas du site. Quand vous refusez, le site efface les cookies de mesure.
 
@@ -171,7 +171,7 @@ Cloudflare agit pour le compte du projet. Nous n'utilisons pas les données d'ac
 |---|---|---|
 | OpenStreetMap | Connexion, modifications, signalements et consultation des modifications | Clé d'accès, modifications, signalements et IP |
 | Overpass | Récupérer les points et les rues de la ville | La zone consultée (ville ou quartier) et l'IP |
-| Nominatim | Chercher une ville par son nom | Le texte saisi dans la recherche ou, dans Près de moi, le nom de la commune, et l'IP |
+| Nominatim | Chercher une ville par son nom | Le texte saisi dans la recherche, la ville téléchargée dans l'application (pour obtenir son contour) ou, dans Près de moi, le nom de la commune, et l'IP |
 | Google Analytics, seulement sur le site et seulement si vous acceptez | Compter les visites et comprendre l'utilisation du site | Pages vues, lieu consulté sur la carte et résultat de la consultation, quartier choisi, type du point ouvert, PDF demandé, clics sur les liens et les contacts, changement de langue, lecture d'article, provenance de la visite, appareil, navigateur, langue, cookies de mesure et IP |
 | Votre application de cartes | « Aller jusqu'au point », si vous le choisissez | La position de la destination |
 

@@ -5,7 +5,7 @@ import markdown, re, os, json, sys, html as _html
 FONTE=os.path.dirname(os.path.abspath(__file__)); RAIZ=os.path.dirname(FONTE)
 def fonte(arq): return os.path.join(FONTE,arq)  # arquivo de _fonte/; caminho sem fonte() é da raiz, onde fica o site publicado
 sys.dont_write_bytecode=True; sys.path.insert(0,FONTE); import refs_apa  # sem deixar a pasta __pycache__
-E='contato@relaxenabica.com.br'; R='https://github.com/willianlazaro/relaxe-na-bica'; D='27 de dezembro de 2026'
+E='contato@relaxenabica.com.br'; R='https://github.com/willianlazaro/relaxe-na-bica'; D='30 de dezembro de 2026'
 DOCS=os.path.abspath(os.environ.get('RNB_DOCS',fonte('docs')))
 os.chdir(RAIZ)
 LANGS=['pt','en','es','fr','de','it','ja']

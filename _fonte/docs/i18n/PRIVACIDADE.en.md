@@ -1,6 +1,6 @@
 # Relaxe na Bica Privacy Policy
 
-**Last updated: December 27, 2026**
+**Last updated: December 30, 2026**
 
 *This is a translation. In case of any divergence, the Portuguese version prevails.*
 
@@ -64,7 +64,7 @@ After sign-in, OpenStreetMap gives the app an access key (token). The app stores
 When you add, correct, verify or remove a point, the app sends to OpenStreetMap:
 
 - the position of the point and the answers you gave (for example: free, accessible, opening hours);
-- a record of the edit with your **username**, **date and time**, the name and version of the app, the language, the tags (hashtags) of the app and of the campaign, if any, and your choice not to appear in the ranking, if that is the case.
+- a record of the edit with your **username**, **date and time**, the name and version of the app, the language, the tags (hashtags) of the app, of the campaign, if any, and your personal hashtag, if you created one, and your choice not to appear in the ranking, if that is the case. When you undo a submission, the new edit also carries a tag pointing to the undone edit, so that it does not count in the ranking.
 
 **This information is public and stays in the history of the point, on OpenStreetMap, permanently**, under the Open Database License (ODbL). Anyone can see and reuse it.
 
@@ -97,7 +97,7 @@ If you turn it on, the app shows at most one reminder per week to update the poi
 - queue of pending submissions and history of your submissions;
 - badges and counts of your profile;
 - campaigns you take part in or took part in;
-- HRWS protocol assessments (research mode). They **do not go to OpenStreetMap** and only leave the phone if you export the file.
+- HRWS protocol assessments (research mode). They **do not go to OpenStreetMap** and only leave the phone if you export the file. The file contains the date and place of each assessment and, if your account is connected, your OpenStreetMap username.
 
 - **Legal basis:** legitimate interest, so the app can work (LGPD, art. 7, IX).
 
@@ -138,7 +138,7 @@ The project website has simple pages, hosted on GitHub Pages. It has no forms or
 
 As with any internet access, GitHub receives the IP address of whoever visits the website and may log it for security, in accordance with the [GitHub privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement). Relaxe na Bica does not receive or keep these logs.
 
-The Map page of the website is the exception: to work, it fetches the background map from the project storage (Cloudflare R2, the same one the app uses), the points from the Overpass servers and the searched city from Nominatim, by OpenStreetMap. These services receive the IP address of whoever opens the page, the area viewed on the map and the name of the searched city.
+The pages with a map (the Map page and the city pages) are the exception: to work, they fetch the background map from the project storage (Cloudflare R2, the same one the app uses), the points from the Overpass servers and the searched city from Nominatim, by OpenStreetMap. These services receive the IP address of whoever opens the page, the area viewed on the map and the name of the searched city. To open faster, the outline of cities searched by name is kept in your browser for up to 30 days.
 
 **Near me.** The Map page has a button that shows the points near you. The browser only asks for your location after you tap it, and you can refuse. When your device offers this option, you can choose between your precise and your approximate location. In both cases, the map shows the nearest points. Your position is used at that moment, in the browser itself, and is not stored or sent to Relaxe na Bica or to Google Analytics. In Brazil, the browser also identifies which municipality you are in, and the map opens its points, as in a search by name. To do this, the name of the municipality may be sent to Nominatim, which returns the outline, and the area of the municipality to Overpass, when the current points need to be fetched. The region viewed on the map is requested from the background map service. Outside Brazil, Overpass receives an approximate area, of about 10 km to each side. Legal basis: consent (LGPD, art. 7, I).
 
@@ -146,7 +146,7 @@ The Map page of the website is the exception: to work, it fetches the background
 
 **Visit measurement, only with your acceptance.** To know how many people visit the website and which pages are used the most, the website uses Google Analytics. On your first visit, a notice asks whether you accept. If you decline, Google Analytics is not loaded and no cookie is stored. The website works the same way.
 
-If you accept, Google Analytics stores measurement cookies in your browser and receives: the pages viewed, clicks on outbound links and on downloaded files, and page scrolling. From your use of the map, it receives the city, state, region or country consulted, whether the query found points, found none or failed, how long it took, the neighborhood chosen in the city's list of neighborhoods, the type of the point whose details were opened and whether those details state opening hours, cost and accessibility. From the rest of the website, it receives the neighborhood map requested as a PDF, the questions and lists opened, the change of language, clicks on the main links and on contact links (without the address, the subject or the text of the message), the reading of an article to the end and the arrival at an address that does not exist. It also receives where the visit came from, the language, the type of device and browser, and the approximate country and city, estimated from the IP address. What is sent is the place recognized by the map, never the text you typed in the search, nor your location, nor the identifier of the point. Google states that it does not keep the IP address. We do not link this data to your name or to an account, and it is not used for ads.
+If you accept, Google Analytics stores measurement cookies in your browser and receives: the pages viewed, clicks on outbound links (with the address opened, such as that of a point on OpenStreetMap) and on downloaded files, and page scrolling. From your use of the map, it receives the city, state, region or country consulted, whether the query found points, found none or failed, how long it took, the neighborhood chosen in the city's list of neighborhoods, the type of the point whose details were opened and whether those details state opening hours, cost and accessibility. From the rest of the website, it receives the neighborhood map requested as a PDF, the questions and lists opened, the change of language, clicks on the main links and on contact links (without the address, the subject or the text of the message), the reading of an article to the end and the arrival at an address that does not exist. It also receives where the visit came from, the language, the type of device and browser, and the approximate country and city, estimated from the IP address. What is sent is the place recognized by the map, never the text you typed in the search, nor your location, nor the identifier of the point. Google states that it does not keep the IP address. We do not link this data to your name or to an account, and it is not used for ads.
 
 You can change your mind at any time in **Cookie preferences**, in the website footer. When you decline, the website deletes the measurement cookies.
 
@@ -171,7 +171,7 @@ Cloudflare acts on behalf of the project. We do not use access data to identify 
 |---|---|---|
 | OpenStreetMap | Sign-in, edits, reports and lookup of edits | Access key, edits, reports and IP |
 | Overpass | Fetching the points and streets of the city | The area queried (city or neighborhood) and IP |
-| Nominatim | Searching for a city by name | The text typed in the search or, in Near me, the name of the municipality, and IP |
+| Nominatim | Searching for a city by name | The text typed in the search, the city downloaded in the app (to get its outline) or, in Near me, the name of the municipality, and IP |
 | Google Analytics, only on the website and only if you accept | Counting visits and understanding how the website is used | Pages viewed, place consulted on the map and result of the query, neighborhood chosen, type of point opened, PDF requested, clicks on links and contacts, change of language, article reading, source of the visit, device, browser, language, measurement cookies and IP |
 | Your maps app | "Go to the point", if you choose | The destination's position |
 
