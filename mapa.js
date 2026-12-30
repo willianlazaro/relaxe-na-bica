@@ -118,7 +118,8 @@
   function abertoAgora(o, q) {
     if (!o) return null; o = o.trim(); if (o === '24/7') return true;
     var D = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'], dn = D[q.getDay()], ontem = D[(q.getDay() + 6) % 7], mins = q.getHours() * 60 + q.getMinutes(), res = null, sabe = false, M = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 };
-    var regras = o.split(';').map(function (x) { return x.trim(); }).filter(Boolean);
+    /* vírgula depois de uma hora e antes de um dia (Mo-Fr 08:00-18:00, Sa 08:00-12:00) começa outra regra, que se soma às anteriores em vez de trocá-las */
+    var regras = [], soma = []; o.split(';').forEach(function (s) { s.replace(/(\d\d:\d\d\+?)\s*,\s*(?=(?:Mo|Tu|We|Th|Fr|Sa|Su|PH)\b)/g, '$1\n').split('\n').forEach(function (x, k) { if (x.trim()) { regras.push(x.trim()); soma.push(k > 0); } }); });
     for (var i = 0; i < regras.length; i++) {
       var dr = /^(\d{4}) (\w{3}) (\d{1,2})-(\d{4}) (\w{3}) (\d{1,2}) off(?:\s*".*)?$/.exec(regras[i]); /* o fechamento pode trazer o motivo entre aspas */
       if (dr) { if (q >= new Date(+dr[1], M[dr[2]], +dr[3]) && q <= new Date(+dr[4], M[dr[5]], +dr[6], 23, 59)) return false; continue; }
@@ -130,7 +131,7 @@
       if (h === '24/7' || h === '00:00-24:00') { sabe = true; if (hoje) res = true; continue; }
       var ab = false, algum = false;
       h.split(',').forEach(function (x) { var t = /(\d\d):(\d\d)-(\d\d):(\d\d)/.exec(x); if (!t) return; algum = true; var a = +t[1] * 60 + +t[2], b = +t[3] * 60 + +t[4]; if (b > a ? (hoje && mins >= a && mins < b) : ((hoje && mins >= a) || (vesp && mins < b))) ab = true; }); /* horário que vira a noite: a madrugada pertence ao dia anterior */
-      if (!algum) continue; sabe = true; if (ab) res = true; else if (hoje) res = false;
+      if (!algum) continue; sabe = true; if (ab) res = true; else if (hoje && !(soma[i] && res)) res = false;
     }
     return res == null && sabe ? false : res;
   }
