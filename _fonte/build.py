@@ -68,7 +68,11 @@ ARTIGOS=[dict(slug='cadastrar-banheiro-publico-openstreetmap',data='2026-12-24',
  dict(slug='como-usar-dados-banheiros-bebedouros-publicos-pesquisa',data='2026-12-29',dabnt='29 dez. 2026',
   titulo='Como usar dados de banheiros e bebedouros públicos na sua pesquisa, mesmo tendo poucas noções de geoprocessamento',
   desc='Passo a passo para baixar dados abertos de banheiros, bebedouros e outros equipamentos públicos, escolher o programa certo e conhecer os limites dos dados.',
-  loc={'en':'how-to-use-public-toilets-drinking-fountains-data-research','es':'como-usar-datos-banos-bebederos-publicos-investigacion','fr':'comment-utiliser-donnees-toilettes-fontaines-publiques-recherche','de':'daten-oeffentliche-toiletten-trinkbrunnen-forschung-nutzen','it':'come-usare-dati-bagni-fontanelle-pubbliche-ricerca','ja':'how-to-use-public-toilets-drinking-fountains-data-research'})]
+  loc={'en':'how-to-use-public-toilets-drinking-fountains-data-research','es':'como-usar-datos-banos-bebederos-publicos-investigacion','fr':'comment-utiliser-donnees-toilettes-fontaines-publiques-recherche','de':'daten-oeffentliche-toiletten-trinkbrunnen-forschung-nutzen','it':'come-usare-dati-bagni-fontanelle-pubbliche-ricerca','ja':'how-to-use-public-toilets-drinking-fountains-data-research'}),
+ dict(slug='mapeamento-colaborativo-openstreetmap-agua-saneamento',data='2026-12-30',dabnt='30 dez. 2026',
+  titulo='Mapeamento colaborativo e OpenStreetMap: como colocar banheiros e bebedouros no mapa',
+  desc='O que é mapeamento colaborativo, como funciona o OpenStreetMap e como ajudar a mapear banheiros, bebedouros e outros equipamentos públicos de água e saneamento.',
+  loc={'en':'collaborative-mapping-openstreetmap-water-sanitation','es':'mapeo-colaborativo-openstreetmap-agua-saneamiento','fr':'cartographie-collaborative-openstreetmap-eau-assainissement','de':'gemeinschaftliche-kartierung-openstreetmap-wasser-sanitaer','it':'mappatura-collaborativa-openstreetmap-acqua-servizi-igienici','ja':'collaborative-mapping-openstreetmap-water-sanitation'})]
 _ART={a['slug']:a for a in ARTIGOS}
 def nome(l,s):
     if s.startswith('mapa/cidades/'): return CSLUG[l]+s[len('mapa/cidades'):]
