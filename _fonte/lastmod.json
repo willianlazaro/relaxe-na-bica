@@ -4,12 +4,16 @@
 "2026-12-28"
 ],
 "blog.html": [
-"f990871f9da4",
-"2026-12-30"
+"eb49ff7c75bb",
+"2026-12-31"
 ],
 "blog/banheiro-perto-de-mim.html": [
 "938a3d2be73b",
 "2026-12-30"
+],
+"blog/banheiros-carnaval-salvador.html": [
+"e89d6a8173b2",
+"2026-12-31"
 ],
 "blog/banheiros-chuveiros-praias-salvador.html": [
 "e09e1d1eecf6",
@@ -52,8 +56,8 @@
 "2026-12-28"
 ],
 "de/blog.html": [
-"759f0e9d1d01",
-"2026-12-30"
+"062acef2d073",
+"2026-12-31"
 ],
 "de/blog/daten-oeffentliche-toiletten-trinkbrunnen-forschung-nutzen.html": [
 "ef8fab209034",
@@ -94,6 +98,10 @@
 "de/blog/toiletten-duschen-straende-salvador.html": [
 "457ee295cdbf",
 "2026-12-28"
+],
+"de/blog/toiletten-karneval-salvador.html": [
+"677459e7fa86",
+"2026-12-31"
 ],
 "de/blog/wie-oft-oeffentliche-toiletten-trinkbrunnen-kartiert-brasilien.html": [
 "704d6a551ea2",
@@ -168,8 +176,8 @@
 "2026-12-30"
 ],
 "de/neuigkeiten.html": [
-"bd809ca6f261",
-"2026-12-30"
+"1dcf0377cf88",
+"2026-12-31"
 ],
 "de/nutzungsbedingungen.html": [
 "b3b8d6354725",
@@ -188,8 +196,8 @@
 "2026-12-28"
 ],
 "en/blog.html": [
-"8d18b1b0b235",
-"2026-12-30"
+"6ae87875cfdd",
+"2026-12-31"
 ],
 "en/blog/collaborative-mapping-openstreetmap-water-sanitation.html": [
 "a2b504f96126",
@@ -222,6 +230,10 @@
 "en/blog/public-toilet-near-me.html": [
 "85500f9d1dc0",
 "2026-12-30"
+],
+"en/blog/toilets-salvador-carnival.html": [
+"6a051a2a5e3b",
+"2026-12-31"
 ],
 "en/blog/toilets-showers-salvador-beaches.html": [
 "1d2b6e8deb7f",
@@ -288,8 +300,8 @@
 "2026-12-30"
 ],
 "en/news.html": [
-"3734f500fee5",
-"2026-12-30"
+"eb3df990cd30",
+"2026-12-31"
 ],
 "en/participate.html": [
 "324f0447b0cd",
@@ -316,12 +328,16 @@
 "2026-12-30"
 ],
 "es/blog.html": [
-"18a506a66e12",
-"2026-12-30"
+"811bd6e85266",
+"2026-12-31"
 ],
 "es/blog/bano-publico-cerca-de-mi.html": [
 "8d9cff922b14",
 "2026-12-30"
+],
+"es/blog/banos-carnaval-salvador.html": [
+"7a77e55c04c0",
+"2026-12-31"
 ],
 "es/blog/banos-duchas-playas-salvador.html": [
 "01a0923dda6f",
@@ -420,8 +436,8 @@
 "2026-12-30"
 ],
 "es/novedades.html": [
-"e0762b1ee0e8",
-"2026-12-30"
+"fca1b2c7b400",
+"2026-12-31"
 ],
 "es/participa.html": [
 "4bc4a70bffca",
@@ -444,8 +460,8 @@
 "2026-12-28"
 ],
 "fr/blog.html": [
-"6edb542bfb64",
-"2026-12-30"
+"2481bd0740ea",
+"2026-12-31"
 ],
 "fr/blog/ajouter-toilettes-publiques-openstreetmap.html": [
 "740bab910a1d",
@@ -478,6 +494,10 @@
 "fr/blog/ou-trouver-toilettes-fontaines-publiques-salvador.html": [
 "049f7ef0974c",
 "2026-12-28"
+],
+"fr/blog/toilettes-carnaval-salvador.html": [
+"d3476a593d62",
+"2026-12-31"
 ],
 "fr/blog/toilettes-douches-plages-salvador.html": [
 "7dda4803974b",
@@ -552,8 +572,8 @@
 "2026-12-30"
 ],
 "fr/nouveautes.html": [
-"6e767b036894",
-"2026-12-30"
+"65a132d6d2c5",
+"2026-12-31"
 ],
 "fr/participer.html": [
 "993f36190a03",
@@ -572,12 +592,16 @@
 "2026-12-28"
 ],
 "it/blog.html": [
-"cc2d288c507f",
-"2026-12-30"
+"8e4e1d3054eb",
+"2026-12-31"
 ],
 "it/blog/aggiungere-bagno-pubblico-openstreetmap.html": [
 "cf8e213574ac",
 "2026-12-30"
+],
+"it/blog/bagni-carnevale-salvador.html": [
+"5e8e6fd174e8",
+"2026-12-31"
 ],
 "it/blog/bagni-docce-spiagge-salvador.html": [
 "a8fc1f925da1",
@@ -672,8 +696,8 @@
 "2026-12-30"
 ],
 "it/novita.html": [
-"15754dc124de",
-"2026-12-30"
+"e435c1baf4ba",
+"2026-12-31"
 ],
 "it/partecipa.html": [
 "6908ed71f967",
@@ -704,8 +728,8 @@
 "2026-12-28"
 ],
 "ja/blog.html": [
-"2111c06b0505",
-"2026-12-30"
+"f24d66d90974",
+"2026-12-31"
 ],
 "ja/blog/collaborative-mapping-openstreetmap-water-sanitation.html": [
 "ab74e43a6c1a",
@@ -738,6 +762,10 @@
 "ja/blog/public-toilet-near-me.html": [
 "426d9717ed23",
 "2026-12-30"
+],
+"ja/blog/toilets-salvador-carnival.html": [
+"f517337d473c",
+"2026-12-31"
 ],
 "ja/blog/toilets-showers-salvador-beaches.html": [
 "3ab1942e200d",
@@ -804,8 +832,8 @@
 "2026-12-30"
 ],
 "ja/news.html": [
-"24732ae4cff0",
-"2026-12-30"
+"6e791abfd734",
+"2026-12-31"
 ],
 "ja/participate.html": [
 "246871238a8f",
@@ -872,8 +900,8 @@
 "2026-12-30"
 ],
 "novidades.html": [
-"df94c8a67c38",
-"2026-12-30"
+"3a1f13df4f77",
+"2026-12-31"
 ],
 "participe.html": [
 "3c33ce48bcb3",

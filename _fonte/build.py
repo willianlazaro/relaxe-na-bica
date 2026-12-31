@@ -72,7 +72,11 @@ ARTIGOS=[dict(slug='cadastrar-banheiro-publico-openstreetmap',data='2026-12-24',
  dict(slug='mapeamento-colaborativo-openstreetmap-agua-saneamento',data='2026-12-30',dabnt='30 dez. 2026',
   titulo='Mapeamento colaborativo e OpenStreetMap: como colocar banheiros e bebedouros no mapa',
   desc='O que é mapeamento colaborativo, como funciona o OpenStreetMap e como ajudar a mapear banheiros, bebedouros e outros equipamentos públicos de água e saneamento.',
-  loc={'en':'collaborative-mapping-openstreetmap-water-sanitation','es':'mapeo-colaborativo-openstreetmap-agua-saneamiento','fr':'cartographie-collaborative-openstreetmap-eau-assainissement','de':'gemeinschaftliche-kartierung-openstreetmap-wasser-sanitaer','it':'mappatura-collaborativa-openstreetmap-acqua-servizi-igienici','ja':'collaborative-mapping-openstreetmap-water-sanitation'})]
+  loc={'en':'collaborative-mapping-openstreetmap-water-sanitation','es':'mapeo-colaborativo-openstreetmap-agua-saneamiento','fr':'cartographie-collaborative-openstreetmap-eau-assainissement','de':'gemeinschaftliche-kartierung-openstreetmap-wasser-sanitaer','it':'mappatura-collaborativa-openstreetmap-acqua-servizi-igienici','ja':'collaborative-mapping-openstreetmap-water-sanitation'}),
+ dict(slug='banheiros-carnaval-salvador',data='2026-12-31',dabnt='31 dez. 2026',
+  titulo='Banheiros no Carnaval de Salvador: o que dá para planejar desde já',
+  desc='Onde ficaram os banheiros químicos e a água gratuita no Carnaval de Salvador em 2026 e o que já está no mapa perto dos circuitos, para planejar 2027.',
+  loc={'en':'toilets-salvador-carnival','es':'banos-carnaval-salvador','fr':'toilettes-carnaval-salvador','de':'toiletten-karneval-salvador','it':'bagni-carnevale-salvador','ja':'toilets-salvador-carnival'})]
 _ART={a['slug']:a for a in ARTIGOS}
 def nome(l,s):
     if s.startswith('mapa/cidades/'): return CSLUG[l]+s[len('mapa/cidades'):]
